@@ -1,25 +1,32 @@
 <title>CORAAL Recordings</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600;700&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
 <style>
 /* One set of colours and type for every page of the project (app-roadmap.md,
    "One set of widgets on every page"). Pages inline this file at build time.
 
-   The look comes from a certified transcript page: navy ink on a cool white
-   page and the record in a typewriter face. Where a machine and the record
-   differ gets a highlighter, on both of their lines, and must be easy to see
-   on any screen. Each engine keeps one colour everywhere. */
+   The look (14 Nov 2026, site-decisions.md): listening first, and an editor's proof.
+   Navy ink on a cool white page; signal blue for what you press and the word being
+   spoken; the record's words in proof red where an engine went wrong, the way an
+   editor marks a proof. Newsreader for headings and transcripts (speech reads as
+   prose, not code), Atkinson Hyperlegible for everything else. Where a machine and
+   the record differ gets a highlighter. Each engine keeps one colour everywhere. */
 
 :root {
-  --bg: #f5f7fa;          /* the page */
+  --bg: #f6f7fb;          /* the page */
   --card: #ffffff;        /* a sheet on it */
   --ink: #14213d;         /* federal navy */
   --muted: #55607a;
   --faint: #8a93a8;
   --rule: #dce1ea;
-  --accent: #1f4e8c;      /* links, buttons, the chosen thing */
-  --accent-soft: #e4ecf7;
+  --control: #7d879e;     /* the edge of a button or field: 3:1 against the card (WCAG 1.4.11) */
+  --accent: #2d4bd6;      /* signal blue: links, buttons, what plays */
+  --accent-soft: #e6eafb;
+  --on-accent: #ffffff;   /* text on a signal-blue button */
+  --proof: #c0182b;       /* proof red: the record's words where an engine went wrong */
+  --strike: #a3001a;      /* the line through an engine's wrong words, on the highlighter */
+  --mark-soft: #fff3c4;   /* a smaller difference the card is not about */
   --mark: #ffe066;        /* highlighter: differs from the record, or the passage in question */
   --mark-ink: #2b2000;
   --mark-strong: #ffb300; /* the same, louder: every engine differs */
@@ -31,77 +38,126 @@
   --done: #2f7a50;
   --done-soft: #ddefe3;
   --warn: #a1281c;
-  --now: #7fb2f5;         /* the word being spoken */
+  --now: #2d4bd6;         /* the word being spoken */
+  --now-ink: #ffffff;
+  --norm: #ebe7f3;        /* faint: characters normalization wrote in; under every highlight */
   --diff: #b42318;        /* the margin red: differs from the record */
   --qwen3: #0e7c74;
   --whisper: #b5650d;
   --parakeet: #6550c8;
+  --nemotron: #3f7d1c;
   --canary: #7a6a12;
   --granite: #5d6676;
   --record: #14213d;
+  /* Names in the text (18 Nov 2026): a data set, a speech engine. */
+  --tag-dataset: #dce7f2; --tag-engine: #f2e9db;
   /* One colour per kind of difference (the listening bench's codebook). */
   --k-overlap: #2f68a8; --k-disfluency: #7f52b8; --k-name: #a85d16; --k-number: #19807f; --k-small: #8f7414;
   --k-notreal: #66705a; --k-misheard: #b8392b; --k-leftout: #b03f7d; --k-cant: #8c94a3;
-  --font-display: "Libre Caslon Text", "Iowan Old Style", Georgia, serif;
-  --font-ui: "Public Sans", "Segoe UI", system-ui, sans-serif;
-  --font-transcript: "Courier Prime", "Courier New", Courier, monospace;
+  --font-display: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --font-ui: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --font-transcript: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --font-code: ui-monospace, "Cascadia Mono", Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0d1626; --card: #152036; --ink: #e7ebf3; --muted: #a2acc0; --faint: #6e7891; --rule: #26324a;
-    --accent: #8db4ee; --accent-soft: #1e2e4d; --mark: #8a6a00; --mark-ink: #ffffff; --mark-strong: #ffd23f; --mark-strong-ink: #1a1300; --gap: #4f5b73;
+    --accent: #9db0ff; --accent-soft: #1f2a52; --on-accent: #0d1626; --control: #7c87a3; --proof: #ff8f9a; --strike: #8a0016; --mark-soft: #3a3212; --mark: #ffd447; --mark-ink: #1a1300; --mark-strong: #ffd23f; --mark-strong-ink: #1a1300; --gap: #4f5b73;
     --e-ink: #10141f; --e-meaning: #ff7a6b; --e-fact: #3dd6c6; --e-invented: #a3e635; --e-skips: #ff85c8; --e-edits: #b79bff;
-    --done: #7cc79a; --done-soft: #1c3627; --warn: #f0998b; --now: #2563d0; --diff: #f2867a;
-    --qwen3: #3cc7b9; --whisper: #f0a64a; --parakeet: #a797f7; --canary: #d6bc5a; --granite: #a9b1c0; --record: #e7ebf3; color-scheme: dark;
+    --done: #7cc79a; --done-soft: #1c3627; --warn: #f0998b; --now: #5b78ff; --now-ink: #ffffff; --norm: #2a2c45; --diff: #f2867a;
+    --qwen3: #3cc7b9; --whisper: #f0a64a; --parakeet: #a797f7; --nemotron: #8fd16a; --canary: #d6bc5a; --granite: #a9b1c0; --record: #e7ebf3; color-scheme: dark; --tag-dataset: #213350; --tag-engine: #3a3020;
     --k-overlap: #7aa9e6; --k-disfluency: #b294e6; --k-name: #e0a060; --k-number: #5cc4c2; --k-small: #d6bc5a;
     --k-notreal: #a9b39a; --k-misheard: #ee8a7c; --k-leftout: #e58cbd; --k-cant: #6c7586;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0d1626; --card: #152036; --ink: #e7ebf3; --muted: #a2acc0; --faint: #6e7891; --rule: #26324a;
-  --accent: #8db4ee; --accent-soft: #1e2e4d; --mark: #8a6a00; --mark-ink: #ffffff; --mark-strong: #ffd23f; --mark-strong-ink: #1a1300; --gap: #4f5b73;
+  --accent: #9db0ff; --accent-soft: #1f2a52; --on-accent: #0d1626; --control: #7c87a3; --proof: #ff8f9a; --strike: #8a0016; --mark-soft: #3a3212; --mark: #ffd447; --mark-ink: #1a1300; --mark-strong: #ffd23f; --mark-strong-ink: #1a1300; --gap: #4f5b73;
     --e-ink: #10141f; --e-meaning: #ff7a6b; --e-fact: #3dd6c6; --e-invented: #a3e635; --e-skips: #ff85c8; --e-edits: #b79bff;
-  --done: #7cc79a; --done-soft: #1c3627; --warn: #f0998b; --now: #2563d0; --diff: #f2867a;
-  --qwen3: #3cc7b9; --whisper: #f0a64a; --parakeet: #a797f7; --canary: #d6bc5a; --granite: #a9b1c0; --record: #e7ebf3; color-scheme: dark;
+  --done: #7cc79a; --done-soft: #1c3627; --warn: #f0998b; --now: #5b78ff; --now-ink: #ffffff; --norm: #2a2c45; --diff: #f2867a;
+  --qwen3: #3cc7b9; --whisper: #f0a64a; --parakeet: #a797f7; --nemotron: #8fd16a; --canary: #d6bc5a; --granite: #a9b1c0; --record: #e7ebf3; color-scheme: dark; --tag-dataset: #213350; --tag-engine: #3a3020;
   --k-overlap: #7aa9e6; --k-disfluency: #b294e6; --k-name: #e0a060; --k-number: #5cc4c2; --k-small: #d6bc5a;
   --k-notreal: #a9b39a; --k-misheard: #ee8a7c; --k-leftout: #e58cbd; --k-cant: #6c7586;
 }
 
 body { background: var(--bg); color: var(--ink); font-family: var(--font-ui); margin: 0; }
-button:focus-visible, summary:focus-visible, a:focus-visible, select:focus-visible, textarea:focus-visible,
+button:focus-visible, summary:focus-visible, a:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-visible,
 [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 
 /* ---- Listen: the player, the same on every page ---------------------------- */
-.btn { font: inherit; font-size: 13px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink);
-       border-radius: 4px; padding: 5px 10px; cursor: pointer; }
-.btn:hover { border-color: var(--accent); }
-.btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
-.btn small { font-size: 11px; color: var(--muted); font-weight: 400; margin-left: 4px; font-variant-numeric: tabular-nums; }
-.btn kbd { font-family: var(--font-ui); font-size: 10px; color: var(--faint); margin-left: 5px; }
-.listen-controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.listen-controls .label { font-size: 12px; color: var(--muted); margin-right: 4px; }
-.listen-controls .playing { font-size: 12px; color: var(--accent); min-width: 7ch; }
-.listen-status { font-size: 12px; color: var(--warn); }
+.btn { font: inherit; font-size: 15px; border: 1.5px solid var(--control); background: var(--card); color: var(--ink);
+       border-radius: 999px; padding: 7px 16px; min-height: 40px; cursor: pointer; }
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700; }
+.btn small { font-size: 13px; color: var(--muted); font-weight: 400; margin-left: 4px; font-variant-numeric: tabular-nums; }
+.btn[aria-pressed="true"] small { color: inherit; }
+.btn.chosen:not([aria-pressed="true"]) { border-color: var(--accent); color: var(--accent); }
+.btn kbd { font-family: var(--font-ui); font-size: 12px; color: var(--faint); margin-left: 5px; }
+/* A play button says so: a triangle, and a square while it plays (the button stops it). */
+.listen-controls .btn[data-play]::before { content: "\25B6\FE0E"; font-size: .8em; margin-right: .45em; }
+.listen-controls .btn[data-play].is-playing::before { content: "\25A0\FE0E"; }
+.listen-controls.text-only .btn[data-play]::before { content: none; }
+.listen-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.listen-controls .label { font-size: 14px; color: var(--muted); margin-right: 2px; }
+.listen-controls .playing { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.listen-status { font-size: 14px; color: var(--warn); }
 .listen-status:empty { display: none; }
-.word { cursor: pointer; border-radius: 2px; }
+.word { cursor: pointer; border-radius: 3px; }
 .word:hover { text-decoration: underline; text-decoration-color: var(--faint); }
-.word.off, .word.passage { background: var(--mark); color: var(--mark-ink); box-shadow: 0 0 0 1px var(--mark); }
-.word.now { background: var(--now); color: var(--ink); box-shadow: 0 0 0 2px var(--now); }
-.word.outside { display: none; }
+/* The record's words a card is about. */
+.word.passage { background: var(--mark); color: var(--mark-ink); box-shadow: 0 0 0 1px var(--mark); }
+/* An engine's word that differs from the record. */
+.word.off { background: var(--mark); color: var(--mark-ink); box-shadow: 0 0 0 1px var(--mark); }
+/* On a card, only the error it is about keeps the full highlighter, in a red circle
+   (compare.js, proof()); smaller differences get a pale tint. */
+.compare.proofed .word.off { background: var(--mark-soft); box-shadow: 0 0 0 1px var(--mark-soft); color: inherit; }
+.compare.proofed .proof-ring .word { background: none; box-shadow: none; color: inherit; }
+.word.now, .compare.proofed .word.now, .compare.proofed .proof-ring .word.now { background: var(--now); color: var(--now-ink); box-shadow: 0 0 0 2px var(--now); }
+.word.outside, .proof-ring.outside, .proof-gap.outside { display: none; }
+/* The proofreader's circle: a red ring around the engine's wrong words (it breaks with the
+   line), and a small ring in the gap where words were left out. */
+.proof-ring { border: 2px solid var(--proof); border-radius: 999px; padding: 1px 5px; margin: 0 -1px;
+  background: var(--mark); color: var(--mark-ink);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.proof-gap { display: inline-block; width: .9em; height: .9em; border: 2px solid var(--proof); border-radius: 50%;
+  vertical-align: -.08em; margin: 0 .1em; }
+/* A word with nothing left once normalized ("uh"), while "Show normalized text" is ticked. */
+.norm-gone { display: none; }
+/* Characters normalization wrote in ("iste" in "mister" for "Mr."): a faint shade that
+   gives way to the error highlight and to the word being spoken. */
+.norm-ch { background: var(--norm); border-radius: 2px; }
+.word.off .norm-ch, .word.passage .norm-ch, .word.now .norm-ch, mark .norm-ch { background: none; }
+.norm-card { font-size: 14px; font-weight: 400; color: var(--muted); margin: 2px 0; }
+/* The engine a card compares with, behind a click. */
+.compare-more { border-top: 1px dashed var(--rule); padding-top: 6px; }
+.compare-more > summary { cursor: pointer; font-family: var(--font-ui); font-size: 15px; font-weight: 600; color: var(--accent); padding-block: 8px; }
+.compare-more > summary:hover { color: var(--ink); }
+.compare-more-note { font-weight: 400; color: var(--muted); }
+.norm-toggle { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-ui); font-size: 14px; font-weight: 400; cursor: pointer; }
+.norm-toggle input { margin: 0; cursor: pointer; width: 18px; height: 18px; accent-color: var(--accent); }
+.norm-hint { font-family: var(--font-ui); font-size: 14px; color: var(--muted); margin-left: 8px; }
 
 /* ---- Compare: the record beside the engines --------------------------------- */
 .compare { display: grid; border-top: 1px solid var(--rule); }
-.compare-line { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding-block: 9px;
+.compare-line { display: grid; grid-template-columns: 96px 1fr; gap: 12px; padding-block: 10px;
                 border-bottom: 1px solid var(--rule); min-width: 0; }
-.compare-who { font-size: 13px; font-weight: 600; color: var(--who, var(--muted)); padding-top: 2px; }
-.compare-who::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+.compare-who { font-size: 14px; font-weight: 700; color: var(--who, var(--muted)); padding-top: 3px; }
+.compare-who::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%;
                        background: var(--who, var(--faint)); margin-right: 6px; vertical-align: 1px; }
-.compare-text { font-family: var(--font-transcript); font-size: 15px; line-height: 1.65; min-width: 0; overflow-wrap: anywhere; }
+.compare-text { font-family: var(--font-transcript); font-size: 18px; line-height: 1.7; min-width: 0; overflow-wrap: anywhere; }
 .compare-text .ctx { color: var(--muted); }
 .compare mark, mark.passage { background: var(--mark); color: var(--mark-ink); padding: 1px 3px; border-radius: 2px; }
-.compare-key { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
-@media (max-width: 520px) { .compare-line { grid-template-columns: 1fr; gap: 2px; } }
+.compare-key { font-size: 14px; color: var(--muted); margin: 8px 0 0; }
+/* The reference line: a shaded band with its own heading, set apart from the engines. */
+.compare-line.compare-ref { grid-template-columns: 1fr; gap: 4px; background: var(--bg); border-left: 3px solid var(--record);
+                            padding: 10px 14px 12px; border-bottom: 0; border-radius: 0 6px 6px 0; }
+.compare-ref-head { font-size: 14px; line-height: 1.4; }
+.compare-ref-title { display: block; font-weight: 700; color: var(--ink); }
+.compare-ref-by { display: block; color: var(--muted); }
+.compare-engines-head { font-size: 14px; font-weight: 700; color: var(--muted);
+                        margin: 0; padding: 14px 0 4px; border-bottom: 1px solid var(--rule); }
+@media (max-width: 520px) { .compare-line { grid-template-columns: 1fr; gap: 2px; } .compare-text { font-size: 17px; } }
 
 /* ---- Chart ------------------------------------------------------------------ */
 .chart { position: relative; min-width: 0; }
@@ -134,6 +190,82 @@ button:focus-visible, summary:focus-visible, a:focus-visible, select:focus-visib
 .bar-value { font-variant-numeric: tabular-nums; text-align: right; font-weight: 600; }
 .bar-scale .bar-track { border-left: 0; height: 16px; }
 .bar-scale .bar-track span { position: absolute; transform: translateX(-50%); font-size: 11px; color: var(--muted); white-space: nowrap; }
+
+/* Chart.filterBar: one filter for every chart on the page; it stays in view while you scroll. */
+.filter-bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--rule); padding: 8px 0 10px; margin-top: 26px; }
+.filter-bar > summary { cursor: pointer; font-size: 15px; color: var(--accent); min-height: 24px; }
+.filter-bar > summary b { font-weight: 600; }
+.filter-said { color: var(--muted); font-size: 14px; margin-left: 10px; }
+.filter-bar .facet-controls { margin-top: 8px; gap: 8px 20px; }
+.filter-bar .facet-note { margin: 0; font-size: 13.5px; flex-basis: 100%; max-width: none; }
+.filter-reset { font: inherit; font-size: 14px; border: 0; background: none; color: var(--accent); text-decoration: underline; cursor: pointer; padding: 5px 4px; }
+/* On a phone the open bar would fill the screen, so there it stays where it is. */
+@media (max-width: 62rem) { .filter-bar[open] { position: static; } }
+
+/* Chart.facets as dots: one thin line a row, small see-through dots on it, no axis
+   (25 Nov 2026; before, lettered dots stacked in lanes on a scale from zero). */
+.facet-grid.dot-grid { display: block; max-width: 56rem; }
+.dot-row { display: grid; grid-template-columns: minmax(7rem, 9.5rem) minmax(0, 1fr); gap: 4px 18px; align-items: center; border-top: 1px solid var(--rule); }
+.facets .dot-row .facet-title, .facets .facet-title { font: 700 15px/1.3 var(--font-ui); }
+.facets .dot-row .facet-title { margin: 0; }
+.dot-track { position: relative; height: 66px; margin: 0 7.6rem; }
+.dot-range { position: absolute; top: calc(50% - 1px); height: 2px; background: var(--faint); opacity: .5; }
+.dot-pt { position: absolute; top: 50%; width: 15px; height: 15px; border-radius: 50%; background: color-mix(in srgb, var(--c) 50%, transparent);
+  box-shadow: inset 0 0 0 1.75px var(--c); transform: translate(-50%, -50%); cursor: default; transition: left .45s cubic-bezier(.3,.7,.2,1); }
+.dot-pt::after { content: ""; position: absolute; inset: -6px; }
+.dot-pt.lead { box-shadow: inset 0 0 0 1.75px var(--c), 0 0 0 2px var(--bg), 0 0 0 3.5px var(--ink); }
+.dot-pt:hover, .dot-pt:focus-visible { z-index: 2; background: var(--c); }
+.dot-name { position: absolute; font: 14px/1 var(--font-ui); color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; pointer-events: none; transform: translate(-50%, 0); top: 8px; }
+.dot-name b { color: var(--ink); font-weight: 600; }
+.dot-name.is-below { top: auto; bottom: 8px; }
+.dot-name.is-first { top: 50%; transform: translate(calc(-100% - 14px), -50%); }
+.dot-name.is-last { top: 50%; transform: translate(14px, -50%); }
+.dot-said { display: none; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.dot-said.none { display: block; grid-column: 2; padding: 12px 0; font-size: 13px; }
+.dot-legend { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; color: var(--muted); }
+.dot-legend i { display: inline-block; width: 13px; height: 13px; border-radius: 50%; background: color-mix(in srgb, var(--c) 50%, transparent); box-shadow: inset 0 0 0 1.75px var(--c);
+  margin-right: 6px; vertical-align: -1px; }
+.dot-scale { font-size: 14px; color: var(--muted); margin: 8px 0 0; max-width: 46rem; }
+.facets .bar-row.lead .bar-label, .facets .bar-row.lead .bar-value { font-weight: 700; color: var(--ink); }
+@media (max-width: 760px) {
+  .dot-row { grid-template-columns: minmax(0, 1fr); padding: 10px 0 4px; }
+  .dot-row .dot-track { height: 32px; margin: 0 10px; }
+  .dot-row .facet-title { order: -2; }
+  .dot-said, .dot-said.none { display: block; grid-column: 1; order: -1; padding: 0; }
+  .dot-name { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .dot-pt { transition: none; } }
+@media (forced-colors: active) { .dot-pt, .dot-legend i { border: 1px solid CanvasText; } .dot-range { background: CanvasText; } }
+
+/* Chart.facets: filters in one row, then one small panel per data set or engine. */
+.facet-controls { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; margin-top: 18px; }
+.facet-group { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.facet-label { font-size: 13px; color: var(--muted); }
+.facet-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.facet-chip { font: inherit; font-size: 14px; display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px;
+              border: 1px solid var(--control); border-radius: 999px; background: var(--card); color: var(--ink); cursor: pointer; }
+.facet-chip[aria-pressed="false"] { color: var(--muted); border-style: dashed; background: none; }
+.facet-chip i, .facet-title i, .facets .bar-label i { display: inline-block; width: 10px; height: 10px; border-radius: 2px;
+              background: var(--c); flex: none; }
+.facet-chip[aria-pressed="false"] i { background: none; box-shadow: inset 0 0 0 1.5px var(--c); }
+.facet-note { font-size: 15px; color: var(--muted); max-width: 46rem; margin: 12px 0 0; }
+.facet-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr)); gap: 28px 56px; margin-top: 22px; max-width: 64rem; }
+.facet-panel { min-width: 0; }
+.facet-title { font-family: var(--font-ui); font-size: 15px; font-weight: 700; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+.facet-title a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+.facets .bar-row { grid-template-columns: minmax(6rem, 8.5rem) 1fr 3.6rem; cursor: default; }
+.facets .bar-label { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.facets .bar-gap { position: absolute; left: 8px; top: 1px; font-size: 13px; color: var(--muted); white-space: nowrap; }
+.facet-one .facet-chip[aria-pressed="true"] { background: var(--ink); color: var(--card); border-color: var(--ink); font-weight: 600; }
+.facet-one .facet-chip[aria-pressed="false"] { border-style: solid; border-color: var(--rule); color: var(--muted); }
+.facets .bar-row:hover .bar-fill, .facets .bar-row:focus-visible .bar-fill { filter: brightness(1.12); }
+.chart-tip .tip-value { display: block; font-size: 15px; font-variant-numeric: tabular-nums; }
+.chart-tip .tip-what { display: block; color: var(--muted); }
+.chart-tip .tip-line { display: block; margin-top: 3px; }
+@media (max-width: 560px) {
+  .facets .bar-row { grid-template-columns: 6.2rem 1fr 3.2rem; gap: 8px; }
+  .facets .bar-row .bar-label { grid-column: auto; }
+}
 @media (max-width: 560px) {
   .bar-row { grid-template-columns: 1fr 3.2rem; gap: 2px 10px; }
   .bar-row .bar-label { grid-column: 1 / -1; }
@@ -162,61 +294,104 @@ table.sortable tr.best td { font-weight: 600; }
   --t2010: #87a6e8; --t2017: #ec9468; --t2021: #a8c46a; --t2025: #c99adb; } }
 :root[data-theme="dark"] { --t2010: #87a6e8; --t2017: #ec9468; --t2021: #a8c46a; --t2025: #c99adb; }
 
-body { font: 16px/1.6 var(--font-ui); }
+body { font: 17px/1.6 var(--font-ui); }
 .wrap { max-width: var(--wide); margin: 0 auto; padding: 20px max(16px, env(safe-area-inset-right, 0px)) 80px max(16px, env(safe-area-inset-left, 0px)); }
 .column { max-width: var(--measure); }
-h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.15; text-wrap: balance; margin: 0; }
-h1 { font-size: clamp(2rem, 4.6vw, 3.4rem); max-width: 22ch; letter-spacing: -.01em; margin-top: 28px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.12; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.2rem, 5vw, 3.7rem); max-width: 22ch; letter-spacing: -.015em; margin-top: 28px; }
+h1:focus { outline: none; }
 h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin-top: 80px; }
 h3 { font-size: 1.2rem; margin-top: 32px; }
 p { margin: 14px 0 0; }
-.lede { font-family: var(--font-display); font-size: 1.2rem; line-height: 1.5; color: var(--muted); max-width: 40rem; margin-top: 18px; }
-.about { font-size: 14px; color: var(--muted); margin: 0; }
-.source { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
-.source code, code { font-family: var(--font-transcript); font-size: .92em; }
+.lede { font-family: var(--font-display); font-size: 1.3rem; line-height: 1.5; color: var(--muted); max-width: 40rem; margin-top: 18px; }
+.about { font-size: 15px; color: var(--muted); margin: 0; }
+.stat-hint { display: block; font: 400 13px/1.4 var(--font-ui); color: var(--muted); margin-top: 2px; }
+.source { font-size: 14px; color: var(--muted); margin-top: 10px; }
+.source code, code { font-family: var(--font-code); font-size: .88em; }
 a { color: var(--accent); text-underline-offset: 3px; }
 .num { font-variant-numeric: tabular-nums; }
-.hint { font-size: 13px; color: var(--muted); margin-top: 10px; }
+.hint { font-size: 15px; color: var(--muted); margin-top: 10px; }
 
-/* ---- the bar across the top: the site and its data sets --------------------- */
-.site-nav { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; border-bottom: 1px solid var(--rule); padding-bottom: 10px; font-size: 15px; }
-.site-nav .home { font-family: var(--font-display); font-size: 1.05rem; color: var(--ink); text-decoration: none; margin-right: auto; }
-.site-nav .links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
-.site-nav .recordings { flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 14px; font-size: 13px; color: var(--muted); }
-.site-nav a { color: var(--ink); opacity: .78; text-decoration: none; }
-.site-nav .recordings a { color: var(--accent); opacity: 1; }
-.site-nav .recordings a::after { content: " ↗"; }
-.site-nav .recordings a[aria-current]::after { content: none; }
-.site-nav .own { flex-basis: 100%; text-align: right; font-size: 13px; }
-.site-nav .own a { color: var(--accent); opacity: 1; }
-.site-nav a:hover { color: var(--accent); opacity: 1; }
-.site-nav a[aria-current="page"] { color: var(--ink); opacity: 1; font-weight: 600; box-shadow: inset 0 -2px 0 var(--diff); }
+/* ---- the bar across the top: web/widget/menu.js ------------------------------ */
+.skip-link { position: absolute; left: -999px; top: 8px; z-index: 60; background: var(--card); color: var(--accent); padding: 10px 14px; border-radius: 8px; }
+.skip-link:focus { left: 12px; }
+.site-nav { font-size: 16px; }
+.site-nav a { color: var(--ink); text-decoration: none; }
+.site-nav a:hover { color: var(--accent); }
+.nav-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 26px; }
+.site-nav .home { font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; margin-right: auto; line-height: 1.2; }
+.nav-groups, .nav-pages { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 26px; }
+.nav-groups a { display: block; padding: 10px 0; font-weight: 600; }
+.nav-groups a[aria-current] { box-shadow: inset 0 -3px 0 var(--accent); }
+.site-nav .nav-sign a { display: block; padding: 10px 0; color: var(--accent); }
+.nav-row { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin-top: 4px; font-size: 15px; }
+.site-nav .nav-row a { display: block; padding: 9px 0; color: var(--muted); }
+.site-nav .nav-row a:hover { color: var(--accent); }
+.site-nav .nav-row a[aria-current] { color: var(--ink); font-weight: 700; }
+.nav-all { display: none; }
+.menu-toggle { display: none; font: inherit; font-size: 16px; min-height: 44px; padding: 0 18px; border: 1.5px solid var(--control); border-radius: 999px; background: var(--card); color: var(--ink); cursor: pointer; }
+@media (max-width: 760px) {
+  .nav-groups, .nav-sign { display: none; }
+  .menu-toggle { display: inline-block; }
+  .site-nav.open .nav-all { display: block; border-top: 1px solid var(--rule); margin-top: 10px; }
+  .site-nav.open .nav-row { display: none; }
+  .nav-all p { margin: 14px 0 0; font-weight: 700; }
+  .nav-all ul { list-style: none; margin: 0; padding: 0 0 0 14px; }
+  .nav-all a { display: block; padding: 10px 0; }
+  .nav-all a[aria-current] { font-weight: 700; }
+  /* The group's pages: one line that scrolls sideways, not a stack. */
+  .nav-pages { flex-wrap: nowrap; overflow-x: auto; }
+  .site-nav .nav-row a { white-space: nowrap; padding: 12px 0; }
+}
 
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 14px 24px; margin-top: 24px; max-width: 56rem; }
-.facts div { font-size: 14px; color: var(--muted); }
+.facts div { font-size: 15px; color: var(--muted); }
 .facts b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 2rem; color: var(--ink); font-variant-numeric: tabular-nums; }
 
 /* ---- where it goes wrong: four kinds, each a sheet of cards ------------------- */
 .kinds-index { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.kinds-index a { display: inline-block; border: 1px solid var(--rule); border-radius: 999px; padding: 4px 12px; font-size: 14px; text-decoration: none; color: var(--ink); background: var(--card); }
+.kinds-index a { display: inline-block; border: 1.5px solid var(--control); border-radius: 999px; padding: 7px 14px; font-size: 15px; text-decoration: none; color: var(--ink); background: var(--card); }
 .kinds-index a:hover { border-color: var(--accent); }
 .kinds-index small { color: var(--muted); margin-left: 6px; font-variant-numeric: tabular-nums; }
 .kind-section { margin-top: 56px; scroll-margin-top: 16px; }
 .kind-section > h3 { font-size: clamp(1.3rem, 2.2vw, 1.6rem); margin-top: 0; }
 .kind-section .why { max-width: var(--measure); }
+/* A section's point in one sentence, then the detail smaller (13 Nov: "too text intensive"). */
+.headline { font: 500 clamp(20px, 2.2vw, 25px)/1.35 var(--font-display); color: var(--ink); max-width: 46rem; margin: 10px 0 0; }
+.small { font-size: 16px; line-height: 1.55; color: var(--muted); }
+details.more { margin-top: 8px; font-size: 15px; color: var(--muted); }
+details.more summary { cursor: pointer; color: var(--accent); width: max-content; }
+details.more p { margin: 6px 0 0; line-height: 1.55; }
 .kind-counts { max-width: 40rem; margin-top: 14px; }
 .kind-empty { color: var(--muted); font-style: italic; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 31rem), 1fr)); gap: 18px; margin-top: 20px; }
-.failure-card { background: var(--card); border: 1px solid var(--rule); border-left: 3px solid var(--diff); border-radius: 6px;
-                padding: 16px 18px 16px 22px; display: grid; gap: 10px; min-width: 0; }
-.failure-card .card-kind { font-size: 13px; font-weight: 600; color: var(--diff); margin: 0; }
-.failure-card h3 { margin: 0; font-size: 1.1rem; font-style: italic; }
-.failure-card .card-where { font-size: 13px; color: var(--muted); margin: 0; }
-.failure-card .card-note { font-size: 15px; margin: 0; }
-.failure-card .card-heard { font-size: 12px; color: var(--muted); margin: 0; }
-.failure-card mark:empty::before { content: "nothing here"; font-family: var(--font-ui); font-size: 12px; }
-.failure-card mark:empty { background: transparent; border: 1px dashed var(--gap); color: var(--gap); }
-.more-cards { font: inherit; font-size: 14px; margin-top: 14px; border: 1px solid var(--rule); background: var(--card); color: var(--accent); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+/* A card's colour says its kind of error (13 Oct), on its top edge and its label. */
+.failure-card { --kind: var(--diff); background: var(--card); border: 1px solid var(--rule); border-top: 4px solid var(--kind); border-radius: 12px;
+                padding: 18px 22px; display: grid; gap: 12px; min-width: 0; align-content: start; }
+.failure-card[data-kind="meaning"] { --kind: var(--e-meaning); }
+.failure-card[data-kind="invented"] { --kind: var(--e-invented); }
+.failure-card[data-kind="edits"] { --kind: var(--e-edits); }
+.failure-card[data-kind="skips"] { --kind: var(--e-skips); }
+.failure-card .card-kind { font-size: 15px; font-weight: 700; color: var(--kind); margin: 0; }
+/* "Error type: negation error": the type holds its definition (cards.js, kindLine). */
+.failure-card .card-kind button.stat { white-space: nowrap; }
+.failure-card .card-kind .stat-tip { font-weight: 400; }
+.failure-card .card-kind button.stat:hover, .failure-card .card-kind button.stat[aria-expanded="true"] { color: var(--kind); text-decoration-style: solid; }
+.failure-card h3 { margin: 0; font-size: 1.35rem; font-weight: 600; }
+.failure-card .card-where { font-size: 15px; color: var(--muted); margin: 0; }
+.failure-card .card-note { font-size: 17px; margin: 0; }
+/* The one sentence on every card, under the transcripts (6 Dec 2026). */
+.failure-card .card-explain { font-size: 17px; line-height: 1.5; margin: 0; max-width: 40rem; }
+.failure-card .card-heard { font-size: 14px; color: var(--muted); margin: 0; }
+.failure-card mark:empty::before { content: "nothing here"; font-family: var(--font-ui); font-size: 14px; }
+.failure-card mark:empty { background: transparent; border: 1px dashed var(--muted); color: var(--muted); }
+.card-share { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0; font-size: 14px; }
+.share-card { font: inherit; font-size: 15px; min-height: 36px; padding: 0 14px; border: 1.5px solid var(--control); border-radius: 999px; background: var(--card); color: var(--accent); cursor: pointer; }
+.share-card:hover { border-color: var(--accent); }
+.share-said { color: var(--muted); }
+.share-said:empty { display: none; }
+.cards.single { grid-template-columns: minmax(0, 48rem); }
+.more-cards { font: inherit; font-size: 16px; margin-top: 16px; border: 1.5px solid var(--control); background: var(--card); color: var(--accent); border-radius: 999px; padding: 9px 18px; cursor: pointer; }
 
 /* ---- the front page's opening: one failure, large ----------------------------- */
 .feature { margin-top: 30px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 20rem); gap: 24px 40px; align-items: start; }
@@ -228,19 +403,42 @@ a { color: var(--accent); text-underline-offset: 3px; }
 @media (max-width: 860px) { .feature { grid-template-columns: 1fr; } }
 
 .kind-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 18px 28px; margin-top: 22px; }
-.kind-grid > div { border-top: 2px solid var(--ink); padding-top: 10px; font-size: 15px; }
-.kind-grid b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 1.2rem; margin-bottom: 4px; }
-.kind-grid ul { list-style: none; padding: 0; margin: 10px 0 0; font-size: 14px; display: grid; gap: 2px; }
+.kind-grid > div { border-top: 4px solid var(--kind, var(--ink)); padding-top: 10px; font-size: 16px; }
+.kind-grid > div[data-kind="opposite"], .kind-grid > div[data-kind="meaning"] { --kind: var(--e-meaning); }
+.kind-grid > div[data-kind="fact"] { --kind: var(--e-fact); }
+.kind-grid > div[data-kind="invented"] { --kind: var(--e-invented); }
+.kind-grid > div[data-kind="skips"] { --kind: var(--e-skips); }
+.kind-grid > div[data-kind="edits"] { --kind: var(--e-edits); }
+.kind-grid b { display: block; font-family: var(--font-display); font-weight: 600; font-size: 1.3rem; margin-bottom: 4px; }
+.kind-grid ul { list-style: none; padding: 0; margin: 10px 0 0; font-size: 15px; display: grid; gap: 2px; }
 .kind-grid li { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px dotted var(--rule); }
 .kind-grid li span:last-child { font-variant-numeric: tabular-nums; color: var(--muted); }
 
-.datasets { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 18px; margin-top: 20px; }
-.dataset-card { display: grid; gap: 6px; align-content: start; background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 16px 18px; color: var(--ink); text-decoration: none; }
-a.dataset-card:hover { border-color: var(--accent); }
-.dataset-card b { font-family: var(--font-display); font-weight: 400; font-size: 1.3rem; }
-.dataset-card span { font-size: 14px; color: var(--muted); }
-.dataset-card p { margin: 4px 0 0; font-size: 15px; }
-.dataset-card .go { color: var(--accent); font-size: 14px; }
+/* The data sets: the corpus's name large, what it is beneath (14 Nov 2026). */
+.datasets { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0 28px; margin-top: 22px; border-top: 2px solid var(--ink); }
+.dataset-card { display: grid; gap: 4px; align-content: start; padding: 18px 0 20px; color: var(--ink); border-bottom: 1px solid var(--rule); }
+.dataset-card .name { font-family: var(--font-display); font-weight: 600; font-size: 2rem; line-height: 1.05; color: var(--ink); text-decoration: none; }
+.dataset-card .name:hover { color: var(--accent); }
+.dataset-card .what { font-size: 17px; font-weight: 700; color: var(--muted); }
+.dataset-card span { font-size: 15px; color: var(--muted); }
+.dataset-card p { margin: 6px 0 4px; font-size: 16px; }
+.dataset-card .go { color: var(--accent); font-size: 16px; padding: 4px 0; }
+
+/* ---- the front page's opening: listen first (14 Nov 2026) ---------------------- */
+/* 4 Dec 2026 (Noah): the first clip is a standard card (web/widget/cards.js), so the big
+   round button and the wide waveform that were here are gone. */
+#hero { margin-top: 30px; }
+.wave .bar { fill: var(--faint); opacity: .55; }
+.wave .bar.done { fill: var(--accent); opacity: 1; }
+.wave .err { fill: var(--mark); }
+.wave svg { display: block; width: 100%; cursor: pointer; }
+.card-wave { margin: 12px 0 6px; }
+.card-wave svg { height: 44px; }
+@media (max-width: 600px) {
+  .lede { font-size: 1.1rem; margin-top: 12px; }
+  .about { font-size: 14px; }
+  h1 { margin-top: 18px; }
+}
 
 /* ---- the Supreme Court's Figure 1 --------------------------------------------- */
 .hero-tools { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-top: 22px; }
@@ -279,31 +477,47 @@ button.term-cell:hover { border-color: var(--accent); }
 
 .switch-row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-top: 18px; }
 .roadmap { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 6px; }
-.roadmap li { display: grid; grid-template-columns: 5rem 1fr; gap: 10px; font-size: 15px; }
-.roadmap .state { font-size: 12px; color: var(--muted); padding-top: 3px; }
+.roadmap li { display: grid; grid-template-columns: 5rem 1fr; gap: 10px; font-size: 16px; }
+.roadmap .state { font-size: 14px; color: var(--muted); padding-top: 2px; }
 .roadmap li.done .state { color: var(--done); font-weight: 600; }
-footer { margin-top: 90px; border-top: 1px solid var(--rule); padding-top: 16px; font-size: 13px; color: var(--muted); max-width: var(--measure); }
+footer { margin-top: 90px; border-top: 1px solid var(--rule); padding-top: 16px; font-size: 14px; color: var(--muted); max-width: var(--measure); }
 footer p { margin: 6px 0 0; }
 
 /* ---- the link to the data set, the big picture, who wrote the record ---------- */
 .go-source { margin-top: 20px; }
-.source-button { display: inline-block; border: 1px solid var(--accent); border-radius: 6px; padding: 8px 14px; font-weight: 600; text-decoration: none; background: var(--accent-soft); }
+.source-button { display: inline-block; border: 1.5px solid var(--accent); border-radius: 999px; padding: 9px 18px; font-weight: 700; text-decoration: none; background: var(--accent-soft); }
 .source-button::after { content: " ↗"; }
+/* The way into the whole recordings (18 Nov 2026): filled, so it is the first thing to press. */
+.go-source { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.listen-button { display: inline-block; border-radius: 999px; padding: 10px 20px; font-weight: 700; text-decoration: none; background: var(--accent); color: var(--on-accent, #fff); border: 1.5px solid var(--accent); }
+.listen-button::before { content: "▶\FE0E  "; }
+.listen-button.text-only::before { content: none; }
+.listen-button:hover { filter: brightness(1.08); }
+.listen-button.big { font-size: 1.15rem; padding: 14px 26px; }
+.whole-panel { background: var(--accent-soft); border-radius: 16px; padding: 26px clamp(18px, 3vw, 34px); margin-top: 36px; }
+.whole-panel h2 { margin-top: 0; }
+.whole-panel #whole-text { max-width: 46rem; font-size: 17px; }
+.whole-panel .facts { margin: 8px 0 14px; }
 .big-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 24px 40px; margin-top: 26px; }
+.big-grid > div { min-width: 0; }
+@media (min-width: 64rem) { .big-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } }
 .big-grid h3 { margin-top: 0; }
 .big-grid .table-wrap, .big-grid table { margin-top: 10px; }
 #classes { overflow-x: auto; }
 .plain-bars { margin-top: 12px; }
 .plain-bars .bar-row { grid-template-columns: minmax(5rem, 8rem) 1fr 4rem; }
-.truth { margin-top: 70px; background: var(--card); border: 1px solid var(--rule); border-left: 4px solid var(--record); border-radius: 6px; padding: 4px 22px 18px; max-width: 52rem; }
+.truth { margin-top: 70px; background: var(--card); border: 1px solid var(--rule); border-left: 4px solid var(--record); border-radius: 12px; padding: 4px 24px 20px; max-width: 52rem; }
 .truth h2 { margin-top: 18px; font-size: clamp(1.3rem, 2.2vw, 1.6rem); }
 .truth ul { margin: 12px 0 0; padding-left: 20px; display: grid; gap: 4px; }
-.truth-small { font-size: 14px; color: var(--muted); }
+.truth-small { font-size: 15px; color: var(--muted); }
 .truth-small b { color: var(--ink); font-weight: 600; }
 
 /* ---- back to the top ------------------------------------------------------------ */
-.to-top { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: 18px; z-index: 20; font: inherit; font-size: 14px; font-weight: 600;
-          border: 1px solid var(--rule); background: var(--card); color: var(--accent); border-radius: 999px; padding: 8px 14px; cursor: pointer; box-shadow: 0 2px 8px rgb(20 33 61 / .15); }
+/* Small and round, and the page ends with room for it, so it never sits on the last words. */
+.to-top { position: fixed; right: max(12px, env(safe-area-inset-right, 0px)); bottom: 14px; z-index: 20; font: inherit; font-size: 0; width: 44px; height: 44px;
+          border: 1.5px solid var(--control); background: var(--card); color: var(--accent); border-radius: 50%; padding: 0; cursor: pointer; box-shadow: 0 2px 8px rgb(20 33 61 / .15); }
+.to-top::before { content: "\2191"; font-size: 20px; font-weight: 700; }
+body:has(.to-top) .wrap { padding-bottom: 96px; }
 .to-top:hover { border-color: var(--accent); }
 .to-top[hidden] { display: none; }
 .dataset-card .go + .go { margin-top: -2px; }
@@ -311,11 +525,132 @@ footer p { margin: 6px 0 0; }
 .across .source-button::after { content: none; }
 
 /* ---- who made what, under what licence ------------------------------------------- */
-.credit-list { display: grid; gap: 16px; margin-top: 12px; font-size: 13.5px; color: var(--muted); max-width: var(--measure); }
-.credit-one h3 { font-size: 14px; margin: 0; color: var(--ink); }
+.credit-list { display: grid; gap: 16px; margin-top: 12px; font-size: 15px; color: var(--muted); max-width: var(--measure); }
+.credit-one h3 { font-size: 16px; margin: 0; color: var(--ink); }
 .credit-one p { margin: 4px 0 0; }
 .credit-one ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 4px; }
 .credit-one summary { cursor: pointer; margin-top: 6px; color: var(--accent); }
+
+/* A statistic inside a sentence (site.js, rich()): dotted underline; its detail opens in
+   a small box above the line. */
+button.stat { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: help;
+  text-decoration: underline dotted; text-decoration-color: var(--accent); text-underline-offset: 0.2em;
+  text-decoration-thickness: 1.5px; display: inline; line-height: inherit; letter-spacing: inherit; }
+button.stat:hover, button.stat[aria-expanded="true"] { color: var(--accent); }
+button.stat:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.stat-tip { position: fixed; z-index: 50; box-sizing: border-box; padding: 10px 12px; border-radius: 6px;
+  background: var(--card); color: var(--ink); border: 1px solid var(--rule); box-shadow: 0 6px 20px rgb(0 0 0 / 0.18);
+  font: 400 0.85rem/1.45 var(--font-ui); text-align: left; letter-spacing: normal; text-transform: none; }
+.stat-tip[hidden] { display: none; }
+.stat-tip a { color: var(--accent); }
+.dataset-card .listen-button { justify-self: start; margin: 8px 0 4px; }
+
+/* Data sets and speech engines named in the text (site.js nameTags, 18 Nov 2026). */
+.name-tag { border-radius: 4px; padding: 0 .18em; white-space: nowrap; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.name-tag.dataset { background: var(--tag-dataset); }
+.name-tag.engine { background: var(--tag-engine); }
+.name-tag.engine::before { content: ""; display: inline-block; width: .5em; height: .5em; border-radius: 50%;
+  background: var(--dot, var(--muted)); margin-right: .28em; vertical-align: .08em; }
+a .name-tag { text-decoration: inherit; }
+@media (forced-colors: active) { .name-tag { border: 1px solid CanvasText; } }
+
+/* The front page's diagram (19 Nov 2026, Noah): the recording goes to a person and to an
+   algorithm, each writes a transcript, and you compare them with the audio. Left to right
+   on a wide screen; top to bottom on a phone, the two paths side by side. */
+.flow { margin: 28px 0 8px; max-width: 64rem; }
+.flow-grid { display: grid; align-items: stretch; gap: 10px 0;
+  grid-template-columns: minmax(0, 1.1fr) 40px minmax(0, 1fr) 34px minmax(0, 1fr) 40px minmax(0, 1fr);
+  grid-template-areas: "rec fork person a1 hdoc join you" "rec fork machine a2 mdoc join you"; }
+.flow-node { display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; border-radius: 10px;
+  background: var(--card); border: 1px solid var(--rule); font-size: 14px; line-height: 1.35; color: var(--ink); }
+.flow-node b { font-size: 15.5px; font-weight: 700; }
+.flow-node span { color: var(--muted); }
+.flow-icon { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7;
+  stroke-linecap: round; stroke-linejoin: round; color: var(--muted); margin-bottom: 2px; }
+.flow-rec { grid-area: rec; justify-content: center; }
+.flow-person { grid-area: person; }
+.flow-machine { grid-area: machine; background: var(--tag-engine); border-color: transparent; }
+.flow-human-doc { grid-area: hdoc; }
+.flow-machine-doc { grid-area: mdoc; background: var(--tag-engine); border-color: transparent; }
+.flow-you { grid-area: you; justify-content: center; text-decoration: none; background: var(--accent-soft);
+  border: 1.5px solid var(--accent); }
+.flow-you b, .flow-you .flow-icon { color: var(--accent); }
+.flow-you:hover { border-width: 2px; }
+.flow-you:hover b { text-decoration: underline; }
+.flow-fork, .flow-join, .flow-arrow { fill: none; stroke: var(--faint); stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.flow-fork { grid-area: fork; width: 100%; height: 100%; }
+.flow-join { grid-area: join; width: 100%; height: 100%; }
+.flow-arrow { width: 100%; height: 12px; align-self: center; }
+.flow-arrow.a1 { grid-area: a1; } .flow-arrow.a2 { grid-area: a2; }
+.flow .narrow { display: none; }
+.flow-cap { font-size: 16px; line-height: 1.55; color: var(--muted); max-width: 46rem; margin-top: 16px; }
+@media (max-width: 700px) {
+  .flow-grid { gap: 0 10px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "rec rec" "fork fork" "person machine" "a1 a2" "hdoc mdoc" "join join" "you you"; }
+  .flow .wide { display: none; }
+  .flow .narrow { display: block; }
+  .flow-fork, .flow-join { height: 30px; }
+  .flow-arrow { transform: rotate(90deg); width: 24px; height: 24px; justify-self: center; margin: 2px 0; }
+  .flow-node { font-size: 13.5px; padding: 10px 12px; }
+  .flow-cap { font-size: 15px; }
+}
+@media (forced-colors: active) { .flow-node { border: 1px solid CanvasText; } }
+
+/* "ground truth" on a card's reference line: in quotes, italic, with a hover note that a
+   person made it and may be wrong (Noah, 20 Nov 2026). */
+.compare-ref-title button.stat { font-style: italic; font-weight: inherit; }
+
+/* ---- 25 Nov 2026: cards first, then graphs, then writing ------------------------ */
+/* The card: title, player, the two transcripts, two buttons; the rest folds. */
+.cards { align-items: start; }
+.card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 4px 0 0; font-size: 15px; }
+.card-context { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; background: var(--accent); color: var(--on-accent);
+  font: 600 15px/1.2 var(--font-ui); text-decoration: none; }
+.card-context:hover { text-decoration: underline; }
+.card-actions .share-card { min-height: 40px; }
+.card-about { font-size: 15px; color: var(--muted); }
+.card-about > summary { cursor: pointer; color: var(--accent); width: max-content; padding: 4px 0; }
+.card-about p { margin: 6px 0 0; line-height: 1.5; max-width: 40rem; color: var(--ink); }
+.card-about p.card-where { color: var(--muted); }
+.listen-controls .label:empty { display: none; }
+
+/* A finding's page, and the pages made of short sections. */
+.prose > p, .prose > ul { max-width: var(--measure); }
+.prose > h2 { margin-top: 60px; }
+.prose > ul { padding-left: 1.1em; }
+.prose > ul li { margin-top: 10px; }
+.prose > .cards { max-width: 66rem; }
+.prose > .cards:has(> :only-child) { grid-template-columns: minmax(0, 46rem); }
+.answer { font: 400 1.3rem/1.5 var(--font-display); max-width: 42rem; margin-top: 18px; }
+.next-page { margin-top: 60px; border-top: 1px solid var(--rule); padding-top: 18px; }
+
+/* One sentence, as the score sees it. */
+.scored { margin: 26px 0 0; max-width: 54rem; }
+.scored-how { font-size: 14px; color: var(--muted); margin: 0 0 8px; max-width: none; }
+.scored-words { font: 400 clamp(1.15rem, 2.2vw, 1.5rem)/1.75 var(--font-transcript); color: var(--ink); margin: 10px 0 0; }
+.scored-words .missed { background: var(--mark); color: var(--mark-ink); padding: 1px 6px; border-radius: 3px; text-decoration: line-through; text-decoration-color: var(--strike); text-decoration-thickness: 2px; }
+.scored-words .missed.now { box-shadow: 0 0 0 3px var(--now); }
+.scored-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 8px 40px; margin-top: 18px; }
+.scored-two p { margin: 0; padding-top: 12px; border-top: 3px solid var(--done); color: var(--muted); font-size: 16px; line-height: 1.5; max-width: none; }
+.scored-two .harm { border-top-color: var(--e-meaning); }
+.scored-two b { display: block; font: 500 1.3rem/1.3 var(--font-display); color: var(--ink); }
+
+/* Lists of pages: what is in a group, and what each is for. */
+.page-list { max-width: 60rem; margin: 26px 0 0; }
+.page-list > div { display: grid; grid-template-columns: minmax(11rem, 17rem) minmax(0, 1fr); gap: 2px 32px; border-top: 1px solid var(--rule); padding: 18px 0; }
+.page-list dt { font: 500 1.3rem/1.25 var(--font-display); }
+.page-list dd { margin: 0; color: var(--muted); }
+.page-list dd > span { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin-top: 10px; }
+.page-list dd > span a { white-space: nowrap; }
+@media (max-width: 640px) { .page-list > div { grid-template-columns: 1fr; } }
+/* Highlights first, the whole recordings a quieter second (Noah, 25 Nov). */
+a.main-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 17px; text-decoration: none; }
+a.main-link:hover { text-decoration: underline; }
+a.quiet-link { font-size: 15px; color: var(--muted); }
+
+/* Where a card's link lands in a whole recording. */
+.word.m-here { outline: 3px solid var(--proof); outline-offset: 2px; border-radius: 3px; }
 
 /* The explorer's own layout. Colours, type, tables and the word marks come from
    web/widget/tokens.css and tools/site_page/site.css, so it reads as the same site. */
@@ -392,7 +727,7 @@ details.panel > summary small { font-family: var(--font-ui); font-size: 13px; co
 
 /* ---- the data -------------------------------------------------------------------- */
 .data-folder { margin-top: 34px; }
-.data-folder h3 { font-family: var(--font-transcript); font-size: 1rem; margin-top: 0; }
+.data-folder h3 { font-family: var(--font-code); font-size: 1rem; margin-top: 0; }
 .data-list { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; }
 .data-list li { display: grid; grid-template-columns: minmax(12rem, 20rem) 1fr; gap: 2px 16px; font-size: 14px; border-bottom: 1px dotted var(--rule); padding-bottom: 6px; }
 .data-list .meta { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -419,6 +754,8 @@ details.panel > summary small { font-family: var(--font-ui); font-size: 13px; co
 .case-opposite, .case-fact, .case-invented, .case-skips, .case-edits,
 .word.case:not(.case-minor) { background: var(--c); color: var(--e-ink); font-weight: 700; box-shadow: 0 0 0 1px var(--c); }
 .word.miss.now, .word.miss-all.now, .word.case.now { background: var(--now); color: var(--ink); box-shadow: 0 0 0 2px var(--now); }
+/* The faint normalization shade (tokens.css) gives way to every highlight here too. */
+.word.miss .norm-ch, .word.miss-all .norm-ch, .word.case .norm-ch { background: none; }
 .word.flash { outline: 3px solid var(--c, var(--accent)); outline-offset: 2px; }
 .case-key { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); margin-top: 12px; }
 .case-key .case { padding: 1px 6px; }
@@ -430,6 +767,9 @@ details.panel > summary small { font-family: var(--font-ui); font-size: 13px; co
 .who-speaks { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 3px; font-size: 14px; color: var(--muted); }
 .who-speaks b { color: var(--ink); font-weight: 600; }
 .who-speaks .code { font-size: 12px; }
+.rec-sets { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; color: var(--muted); margin: 8px 0 0; }
+.site-nav .rec-sets a { color: var(--accent); }
+.site-nav .rec-sets a[aria-current] { color: var(--ink); font-weight: 700; }
 
 </style>
 
@@ -444,6 +784,82 @@ details.panel > summary small { font-family: var(--font-ui); font-size: 13px; co
 </div>
 
 <script>
+// Menu: the bar across the top of every page (25 Nov 2026, Noah: the four groups, named by
+// what is in them, so that readers of any depth can find their way). A row of groups, then a
+// row of the group's own pages; on a phone both fold behind one button.
+// 4 Dec 2026 (Noah: "the home page isn't called home"): the first group is "Home", not "The
+// story", so the word is in the top row of every page.
+//
+//   Menu.draw(document.querySelector("#nav"), { current: "scotus.html" });
+//   Menu.draw(nav, { current: "recordings/scotus/", base: "../../" });   // a page in a folder
+//
+// The rating and account pages exist only on the public site, which loads config.js first.
+
+const Menu = (() => {
+  const GROUPS = [
+    { name: "Home", pages: [["Home", "index.html"], ["Transcription basics", "basics.html"]] },
+    { name: "Findings", pages: [["All findings", "findings.html"], ["The big picture", "compare.html"], ["Language-model smoothing", "smoothing.html"], ["How serious the errors are", "severity.html"], ["Where in the audio the errors are", "audio.html"]] },
+    { name: "Listen and explore", pages: [["Overview", "explore.html"], ["Supreme Court", "scotus.html"], ["EdAcc", "edacc.html"], ["CORAAL", "coraal.html"],
+      ["Earnings-22", "earnings22.html"], ["Whole recordings", "explore.html#recordings", "recordings/"], ["Search every error", "data.html"], ["Rate clips", "rate.html"]] },
+    { name: "How it was done", pages: [["Overview", "how.html"], ["The engines", "models.html"], ["The scoring rule", "normalizer.html"],
+      ["How AI was used", "ai.html"], ["About the project", "about.html"]] },
+  ];
+  const PUBLIC_ONLY = ["rate.html", "account.html"];
+
+  function el(tag, attrs = {}, ...kids) {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    for (const k of kids) n.append(k);
+    return n;
+  }
+
+  // Which page of which group this is. Cards belong with the data sets, findings with Findings.
+  function place(current) {
+    const of = (g, p) => ({ group: GROUPS[g], page: p });
+    for (let g = 0; g < GROUPS.length; g++)
+      for (const p of GROUPS[g].pages)
+        if (p[1] === current || (p[2] && current.startsWith(p[2]))) return of(g, p);
+    if (current.startsWith("card-")) return of(2, null);
+    if (current.startsWith("finding-")) return of(1, null);
+    return { group: null, page: null };
+  }
+
+  function draw(root, { current = "", base = "" } = {}) {
+    const onPublic = typeof window.SITE_CONFIG !== "undefined";
+    const here = place(current);
+    const link = p => {
+      const a = el("a", { href: base + p[1] }, p[0]);
+      if (p === here.page) a.setAttribute("aria-current", "page");
+      return el("li", {}, a);
+    };
+    const shown = g => g.pages.filter(p => onPublic || !PUBLIC_ONLY.includes(p[1]));
+    const account = () => el("a", { href: base + "account.html" }, "Sign in");
+
+    const groups = el("ul", { class: "nav-groups" }, ...GROUPS.map(g => {
+      const a = el("a", { href: base + g.pages[0][1] }, g.name);
+      if (g === here.group) a.setAttribute("aria-current", "true");
+      return el("li", {}, a);
+    }));
+    const toggle = el("button", { type: "button", class: "menu-toggle", "aria-expanded": "false", "aria-controls": "nav-all" }, "Menu");
+    toggle.addEventListener("click", () => toggle.setAttribute("aria-expanded", String(root.classList.toggle("open"))));
+    const all = el("div", { class: "nav-all", id: "nav-all" });
+    GROUPS.forEach(g => all.append(el("p", {}, g.name), el("ul", {}, ...shown(g).map(link))));
+    const top = el("div", { class: "nav-top" }, el("a", { class: "home", href: base + "index.html" }, "Writing down speech is harder than it sounds"), groups);
+    if (onPublic) { top.append(el("span", { class: "nav-sign" }, account())); all.append(el("p", {}, account())); }
+    top.append(toggle);
+    root.replaceChildren(top, all);
+    if (here.group) {
+      const row = el("ul", { class: "nav-pages" }, ...shown(here.group).map(link));
+      root.append(el("div", { class: "nav-row" }, row));
+      // On a phone the row scrolls sideways: bring the page you are on into it.
+      const at = row.querySelector("[aria-current]");
+      if (at) row.scrollLeft = at.offsetLeft - row.offsetLeft - 60;
+    }
+  }
+
+  return { draw, GROUPS };
+})();
+
 // Table: scores with sortable columns. Click a heading to sort by it, again to
 // reverse. A row can carry an action (a button that plays it, say).
 //
@@ -515,11 +931,293 @@ const Table = (() => {
       }
     }
     draw();
-    root.append(el("div", { class: "table-wrap" }, table));
+    const wrap = el("div", { class: "table-wrap" }, table);
+    root.append(wrap);
+    // A table wider than its box scrolls sideways; let the keyboard reach it then (WCAG 2.1.1).
+    const name = opts.caption || (root.closest("div, section")?.querySelector("h2, h3")?.textContent || "Table");
+    const fit = () => {
+      if (wrap.scrollWidth > wrap.clientWidth + 1) {
+        wrap.setAttribute("tabindex", "0"); wrap.setAttribute("role", "region"); wrap.setAttribute("aria-label", `${name} (scrolls sideways)`);
+      } else { wrap.removeAttribute("tabindex"); wrap.removeAttribute("role"); wrap.removeAttribute("aria-label"); }
+    };
+    requestAnimationFrame(fit);
+    addEventListener("resize", fit);
     return { redraw: draw, table };
   }
 
   return { sortable };
+})();
+
+// Compare: the reference transcript's words beside one or more engines', marked the same way on
+// every page. Pairs with Listen: engine words carry times, so they light up as
+// the clip plays, and a word that differs from the record is highlighted.
+//
+//   card.append(Compare.lines(player, [
+//     {who: "Record", label: "Reference transcript (...)", by: "as transcribed by ...",
+//      before: "...", mark: "the passage", after: "..."},          // label/by: tools/reference_by.py
+//     {who: "Qwen3", w: [[word, start, end, off], ...]},
+//   ]));
+//
+// "Show normalized text": a line that also carries `n` (tools/build_site.py) can show
+// each word as the error rate compares it. Text as written is the default (14 Nov 2026,
+// replacing normalized-by-default: normalized cards contradicted their own titles). Each
+// .compare box keeps its own choice: Compare.toggle(box) is the box's own checkbox,
+// and Compare.setNormalized(on) sets every box on the page (the page's box).
+// While normalized text shows, the characters normalization wrote in ("iste" in
+// "mister" for "Mr.") get a faint shade, which the error highlight covers.
+//
+// Lines after the reference and the first engine sit behind a click when
+// lines(..., {focus: true}): a card is about one engine, and a second engine at
+// the same size read as a second finding (Noah, 13 Nov 2026).
+
+const Compare = (() => {
+  const COLOUR = { Record: "--record", Qwen3: "--qwen3", Whisper: "--whisper", Parakeet: "--parakeet", Nemotron: "--nemotron",
+                   Canary: "--canary", Granite: "--granite" };
+
+  function el(tag, attrs = {}, ...kids) {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    for (const k of kids) n.append(k);
+    return n;
+  }
+
+  // ---- normalized text -----------------------------------------------------------
+  // Each word keeps both of its forms on its span: data-o as written (orthographic)
+  // and data-n normalized. Most words only lose capitals and punctuation, which
+  // simple() does here; `n` lists the rest by position: "" for a filler that
+  // normalizes to nothing, "do not" for "don't". A word with nothing left is hidden
+  // but keeps its span, so the highlighting and the clip's word times still line up.
+  const REFERENCE = "Reference transcript ([[“ground truth”|…according to a fallible human.]])";
+  let normalized = false;  // the choice for a box that has not been set on its own
+  const simple = w => w.toLowerCase().replace(/[^a-z0-9']/g, "");
+  function both(span, written, norm) {
+    span.dataset.o = written;
+    span.dataset.n = norm;
+  }
+
+  // The normalized text with the characters normalization wrote in shaded. Capitals
+  // and dropped punctuation are left out: normalization lower-cases every word, so
+  // shading that would cover whole lines. Found by the longest common subsequence of
+  // the written text (lower case, punctuation gone) and the normalized text.
+  function shaded(written, norm) {
+    const a = written.toLowerCase().replace(/[^\p{L}\p{N}' ]/gu, "").replace(/\s+/g, " ").trim();
+    const b = norm;
+    if (a === b || !b) return [b];
+    if (a.length * b.length > 250000) return [b];   // too long to compare cheaply: unshaded
+    const n = a.length, m = b.length, L = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+    for (let i = n - 1; i >= 0; i--)
+      for (let j = m - 1; j >= 0; j--)
+        L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    const added = new Array(m).fill(true);
+    for (let i = 0, j = 0; i < n && j < m;) {
+      if (a[i] === b[j]) { added[j] = false; i++; j++; }
+      else if (L[i + 1][j] >= L[i][j + 1]) i++;
+      else j++;
+    }
+    const out = [];
+    for (let j = 0; j < m;) {
+      let k = j;
+      while (k < m && added[k] === added[j]) k++;
+      out.push(added[j] ? el("span", { class: "norm-ch" }, b.slice(j, k)) : b.slice(j, k));
+      j = k;
+    }
+    return out;
+  }
+
+  function isOn(node) {
+    const box = node.closest && node.closest(".compare");
+    return box && box.dataset.norm !== undefined ? box.dataset.norm === "1" : normalized;
+  }
+  function draw(root) {
+    root.querySelectorAll("[data-n]").forEach(s => {
+      const on = isOn(s);
+      s.textContent = "";
+      if (on && s.dataset.n) s.append(...shaded(s.dataset.o, s.dataset.n));
+      else s.textContent = (on ? s.dataset.n : s.dataset.o) || (s.tagName === "MARK" ? "(nothing)" : "");
+      s.classList.toggle("norm-gone", on && !s.dataset.n && s.tagName !== "MARK");
+    });
+  }
+  function setBox(box, on) {
+    box.dataset.norm = on ? "1" : "0";
+    const tick = box.parentElement && box.parentElement.querySelector(":scope > .norm-card input");
+    if (tick) tick.checked = on;
+    draw(box);
+  }
+  function setNormalized(on) {
+    normalized = Boolean(on);
+    document.querySelectorAll(".compare").forEach(box => setBox(box, normalized));
+    draw(document);
+  }
+
+  // A card's own "Show normalized text" box, for the .compare box that lines() made.
+  const TIP = "Normalized text is what the word error rate is computed on: lower case, no punctuation, " +
+    "no speaker labels, fillers such as “uh” removed, contractions spelled out, numbers as digits. " +
+    "A faint shade marks the characters normalization wrote in. Untick to see this card's text as written.";
+  function toggle(box) {
+    const tick = el("input", { type: "checkbox" });
+    tick.checked = isOn(box);
+    tick.addEventListener("change", () => setBox(box, tick.checked));
+    return el("label", { class: "norm-toggle norm-card", title: TIP }, tick, "Show normalized text");
+  }
+
+  function line(player, row) {
+    const text = el("div", { class: "compare-text" });
+    if (row.mark !== undefined) {
+      const parts = { before: row.before ? el("span", { class: "ctx" }, row.before) : null,
+                      mark: el("mark", {}, row.mark || "(nothing)"),
+                      after: row.after ? el("span", { class: "ctx" }, row.after) : null };
+      if (parts.before) text.append(parts.before, " ");
+      text.append(parts.mark);
+      if (parts.after) text.append(" ", parts.after);
+      if (row.norm) for (const k of Object.keys(parts)) if (parts[k]) both(parts[k], row[k] || "", row.norm[k] || "");
+    } else if (player && row.w) {
+      text.append(...player.words(row));
+    } else if (row.w) {
+      // No clip (audio that may not be shared): the words alone, still marked.
+      row.w.forEach(([word, , , off], i) => {
+        if (i) text.append(" ");
+        text.append(el("span", { class: "word" + (off ? " off" : "") }, word));
+      });
+    } else {
+      text.append(row.t || "");
+    }
+    if (row.n && row.w) {
+      const spans = text.querySelectorAll(".word");
+      if (spans.length === row.w.length) spans.forEach((s, i) => {
+        const written = row.w[i][0];
+        both(s, written, row.n[i] !== undefined ? row.n[i] : simple(written));
+      });
+    }
+    draw(text);
+    // The reference line is the yardstick, not another engine: it spans the card in a
+    // shaded band, under a heading that says what it is and who transcribed it.
+    if (row.who === "Record") {
+      const head = el("div", { class: "compare-ref-head" }, el("span", { class: "compare-ref-title" }, row.label || REFERENCE));
+      if (row.by) head.append(el("span", { class: "compare-ref-by" }, row.by));
+      return el("div", { class: "compare-line compare-ref", "data-who": "Record" }, head, text);
+    }
+    const colour = COLOUR[row.who];
+    const who = el("div", { class: "compare-who" }, row.label || row.who);
+    if (colour) who.style.setProperty("--who", "var(" + colour + ")");
+    return el("div", { class: "compare-line" }, who, text);
+  }
+
+  // ---- the proofreader's circle (14 Nov 2026) --------------------------------------
+  // A card circles its engine's error in red, the way a proofreader circles a wrong word,
+  // and adds nothing to the engine's text: the right words are in the reference above.
+  // Where the engine left words out there is nothing to circle, so a small red circle
+  // marks the gap. (Replaces striking the word and writing the record's words after it:
+  // a newcomer could not tell which words were the engine's.) The two lines are lined up
+  // word by word on their normalized forms (as the error rate compares them), so "Mr."
+  // and "mister" agree. Only the difference the card is about (the one touching the
+  // record's highlighted passage, else the largest) is circled; smaller differences keep
+  // a pale tint.
+  function tokens(spans) {
+    const out = [];
+    spans.forEach((s, i) => {
+      const n = s.dataset.n !== undefined ? s.dataset.n : simple(s.dataset.o || s.textContent);
+      n.split(/\s+/).filter(Boolean).forEach(t => out.push([t, i]));
+    });
+    return out;
+  }
+  function runs(a, b) {
+    const n = a.length, m = b.length;
+    const L = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+    for (let i = n - 1; i >= 0; i--)
+      for (let j = m - 1; j >= 0; j--)
+        L[i][j] = a[i][0] === b[j][0] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    const out = [], pairs = [];
+    let run = { ref: new Set(), eng: new Set(), after: -1 }, lastEng = -1;
+    const flush = () => { if (run.ref.size || run.eng.size) out.push(run); run = { ref: new Set(), eng: new Set(), after: lastEng }; };
+    let i = 0, j = 0;
+    while (i < n || j < m) {
+      if (i < n && j < m && a[i][0] === b[j][0]) { flush(); pairs.push([a[i][1], b[j][1]]); lastEng = b[j][1]; run.after = lastEng; i++; j++; }
+      else if (j >= m || (i < n && L[i + 1][j] >= L[i][j + 1])) { run.ref.add(a[i][1]); i++; }
+      else { run.eng.add(b[j][1]); j++; }
+    }
+    flush();
+    // A word only partly matched ("wouldn't" is "would not"; the engine wrote "would")
+    // belongs to the difference whole: the engine's "would" is the word to strike.
+    for (const r of out) {
+      for (const [ri, ej] of pairs) {
+        if (r.ref.has(ri)) r.eng.add(ej);
+        if (r.eng.has(ej)) r.ref.add(ri);
+      }
+    }
+    return out;
+  }
+  function proof(refText, engText) {
+    const R = [...refText.querySelectorAll(".word")], E = [...engText.querySelectorAll(".word")];
+    if (!R.length || !E.length) return false;
+    const a = tokens(R), b = tokens(E);
+    if (!a.length || !b.length || a.length * b.length > 400000) return false;
+    const own = k => E[k].classList.contains("passage");
+    const all = runs(a, b).filter(r => r.ref.size || [...r.eng].some(k => E[k].classList.contains("off") || own(k)));
+    if (!all.length) return false;
+    let main = all.filter(r => [...r.ref].some(k => R[k].classList.contains("passage")));
+    // An insertion has no passage in the reference; the engine's own added words carry the
+    // mark instead (6 Dec 2026). Before this the largest difference in the clip was circled,
+    // which could be another one, outside the short clip, where the ring is not shown.
+    if (!main.length) main = all.filter(r => [...r.eng].some(own));
+    if (!main.length) main = [all.reduce((x, y) => (y.ref.size + y.eng.size > x.ref.size + x.eng.size ? y : x))];
+    for (const r of main) {
+      const eng = [...r.eng].sort((x, y) => x - y);
+      if (eng.length) {
+        // Circle the engine's words, the spaces between them included, in one ring.
+        const first = E[eng[0]], last = E[eng[eng.length - 1]];
+        const ring = el("span", { class: "proof-ring" });
+        if (first.dataset.s !== undefined) ring.dataset.s = first.dataset.s;
+        first.before(ring);
+        for (let n = first; n;) { const next = n === last ? null : n.nextSibling; ring.append(n); n = next; }
+        ring.prepend(el("span", { class: "sr-only" }, "circled, the engine's error: "));
+        eng.forEach(k => E[k].classList.add("circled"));
+      } else {
+        // Words left out: a small circle in the gap, after the engine's last word before it.
+        const anchor = r.after >= 0 ? E[r.after] : null;
+        const gap = el("span", { class: "proof-gap", role: "img", "aria-label": "words left out here" });
+        const t = anchor ? anchor.dataset.s : E[0].dataset.s;
+        if (t !== undefined) gap.dataset.s = t;
+        if (anchor) anchor.after(" ", gap); else E[0].before(gap, " ");
+      }
+    }
+    return true;
+  }
+
+  function lines(player, rows, { key = true, focus = false } = {}) {
+    const box = el("div", { class: "compare" });
+    box.dataset.norm = normalized ? "1" : "0";
+    const engines = rows.filter(r => r.who !== "Record");
+    const lead = focus ? engines.slice(0, 1) : engines;
+    rows.forEach((row, i) => {
+      if (row.who !== "Record" && !lead.includes(row)) return;
+      box.append(line(player, row));
+      if (row.who === "Record" && i < rows.length - 1)
+        box.append(el("p", { class: "compare-engines-head" }, lead.length > 1 ? "What the engines wrote" : "What the engine wrote"));
+    });
+    // Cards (focus) carry the proof mark on their one engine's line ("How to read a card" explains it).
+    const refText = box.querySelector(".compare-ref .compare-text");
+    const engLine = [...box.querySelectorAll(":scope > .compare-line")].find(n => !n.classList.contains("compare-ref"));
+    if (focus && refText && engLine && proof(refText, engLine.querySelector(".compare-text"))) {
+      box.classList.add("proofed");
+    }
+    const rest = engines.filter(r => !lead.includes(r));
+    if (rest.length) {
+      const names = rest.map(r => r.label || r.who).join(", ");
+      const note = rest.length === 1 && rest[0].note ? ` (${rest[0].note})` : "";
+      const more = el("details", { class: "compare-more" },
+        el("summary", {}, `For comparison: ${names}`, el("span", { class: "compare-more-note" }, note)));
+      rest.forEach(row => more.append(line(player, row)));
+      box.append(more);
+    }
+    draw(box);
+    if (!key) return box;
+    return el("div", {}, box, el("p", { class: "compare-key" },
+      "The word being spoken lights up as the clip plays; click a word to play from it. " +
+      "A yellow highlight marks an engine's word that differs from the reference transcript."));
+  }
+
+  // shaded() is shared with the whole-recording pages (tools/explorer_page/explorer.js).
+  return { lines, line, setNormalized, toggle, shaded };
 })();
 
 // Credits: who made the audio and transcripts on a page, under what licence, and what
@@ -559,7 +1257,7 @@ const Credits = (() => {
 
 </script>
 <script>
-const META = {"built": "2026-11-07", "corpus": "coraal", "names": {"scotus": "Supreme Court", "edacc": "EdAcc", "coraal": "CORAAL", "earnings22": "Earnings-22"}, "parts": {"test": "Test", "dev": "Dev", "ROC": "Rochester", "PRV": "Princeville", "DCB": "Washington DC", "DCA": "Washington DC 1968", "DTA": "Detroit", "ATL": "Atlanta", "VLD": "Valdosta", "LES": "Lower East Side"}, "kinds": ["meaning", "invented", "edits", "skips"], "siteUrl": "https://claude.ai/artifact/3Q9MW1VB1ZgMNPPkLsTELX", "explorers": {"scotus": "https://claude.ai/artifact/3pzYvWbX1WtcdLqqycpPQS", "edacc": "https://claude.ai/artifact/Tkzb4Nj8s7hyqTGUS8D9E7", "coraal": "https://claude.ai/artifact/UmA8KeREAGjcBPok4pjMZr", "earnings22": "https://claude.ai/artifact/M5Q1JCD8EWz9wwr8FMMkXa"}, "pages": {"scotus": "scotus.html", "edacc": "edacc.html", "coraal": "coraal.html", "earnings22": "earnings22.html"}, "speakers": {"ATL_se0_ag2_f_01": ["Interviewee", "woman, 32"], "ATL_int_01": ["Interviewer", "man, aged 30-35"], "ATL_se0_ag2_m_01": ["Interviewee", "man, 40"], "ATL_se0_ag2_f_02": ["Interviewee", "woman, 36"], "ATL_se0_ag1_m_01": ["Interviewee", "man, 24"], "ATL_se0_ag1_f_01": ["Interviewee", "woman, 22"], "ATL_se0_ag1_m_02": ["Interviewee", "man, 23"], "ATL_se0_ag1_m_03": ["Interviewee", "man, 27"], "ATL_se0_ag2_m_02": ["Interviewee", "man, 30"], "ATL_se0_ag1_f_02": ["Interviewee", "woman, 25"], "ATL_se0_ag1_f_03": ["Interviewee", "woman, 24"], "ATL_se0_ag2_m_03": ["Interviewee", "man, 31"], "ATL_se0_ag1_m_04": ["Interviewee", "man, 29"], "ATL_se0_ag1_m_05": ["Interviewee", "man, 27"], "DCA_se1_ag1_f_01": ["Interviewee", "woman, 10"], "DCA_int_04": ["Interviewer", "woman, aged 30-35"], "DCA_se1_ag1_f_02": ["Interviewee", "woman, 11"], "DCA_se1_ag1_f_03": ["Interviewee", "woman, 12"], "DCA_se1_ag1_f_04": ["Interviewee", "woman, 12"], "DCA_int_03": ["Interviewer", "woman, aged 25-30"], "DCA_se1_ag1_f_05": ["Interviewee", "woman, 15"], "DCA_se1_ag1_m_01": ["Interviewee", "man, 11"], "DCA_int_02": ["Interviewer", "man, aged 25-30"], "DCA_se1_ag1_m_02": ["Interviewee", "man, 11"], "DCA_int_01": ["Interviewer", "man, aged 25-30"], "DCA_se1_ag1_m_03": ["Interviewee", "man, 11"], "DCA_int_07": ["Interviewer", "man, aged 35-40"], "DCA_se1_ag1_m_04": ["Interviewee", "man, 12"], "DCA_int_08": ["Interviewer", "woman, aged 50-55"], "DCA_se1_ag1_m_05": ["Interviewee", "man, 12"], "DCA_se1_ag1_m_06": ["Interviewee", "man, 13"], "DCA_int_06": ["Interviewer", "man, aged 30-35"], "DCA_se1_ag1_m_07": ["Interviewee", "man, 18"], "DCA_se1_ag1_m_08": ["Interviewee", "man, 19"], "DCA_se1_ag2_f_01": ["Interviewee", "woman, 23"], "DCA_se1_ag2_m_01": ["Interviewee", "man, 28"], "DCA_se1_ag3_f_01": ["Interviewee", "woman, 31"], "DCA_se1_ag3_f_02": ["Interviewee", "woman, 37"], "DCA_se1_ag3_m_01": ["Interviewee", "man, 32"], "DCA_se1_ag4_m_01": ["Interviewee", "man, 51"], "DCA_se1_ag4_m_02": ["Interviewee", "man, 56"], "DCA_se2_ag1_f_01": ["Interviewee", "woman, 10"], "DCA_se2_ag1_f_02": ["Interviewee", "woman, 11"], "DCA_se2_ag1_f_03": ["Interviewee", "woman, 12"], "DCA_se2_ag1_f_04": ["Interviewee", "woman, 12"], "DCA_se2_ag1_f_05": ["Interviewee", "woman, 14"], "DCA_se2_ag1_f_06": ["Interviewee", "woman, 16"], "DCA_se2_ag1_f_07": ["Interviewee", "woman, 17"], "DCA_se2_ag1_m_01": ["Interviewee", "man, 16"], "DCA_se2_ag1_m_02": ["Interviewee", "man, 16"], "DCA_se2_ag1_m_03": ["Interviewee", "man, 17"], "DCA_se2_ag1_m_04": ["Interviewee", "man, 18"], "DCA_se2_ag1_m_05": ["Interviewee", "man, 19"], "DCA_se2_ag1_m_06": ["Interviewee", "man, 19"], "DCA_se2_ag2_m_01": ["Interviewee", "man, 22"], "DCA_se2_ag2_m_02": ["Interviewee", "man, 24"], "DCA_se2_ag2_m_03": ["Interviewee", "man, 29"], "DCA_se2_ag3_m_01": ["Interviewee", "man, 32"], "DCA_se2_ag3_m_02": ["Interviewee", "man, 37"], "DCA_se2_ag3_m_03": ["Interviewee", "man, 43"], "DCA_se2_ag4_f_01": ["Interviewee", "woman, 60"], "DCA_int_05": ["Interviewer", "woman, aged 25-30"], "DCA_se2_ag4_m_01": ["Interviewee", "man, 77"], "DCA_se3_ag1_f_01": ["Interviewee", "woman, 10"], "DCA_se3_ag1_f_02": ["Interviewee", "woman, 11"], "DCA_se3_ag1_f_03": ["Interviewee", "woman, 11"], "DCA_se3_ag1_f_04": ["Interviewee", "woman, 14"], "DCA_se3_ag1_f_05": ["Interviewee", "woman, 14"], "DCA_se3_ag1_f_06": ["Interviewee", "woman, 15"], "DCA_se3_ag1_m_01": ["Interviewee", "man, 12"], "DCA_se3_ag1_m_02": ["Interviewee", "man, 15"], "DCA_se3_ag1_m_03": ["Interviewee", "man, 16"], "DCA_se3_ag1_m_04": ["Interviewee", "man, 17"], "DCA_se3_ag1_m_05": ["Interviewee", "man, 17"], "DCA_se3_ag1_m_06": ["Interviewee", "man, 18"], "DCA_se3_ag2_f_01": ["Interviewee", "woman, 21"], "DCA_se3_ag2_f_02": ["Interviewee", "woman, 22"], "DCA_se3_ag2_f_03": ["Interviewee", "woman, 24"], "DCA_se3_ag2_f_04": ["Interviewee", "woman, 24"], "DCA_se3_ag2_f_05": ["Interviewee", "woman, 29"], "DCA_se3_ag2_m_01": ["Interviewee", "man, 23"], "DCA_se3_ag2_m_02": ["Interviewee", "man, 27"], "DCA_se3_ag2_m_03": ["Interviewee", "man, 28"], "DCA_se3_ag3_f_01": ["Interviewee", "woman, 33"], "DCA_se3_ag3_m_01": ["Interviewee", "man, 37"], "DCA_se3_ag3_m_02": ["Interviewee", "man, 37"], "DCA_se3_ag3_m_03": ["Interviewee", "man, 40"], "DCA_se3_ag3_m_04": ["Interviewee", "man, 50"], "DCA_se3_ag4_m_01": ["Interviewee", "man, 61"], "DCA_se3_ag4_m_02": ["Interviewee", "man, 61"], "DCB_se1_ag1_f_01": ["Interviewee", "woman, 17"], "DCB_int_01": ["Interviewer", "woman, aged 30-35"], "DCB_se1_ag1_f_02": ["Interviewee", "woman, 16"], "DCB_se1_ag3_m_01": ["Interviewee", "man, 42"], "DCB_se1_ag1_m_04": ["Interviewee", "man, 16"], "DCB_se1_ag1_m_05": ["Interviewee", "man, 14"], "DCB_se1_ag1_f_03": ["Interviewee", "woman, 15"], "DCB_se2_ag2_f_01": ["Other speaker", "woman, 25"], "DCB_se1_ag1_m_01": ["Interviewee", "man, 18"], "DCB_se1_ag1_m_02": ["Interviewee", "man, 17"], "DCB_se1_ag1_m_03": ["Other speaker", "man, 14"], "DCB_se2_ag4_f_05": ["Interviewee", "woman, 61"], "DCB_se1_ag2_f_01": ["Interviewee", "woman, 28"], "DCB_se1_ag2_f_02": ["Other speaker", "woman, 26"], "DCB_se1_ag2_f_04": ["Other speaker", "woman, 28"], "DCB_se1_ag2_f_03": ["Interviewee", "woman, 25"], "DCB_se1_ag2_m_01": ["Interviewee", "man, 27"], "DCB_se1_ag2_m_02": ["Interviewee", "man, 29"], "DCB_se1_ag2_m_03": ["Interviewee", "man, 24"], "DCB_se1_ag3_f_01": ["Interviewee", "woman, 42"], "DCB_se1_ag3_f_02": ["Interviewee", "woman, 38"], "DCB_se1_ag3_f_03": ["Interviewee", "woman, 34"], "DCB_se1_ag3_m_02": ["Interviewee", "man, 36"], "DCB_se1_ag3_m_03": ["Interviewee", "man, 32"], "DCB_se1_ag4_f_01": ["Interviewee", "woman, 61"], "DCB_se1_ag4_m_01": ["Interviewee", "man, 61"], "DCB_se1_ag4_m_02": ["Interviewee", "man, 67"], "DCB_se2_ag1_f_01": ["Interviewee", "woman, 17"], "DCB_se2_ag1_m_01": ["Interviewee", "man, 16"], "DCB_se2_ag2_f_02": ["Interviewee", "woman, 23"], "DCB_se2_ag2_m_01": ["Interviewee", "man, 27"], "DCB_se2_ag3_f_01": ["Interviewee", "woman, 33"], "DCB_se2_ag3_f_02": ["Interviewee", "woman, 31"], "DCB_se2_ag3_m_01": ["Interviewee", "man, 35"], "DCB_se2_ag3_m_02": ["Interviewee", "man, 31"], "DCB_se2_ag3_m_03": ["Interviewee", "man, 37"], "DCB_se2_ag4_f_01": ["Interviewee", "woman, 58"], "DCB_se2_ag4_f_02": ["Interviewee", "woman, 51"], "DCB_se2_ag4_f_03": ["Interviewee", "woman, 65"], "DCB_se2_ag4_f_04": ["Interviewee", "woman, 55"], "DCB_se2_ag4_m_01": ["Interviewee", "man, 59"], "DCB_se3_ag1_f_01": ["Interviewee", "woman, 12"], "DCB_se3_ag1_m_01": ["Interviewee", "man, 17"], "DCB_se3_ag2_f_01": ["Interviewee", "woman, 21"], "DCB_se3_ag3_f_01": ["Interviewee", "woman, 32"], "DCB_se3_ag3_f_02": ["Interviewee", "woman, 39"], "DCB_se3_ag3_m_01": ["Interviewee", "man, 33"], "DCB_se3_ag3_m_02": ["Interviewee", "man, 40"], "DCB_se3_ag4_f_01": ["Interviewee", "woman, 59"], "DCB_se3_ag4_f_02": ["Interviewee", "woman, 54"], "DCB_se3_ag4_m_01": ["Interviewee", "man, 60"], "DCB_se3_ag4_m_02": ["Interviewee", "man, 66"], "DTA_se1_ag1_f_01": ["Interviewee", "woman, 14"], "DTA_int_03": ["Interviewer", "woman, aged 25-30"], "DTA_se1_ag1_f_02": ["Interviewee", "woman, 15"], "DTA_int_04": ["Interviewer", "woman, aged 25-30"], "DTA_se1_ag1_m_01": ["Interviewee", "man, 10"], "DTA_se1_ag1_m_02": ["Interviewee", "man, 13"], "DTA_int_02": ["Interviewer", "man, aged 25-30"], "DTA_se1_ag3_f_01": ["Interviewee", "woman, 36"], "DTA_se1_ag3_f_02": ["Interviewee", "woman, 43"], "DTA_int_09": ["Interviewer", "man, aged 25-30"], "DTA_se1_ag3_m_01": ["Interviewee", "man, 41"], "DTA_int_05": ["Interviewer", "man, aged 30-35"], "DTA_se1_ag3_m_02": ["Interviewee", "man, 48"], "DTA_se1_ag4_f_01": ["Interviewee", "woman, 51"], "DTA_se1_ag4_f_02": ["Interviewee", "woman, 65"], "DTA_se1_ag4_f_03": ["Interviewee", "woman, 69"], "DTA_se2_ag1_f_01": ["Interviewee", "woman, 10"], "DTA_se2_ag1_f_02": ["Interviewee", "woman, 12"], "DTA_se2_ag1_m_01": ["Interviewee", "man, 10"], "DTA_int_07": ["Interviewer", "woman, aged 25-30"], "DTA_se2_ag1_m_02": ["Interviewee", "man, 12"], "DTA_se2_ag3_f_01": ["Interviewee", "woman, 31"], "DTA_se2_ag3_f_02": ["Interviewee", "woman, 31"], "DTA_se2_ag3_f_03": ["Interviewee", "woman, 31"], "DTA_se2_ag3_m_01": ["Interviewee", "man, 36"], "DTA_se2_ag3_m_02": ["Interviewee", "man, 43"], "DTA_int_01": ["Interviewer", "man, aged 25-30"], "DTA_se2_ag4_f_01": ["Interviewee", "woman, 54"], "DTA_se2_ag4_f_02": ["Interviewee", "woman, 63"], "DTA_int_08": ["Interviewer", "woman, aged 25-30"], "DTA_se2_ag4_m_01": ["Interviewee", "man, 55"], "DTA_se2_ag4_m_02": ["Interviewee", "man, 63"], "DTA_se3_ag1_f_01": ["Interviewee", "woman, 11"], "DTA_se3_ag1_f_02": ["Interviewee", "woman, 12"], "DTA_se3_ag1_f_03": ["Interviewee", "woman, 18"], "DTA_se3_ag1_m_01": ["Interviewee", "man, 9"], "DTA_se3_ag1_m_02": ["Interviewee", "man, 10"], "DTA_se3_ag1_m_03": ["Interviewee", "man, 10"], "DTA_se3_ag1_m_04": ["Interviewee", "man, 11"], "DTA_int_06": ["Interviewer", "man, aged 30-35"], "DTA_se3_ag2_m_01": ["Interviewee", "man, 20"], "DTA_se3_ag3_f_01": ["Interviewee", "woman, 42"], "DTA_se3_ag3_f_02": ["Interviewee", "woman, 47"], "DTA_se3_ag3_m_01": ["Interviewee", "man, 41"], "DTA_se3_ag3_m_02": ["Interviewee", "man, 48"], "DTA_se3_ag4_f_01": ["Interviewee", "woman, 52"], "DTA_se3_ag4_f_02": ["Interviewee", "woman, 71"], "DTA_se3_ag4_f_03": ["Interviewee", "woman, 78"], "DTA_se3_ag4_m_01": ["Interviewee", "man, 54"], "LES_se0_ag2_f_01": ["Interviewee", "woman, 29"], "LES_int_01": ["Interviewer", "woman, aged 25-30"], "LES_se0_ag2_f_02": ["Interviewee", "woman, 29"], "LES_se0_ag2_m_01": ["Interviewee", "man, 24"], "LES_se0_ag3_f_01": ["Interviewee", "woman, 40"], "LES_se0_ag3_m_01": ["Interviewee", "man, 38"], "LES_se0_ag3_m_02": ["Interviewee", "man, 50"], "LES_se0_ag4_f_01": ["Interviewee", "woman, 61"], "LES_se0_ag4_f_02": ["Interviewee", "woman, 52"], "LES_se0_ag4_m_01": ["Interviewee", "man, 84"], "LES_se0_ag4_m_02": ["Interviewee", "man, 76"], "PRV_se0_ag1_f_01": ["Interviewee", "woman, 19"], "PRV_int_01": ["Interviewer", "man, aged 25-30"], "PRV_se0_ag1_f_02": ["Interviewee", "woman, 21"], "PRV_se0_ag1_m_01": ["Interviewee", "man, 24"], "PRV_se0_ag1_m_02": ["Interviewee", "man, 29"], "PRV_se0_ag2_m_01": ["Interviewee", "man, 32"], "PRV_se0_ag2_f_01": ["Interviewee", "woman, 41"], "PRV_se0_ag2_m_03": ["Other speaker", "man, 42"], "PRV_se0_ag2_f_02": ["Interviewee", "woman, 48"], "PRV_se0_ag2_f_03": ["Other speaker", "woman, 48"], "PRV_int_02": ["Interviewer", "woman, aged 25-30"], "PRV_se0_ag2_m_02": ["Interviewee", "man, 42"], "PRV_se0_ag3_f_01": ["Interviewee", "woman, 61"], "PRV_se0_ag3_f_02": ["Interviewee", "woman, 40"], "PRV_se0_ag3_f_03": ["Interviewee", "woman, 69"], "PRV_se0_ag3_f_04": ["Interviewee", "woman, 76"], "PRV_se0_ag3_m_01": ["Interviewee", "man, 64"], "PRV_se0_ag3_m_02": ["Other speaker", "man, 78"], "PRV_se0_ag3_m_03": ["Interviewee", "man, 83"], "ROC_se0_ag1_f_01": ["Interviewee", "woman, 26"], "ROC_int_01": ["Interviewer", "woman, aged 25-30"], "ROC_se0_ag1_f_02": ["Interviewee", "woman, 28"], "ROC_se0_ag1_f_03": ["Interviewee", "woman, 28"], "ROC_se0_ag1_m_01": ["Interviewee", "man, 24"], "ROC_se0_ag1_m_02": ["Interviewee", "man, 27"], "ROC_se0_ag1_m_03": ["Interviewee", "man, 25"], "ROC_se0_ag3_m_02": ["Interviewee", "man, 66"], "ROC_se0_ag2_f_01": ["Interviewee", "woman, 31"], "ROC_se0_ag2_f_02": ["Interviewee", "woman, 32"], "ROC_se0_ag2_f_03": ["Interviewee", "woman, 39"], "ROC_se0_ag2_f_04": ["Interviewee", "woman, 43"], "ROC_se0_ag2_m_01": ["Interviewee", "man, 36"], "ROC_se0_ag3_f_01": ["Interviewee", "woman, 52"], "ROC_se0_ag3_f_02": ["Interviewee", "woman, 80"], "ROC_se0_ag3_m_01": ["Interviewee", "man, 63"], "VLD_se0_ag2_f_01": ["Interviewee", "woman, 28"], "VLD_int_01": ["Interviewer", "woman, aged 30-35"], "VLD_se0_ag2_f_02": ["Interviewee", "woman, 22"], "VLD_se0_ag2_m_01": ["Interviewee", "man, 21"], "VLD_se0_ag3_f_01": ["Interviewee", "woman, 47"], "VLD_se0_ag3_f_02": ["Interviewee", "woman, 34"], "VLD_se0_ag3_m_01": ["Interviewee", "man, 41"], "VLD_se0_ag3_m_02": ["Interviewee", "man, 35"], "VLD_se0_ag3_m_03": ["Interviewee", "man, 32"], "VLD_se0_ag4_f_01": ["Interviewee", "woman, 58"], "VLD_se0_ag4_f_02": ["Interviewee", "woman, 83"], "VLD_se0_ag4_m_01": ["Interviewee", "man, 62"], "VLD_se0_ag4_m_02": ["Interviewee", "man, 57"], "misc": ["Someone else", "anyone else who speaks (CORAAL's misc tier)"], "Misc": ["Someone else", "anyone else who speaks (CORAAL's misc tier)"], "ATL_Int_01": ["Interviewer", "man, aged 30-35"], "PRV_int_03": ["Interviewer", ""], "PRV_int_04": ["Interviewer", ""]}, "interviewer": {"DCB_se1_ag3_m_01": ["DCB_se1_ag1_f_02_1", "DCB_se1_ag2_m_02_1", "DCB_se1_ag2_m_02_2", "DCB_se1_ag2_m_02_3", "DCB_se1_ag2_m_03_1", "DCB_se1_ag2_m_03_2", "DCB_se1_ag3_f_02_1", "DCB_se1_ag3_f_02_2", "DCB_se1_ag3_m_02_1", "DCB_se1_ag3_m_02_2", "DCB_se1_ag3_m_03_1", "DCB_se1_ag4_m_02_1", "DCB_se2_ag3_m_03_1", "DCB_se2_ag3_m_03_2", "DCB_se3_ag4_m_01_1"]}, "home": ["CORAAL, the Corpus of Regional African American Language", "https://oraal.github.io/coraal"], "credits": [{"name": "CORAAL", "uses": "Audio and reference transcripts, for non-commercial use.", "licence": "CC BY-NC-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "source": ["The Online Resources for African American Language Project", "https://doi.org/10.7264/1ad5-6t35"], "changed": "Audio cut into clips, joined into longer files or kept whole, and re-encoded at lower quality. Names and places are bleeped in the original recordings. These and the reference text shown here are shared under the same licence.", "cite": ["Kendall, Tyler and Charlie Farrington. 2023. The Corpus of Regional African American Language. Version 2023.06. Eugene, OR: The Online Resources for African American Language Project. https://doi.org/10.7264/1ad5-6t35."], "more": ["Farrington, Charlie, Tyler Kendall, Patrick Slay Brooks, Lucas Jenson, Chloe Tacata, and Jaidan McLean. 2020. The Corpus of Regional African American Language: ATL (Atlanta, GA 2017). Version 2020.05. Eugene, OR: The Online Resources for African American Language Project.", "Kendall, Tyler, Ralph Fasold, Charlie Farrington, Jason McLarty, Shelby Arnson, and Brooke Josler. 2018. The Corpus of Regional African American Language: DCA (Washington DC 1968). Version 2018.10.06. Eugene, OR: The Online Resources for African American Language Project.", "Fasold, Ralph. 1972. Tense marking in Black English: A linguistic and social analysis. Arlington, VA: Center for Applied Linguistics.", "Kendall, Tyler, Minnie Quartey, Charlie Farrington, Jason McLarty, Shelby Arnson, and Brooke Josler. 2018. The Corpus of Regional African American Language: DCB (Washington DC 2016). Version 2018.10.06. Eugene, OR: The Online Resources for African American Language Project.", "Shuy, Roger, Walt Wolfram, Charlie Farrington, Tyler Kendall, Jaidan McLean, and Chloe Tacata. 2023. The Corpus of Regional African American Language: DTA (Detroit, MI 1966). Version 2023.06. Eugene, OR: The Online Resources for African American Language Project.", "Shuy, Roger W., Walter A. Wolfram, and William K. Riley. 1967. Linguistic Correlates of Social Stratification in Detroit Speech. East Lansing, MI: Michigan State University.", "Shuy, Roger W., Walter A. Wolfram, and William K. Riley. 1968. Field Techniques in an Urban Language Study. Urban Language Series 3. Washington D.C.: Center for Applied Linguistics.", "Becker, Kara, Charlie Farrington, Tyler Kendall, Chloe Tacata, and Jaidan McLean. 2021. The Corpus of Regional African American Language: LES (Lower East Side, NY 2008). Version 2021.07. Eugene, OR: The Online Resources for African American Language Project.", "Becker, Kara. 2010. Regional dialect features on the Lower East Side of New York City: Sociophonetics, ethnicity, and identity. Ph.D. dissertation. New York, New York: New York University.", "Rowe, Ryan, Walt Wolfram, Tyler Kendall, Charlie Farrington, and Brooke Josler. 2018. The Corpus of Regional African American Language: PRV (Princeville, NC 2004). Version 2018.10.06. Eugene, OR: The Online Resources for African American Language.", "Rowe, Ryan. 2005. The development of African American English in the oldest Black town in America: Plural -s absence in Princeville, North Carolina. MA Thesis. Raleigh: North Carolina State University.", "King, Sharese, Charlie Farrington, Tyler Kendall, Emma Mullen, Shelby Arnson, and Lucas Jenson. 2020. The Corpus of Regional African American Language: ROC (Rochester, NY 2016). Version 2020.05. Eugene, OR: The Online Resources for African American Language Project.", "King, Sharese. 2018. Exploring social and linguistic diversity across African Americans from Rochester, New York. Ph.D. dissertation. Palo Alto, CA: Stanford University.", "Quartey, Minnie, Charlie Farrington, Tyler Kendall, Lucas Jenson, Chloe Tacata, and Jaidan McLean. 2020. The Corpus of Regional African American Language: VLD (Valdosta, GA 2017). Version 2021.07. Eugene, OR: The Online Resources for African American Language Project."]}], "sections": [["opposite", "Says the opposite"], ["fact", "Gets a fact wrong"], ["invented", "Adds words nobody said"], ["skips", "Leaves out what was said"], ["edits", "Rewrites how the speaker talks"]]};
+const META = {"built": "2026-12-11", "corpus": "coraal", "names": {"scotus": "Supreme Court", "edacc": "EdAcc", "coraal": "CORAAL", "earnings22": "Earnings-22"}, "parts": {"test": "Test", "dev": "Dev", "ROC": "Rochester", "PRV": "Princeville", "DCB": "Washington DC", "DCA": "Washington DC 1968", "DTA": "Detroit", "ATL": "Atlanta", "VLD": "Valdosta", "LES": "Lower East Side"}, "kinds": ["meaning", "invented", "edits", "skips"], "siteUrl": "https://claude.ai/artifact/3Q9MW1VB1ZgMNPPkLsTELX", "explorers": {"scotus": "https://claude.ai/artifact/3pzYvWbX1WtcdLqqycpPQS", "edacc": "https://claude.ai/artifact/Tkzb4Nj8s7hyqTGUS8D9E7", "coraal": "https://claude.ai/artifact/UmA8KeREAGjcBPok4pjMZr", "earnings22": "https://claude.ai/artifact/M5Q1JCD8EWz9wwr8FMMkXa"}, "pages": {"scotus": "scotus.html", "edacc": "edacc.html", "coraal": "coraal.html", "earnings22": "earnings22.html"}, "speakers": {"ATL_se0_ag2_f_01": ["Interviewee", "woman, 32"], "ATL_int_01": ["Interviewer", "man, aged 30-35"], "ATL_se0_ag2_m_01": ["Interviewee", "man, 40"], "ATL_se0_ag2_f_02": ["Interviewee", "woman, 36"], "ATL_se0_ag1_m_01": ["Interviewee", "man, 24"], "ATL_se0_ag1_f_01": ["Interviewee", "woman, 22"], "ATL_se0_ag1_m_02": ["Interviewee", "man, 23"], "ATL_se0_ag1_m_03": ["Interviewee", "man, 27"], "ATL_se0_ag2_m_02": ["Interviewee", "man, 30"], "ATL_se0_ag1_f_02": ["Interviewee", "woman, 25"], "ATL_se0_ag1_f_03": ["Interviewee", "woman, 24"], "ATL_se0_ag2_m_03": ["Interviewee", "man, 31"], "ATL_se0_ag1_m_04": ["Interviewee", "man, 29"], "ATL_se0_ag1_m_05": ["Interviewee", "man, 27"], "DCA_se1_ag1_f_01": ["Interviewee", "woman, 10"], "DCA_int_04": ["Interviewer", "woman, aged 30-35"], "DCA_se1_ag1_f_02": ["Interviewee", "woman, 11"], "DCA_se1_ag1_f_03": ["Interviewee", "woman, 12"], "DCA_se1_ag1_f_04": ["Interviewee", "woman, 12"], "DCA_int_03": ["Interviewer", "woman, aged 25-30"], "DCA_se1_ag1_f_05": ["Interviewee", "woman, 15"], "DCA_se1_ag1_m_01": ["Interviewee", "man, 11"], "DCA_int_02": ["Interviewer", "man, aged 25-30"], "DCA_se1_ag1_m_02": ["Interviewee", "man, 11"], "DCA_int_01": ["Interviewer", "man, aged 25-30"], "DCA_se1_ag1_m_03": ["Interviewee", "man, 11"], "DCA_int_07": ["Interviewer", "man, aged 35-40"], "DCA_se1_ag1_m_04": ["Interviewee", "man, 12"], "DCA_int_08": ["Interviewer", "woman, aged 50-55"], "DCA_se1_ag1_m_05": ["Interviewee", "man, 12"], "DCA_se1_ag1_m_06": ["Interviewee", "man, 13"], "DCA_int_06": ["Interviewer", "man, aged 30-35"], "DCA_se1_ag1_m_07": ["Interviewee", "man, 18"], "DCA_se1_ag1_m_08": ["Interviewee", "man, 19"], "DCA_se1_ag2_f_01": ["Interviewee", "woman, 23"], "DCA_se1_ag2_m_01": ["Interviewee", "man, 28"], "DCA_se1_ag3_f_01": ["Interviewee", "woman, 31"], "DCA_se1_ag3_f_02": ["Interviewee", "woman, 37"], "DCA_se1_ag3_m_01": ["Interviewee", "man, 32"], "DCA_se1_ag4_m_01": ["Interviewee", "man, 51"], "DCA_se1_ag4_m_02": ["Interviewee", "man, 56"], "DCA_se2_ag1_f_01": ["Interviewee", "woman, 10"], "DCA_se2_ag1_f_02": ["Interviewee", "woman, 11"], "DCA_se2_ag1_f_03": ["Interviewee", "woman, 12"], "DCA_se2_ag1_f_04": ["Interviewee", "woman, 12"], "DCA_se2_ag1_f_05": ["Interviewee", "woman, 14"], "DCA_se2_ag1_f_06": ["Interviewee", "woman, 16"], "DCA_se2_ag1_f_07": ["Interviewee", "woman, 17"], "DCA_se2_ag1_m_01": ["Interviewee", "man, 16"], "DCA_se2_ag1_m_02": ["Interviewee", "man, 16"], "DCA_se2_ag1_m_03": ["Interviewee", "man, 17"], "DCA_se2_ag1_m_04": ["Interviewee", "man, 18"], "DCA_se2_ag1_m_05": ["Interviewee", "man, 19"], "DCA_se2_ag1_m_06": ["Interviewee", "man, 19"], "DCA_se2_ag2_m_01": ["Interviewee", "man, 22"], "DCA_se2_ag2_m_02": ["Interviewee", "man, 24"], "DCA_se2_ag2_m_03": ["Interviewee", "man, 29"], "DCA_se2_ag3_m_01": ["Interviewee", "man, 32"], "DCA_se2_ag3_m_02": ["Interviewee", "man, 37"], "DCA_se2_ag3_m_03": ["Interviewee", "man, 43"], "DCA_se2_ag4_f_01": ["Interviewee", "woman, 60"], "DCA_int_05": ["Interviewer", "woman, aged 25-30"], "DCA_se2_ag4_m_01": ["Interviewee", "man, 77"], "DCA_se3_ag1_f_01": ["Interviewee", "woman, 10"], "DCA_se3_ag1_f_02": ["Interviewee", "woman, 11"], "DCA_se3_ag1_f_03": ["Interviewee", "woman, 11"], "DCA_se3_ag1_f_04": ["Interviewee", "woman, 14"], "DCA_se3_ag1_f_05": ["Interviewee", "woman, 14"], "DCA_se3_ag1_f_06": ["Interviewee", "woman, 15"], "DCA_se3_ag1_m_01": ["Interviewee", "man, 12"], "DCA_se3_ag1_m_02": ["Interviewee", "man, 15"], "DCA_se3_ag1_m_03": ["Interviewee", "man, 16"], "DCA_se3_ag1_m_04": ["Interviewee", "man, 17"], "DCA_se3_ag1_m_05": ["Interviewee", "man, 17"], "DCA_se3_ag1_m_06": ["Interviewee", "man, 18"], "DCA_se3_ag2_f_01": ["Interviewee", "woman, 21"], "DCA_se3_ag2_f_02": ["Interviewee", "woman, 22"], "DCA_se3_ag2_f_03": ["Interviewee", "woman, 24"], "DCA_se3_ag2_f_04": ["Interviewee", "woman, 24"], "DCA_se3_ag2_f_05": ["Interviewee", "woman, 29"], "DCA_se3_ag2_m_01": ["Interviewee", "man, 23"], "DCA_se3_ag2_m_02": ["Interviewee", "man, 27"], "DCA_se3_ag2_m_03": ["Interviewee", "man, 28"], "DCA_se3_ag3_f_01": ["Interviewee", "woman, 33"], "DCA_se3_ag3_m_01": ["Interviewee", "man, 37"], "DCA_se3_ag3_m_02": ["Interviewee", "man, 37"], "DCA_se3_ag3_m_03": ["Interviewee", "man, 40"], "DCA_se3_ag3_m_04": ["Interviewee", "man, 50"], "DCA_se3_ag4_m_01": ["Interviewee", "man, 61"], "DCA_se3_ag4_m_02": ["Interviewee", "man, 61"], "DCB_se1_ag1_f_01": ["Interviewee", "woman, 17"], "DCB_int_01": ["Interviewer", "woman, aged 30-35"], "DCB_se1_ag1_f_02": ["Interviewee", "woman, 16"], "DCB_se1_ag3_m_01": ["Interviewee", "man, 42"], "DCB_se1_ag1_m_04": ["Interviewee", "man, 16"], "DCB_se1_ag1_m_05": ["Interviewee", "man, 14"], "DCB_se1_ag1_f_03": ["Interviewee", "woman, 15"], "DCB_se2_ag2_f_01": ["Other speaker", "woman, 25"], "DCB_se1_ag1_m_01": ["Interviewee", "man, 18"], "DCB_se1_ag1_m_02": ["Interviewee", "man, 17"], "DCB_se1_ag1_m_03": ["Other speaker", "man, 14"], "DCB_se2_ag4_f_05": ["Interviewee", "woman, 61"], "DCB_se1_ag2_f_01": ["Interviewee", "woman, 28"], "DCB_se1_ag2_f_02": ["Other speaker", "woman, 26"], "DCB_se1_ag2_f_04": ["Other speaker", "woman, 28"], "DCB_se1_ag2_f_03": ["Interviewee", "woman, 25"], "DCB_se1_ag2_m_01": ["Interviewee", "man, 27"], "DCB_se1_ag2_m_02": ["Interviewee", "man, 29"], "DCB_se1_ag2_m_03": ["Interviewee", "man, 24"], "DCB_se1_ag3_f_01": ["Interviewee", "woman, 42"], "DCB_se1_ag3_f_02": ["Interviewee", "woman, 38"], "DCB_se1_ag3_f_03": ["Interviewee", "woman, 34"], "DCB_se1_ag3_m_02": ["Interviewee", "man, 36"], "DCB_se1_ag3_m_03": ["Interviewee", "man, 32"], "DCB_se1_ag4_f_01": ["Interviewee", "woman, 61"], "DCB_se1_ag4_m_01": ["Interviewee", "man, 61"], "DCB_se1_ag4_m_02": ["Interviewee", "man, 67"], "DCB_se2_ag1_f_01": ["Interviewee", "woman, 17"], "DCB_se2_ag1_m_01": ["Interviewee", "man, 16"], "DCB_se2_ag2_f_02": ["Interviewee", "woman, 23"], "DCB_se2_ag2_m_01": ["Interviewee", "man, 27"], "DCB_se2_ag3_f_01": ["Interviewee", "woman, 33"], "DCB_se2_ag3_f_02": ["Interviewee", "woman, 31"], "DCB_se2_ag3_m_01": ["Interviewee", "man, 35"], "DCB_se2_ag3_m_02": ["Interviewee", "man, 31"], "DCB_se2_ag3_m_03": ["Interviewee", "man, 37"], "DCB_se2_ag4_f_01": ["Interviewee", "woman, 58"], "DCB_se2_ag4_f_02": ["Interviewee", "woman, 51"], "DCB_se2_ag4_f_03": ["Interviewee", "woman, 65"], "DCB_se2_ag4_f_04": ["Interviewee", "woman, 55"], "DCB_se2_ag4_m_01": ["Interviewee", "man, 59"], "DCB_se3_ag1_f_01": ["Interviewee", "woman, 12"], "DCB_se3_ag1_m_01": ["Interviewee", "man, 17"], "DCB_se3_ag2_f_01": ["Interviewee", "woman, 21"], "DCB_se3_ag3_f_01": ["Interviewee", "woman, 32"], "DCB_se3_ag3_f_02": ["Interviewee", "woman, 39"], "DCB_se3_ag3_m_01": ["Interviewee", "man, 33"], "DCB_se3_ag3_m_02": ["Interviewee", "man, 40"], "DCB_se3_ag4_f_01": ["Interviewee", "woman, 59"], "DCB_se3_ag4_f_02": ["Interviewee", "woman, 54"], "DCB_se3_ag4_m_01": ["Interviewee", "man, 60"], "DCB_se3_ag4_m_02": ["Interviewee", "man, 66"], "DTA_se1_ag1_f_01": ["Interviewee", "woman, 14"], "DTA_int_03": ["Interviewer", "woman, aged 25-30"], "DTA_se1_ag1_f_02": ["Interviewee", "woman, 15"], "DTA_int_04": ["Interviewer", "woman, aged 25-30"], "DTA_se1_ag1_m_01": ["Interviewee", "man, 10"], "DTA_se1_ag1_m_02": ["Interviewee", "man, 13"], "DTA_int_02": ["Interviewer", "man, aged 25-30"], "DTA_se1_ag3_f_01": ["Interviewee", "woman, 36"], "DTA_se1_ag3_f_02": ["Interviewee", "woman, 43"], "DTA_int_09": ["Interviewer", "man, aged 25-30"], "DTA_se1_ag3_m_01": ["Interviewee", "man, 41"], "DTA_int_05": ["Interviewer", "man, aged 30-35"], "DTA_se1_ag3_m_02": ["Interviewee", "man, 48"], "DTA_se1_ag4_f_01": ["Interviewee", "woman, 51"], "DTA_se1_ag4_f_02": ["Interviewee", "woman, 65"], "DTA_se1_ag4_f_03": ["Interviewee", "woman, 69"], "DTA_se2_ag1_f_01": ["Interviewee", "woman, 10"], "DTA_se2_ag1_f_02": ["Interviewee", "woman, 12"], "DTA_se2_ag1_m_01": ["Interviewee", "man, 10"], "DTA_int_07": ["Interviewer", "woman, aged 25-30"], "DTA_se2_ag1_m_02": ["Interviewee", "man, 12"], "DTA_se2_ag3_f_01": ["Interviewee", "woman, 31"], "DTA_se2_ag3_f_02": ["Interviewee", "woman, 31"], "DTA_se2_ag3_f_03": ["Interviewee", "woman, 31"], "DTA_se2_ag3_m_01": ["Interviewee", "man, 36"], "DTA_se2_ag3_m_02": ["Interviewee", "man, 43"], "DTA_int_01": ["Interviewer", "man, aged 25-30"], "DTA_se2_ag4_f_01": ["Interviewee", "woman, 54"], "DTA_se2_ag4_f_02": ["Interviewee", "woman, 63"], "DTA_int_08": ["Interviewer", "woman, aged 25-30"], "DTA_se2_ag4_m_01": ["Interviewee", "man, 55"], "DTA_se2_ag4_m_02": ["Interviewee", "man, 63"], "DTA_se3_ag1_f_01": ["Interviewee", "woman, 11"], "DTA_se3_ag1_f_02": ["Interviewee", "woman, 12"], "DTA_se3_ag1_f_03": ["Interviewee", "woman, 18"], "DTA_se3_ag1_m_01": ["Interviewee", "man, 9"], "DTA_se3_ag1_m_02": ["Interviewee", "man, 10"], "DTA_se3_ag1_m_03": ["Interviewee", "man, 10"], "DTA_se3_ag1_m_04": ["Interviewee", "man, 11"], "DTA_int_06": ["Interviewer", "man, aged 30-35"], "DTA_se3_ag2_m_01": ["Interviewee", "man, 20"], "DTA_se3_ag3_f_01": ["Interviewee", "woman, 42"], "DTA_se3_ag3_f_02": ["Interviewee", "woman, 47"], "DTA_se3_ag3_m_01": ["Interviewee", "man, 41"], "DTA_se3_ag3_m_02": ["Interviewee", "man, 48"], "DTA_se3_ag4_f_01": ["Interviewee", "woman, 52"], "DTA_se3_ag4_f_02": ["Interviewee", "woman, 71"], "DTA_se3_ag4_f_03": ["Interviewee", "woman, 78"], "DTA_se3_ag4_m_01": ["Interviewee", "man, 54"], "LES_se0_ag2_f_01": ["Interviewee", "woman, 29"], "LES_int_01": ["Interviewer", "woman, aged 25-30"], "LES_se0_ag2_f_02": ["Interviewee", "woman, 29"], "LES_se0_ag2_m_01": ["Interviewee", "man, 24"], "LES_se0_ag3_f_01": ["Interviewee", "woman, 40"], "LES_se0_ag3_m_01": ["Interviewee", "man, 38"], "LES_se0_ag3_m_02": ["Interviewee", "man, 50"], "LES_se0_ag4_f_01": ["Interviewee", "woman, 61"], "LES_se0_ag4_f_02": ["Interviewee", "woman, 52"], "LES_se0_ag4_m_01": ["Interviewee", "man, 84"], "LES_se0_ag4_m_02": ["Interviewee", "man, 76"], "PRV_se0_ag1_f_01": ["Interviewee", "woman, 19"], "PRV_int_01": ["Interviewer", "man, aged 25-30"], "PRV_se0_ag1_f_02": ["Interviewee", "woman, 21"], "PRV_se0_ag1_m_01": ["Interviewee", "man, 24"], "PRV_se0_ag1_m_02": ["Interviewee", "man, 29"], "PRV_se0_ag2_m_01": ["Interviewee", "man, 32"], "PRV_se0_ag2_f_01": ["Interviewee", "woman, 41"], "PRV_se0_ag2_m_03": ["Other speaker", "man, 42"], "PRV_se0_ag2_f_02": ["Interviewee", "woman, 48"], "PRV_se0_ag2_f_03": ["Other speaker", "woman, 48"], "PRV_int_02": ["Interviewer", "woman, aged 25-30"], "PRV_se0_ag2_m_02": ["Interviewee", "man, 42"], "PRV_se0_ag3_f_01": ["Interviewee", "woman, 61"], "PRV_se0_ag3_f_02": ["Interviewee", "woman, 40"], "PRV_se0_ag3_f_03": ["Interviewee", "woman, 69"], "PRV_se0_ag3_f_04": ["Interviewee", "woman, 76"], "PRV_se0_ag3_m_01": ["Interviewee", "man, 64"], "PRV_se0_ag3_m_02": ["Other speaker", "man, 78"], "PRV_se0_ag3_m_03": ["Interviewee", "man, 83"], "ROC_se0_ag1_f_01": ["Interviewee", "woman, 26"], "ROC_int_01": ["Interviewer", "woman, aged 25-30"], "ROC_se0_ag1_f_02": ["Interviewee", "woman, 28"], "ROC_se0_ag1_f_03": ["Interviewee", "woman, 28"], "ROC_se0_ag1_m_01": ["Interviewee", "man, 24"], "ROC_se0_ag1_m_02": ["Interviewee", "man, 27"], "ROC_se0_ag1_m_03": ["Interviewee", "man, 25"], "ROC_se0_ag3_m_02": ["Interviewee", "man, 66"], "ROC_se0_ag2_f_01": ["Interviewee", "woman, 31"], "ROC_se0_ag2_f_02": ["Interviewee", "woman, 32"], "ROC_se0_ag2_f_03": ["Interviewee", "woman, 39"], "ROC_se0_ag2_f_04": ["Interviewee", "woman, 43"], "ROC_se0_ag2_m_01": ["Interviewee", "man, 36"], "ROC_se0_ag3_f_01": ["Interviewee", "woman, 52"], "ROC_se0_ag3_f_02": ["Interviewee", "woman, 80"], "ROC_se0_ag3_m_01": ["Interviewee", "man, 63"], "VLD_se0_ag2_f_01": ["Interviewee", "woman, 28"], "VLD_int_01": ["Interviewer", "woman, aged 30-35"], "VLD_se0_ag2_f_02": ["Interviewee", "woman, 22"], "VLD_se0_ag2_m_01": ["Interviewee", "man, 21"], "VLD_se0_ag3_f_01": ["Interviewee", "woman, 47"], "VLD_se0_ag3_f_02": ["Interviewee", "woman, 34"], "VLD_se0_ag3_m_01": ["Interviewee", "man, 41"], "VLD_se0_ag3_m_02": ["Interviewee", "man, 35"], "VLD_se0_ag3_m_03": ["Interviewee", "man, 32"], "VLD_se0_ag4_f_01": ["Interviewee", "woman, 58"], "VLD_se0_ag4_f_02": ["Interviewee", "woman, 83"], "VLD_se0_ag4_m_01": ["Interviewee", "man, 62"], "VLD_se0_ag4_m_02": ["Interviewee", "man, 57"], "misc": ["Someone else", "anyone else who speaks (CORAAL's misc tier)"], "Misc": ["Someone else", "anyone else who speaks (CORAAL's misc tier)"], "ATL_Int_01": ["Interviewer", "man, aged 30-35"], "PRV_int_03": ["Interviewer", ""], "PRV_int_04": ["Interviewer", ""]}, "interviewer": {"DCB_se1_ag3_m_01": ["DCB_se1_ag1_f_02_1", "DCB_se1_ag2_m_02_1", "DCB_se1_ag2_m_02_2", "DCB_se1_ag2_m_02_3", "DCB_se1_ag2_m_03_1", "DCB_se1_ag2_m_03_2", "DCB_se1_ag3_f_02_1", "DCB_se1_ag3_f_02_2", "DCB_se1_ag3_m_02_1", "DCB_se1_ag3_m_02_2", "DCB_se1_ag3_m_03_1", "DCB_se1_ag4_m_02_1", "DCB_se2_ag3_m_03_1", "DCB_se2_ag3_m_03_2", "DCB_se3_ag4_m_01_1"]}, "home": ["CORAAL, the Corpus of Regional African American Language", "https://oraal.github.io/coraal"], "credits": [{"name": "CORAAL", "uses": "Audio and reference transcripts, for non-commercial use.", "licence": "CC BY-NC-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "source": ["The Online Resources for African American Language Project", "https://doi.org/10.7264/1ad5-6t35"], "changed": "Audio cut into clips, joined into longer files or kept whole, and re-encoded at lower quality. Names and places are bleeped in the original recordings. These and the reference text shown here are shared under the same licence.", "cite": ["Kendall, Tyler and Charlie Farrington. 2023. The Corpus of Regional African American Language. Version 2023.06. Eugene, OR: The Online Resources for African American Language Project. https://doi.org/10.7264/1ad5-6t35."], "more": ["Farrington, Charlie, Tyler Kendall, Patrick Slay Brooks, Lucas Jenson, Chloe Tacata, and Jaidan McLean. 2020. The Corpus of Regional African American Language: ATL (Atlanta, GA 2017). Version 2020.05. Eugene, OR: The Online Resources for African American Language Project.", "Kendall, Tyler, Ralph Fasold, Charlie Farrington, Jason McLarty, Shelby Arnson, and Brooke Josler. 2018. The Corpus of Regional African American Language: DCA (Washington DC 1968). Version 2018.10.06. Eugene, OR: The Online Resources for African American Language Project.", "Fasold, Ralph. 1972. Tense marking in Black English: A linguistic and social analysis. Arlington, VA: Center for Applied Linguistics.", "Kendall, Tyler, Minnie Quartey, Charlie Farrington, Jason McLarty, Shelby Arnson, and Brooke Josler. 2018. The Corpus of Regional African American Language: DCB (Washington DC 2016). Version 2018.10.06. Eugene, OR: The Online Resources for African American Language Project.", "Shuy, Roger, Walt Wolfram, Charlie Farrington, Tyler Kendall, Jaidan McLean, and Chloe Tacata. 2023. The Corpus of Regional African American Language: DTA (Detroit, MI 1966). Version 2023.06. Eugene, OR: The Online Resources for African American Language Project.", "Shuy, Roger W., Walter A. Wolfram, and William K. Riley. 1967. Linguistic Correlates of Social Stratification in Detroit Speech. East Lansing, MI: Michigan State University.", "Shuy, Roger W., Walter A. Wolfram, and William K. Riley. 1968. Field Techniques in an Urban Language Study. Urban Language Series 3. Washington D.C.: Center for Applied Linguistics.", "Becker, Kara, Charlie Farrington, Tyler Kendall, Chloe Tacata, and Jaidan McLean. 2021. The Corpus of Regional African American Language: LES (Lower East Side, NY 2008). Version 2021.07. Eugene, OR: The Online Resources for African American Language Project.", "Becker, Kara. 2010. Regional dialect features on the Lower East Side of New York City: Sociophonetics, ethnicity, and identity. Ph.D. dissertation. New York, New York: New York University.", "Rowe, Ryan, Walt Wolfram, Tyler Kendall, Charlie Farrington, and Brooke Josler. 2018. The Corpus of Regional African American Language: PRV (Princeville, NC 2004). Version 2018.10.06. Eugene, OR: The Online Resources for African American Language.", "Rowe, Ryan. 2005. The development of African American English in the oldest Black town in America: Plural -s absence in Princeville, North Carolina. MA Thesis. Raleigh: North Carolina State University.", "King, Sharese, Charlie Farrington, Tyler Kendall, Emma Mullen, Shelby Arnson, and Lucas Jenson. 2020. The Corpus of Regional African American Language: ROC (Rochester, NY 2016). Version 2020.05. Eugene, OR: The Online Resources for African American Language Project.", "King, Sharese. 2018. Exploring social and linguistic diversity across African Americans from Rochester, New York. Ph.D. dissertation. Palo Alto, CA: Stanford University.", "Quartey, Minnie, Charlie Farrington, Tyler Kendall, Lucas Jenson, Chloe Tacata, and Jaidan McLean. 2020. The Corpus of Regional African American Language: VLD (Valdosta, GA 2017). Version 2021.07. Eugene, OR: The Online Resources for African American Language Project."]}], "sections": [["opposite", "Negation errors"], ["fact", "Semantic errors"], ["invented", "Insertions and hallucinations"], ["skips", "Deletions"], ["edits", "Non-verbatim transcription"]]};
 // The whole-recording page of one data set: pick any recording, then read the
 // reference and every engine's words side by side, listen where the audio is here,
 // and step from one highlighted error to the next. Everything shown is fetched
@@ -591,14 +1289,14 @@ const hashNow = () => readHash(decodeURIComponent(location.hash.slice(1)));
 // On the laptop (tools/explore_local.py) every recording plays from its own file.
 // "?web" makes the laptop behave like the published page, for tools/check_explorer.py.
 const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname) && !location.search.includes("web");
-const ENGINE_ORDER = ["Qwen3", "Whisper", "Parakeet", "Canary", "Granite"];
-const COLOUR = { Record: "--record", Qwen3: "--qwen3", Whisper: "--whisper", Parakeet: "--parakeet",
+const ENGINE_ORDER = ["Qwen3", "Whisper", "Parakeet", "Nemotron", "Canary", "Granite"];
+const COLOUR = { Record: "--record", Qwen3: "--qwen3", Whisper: "--whisper", Parakeet: "--parakeet", Nemotron: "--nemotron",
                  Canary: "--canary", Granite: "--granite" };
-const KIND = { meaning: ["Meaning change", "--k-misheard"], invented: ["Invented words", "--k-notreal"],
-               edits: ["Edits the speaker", "--k-disfluency"], skips: ["Silent skip", "--k-leftout"] };
+const KIND = { meaning: ["Semantic error", "--k-misheard"], invented: ["Insertion in a pause", "--k-notreal"],
+               edits: ["Non-verbatim transcription", "--k-disfluency"], skips: ["Run of deletions", "--k-leftout"] };
 // The website's sections, in its words, each with a colour; "minor" is a plain
 // mishearing, marked more quietly.
-const SECTION = Object.fromEntries([...META.sections, ["minor", "Another word (a plain mishearing)"]]
+const SECTION = Object.fromEntries([...META.sections, ["minor", "Substitution (a plain mishearing)"]]
   .map(([k, t]) => [k, { label: t, colour: { opposite: "--e-meaning", fact: "--e-fact", invented: "--e-invented",
     skips: "--e-skips", edits: "--e-edits", minor: "--mark" }[k] }]));
 const BLOCK = 30;          // seconds of recording in one block of transcript
@@ -617,6 +1315,15 @@ const clock = s => {
 };
 const pct = v => (v === null || v === undefined) ? "–" : Number(v).toFixed(2) + "%";
 const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+// "Show normalized text": what the box's hover text says, and the part of normalizing
+// the page does itself (lower case, punctuation dropped). Each recording lists the
+// words that need more than that (tools/build_explorer.py, usual_forms).
+const NORMALIZED_TIP = "Normalized text is what the word error rate is computed on. Before scoring, the record and " +
+  "every engine's transcript go through the same text normalizer (the one from the Whisper paper, also used by the " +
+  "Open ASR Leaderboard): lower case, no punctuation, no speaker labels, fillers such as “uh” and “um” removed, " +
+  "contractions spelled out (“don't” becomes “do not”), numbers written as digits, American spellings. A difference " +
+  "that normalization removes is not counted as an error. A faint shade marks the characters normalization wrote in. Untick to see the orthographic text: each transcript as it was written.";
+const simpleForm = w => w.toLowerCase().replace(/[^a-z0-9']/g, "");
 const store = {
   get(k, d) { try { const v = localStorage.getItem("explorer." + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem("explorer." + k, JSON.stringify(v)); } catch { /* private window */ } },
@@ -645,22 +1352,17 @@ const NAME = META.names[META.corpus];
 
 // --- the bar across the top, the footer, and back to the top ----------------------------
 
-// The website and the other recording pages are separate pages, so they open in a
-// new tab; #go-data, say, asks the website's home page to open one of its own pages.
+// The site's own menu (web/widget/menu.js); under it, the other data sets' recordings. The
+// artifact copies have no site around them, so there the menu leads to the live site.
+const BASE = META.siteUrl.endsWith("index.html") ? META.siteUrl.slice(0, -"index.html".length) : "https://asrproject2026.pages.dev/";
 function nav(current) {
   const bar = $("#nav");
-  const out = (href, text) => el("a", { href, target: "_blank", rel: "noopener" }, text);
-  const site = el("span", { class: "links" }, out(META.siteUrl, "Home"));
-  Object.entries(META.pages).forEach(([c, file]) => site.append(out(`${META.siteUrl}#go-${file.replace(".html", "")}`, META.names[c])));
-  site.append(out(`${META.siteUrl}#go-compare`, "Big picture"), out(`${META.siteUrl}#go-data`, "Search the data"),
-    out(`${META.siteUrl}#go-ai`, "How AI was used"));
-  const rec = el("span", { class: "recordings" }, "Whole recordings:");
-  Object.entries(META.explorers).forEach(([c, url]) => rec.append(c === META.corpus
+  Menu.draw(bar, { current: `recordings/${META.corpus}/`, base: BASE });
+  const rec = el("p", { class: "rec-sets" }, "Whole recordings:");
+  Object.entries(META.explorers).forEach(([c, url]) => rec.append(" ", c === META.corpus
     ? el("a", { href: "#", "aria-current": current === "picker" ? "page" : "true" }, META.names[c])
-    : out(url, META.names[c])));
-  bar.replaceChildren(out(META.siteUrl, "Where speech recognition goes wrong"), site, rec,
-    el("span", { class: "own" }, out(META.home[1], `${NAME}: the data set's own site`)));
-  bar.firstChild.classList.add("home");
+    : el("a", { href: url }, META.names[c])));
+  bar.append(rec);
 }
 
 function footer() {
@@ -700,6 +1402,14 @@ function showPicker() {
   const save = () => store.set("picker." + META.corpus, st);
   const withAudio = catalog.filter(r => audioOf(r));
   const hours = withAudio.reduce((n, r) => n + r.min, 0) / 60;
+  // What a recording marks: the cases of the four failure searches (build_explorer.py,
+  // failure_cases), named only where this data set has some. Restart deletions,
+  // breakdowns and spots where every engine differs are counted on the site, not
+  // marked here (claims fact-check, 14 November 2026).
+  const MARKED = { meaning: "possible meaning change", invented: "insertion", edits: "standardized grammar feature",
+                   skips: "left-out stretch" };
+  const marked = Object.keys(MARKED).filter(k => catalog.some(r => r.k?.[k] > 0)).map(k => MARKED[k]);
+  const listed = marked.length > 1 ? `${marked.slice(0, -1).join(", ")} and ${marked.at(-1)}` : marked[0] || "error";
   const part = el("select", { id: "pick-part" });
   const kind = el("select", { id: "pick-kind" },
     el("option", { value: "any" }, "Any"),
@@ -728,7 +1438,7 @@ function showPicker() {
         el("span", { class: "id" }, [r.row.id, r.row.sub].filter(Boolean).join(" · "))) },
     { key: "set", label: "Part" },
     { key: "min", label: "Minutes", num: true, fmt: v => v.toFixed(0) },
-    ...["Qwen3", "Whisper", "Parakeet"].map(e => ({ key: e, label: e, num: true, fmt: pct })),
+    ...["Qwen3", "Whisper", "Parakeet", "Nemotron"].map(e => ({ key: e, label: e, num: true, fmt: pct })),
     { key: "cases", label: "Errors found", num: true },
     { key: "cards", label: "On the website", num: true, fmt: v => v ? String(v) : "" },
     { key: "audio", label: "Audio", fmt: v => v ? el("span", { class: "pill full" }, "full") : el("span", { class: "pill" }, "text only") },
@@ -762,7 +1472,8 @@ function showPicker() {
   view.replaceChildren(
     el("h1", {}, `Every ${NAME} recording`),
     el("p", { class: "lede" }, `All ${catalog.length} recordings, each transcribed by ${catalog[0]?.engines.length || 3} speech engines. ` +
-      "Open one to read the reference and every engine's words side by side, with every error the searches found highlighted before you reach it. " +
+      `Open one to read the reference and every engine's words side by side, with each ${listed} the searches found highlighted` +
+      (withAudio.length ? " before you reach it" : "") + " (restart deletions are counted, not marked). " +
       (withAudio.length ? `The audio is here for ${withAudio.length} of them (${hours.toFixed(0)} hours): tick “Full audio only” to list just those.`
                         : "None of the audio is on this page: " + (META.corpus === "earnings22" ? "the calls have no stated licence." : "it would not fit."))),
     el("p", {}, el("a", { class: "source-button", href: META.home[1], target: "_blank", rel: "noopener" }, `Go to the data set: ${META.home[0]}`)),
@@ -803,7 +1514,7 @@ async function showRecording(c, id, at, ticket) {
   drawRecording(row, rec, at);
 }
 
-function decodeLine(line, last) {
+function decodeLine(line, last, usual) {
   const words = line.t.split(" ");
   const n = words.length;
   const s = new Float64Array(n), e = new Float64Array(n);
@@ -813,7 +1524,10 @@ function decodeLine(line, last) {
     // The reference has no ends of its own: a word lasts until the next begins.
     e[i] = line.d ? s[i] + line.d[i] / 100 : (i + 1 < n ? Math.max(s[i] + 0.05, s[i + 1]) : Math.min(s[i] + 0.4, last));
   }
-  return { words, s, e, off: line.off || "", missed: line.missed || "" };
+  // norm: the normalized forms the page can't work out itself: `usual` by the word as
+  // written, `at` by place where a word's form is not its usual one. Absent in
+  // transcripts built before 12 November 2026.
+  return { words, s, e, off: line.off || "", missed: line.missed || "", norm: line.n && usual ? { at: line.n, usual } : null };
 }
 
 // The record's speakers. The transcripts name them by code (CORAAL's
@@ -855,8 +1569,8 @@ function speakersOf(ref, recording) {
 function drawRecording(row, rec, at) {
   const duration = row.min * 60;
   const engines = ENGINE_ORDER.filter(e => rec.engines[e]);
-  const lines = [{ who: "Record", ...decodeLine(rec.ref, duration) },
-                 ...engines.map(e => ({ who: e, ...decodeLine(rec.engines[e], duration) }))];
+  const lines = [{ who: "Record", ...decodeLine(rec.ref, duration, rec.nw) },
+                 ...engines.map(e => ({ who: e, ...decodeLine(rec.engines[e], duration, rec.nw) }))];
   const voices = speakersOf(rec.ref, row.id);
   const nBlocks = Math.max(1, Math.ceil(duration / BLOCK),
     ...lines.map(l => l.s.length ? Math.floor(l.s[l.s.length - 1] / BLOCK) + 1 : 1));
@@ -864,13 +1578,15 @@ function drawRecording(row, rec, at) {
     l.buckets = Array.from({ length: nBlocks }, () => []);
     for (let i = 0; i < l.s.length; i++) l.buckets[Math.min(nBlocks - 1, Math.floor(l.s[i] / BLOCK))].push(i);
   }
-  const hidden = new Set(store.get("hidden", []));
+  // Granite starts hidden (17 Nov 2026, Noah: its errors are unlike the others' and may be ours;
+  // under investigation). A new key, so a choice saved before this starts from the new default.
+  const hidden = new Set(store.get("hiddenEngines", ["Granite"]));
   const src = audioOf(row);
 
   // ---- the head: what it is, and how each engine scored
-  const scoreCols = [{ key: "engine", label: "Engine" }, { key: "benchmark", label: "Error rate", num: true, fmt: pct },
-    { key: "swapped", label: "Words swapped", num: true, fmt: pct }, { key: "dropped", label: "Words dropped", num: true, fmt: pct },
-    { key: "added", label: "Words added", num: true, fmt: pct }];
+  const scoreCols = [{ key: "engine", label: "Engine" }, { key: "benchmark", label: "Word error rate", num: true, fmt: pct },
+    { key: "swapped", label: "Substitutions", num: true, fmt: pct }, { key: "dropped", label: "Deletions", num: true, fmt: pct },
+    { key: "added", label: "Insertions", num: true, fmt: pct }];
   const scoreBox = el("div", { class: "rec-scores" });
   Table.sortable(scoreBox, { columns: scoreCols, rows: engines.map(e => ({ engine: e, ...(row.sc[e] || {}) })),
                              sort: { key: "benchmark", dir: 1 }, caption: "Error rates" });
@@ -899,13 +1615,33 @@ function drawRecording(row, rec, at) {
       box.checked = !hidden.has(e);
       box.addEventListener("change", () => {
         box.checked ? hidden.delete(e) : hidden.add(e);
-        store.set("hidden", [...hidden]);
+        store.set("hiddenEngines", [...hidden]);
         transcript.querySelectorAll(`[data-who="${e}"]`).forEach(n => { n.hidden = hidden.has(e); });
       });
       const label = el("label", { for: `show-${e}` }, box, el("b", {}, e));
       label.style.setProperty("--who", `var(${COLOUR[e]})`);
       return label;
     }));
+  // "Show normalized text": unticked unless the reader ticked it before (as written by default,
+  // 14 Nov 2026). Transcripts built before the normalized forms were added can only be shown as written.
+  const canNormalize = lines.every(l => l.norm);
+  let normOn = canNormalize && store.get("normalized", false);
+  const normBox = el("input", { type: "checkbox", id: "show-normalized", disabled: !canNormalize && "" });
+  normBox.checked = normOn;
+  normBox.addEventListener("change", () => {
+    normOn = normBox.checked;
+    store.set("normalized", normOn);
+    redraw();
+  });
+  const normPick = el("label", { for: "show-normalized", class: "norm-toggle",
+    title: canNormalize ? NORMALIZED_TIP : "This recording's transcripts were built before normalized text was added, so they are shown as written. " + NORMALIZED_TIP },
+    normBox, "Show normalized text");
+  const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  const shownWord = (l, i) => {
+    const w = l.words[i];
+    if (!normOn) return w;
+    return has(l.norm.at, i) ? l.norm.at[i] : has(l.norm.usual, w) ? l.norm.usual[w] : simpleForm(w);
+  };
   const player = el("div", { class: "player" });
   const errRow = el("div", { class: "player-row" }, prevErr, nextErr, el("label", { for: "err-which" }, "Step through", errWhich));
   if (src) {
@@ -914,10 +1650,10 @@ function drawRecording(row, rec, at) {
       el("div", { class: "player-row" },
         el("label", { for: "speed" }, "Speed", speed),
         el("label", { for: "follow" }, follow, "Keep the words in view"),
-        linesPick),
+        normPick, linesPick),
       el("p", { class: "note keys" }, "Keys: Space play or pause, ← and → ten seconds, J and K the previous and next error."));
   } else {
-    player.append(el("p", { class: "note" }, noAudioNote(row)), errRow, el("div", { class: "player-row" }, linesPick));
+    player.append(el("p", { class: "note" }, noAudioNote(row)), errRow, el("div", { class: "player-row" }, normPick, linesPick));
   }
   backBtn.addEventListener("click", () => jump((audio.currentTime || pos) - 10, !audio.paused));
   fwdBtn.addEventListener("click", () => jump((audio.currentTime || pos) + 10, !audio.paused));
@@ -928,7 +1664,8 @@ function drawRecording(row, rec, at) {
   player.append(status);
   function playFailed(e) { if (e.name !== "AbortError") status.textContent = `The audio didn't play (${e.name}: ${e.message}).`; }
   audio.addEventListener("error", () => { status.textContent = "The audio didn't load from " + audio.src + "."; });
-  audio.addEventListener("play", () => { playBtn.textContent = "Pause"; playBtn.setAttribute("aria-pressed", "true"); frame(); });
+  // One frame loop at a time: a pause and play within one frame would start a second.
+  audio.addEventListener("play", () => { playBtn.textContent = "Pause"; playBtn.setAttribute("aria-pressed", "true"); if (!raf) frame(); });
   audio.addEventListener("pause", () => { playBtn.textContent = "Play"; playBtn.setAttribute("aria-pressed", "false"); });
   seek.addEventListener("input", () => { jump(Number(seek.value), false); });
   // The slider follows the audio unless the reader is holding it. Having been touched
@@ -1010,7 +1747,7 @@ function drawRecording(row, rec, at) {
       const n = rec.cases.filter(c => c.sec === k).length;
       return n ? el("span", { class: `case case-${k}` }, `${v.label} (${n})`) : null;
     }).filter(Boolean),
-    el("span", { class: "case case-minor" }, "Differs from the record"),
+    el("span", { class: "case case-minor" }, "Differs from the record (substitution or insertion)"),
     el("span", { class: "case case-all" }, "Every engine differs"));
 
   // ---- the failure cases, in time order
@@ -1070,21 +1807,30 @@ function drawRecording(row, rec, at) {
         // A new speaker starts a new line, as in a transcript.
         if (li === 0 && voices.at.has(i)) {
           const code = voices.at.get(i);
-          text.append(n ? el("br") : "", el("span", { class: "spk", title: voices.title(code) }, voices.name.get(code)));
+          // Speaker labels are not scored, so normalized text has none; the new line stays.
+          text.append(n ? el("br") : "", normOn ? "" : el("span", { class: "spk", title: voices.title(code) }, voices.name.get(code)));
         }
-        // Whisper splits a hyphenated word ("dope", "-themed"): no space between the pieces.
-        else if (n && !(l.who === "Whisper" && /^-[\w$]/.test(l.words[i]))) text.append(" ");
+        // Whisper splits a hyphenated word ("dope", "-themed"): no space between the pieces
+        // as written. Normalized, the hyphen is gone and they are two words.
+        else if (n && (normOn || !(l.who === "Whisper" && /^-[\w$]/.test(l.words[i])))) text.append(" ");
         let cls = "word";
         if (li > 0 && l.off[i] === "1") cls += " off";
         if (li === 0 && l.missed[i] && l.missed[i] !== "0") cls += Number(l.missed[i]) >= engines.length ? " miss-all" : " miss";
         const mark = marks[li].get(i);
         if (mark) cls += ` case case-${mark.sec}`;
-        const span = el("span", { class: cls, "data-l": String(li), "data-i": String(i), title: mark ? labelOf(mark) : null }, l.words[i]);
+        const word = shownWord(l, i);
+        // A word with nothing left once normalized ("uh") keeps its place, hidden.
+        if (!word) cls += " norm-gone";
+        const span = el("span", { class: cls, "data-l": String(li), "data-i": String(i), title: mark ? labelOf(mark) : null });
+        // Normalized, the characters normalization wrote in get a faint shade, as on the
+        // cards (Compare.shaded in web/widget/compare.js); the error highlights cover it.
+        if (normOn && word) span.append(...Compare.shaded(l.words[i], word)); else span.textContent = word;
         text.append(span);
         mine.push([span, l.s[i], l.e[i]]);
       });
       if (!l.buckets[k].length) text.append(el("span", { class: "spk" }, "(nothing)"));
-      const who = el("div", { class: "compare-who" }, l.who);
+      // The reference line is labelled as such; data-who stays "Record" for the checks.
+      const who = el("div", { class: "compare-who", title: l.who === "Record" ? "The human reference transcript (“ground truth”) every engine is scored against" : null }, l.who === "Record" ? "Reference" : l.who);
       who.style.setProperty("--who", `var(${COLOUR[l.who]})`);
       const lineEl = el("div", { class: "compare-line", "data-who": l.who }, who, text);
       if (hidden.has(l.who)) lineEl.hidden = true;
@@ -1096,6 +1842,16 @@ function drawRecording(row, rec, at) {
     drawn.set(k, spans);
     return spans;
   }
+  // Draw again every block already drawn, after "Show normalized text" changes.
+  function redraw() {
+    for (const k of [...drawn.keys()]) {
+      blocks[k].querySelector(".compare").remove();
+      drawn.delete(k);
+      drawBlock(k);
+    }
+    lit = [];
+    show(src ? audio.currentTime : pos);
+  }
   const keepClear = new ResizeObserver(() => transcript.style.setProperty("--player-h", `${player.offsetHeight}px`));
   keepClear.observe(player);
   const seen = new IntersectionObserver(entries => {
@@ -1106,7 +1862,9 @@ function drawRecording(row, rec, at) {
     const w = ev.target.closest(".word");
     if (!w || !src) return;
     const l = lines[Number(w.dataset.l)], i = Number(w.dataset.i);
-    jump(l.s[i], true);
+    // From now on the screen follows the line that was clicked.
+    anchor = Number(w.dataset.l);
+    jump(l.s[i], true, w);
   });
 
   // ---- moving about, and the word being spoken
@@ -1115,15 +1873,20 @@ function drawRecording(row, rec, at) {
     b.addEventListener("click", () => jump(t, Boolean(src)));
     return b;
   }
-  function jump(t, play) {
+  // `from`: the word that was clicked. When it is already on screen the page stays
+  // put; snapping to the top of its 30-second block threw the reader's place away
+  // (12 Nov: on a phone a block is taller than the screen, so the page jumped up).
+  function jump(t, play, from = null) {
     t = Math.max(0, Math.min(duration, t));
     pos = t;
     const k = Math.min(nBlocks - 1, Math.floor(t / BLOCK));
     // Draw the blocks around it first: a block grows when it is drawn, and blocks
     // drawn above it after the jump would push it down out of view.
     for (let j = Math.max(0, k - 3); j <= Math.min(nBlocks - 1, k + 2); j++) drawBlock(j);
-    blocks[k].scrollIntoView({ block: "start", behavior: "auto" });
-    setTimeout(() => { if (audio.paused || !follow.checked) blocks[k].scrollIntoView({ block: "start", behavior: "auto" }); }, 350);
+    if (!(from && onScreen(from))) {
+      blocks[k].scrollIntoView({ block: "start", behavior: "auto" });
+      setTimeout(() => { if (audio.paused || !follow.checked) blocks[k].scrollIntoView({ block: "start", behavior: "auto" }); }, 350);
+    }
     if (src) {
       audio.currentTime = t;
       if (play) audio.play().catch(playFailed);
@@ -1133,8 +1896,40 @@ function drawRecording(row, rec, at) {
   // Bring something to the middle of the screen that's left below the sticky player.
   // The player can cover half of a phone, so the screen's own middle may be behind it.
   function centre(node, behavior = "auto") {
+    if (!node.getClientRects().length) return;   // not drawn: it has no place to scroll to
     const r = node.getBoundingClientRect(), top = Math.max(0, player.getBoundingClientRect().bottom);
     window.scrollBy({ top: (r.top + r.bottom) / 2 - (top + innerHeight) / 2, behavior });
+  }
+  const drawnWord = span => !span.classList.contains("norm-gone") && span.getClientRects().length > 0;
+  // Whether a node is wholly on the part of the screen the sticky player leaves free.
+  function onScreen(node) {
+    const r = node.getBoundingClientRect(), top = Math.max(0, player.getBoundingClientRect().bottom);
+    return r.top >= top && r.bottom <= innerHeight;
+  }
+  // The line the screen follows: the record, until the reader clicks a word on another
+  // line or steps to another engine's error. Following whichever line happened to have a
+  // lit word made the page bounce between the record at the top of a block and an
+  // engine's line far below it, every time one of them paused (12 Nov).
+  let anchor = 0;
+  // The word to keep in view at time t: the followed line's word being spoken, or in a
+  // pause the last one it spoke, so a pause holds the page still. A hidden line, or one
+  // with no words in this block, hands over to the next line shown; before the block's
+  // first word, its heading.
+  //
+  // Only words that are drawn count. With "Show normalized text" on, a filler ("uh",
+  // "um") is kept as an empty, undrawn span; the browser puts an undrawn span at the
+  // top of the screen, so following it scrolled the page up half a screen at every
+  // filler and back down at the next word (found 12 Nov, from a reader's report).
+  function followTarget(spans, k, t) {
+    const order = [anchor, ...lines.keys()].filter((li, n, all) => all.indexOf(li) === n);
+    for (const li of order) {
+      if (hidden.has(lines[li].who) || !spans[li] || !spans[li].length) continue;
+      let best = null, bestS = -Infinity;
+      for (const [span, s] of spans[li]) if (s <= t && s > bestS && drawnWord(span)) { best = span; bestS = s; }
+      transcript.dataset.follow = String(li);   // which line is followed, for tools/check_explorer.py
+      return best || blocks[k].querySelector(".block-time");
+    }
+    return blocks[k].querySelector(".block-time");
   }
   let lit = [], raf = null, lastScroll = 0, lastStrip = 0, litBlock = -1;
   let pos = 0;   // where the reader is, for a recording with no audio here
@@ -1152,10 +1947,14 @@ function drawRecording(row, rec, at) {
     if (!dragging) seek.value = String(Math.floor(t));
     const now = performance.now();
     if (now - lastStrip > 250) { drawStrip(t); lastStrip = now; }
-    if (follow.checked && !audio.paused && now - lastScroll > 800) {
-      const target = lit.find(n => !n.closest("[hidden]")) || blocks[k];
+    // Scroll only when the followed word nears the top or bottom of the free screen,
+    // and then bring it to the middle: like turning a page, not a constant drift. At
+    // most once every 0.8 s, except on crossing into the next block, which may be far
+    // below. Crossing into a block already on screen does not scroll.
+    if (follow.checked && !audio.paused && (now - lastScroll > 800 || k !== litBlock)) {
+      const target = followTarget(spans, k, t);
       const r = target.getBoundingClientRect(), top = player.getBoundingClientRect().bottom;
-      if (r.top < top + 8 || r.bottom > innerHeight - 40 || k !== litBlock) {
+      if (r.top < top + 8 || r.bottom > innerHeight - 40) {
         centre(target, matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
         lastScroll = now;
       }
@@ -1181,6 +1980,8 @@ function drawRecording(row, rec, at) {
     const k = Math.min(nBlocks - 1, Math.floor(c.s / BLOCK));
     drawBlock(k);
     const li = lineOf[c.engine];
+    // Follow the line the error is on, so the page does not pull back to the record.
+    if (li !== undefined && !hidden.has(c.engine)) anchor = li;
     const n = [...blocks[k].querySelectorAll(`.word.case[data-l="${li}"]`)]
       .find(x => lines[li].s[Number(x.dataset.i)] >= c.s - 0.05);
     if (n) {
@@ -1223,20 +2024,46 @@ function drawRecording(row, rec, at) {
       el("div", {}, el("b", {}, String(engines.length)), "engines"),
       el("div", {}, el("b", {}, String(cases.length)), "failure cases found")),
     scoreBox,
-    el("p", { class: "source" }, "Error rates on the benchmark rule (case, punctuation and fillers ignored), as a share of the reference's words; from the website's recordings table."),
+    el("p", { class: "source" }, "Word error rate (WER) and its three parts, substitutions (a word written as another), deletions (a word left out) and insertions (a word added), scored on normalized text (the benchmark rule: case, punctuation and fillers ignored), as a share of the reference's words; from the website's recordings table."),
     player,
     el("div", { class: "strip-box" }, strip, stripKey),
     casesPanel, filesPanel,
     el("h2", {}, "The transcripts"),
     legend,
     el("p", { class: "legend" }, "The record first, then each engine, 30 seconds at a time. The bold solid colours are the errors the searches found, on the engine's words and on the record's; hover over one to see what it is. " +
-      "Yellow on an engine's line is any other word that differs from the record. Yellow on the record's line is a word at least one engine got wrong, and bright yellow is one that every engine did. " +
-      "A word an engine left out has nothing to highlight on that engine's line, so it shows on the record's line only. " +
+      "Yellow on an engine's line is any other word that differs from the record once both are normalized. Yellow on the record's line is a word at least one engine got wrong, and bright yellow is one that every engine did. " +
+      "A deletion (a word an engine left out) has nothing to highlight on that engine's line, so it shows on the record's line only. " +
+      "“Show normalized text”, in the bar above, switches every line between the text as scored and the text as written; in the text as scored, a faint shade marks the characters normalization wrote in (“iste” in “mister” for “Mr.”). " +
       (src ? "Click any word to play from it; the word being spoken lights up." : "") +
       (row.c === "scotus" ? " The record has no times of its own: each of its words takes the time of the engine word it lines up with." : "")),
     transcript);
   requestAnimationFrame(() => drawStrip(0));
-  if (at !== undefined && !isNaN(at)) requestAnimationFrame(() => jump(at, false));
+  if (at !== undefined && !isNaN(at)) requestAnimationFrame(() => { jump(at, false); arrive(at); });
+
+  // A link from a card starts 5 seconds before its error (site.js, recordingHash): ring the error
+  // it was about, on the reference's line and on the line of every engine that made one there.
+  function arrive(at) {
+    const close = casesSorted.filter(c => c.s >= at + (at > 0 ? 4.5 : 0) && c.s <= at + 6.5);
+    const near = close.some(serious) ? close.filter(serious) : close;   // a few cards' errors are filed as minor here
+    const main = near.sort((a, b) => Math.abs(a.s - at - 5) - Math.abs(b.s - at - 5))[0];
+    if (!main) {   // a link to a moment that is no case: ring the reference's words spoken then
+      const k = Math.min(nBlocks - 1, Math.floor((at + 5) / BLOCK));
+      const there = [...blocks[k].querySelectorAll('.word[data-l="0"]')].filter(w => { const s = lines[0].s[Number(w.dataset.i)]; return s >= at + 5 && s < at + 6.2; });
+      there.forEach(w => w.classList.add("m-here"));
+      if (there[0]) { centre(there[0]); setTimeout(() => centre(there[0]), 400); status.textContent = `The moment is ringed below, at ${clock(at + 5)}. ${src ? "Press play: it starts 5 seconds before." : ""}`; }
+      return;
+    }
+    flash(main);
+    casesSorted.filter(c => (serious(c) || c === main) && c.s < main.e + 0.3 && c.e > main.s - 0.3).forEach(c => {
+      const k = Math.min(nBlocks - 1, Math.floor(c.s / BLOCK)), li = lineOf[c.engine];
+      const [from, to] = li === undefined ? [0, 0] : wordsOfCase(lines[li], c);
+      blocks[k].querySelectorAll(".word").forEach(w => {
+        const l = Number(w.dataset.l), i = Number(w.dataset.i);
+        if ((l === li && i >= from && i < to) || (l === 0 && c.ri && i >= c.ri[0] && i < c.ri[1])) w.classList.add("m-here");
+      });
+    });
+    status.textContent = `The error is ringed below, at ${clock(main.s)}. ${src ? `Press play: it starts ${Math.max(1, Math.round(main.s - at))} seconds before.` : ""}`;
+  }
 }
 
 // The first index of a sorted array whose value is at least v.

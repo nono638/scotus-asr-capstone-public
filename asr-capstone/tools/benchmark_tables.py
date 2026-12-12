@@ -35,7 +35,7 @@ sys.path.insert(0, str(CAPSTONE / "pipeline"))
 
 import lineup  # noqa: E402
 from scotus_asr.scoring.align import align_words  # noqa: E402
-from scotus_asr.scoring.metrics import drop_ignored, written_words  # noqa: E402
+from scotus_asr.scoring.metrics import drop_set_aside, written_words  # noqa: E402
 
 FINDINGS = CAPSTONE / "findings"
 CORPORA = ["edacc", "coraal", "earnings22"]
@@ -61,7 +61,7 @@ def company_rows() -> pd.DataFrame:
             continue
         transcript, reference, *_ = next(iter(lineup.load(job).values()))
         # As for an engine: words inside a stretch the reference leaves out don't count.
-        hypothesis = [w.text for w in drop_ignored(ctm.get(job["docket"], []), transcript.ignore)]
+        hypothesis = [w.text for w in drop_set_aside(transcript, ctm.get(job["docket"], []))]
         a = align_words(reference, hypothesis, "standard", harmonise=True)
         rows.append({"corpus": "edacc", "part": "test", "recording": job["docket"], "engine": "Commercial",
                      "reference_words": len(a.reference.tokens),

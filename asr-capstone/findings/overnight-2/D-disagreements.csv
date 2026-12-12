@@ -1,0 +1,922 @@
+corpus,engine,which,kind,errors,points_of_wer
+coraal,Nemotron,"benchmark counts an error, NCRA counts nothing","numbers, money, dates",178,0.011
+coraal,Nemotron,"benchmark counts an error, NCRA counts nothing","filler nobody drops (er, ah, eh, huh, uhh, umm)",28,0.002
+coraal,Nemotron,"benchmark counts an error, NCRA counts nothing",other,9,0.001
+coraal,Nemotron,"benchmark counts an error, NCRA counts nothing","filler OpenAI drops (uh, um, hmm, mm, mmm)",1,0.0
+coraal,Nemotron,"benchmark counts an error, NCRA counts nothing","back-channel: yes sound (uh-huh, mm-hmm, mhm)",1,0.0
+coraal,Nemotron,"benchmark counts an error, OpenAI alone counts nothing","back-channel: yes sound (uh-huh, mm-hmm, mhm)",580,0.035
+coraal,Nemotron,"benchmark counts an error, OpenAI alone counts nothing",'s on any other word (court's),272,0.017
+coraal,Nemotron,"benchmark counts an error, OpenAI alone counts nothing","numbers, money, dates",116,0.007
+coraal,Nemotron,"benchmark counts an error, OpenAI alone counts nothing","back-channel: no sound (uh-uh, mm-mm, huh-uh)",26,0.002
+coraal,Nemotron,"benchmark counts an error, OpenAI alone counts nothing",hyphens and compounds,17,0.001
+coraal,Nemotron,"benchmark counts an error, OpenAI alone counts nothing","filler nobody drops (er, ah, eh, huh, uhh, umm)",1,0.0
+coraal,Nemotron,"benchmark counts nothing, NCRA counts an error","same letters, spaced or joined differently (cash flow, cashflow)",2722,0.166
+coraal,Nemotron,"benchmark counts nothing, NCRA counts an error",hyphens and compounds,1324,0.081
+coraal,Nemotron,"benchmark counts nothing, NCRA counts an error",kinda / sorta,1270,0.078
+coraal,Nemotron,"benchmark counts nothing, NCRA counts an error",wanna,1152,0.07
+coraal,Nemotron,"benchmark counts nothing, NCRA counts an error","alternates list (ok, alright, versus, etc.)",799,0.049
+coraal,Nemotron,"benchmark counts nothing, NCRA counts an error",cause (no apostrophe),682,0.042
+coraal,Nemotron,"benchmark counts nothing, NCRA counts an error","numbers, money, dates",667,0.041
+coraal,Nemotron,"benchmark counts nothing, NCRA counts an error","'s on a pronoun (it's, that's, he's)",521,0.032
+coraal,Nemotron,"benchmark counts nothing, NCRA counts an error",gonna,431,0.026
+coraal,Nemotron,"benchmark counts nothing, NCRA counts an error",'s on any other word (court's),361,0.022
+coraal,Nemotron,"benchmark counts nothing, NCRA counts an error",'ve,341,0.021
+coraal,Nemotron,"benchmark counts nothing, NCRA counts an error",gotta,314,0.019
+coraal,Nemotron,"benchmark counts nothing, NCRA counts an error",woulda / coulda / shoulda,274,0.017
+coraal,Nemotron,"benchmark counts nothing, NCRA counts an error","back-channel: yes sound (uh-huh, mm-hmm, mhm)",267,0.016
+coraal,Nemotron,"benchmark counts nothing, NCRA counts an error",'d,259,0.016
+coraal,Nemotron,"benchmark counts nothing, NCRA counts an error",'re,199,0.012
+coraal,Nemotron,"benchmark counts nothing, NCRA counts an error",'m,140,0.009
+coraal,Nemotron,"benchmark counts nothing, NCRA counts an error",'ll,93,0.006
+coraal,Nemotron,"benchmark counts nothing, NCRA counts an error",y'all,75,0.005
+coraal,Nemotron,"benchmark counts nothing, NCRA counts an error",n't (others),66,0.004
+coraal,Nemotron,"benchmark counts nothing, NCRA counts an error",initialisms with full stops (U.S.),47,0.003
+coraal,Nemotron,"benchmark counts nothing, NCRA counts an error","title or abbreviation expanded (mr, dr, st, gen, rep)",37,0.002
+coraal,Nemotron,"benchmark counts nothing, NCRA counts an error",oh -> 0,31,0.002
+coraal,Nemotron,"benchmark counts nothing, NCRA counts an error",other,12,0.001
+coraal,Nemotron,"benchmark counts nothing, NCRA counts an error",s' (plural possessive),2,0.0
+coraal,Nemotron,"benchmark counts nothing, NCRA counts an error",can't,2,0.0
+coraal,Nemotron,"benchmark counts nothing, NCRA counts an error",'em,2,0.0
+coraal,Nemotron,"benchmark counts nothing, NCRA counts an error","""subsection"" in a citation",2,0.0
+coraal,Nemotron,"benchmark counts nothing, NCRA counts an error",let's,1,0.0
+coraal,Nemotron,"benchmark counts nothing, OpenAI alone counts an error","same letters, spaced or joined differently (cash flow, cashflow)",1353,0.083
+coraal,Nemotron,"benchmark counts nothing, OpenAI alone counts an error","back-channel: yes sound (uh-huh, mm-hmm, mhm)",890,0.054
+coraal,Nemotron,"benchmark counts nothing, OpenAI alone counts an error","alternates list (ok, alright, versus, etc.)",405,0.025
+coraal,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",'s on any other word (court's),341,0.021
+coraal,Nemotron,"benchmark counts nothing, OpenAI alone counts an error","numbers, money, dates",269,0.016
+coraal,Nemotron,"benchmark counts nothing, OpenAI alone counts an error","'s on a pronoun (it's, that's, he's)",159,0.01
+coraal,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",hyphens and compounds,113,0.007
+coraal,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",'d,50,0.003
+coraal,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",'m,47,0.003
+coraal,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",'ve,29,0.002
+coraal,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",initialisms with full stops (U.S.),22,0.001
+coraal,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",'re,19,0.001
+coraal,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",'em,13,0.001
+coraal,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",'ll,11,0.001
+coraal,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",n't (others),11,0.001
+coraal,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",other,10,0.001
+coraal,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",wanna,7,0.0
+coraal,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",cause (no apostrophe),4,0.0
+coraal,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",s' (plural possessive),3,0.0
+coraal,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",oh -> 0,3,0.0
+coraal,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",can't,2,0.0
+coraal,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",kinda / sorta,2,0.0
+coraal,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",woulda / coulda / shoulda,2,0.0
+coraal,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",gotta,2,0.0
+coraal,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",gonna,1,0.0
+coraal,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",y'all,1,0.0
+coraal,Nemotron,"benchmark counts nothing, OpenAI alone counts an error","""subsection"" in a citation",1,0.0
+coraal,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",let's,1,0.0
+coraal,Parakeet,"benchmark counts an error, NCRA counts nothing","numbers, money, dates",109,0.007
+coraal,Parakeet,"benchmark counts an error, NCRA counts nothing","filler nobody drops (er, ah, eh, huh, uhh, umm)",26,0.002
+coraal,Parakeet,"benchmark counts an error, NCRA counts nothing",other,9,0.001
+coraal,Parakeet,"benchmark counts an error, NCRA counts nothing","filler OpenAI drops (uh, um, hmm, mm, mmm)",1,0.0
+coraal,Parakeet,"benchmark counts an error, OpenAI alone counts nothing",'s on any other word (court's),231,0.014
+coraal,Parakeet,"benchmark counts an error, OpenAI alone counts nothing","back-channel: yes sound (uh-huh, mm-hmm, mhm)",188,0.011
+coraal,Parakeet,"benchmark counts an error, OpenAI alone counts nothing","numbers, money, dates",107,0.007
+coraal,Parakeet,"benchmark counts an error, OpenAI alone counts nothing","back-channel: no sound (uh-uh, mm-mm, huh-uh)",26,0.002
+coraal,Parakeet,"benchmark counts an error, OpenAI alone counts nothing",hyphens and compounds,12,0.001
+coraal,Parakeet,"benchmark counts nothing, NCRA counts an error",wanna,2809,0.172
+coraal,Parakeet,"benchmark counts nothing, NCRA counts an error","same letters, spaced or joined differently (cash flow, cashflow)",2784,0.17
+coraal,Parakeet,"benchmark counts nothing, NCRA counts an error",cause (no apostrophe),2567,0.157
+coraal,Parakeet,"benchmark counts nothing, NCRA counts an error",hyphens and compounds,2009,0.123
+coraal,Parakeet,"benchmark counts nothing, NCRA counts an error",kinda / sorta,908,0.055
+coraal,Parakeet,"benchmark counts nothing, NCRA counts an error","numbers, money, dates",861,0.053
+coraal,Parakeet,"benchmark counts nothing, NCRA counts an error","'s on a pronoun (it's, that's, he's)",560,0.034
+coraal,Parakeet,"benchmark counts nothing, NCRA counts an error","alternates list (ok, alright, versus, etc.)",526,0.032
+coraal,Parakeet,"benchmark counts nothing, NCRA counts an error",'s on any other word (court's),411,0.025
+coraal,Parakeet,"benchmark counts nothing, NCRA counts an error",woulda / coulda / shoulda,380,0.023
+coraal,Parakeet,"benchmark counts nothing, NCRA counts an error",gonna,356,0.022
+coraal,Parakeet,"benchmark counts nothing, NCRA counts an error",'ve,338,0.021
+coraal,Parakeet,"benchmark counts nothing, NCRA counts an error",gotta,272,0.017
+coraal,Parakeet,"benchmark counts nothing, NCRA counts an error",'d,234,0.014
+coraal,Parakeet,"benchmark counts nothing, NCRA counts an error",'re,159,0.01
+coraal,Parakeet,"benchmark counts nothing, NCRA counts an error",'m,132,0.008
+coraal,Parakeet,"benchmark counts nothing, NCRA counts an error","back-channel: yes sound (uh-huh, mm-hmm, mhm)",132,0.008
+coraal,Parakeet,"benchmark counts nothing, NCRA counts an error",other,84,0.005
+coraal,Parakeet,"benchmark counts nothing, NCRA counts an error",'ll,79,0.005
+coraal,Parakeet,"benchmark counts nothing, NCRA counts an error",y'all,73,0.004
+coraal,Parakeet,"benchmark counts nothing, NCRA counts an error",n't (others),48,0.003
+coraal,Parakeet,"benchmark counts nothing, NCRA counts an error",initialisms with full stops (U.S.),42,0.003
+coraal,Parakeet,"benchmark counts nothing, NCRA counts an error","title or abbreviation expanded (mr, dr, st, gen, rep)",27,0.002
+coraal,Parakeet,"benchmark counts nothing, NCRA counts an error",oh -> 0,13,0.001
+coraal,Parakeet,"benchmark counts nothing, NCRA counts an error",s' (plural possessive),4,0.0
+coraal,Parakeet,"benchmark counts nothing, NCRA counts an error","""subsection"" in a citation",2,0.0
+coraal,Parakeet,"benchmark counts nothing, NCRA counts an error",let's,1,0.0
+coraal,Parakeet,"benchmark counts nothing, NCRA counts an error",can't,1,0.0
+coraal,Parakeet,"benchmark counts nothing, OpenAI alone counts an error","back-channel: yes sound (uh-huh, mm-hmm, mhm)",2512,0.154
+coraal,Parakeet,"benchmark counts nothing, OpenAI alone counts an error","same letters, spaced or joined differently (cash flow, cashflow)",1382,0.084
+coraal,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",'s on any other word (court's),382,0.023
+coraal,Parakeet,"benchmark counts nothing, OpenAI alone counts an error","alternates list (ok, alright, versus, etc.)",267,0.016
+coraal,Parakeet,"benchmark counts nothing, OpenAI alone counts an error","'s on a pronoun (it's, that's, he's)",238,0.015
+coraal,Parakeet,"benchmark counts nothing, OpenAI alone counts an error","numbers, money, dates",218,0.013
+coraal,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",hyphens and compounds,121,0.007
+coraal,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",other,71,0.004
+coraal,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",cause (no apostrophe),58,0.004
+coraal,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",'m,55,0.003
+coraal,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",'d,43,0.003
+coraal,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",'ve,33,0.002
+coraal,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",initialisms with full stops (U.S.),30,0.002
+coraal,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",'re,25,0.002
+coraal,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",'ll,11,0.001
+coraal,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",n't (others),9,0.001
+coraal,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",wanna,5,0.0
+coraal,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",s' (plural possessive),4,0.0
+coraal,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",let's,1,0.0
+coraal,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",woulda / coulda / shoulda,1,0.0
+coraal,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",oh -> 0,1,0.0
+coraal,Parakeet,"benchmark counts nothing, OpenAI alone counts an error","""subsection"" in a citation",1,0.0
+coraal,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",y'all,1,0.0
+coraal,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",can't,1,0.0
+coraal,Qwen3,"benchmark counts an error, NCRA counts nothing","numbers, money, dates",99,0.006
+coraal,Qwen3,"benchmark counts an error, NCRA counts nothing","filler nobody drops (er, ah, eh, huh, uhh, umm)",21,0.001
+coraal,Qwen3,"benchmark counts an error, NCRA counts nothing",other,9,0.001
+coraal,Qwen3,"benchmark counts an error, NCRA counts nothing","filler OpenAI drops (uh, um, hmm, mm, mmm)",2,0.0
+coraal,Qwen3,"benchmark counts an error, OpenAI alone counts nothing","back-channel: yes sound (uh-huh, mm-hmm, mhm)",684,0.042
+coraal,Qwen3,"benchmark counts an error, OpenAI alone counts nothing",'s on any other word (court's),294,0.018
+coraal,Qwen3,"benchmark counts an error, OpenAI alone counts nothing","numbers, money, dates",95,0.006
+coraal,Qwen3,"benchmark counts an error, OpenAI alone counts nothing","back-channel: no sound (uh-uh, mm-mm, huh-uh)",28,0.002
+coraal,Qwen3,"benchmark counts an error, OpenAI alone counts nothing",hyphens and compounds,14,0.001
+coraal,Qwen3,"benchmark counts nothing, NCRA counts an error",wanna,3412,0.209
+coraal,Qwen3,"benchmark counts nothing, NCRA counts an error","same letters, spaced or joined differently (cash flow, cashflow)",3162,0.193
+coraal,Qwen3,"benchmark counts nothing, NCRA counts an error",cause (no apostrophe),3092,0.189
+coraal,Qwen3,"benchmark counts nothing, NCRA counts an error",gonna,2178,0.133
+coraal,Qwen3,"benchmark counts nothing, NCRA counts an error",hyphens and compounds,1791,0.109
+coraal,Qwen3,"benchmark counts nothing, NCRA counts an error","alternates list (ok, alright, versus, etc.)",783,0.048
+coraal,Qwen3,"benchmark counts nothing, NCRA counts an error","'s on a pronoun (it's, that's, he's)",587,0.036
+coraal,Qwen3,"benchmark counts nothing, NCRA counts an error",gotta,564,0.034
+coraal,Qwen3,"benchmark counts nothing, NCRA counts an error","numbers, money, dates",563,0.034
+coraal,Qwen3,"benchmark counts nothing, NCRA counts an error",initialisms with full stops (U.S.),384,0.023
+coraal,Qwen3,"benchmark counts nothing, NCRA counts an error",'s on any other word (court's),382,0.023
+coraal,Qwen3,"benchmark counts nothing, NCRA counts an error",woulda / coulda / shoulda,354,0.022
+coraal,Qwen3,"benchmark counts nothing, NCRA counts an error",'m,341,0.021
+coraal,Qwen3,"benchmark counts nothing, NCRA counts an error",'ve,331,0.02
+coraal,Qwen3,"benchmark counts nothing, NCRA counts an error",'d,241,0.015
+coraal,Qwen3,"benchmark counts nothing, NCRA counts an error",'re,206,0.013
+coraal,Qwen3,"benchmark counts nothing, NCRA counts an error",'ll,77,0.005
+coraal,Qwen3,"benchmark counts nothing, NCRA counts an error",y'all,73,0.004
+coraal,Qwen3,"benchmark counts nothing, NCRA counts an error",other,69,0.004
+coraal,Qwen3,"benchmark counts nothing, NCRA counts an error","back-channel: yes sound (uh-huh, mm-hmm, mhm)",50,0.003
+coraal,Qwen3,"benchmark counts nothing, NCRA counts an error",n't (others),47,0.003
+coraal,Qwen3,"benchmark counts nothing, NCRA counts an error","title or abbreviation expanded (mr, dr, st, gen, rep)",35,0.002
+coraal,Qwen3,"benchmark counts nothing, NCRA counts an error",kinda / sorta,32,0.002
+coraal,Qwen3,"benchmark counts nothing, NCRA counts an error",oh -> 0,8,0.0
+coraal,Qwen3,"benchmark counts nothing, NCRA counts an error",let's,3,0.0
+coraal,Qwen3,"benchmark counts nothing, NCRA counts an error",s' (plural possessive),2,0.0
+coraal,Qwen3,"benchmark counts nothing, NCRA counts an error","""subsection"" in a citation",2,0.0
+coraal,Qwen3,"benchmark counts nothing, NCRA counts an error",can't,1,0.0
+coraal,Qwen3,"benchmark counts nothing, OpenAI alone counts an error","back-channel: yes sound (uh-huh, mm-hmm, mhm)",1686,0.103
+coraal,Qwen3,"benchmark counts nothing, OpenAI alone counts an error","same letters, spaced or joined differently (cash flow, cashflow)",1571,0.096
+coraal,Qwen3,"benchmark counts nothing, OpenAI alone counts an error","alternates list (ok, alright, versus, etc.)",394,0.024
+coraal,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",initialisms with full stops (U.S.),380,0.023
+coraal,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",'s on any other word (court's),364,0.022
+coraal,Qwen3,"benchmark counts nothing, OpenAI alone counts an error","'s on a pronoun (it's, that's, he's)",257,0.016
+coraal,Qwen3,"benchmark counts nothing, OpenAI alone counts an error","numbers, money, dates",139,0.008
+coraal,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",hyphens and compounds,123,0.008
+coraal,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",'m,97,0.006
+coraal,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",other,62,0.004
+coraal,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",'d,45,0.003
+coraal,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",'ve,42,0.003
+coraal,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",'re,28,0.002
+coraal,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",n't (others),14,0.001
+coraal,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",'ll,13,0.001
+coraal,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",cause (no apostrophe),12,0.001
+coraal,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",woulda / coulda / shoulda,4,0.0
+coraal,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",gonna,2,0.0
+coraal,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",wanna,2,0.0
+coraal,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",s' (plural possessive),2,0.0
+coraal,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",let's,1,0.0
+coraal,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",y'all,1,0.0
+coraal,Qwen3,"benchmark counts nothing, OpenAI alone counts an error","""subsection"" in a citation",1,0.0
+coraal,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",can't,1,0.0
+coraal,Whisper,"benchmark counts an error, NCRA counts nothing","numbers, money, dates",153,0.009
+coraal,Whisper,"benchmark counts an error, NCRA counts nothing","filler nobody drops (er, ah, eh, huh, uhh, umm)",22,0.001
+coraal,Whisper,"benchmark counts an error, NCRA counts nothing","filler OpenAI drops (uh, um, hmm, mm, mmm)",20,0.001
+coraal,Whisper,"benchmark counts an error, NCRA counts nothing",other,11,0.001
+coraal,Whisper,"benchmark counts an error, NCRA counts nothing","'s on a pronoun (it's, that's, he's)",2,0.0
+coraal,Whisper,"benchmark counts an error, OpenAI alone counts nothing",'s on any other word (court's),272,0.017
+coraal,Whisper,"benchmark counts an error, OpenAI alone counts nothing","numbers, money, dates",117,0.007
+coraal,Whisper,"benchmark counts an error, OpenAI alone counts nothing","back-channel: no sound (uh-uh, mm-mm, huh-uh)",30,0.002
+coraal,Whisper,"benchmark counts an error, OpenAI alone counts nothing","back-channel: yes sound (uh-huh, mm-hmm, mhm)",23,0.001
+coraal,Whisper,"benchmark counts an error, OpenAI alone counts nothing",hyphens and compounds,17,0.001
+coraal,Whisper,"benchmark counts nothing, NCRA counts an error",gonna,3756,0.23
+coraal,Whisper,"benchmark counts nothing, NCRA counts an error",cause (no apostrophe),3542,0.216
+coraal,Whisper,"benchmark counts nothing, NCRA counts an error",wanna,3392,0.207
+coraal,Whisper,"benchmark counts nothing, NCRA counts an error",hyphens and compounds,3273,0.2
+coraal,Whisper,"benchmark counts nothing, NCRA counts an error","same letters, spaced or joined differently (cash flow, cashflow)",2772,0.169
+coraal,Whisper,"benchmark counts nothing, NCRA counts an error","numbers, money, dates",1277,0.078
+coraal,Whisper,"benchmark counts nothing, NCRA counts an error",initialisms with full stops (U.S.),695,0.042
+coraal,Whisper,"benchmark counts nothing, NCRA counts an error","alternates list (ok, alright, versus, etc.)",692,0.042
+coraal,Whisper,"benchmark counts nothing, NCRA counts an error","'s on a pronoun (it's, that's, he's)",666,0.041
+coraal,Whisper,"benchmark counts nothing, NCRA counts an error",gotta,647,0.04
+coraal,Whisper,"benchmark counts nothing, NCRA counts an error",'s on any other word (court's),374,0.023
+coraal,Whisper,"benchmark counts nothing, NCRA counts an error",'ve,366,0.022
+coraal,Whisper,"benchmark counts nothing, NCRA counts an error",'d,353,0.022
+coraal,Whisper,"benchmark counts nothing, NCRA counts an error",woulda / coulda / shoulda,352,0.022
+coraal,Whisper,"benchmark counts nothing, NCRA counts an error",'re,197,0.012
+coraal,Whisper,"benchmark counts nothing, NCRA counts an error",'m,195,0.012
+coraal,Whisper,"benchmark counts nothing, NCRA counts an error",'ll,140,0.009
+coraal,Whisper,"benchmark counts nothing, NCRA counts an error",y'all,89,0.005
+coraal,Whisper,"benchmark counts nothing, NCRA counts an error",other,88,0.005
+coraal,Whisper,"benchmark counts nothing, NCRA counts an error","back-channel: yes sound (uh-huh, mm-hmm, mhm)",84,0.005
+coraal,Whisper,"benchmark counts nothing, NCRA counts an error",n't (others),81,0.005
+coraal,Whisper,"benchmark counts nothing, NCRA counts an error",kinda / sorta,32,0.002
+coraal,Whisper,"benchmark counts nothing, NCRA counts an error","title or abbreviation expanded (mr, dr, st, gen, rep)",28,0.002
+coraal,Whisper,"benchmark counts nothing, NCRA counts an error",oh -> 0,6,0.0
+coraal,Whisper,"benchmark counts nothing, NCRA counts an error",s' (plural possessive),5,0.0
+coraal,Whisper,"benchmark counts nothing, NCRA counts an error",let's,3,0.0
+coraal,Whisper,"benchmark counts nothing, NCRA counts an error","""subsection"" in a citation",2,0.0
+coraal,Whisper,"benchmark counts nothing, OpenAI alone counts an error","same letters, spaced or joined differently (cash flow, cashflow)",1386,0.085
+coraal,Whisper,"benchmark counts nothing, OpenAI alone counts an error",initialisms with full stops (U.S.),698,0.043
+coraal,Whisper,"benchmark counts nothing, OpenAI alone counts an error","back-channel: yes sound (uh-huh, mm-hmm, mhm)",697,0.043
+coraal,Whisper,"benchmark counts nothing, OpenAI alone counts an error","numbers, money, dates",443,0.027
+coraal,Whisper,"benchmark counts nothing, OpenAI alone counts an error","alternates list (ok, alright, versus, etc.)",393,0.024
+coraal,Whisper,"benchmark counts nothing, OpenAI alone counts an error","'s on a pronoun (it's, that's, he's)",365,0.022
+coraal,Whisper,"benchmark counts nothing, OpenAI alone counts an error",'s on any other word (court's),346,0.021
+coraal,Whisper,"benchmark counts nothing, OpenAI alone counts an error",hyphens and compounds,162,0.01
+coraal,Whisper,"benchmark counts nothing, OpenAI alone counts an error",'m,133,0.008
+coraal,Whisper,"benchmark counts nothing, OpenAI alone counts an error",other,85,0.005
+coraal,Whisper,"benchmark counts nothing, OpenAI alone counts an error",'ve,80,0.005
+coraal,Whisper,"benchmark counts nothing, OpenAI alone counts an error",'d,77,0.005
+coraal,Whisper,"benchmark counts nothing, OpenAI alone counts an error",'re,73,0.004
+coraal,Whisper,"benchmark counts nothing, OpenAI alone counts an error",n't (others),44,0.003
+coraal,Whisper,"benchmark counts nothing, OpenAI alone counts an error",'ll,42,0.003
+coraal,Whisper,"benchmark counts nothing, OpenAI alone counts an error",s' (plural possessive),5,0.0
+coraal,Whisper,"benchmark counts nothing, OpenAI alone counts an error",oh -> 0,4,0.0
+coraal,Whisper,"benchmark counts nothing, OpenAI alone counts an error",y'all,3,0.0
+coraal,Whisper,"benchmark counts nothing, OpenAI alone counts an error",gotta,3,0.0
+coraal,Whisper,"benchmark counts nothing, OpenAI alone counts an error",wanna,2,0.0
+coraal,Whisper,"benchmark counts nothing, OpenAI alone counts an error",woulda / coulda / shoulda,2,0.0
+coraal,Whisper,"benchmark counts nothing, OpenAI alone counts an error",gonna,2,0.0
+coraal,Whisper,"benchmark counts nothing, OpenAI alone counts an error",let's,1,0.0
+coraal,Whisper,"benchmark counts nothing, OpenAI alone counts an error","""subsection"" in a citation",1,0.0
+earnings22,Nemotron,"benchmark counts an error, NCRA counts nothing","numbers, money, dates",863,0.088
+earnings22,Nemotron,"benchmark counts an error, NCRA counts nothing","filler OpenAI drops (uh, um, hmm, mm, mmm)",191,0.019
+earnings22,Nemotron,"benchmark counts an error, NCRA counts nothing",other,13,0.001
+earnings22,Nemotron,"benchmark counts an error, NCRA counts nothing","filler nobody drops (er, ah, eh, huh, uhh, umm)",5,0.001
+earnings22,Nemotron,"benchmark counts an error, NCRA counts nothing",s' (plural possessive),1,0.0
+earnings22,Nemotron,"benchmark counts an error, OpenAI alone counts nothing","numbers, money, dates",927,0.094
+earnings22,Nemotron,"benchmark counts an error, OpenAI alone counts nothing",'s on any other word (court's),66,0.007
+earnings22,Nemotron,"benchmark counts an error, OpenAI alone counts nothing","back-channel: yes sound (uh-huh, mm-hmm, mhm)",31,0.003
+earnings22,Nemotron,"benchmark counts an error, OpenAI alone counts nothing",hyphens and compounds,3,0.0
+earnings22,Nemotron,"benchmark counts an error, OpenAI alone counts nothing","back-channel: no sound (uh-uh, mm-mm, huh-uh)",2,0.0
+earnings22,Nemotron,"benchmark counts an error, OpenAI alone counts nothing",s' (plural possessive),1,0.0
+earnings22,Nemotron,"benchmark counts nothing, NCRA counts an error",hyphens and compounds,6136,0.625
+earnings22,Nemotron,"benchmark counts nothing, NCRA counts an error","numbers, money, dates",2845,0.29
+earnings22,Nemotron,"benchmark counts nothing, NCRA counts an error","same letters, spaced or joined differently (cash flow, cashflow)",2571,0.262
+earnings22,Nemotron,"benchmark counts nothing, NCRA counts an error",'re,788,0.08
+earnings22,Nemotron,"benchmark counts nothing, NCRA counts an error",gonna,628,0.064
+earnings22,Nemotron,"benchmark counts nothing, NCRA counts an error","'s on a pronoun (it's, that's, he's)",478,0.049
+earnings22,Nemotron,"benchmark counts nothing, NCRA counts an error",'ll,416,0.042
+earnings22,Nemotron,"benchmark counts nothing, NCRA counts an error",initialisms with full stops (U.S.),385,0.039
+earnings22,Nemotron,"benchmark counts nothing, NCRA counts an error",other,301,0.031
+earnings22,Nemotron,"benchmark counts nothing, NCRA counts an error",'ve,254,0.026
+earnings22,Nemotron,"benchmark counts nothing, NCRA counts an error",wanna,230,0.023
+earnings22,Nemotron,"benchmark counts nothing, NCRA counts an error",'s on any other word (court's),197,0.02
+earnings22,Nemotron,"benchmark counts nothing, NCRA counts an error","alternates list (ok, alright, versus, etc.)",161,0.016
+earnings22,Nemotron,"benchmark counts nothing, NCRA counts an error",'d,135,0.014
+earnings22,Nemotron,"benchmark counts nothing, NCRA counts an error",n't (others),85,0.009
+earnings22,Nemotron,"benchmark counts nothing, NCRA counts an error",'m,82,0.008
+earnings22,Nemotron,"benchmark counts nothing, NCRA counts an error",kinda / sorta,76,0.008
+earnings22,Nemotron,"benchmark counts nothing, NCRA counts an error",gotta,30,0.003
+earnings22,Nemotron,"benchmark counts nothing, NCRA counts an error","""subsection"" in a citation",12,0.001
+earnings22,Nemotron,"benchmark counts nothing, NCRA counts an error",s' (plural possessive),8,0.001
+earnings22,Nemotron,"benchmark counts nothing, NCRA counts an error",let's,8,0.001
+earnings22,Nemotron,"benchmark counts nothing, NCRA counts an error",dunno,8,0.001
+earnings22,Nemotron,"benchmark counts nothing, NCRA counts an error",cause (no apostrophe),5,0.001
+earnings22,Nemotron,"benchmark counts nothing, NCRA counts an error","title or abbreviation expanded (mr, dr, st, gen, rep)",3,0.0
+earnings22,Nemotron,"benchmark counts nothing, NCRA counts an error",Roman numerals,2,0.0
+earnings22,Nemotron,"benchmark counts nothing, NCRA counts an error",can't,1,0.0
+earnings22,Nemotron,"benchmark counts nothing, OpenAI alone counts an error","same letters, spaced or joined differently (cash flow, cashflow)",1233,0.126
+earnings22,Nemotron,"benchmark counts nothing, OpenAI alone counts an error","numbers, money, dates",904,0.092
+earnings22,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",hyphens and compounds,369,0.038
+earnings22,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",initialisms with full stops (U.S.),275,0.028
+earnings22,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",other,210,0.021
+earnings22,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",'s on any other word (court's),184,0.019
+earnings22,Nemotron,"benchmark counts nothing, OpenAI alone counts an error","alternates list (ok, alright, versus, etc.)",95,0.01
+earnings22,Nemotron,"benchmark counts nothing, OpenAI alone counts an error","'s on a pronoun (it's, that's, he's)",82,0.008
+earnings22,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",'re,28,0.003
+earnings22,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",'m,14,0.001
+earnings22,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",'ve,12,0.001
+earnings22,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",'ll,11,0.001
+earnings22,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",s' (plural possessive),8,0.001
+earnings22,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",'d,7,0.001
+earnings22,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",let's,4,0.0
+earnings22,Nemotron,"benchmark counts nothing, OpenAI alone counts an error","""subsection"" in a citation",4,0.0
+earnings22,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",n't (others),3,0.0
+earnings22,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",can't,1,0.0
+earnings22,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",Roman numerals,1,0.0
+earnings22,Parakeet,"benchmark counts an error, NCRA counts nothing","numbers, money, dates",779,0.079
+earnings22,Parakeet,"benchmark counts an error, NCRA counts nothing","filler OpenAI drops (uh, um, hmm, mm, mmm)",190,0.019
+earnings22,Parakeet,"benchmark counts an error, NCRA counts nothing",other,10,0.001
+earnings22,Parakeet,"benchmark counts an error, NCRA counts nothing","filler nobody drops (er, ah, eh, huh, uhh, umm)",4,0.0
+earnings22,Parakeet,"benchmark counts an error, OpenAI alone counts nothing","numbers, money, dates",848,0.086
+earnings22,Parakeet,"benchmark counts an error, OpenAI alone counts nothing",'s on any other word (court's),80,0.008
+earnings22,Parakeet,"benchmark counts an error, OpenAI alone counts nothing","back-channel: yes sound (uh-huh, mm-hmm, mhm)",30,0.003
+earnings22,Parakeet,"benchmark counts an error, OpenAI alone counts nothing",hyphens and compounds,3,0.0
+earnings22,Parakeet,"benchmark counts an error, OpenAI alone counts nothing","back-channel: no sound (uh-uh, mm-mm, huh-uh)",2,0.0
+earnings22,Parakeet,"benchmark counts nothing, NCRA counts an error",hyphens and compounds,5590,0.569
+earnings22,Parakeet,"benchmark counts nothing, NCRA counts an error","same letters, spaced or joined differently (cash flow, cashflow)",2488,0.253
+earnings22,Parakeet,"benchmark counts nothing, NCRA counts an error","numbers, money, dates",1999,0.204
+earnings22,Parakeet,"benchmark counts nothing, NCRA counts an error",'re,750,0.076
+earnings22,Parakeet,"benchmark counts nothing, NCRA counts an error",gonna,500,0.051
+earnings22,Parakeet,"benchmark counts nothing, NCRA counts an error","'s on a pronoun (it's, that's, he's)",419,0.043
+earnings22,Parakeet,"benchmark counts nothing, NCRA counts an error",'ll,332,0.034
+earnings22,Parakeet,"benchmark counts nothing, NCRA counts an error",wanna,240,0.024
+earnings22,Parakeet,"benchmark counts nothing, NCRA counts an error",'ve,228,0.023
+earnings22,Parakeet,"benchmark counts nothing, NCRA counts an error",initialisms with full stops (U.S.),219,0.022
+earnings22,Parakeet,"benchmark counts nothing, NCRA counts an error","alternates list (ok, alright, versus, etc.)",196,0.02
+earnings22,Parakeet,"benchmark counts nothing, NCRA counts an error",'s on any other word (court's),184,0.019
+earnings22,Parakeet,"benchmark counts nothing, NCRA counts an error",other,155,0.016
+earnings22,Parakeet,"benchmark counts nothing, NCRA counts an error",'d,105,0.011
+earnings22,Parakeet,"benchmark counts nothing, NCRA counts an error",kinda / sorta,72,0.007
+earnings22,Parakeet,"benchmark counts nothing, NCRA counts an error",'m,66,0.007
+earnings22,Parakeet,"benchmark counts nothing, NCRA counts an error",gotta,32,0.003
+earnings22,Parakeet,"benchmark counts nothing, NCRA counts an error",n't (others),25,0.003
+earnings22,Parakeet,"benchmark counts nothing, NCRA counts an error","""subsection"" in a citation",12,0.001
+earnings22,Parakeet,"benchmark counts nothing, NCRA counts an error",s' (plural possessive),11,0.001
+earnings22,Parakeet,"benchmark counts nothing, NCRA counts an error",dunno,10,0.001
+earnings22,Parakeet,"benchmark counts nothing, NCRA counts an error",let's,7,0.001
+earnings22,Parakeet,"benchmark counts nothing, NCRA counts an error",cause (no apostrophe),5,0.001
+earnings22,Parakeet,"benchmark counts nothing, NCRA counts an error",oh -> 0,1,0.0
+earnings22,Parakeet,"benchmark counts nothing, OpenAI alone counts an error","same letters, spaced or joined differently (cash flow, cashflow)",1225,0.125
+earnings22,Parakeet,"benchmark counts nothing, OpenAI alone counts an error","numbers, money, dates",884,0.09
+earnings22,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",hyphens and compounds,451,0.046
+earnings22,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",initialisms with full stops (U.S.),200,0.02
+earnings22,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",'s on any other word (court's),170,0.017
+earnings22,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",other,111,0.011
+earnings22,Parakeet,"benchmark counts nothing, OpenAI alone counts an error","alternates list (ok, alright, versus, etc.)",103,0.01
+earnings22,Parakeet,"benchmark counts nothing, OpenAI alone counts an error","'s on a pronoun (it's, that's, he's)",69,0.007
+earnings22,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",'re,20,0.002
+earnings22,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",'ll,19,0.002
+earnings22,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",'ve,16,0.002
+earnings22,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",'m,14,0.001
+earnings22,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",s' (plural possessive),11,0.001
+earnings22,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",'d,8,0.001
+earnings22,Parakeet,"benchmark counts nothing, OpenAI alone counts an error","""subsection"" in a citation",6,0.001
+earnings22,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",let's,5,0.001
+earnings22,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",gonna,2,0.0
+earnings22,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",n't (others),1,0.0
+earnings22,Qwen3,"benchmark counts an error, NCRA counts nothing","numbers, money, dates",630,0.064
+earnings22,Qwen3,"benchmark counts an error, NCRA counts nothing","filler OpenAI drops (uh, um, hmm, mm, mmm)",197,0.02
+earnings22,Qwen3,"benchmark counts an error, NCRA counts nothing",other,11,0.001
+earnings22,Qwen3,"benchmark counts an error, NCRA counts nothing","filler nobody drops (er, ah, eh, huh, uhh, umm)",5,0.001
+earnings22,Qwen3,"benchmark counts an error, OpenAI alone counts nothing","numbers, money, dates",687,0.07
+earnings22,Qwen3,"benchmark counts an error, OpenAI alone counts nothing",'s on any other word (court's),76,0.008
+earnings22,Qwen3,"benchmark counts an error, OpenAI alone counts nothing","back-channel: yes sound (uh-huh, mm-hmm, mhm)",34,0.003
+earnings22,Qwen3,"benchmark counts an error, OpenAI alone counts nothing",hyphens and compounds,3,0.0
+earnings22,Qwen3,"benchmark counts an error, OpenAI alone counts nothing","back-channel: no sound (uh-uh, mm-mm, huh-uh)",2,0.0
+earnings22,Qwen3,"benchmark counts nothing, NCRA counts an error",hyphens and compounds,6168,0.628
+earnings22,Qwen3,"benchmark counts nothing, NCRA counts an error","numbers, money, dates",1777,0.181
+earnings22,Qwen3,"benchmark counts nothing, NCRA counts an error","same letters, spaced or joined differently (cash flow, cashflow)",1635,0.167
+earnings22,Qwen3,"benchmark counts nothing, NCRA counts an error",gonna,998,0.102
+earnings22,Qwen3,"benchmark counts nothing, NCRA counts an error",'re,775,0.079
+earnings22,Qwen3,"benchmark counts nothing, NCRA counts an error","'s on a pronoun (it's, that's, he's)",486,0.049
+earnings22,Qwen3,"benchmark counts nothing, NCRA counts an error",other,475,0.048
+earnings22,Qwen3,"benchmark counts nothing, NCRA counts an error",initialisms with full stops (U.S.),354,0.036
+earnings22,Qwen3,"benchmark counts nothing, NCRA counts an error",'ll,337,0.034
+earnings22,Qwen3,"benchmark counts nothing, NCRA counts an error",'ve,250,0.025
+earnings22,Qwen3,"benchmark counts nothing, NCRA counts an error",wanna,238,0.024
+earnings22,Qwen3,"benchmark counts nothing, NCRA counts an error",'s on any other word (court's),193,0.02
+earnings22,Qwen3,"benchmark counts nothing, NCRA counts an error","alternates list (ok, alright, versus, etc.)",147,0.015
+earnings22,Qwen3,"benchmark counts nothing, NCRA counts an error",'d,119,0.012
+earnings22,Qwen3,"benchmark counts nothing, NCRA counts an error",'m,85,0.009
+earnings22,Qwen3,"benchmark counts nothing, NCRA counts an error",kinda / sorta,72,0.007
+earnings22,Qwen3,"benchmark counts nothing, NCRA counts an error",n't (others),30,0.003
+earnings22,Qwen3,"benchmark counts nothing, NCRA counts an error",gotta,30,0.003
+earnings22,Qwen3,"benchmark counts nothing, NCRA counts an error","title or abbreviation expanded (mr, dr, st, gen, rep)",13,0.001
+earnings22,Qwen3,"benchmark counts nothing, NCRA counts an error",s' (plural possessive),10,0.001
+earnings22,Qwen3,"benchmark counts nothing, NCRA counts an error",dunno,10,0.001
+earnings22,Qwen3,"benchmark counts nothing, NCRA counts an error","""subsection"" in a citation",8,0.001
+earnings22,Qwen3,"benchmark counts nothing, NCRA counts an error",cause (no apostrophe),5,0.001
+earnings22,Qwen3,"benchmark counts nothing, NCRA counts an error",let's,3,0.0
+earnings22,Qwen3,"benchmark counts nothing, NCRA counts an error",can't,2,0.0
+earnings22,Qwen3,"benchmark counts nothing, NCRA counts an error",Roman numerals,2,0.0
+earnings22,Qwen3,"benchmark counts nothing, NCRA counts an error",oh -> 0,1,0.0
+earnings22,Qwen3,"benchmark counts nothing, OpenAI alone counts an error","same letters, spaced or joined differently (cash flow, cashflow)",815,0.083
+earnings22,Qwen3,"benchmark counts nothing, OpenAI alone counts an error","numbers, money, dates",703,0.072
+earnings22,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",hyphens and compounds,490,0.05
+earnings22,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",initialisms with full stops (U.S.),331,0.034
+earnings22,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",other,324,0.033
+earnings22,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",'s on any other word (court's),175,0.018
+earnings22,Qwen3,"benchmark counts nothing, OpenAI alone counts an error","'s on a pronoun (it's, that's, he's)",90,0.009
+earnings22,Qwen3,"benchmark counts nothing, OpenAI alone counts an error","alternates list (ok, alright, versus, etc.)",79,0.008
+earnings22,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",'re,35,0.004
+earnings22,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",'ve,26,0.003
+earnings22,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",'ll,25,0.003
+earnings22,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",'m,19,0.002
+earnings22,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",s' (plural possessive),10,0.001
+earnings22,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",'d,6,0.001
+earnings22,Qwen3,"benchmark counts nothing, OpenAI alone counts an error","""subsection"" in a citation",4,0.0
+earnings22,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",let's,3,0.0
+earnings22,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",n't (others),2,0.0
+earnings22,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",can't,2,0.0
+earnings22,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",dunno,2,0.0
+earnings22,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",Roman numerals,1,0.0
+earnings22,Whisper,"benchmark counts an error, NCRA counts nothing","filler OpenAI drops (uh, um, hmm, mm, mmm)",125,0.013
+earnings22,Whisper,"benchmark counts an error, NCRA counts nothing","numbers, money, dates",111,0.011
+earnings22,Whisper,"benchmark counts an error, NCRA counts nothing",other,7,0.001
+earnings22,Whisper,"benchmark counts an error, NCRA counts nothing","filler nobody drops (er, ah, eh, huh, uhh, umm)",5,0.001
+earnings22,Whisper,"benchmark counts an error, NCRA counts nothing","same letters, spaced or joined differently (cash flow, cashflow)",2,0.0
+earnings22,Whisper,"benchmark counts an error, OpenAI alone counts nothing","numbers, money, dates",176,0.018
+earnings22,Whisper,"benchmark counts an error, OpenAI alone counts nothing",'s on any other word (court's),82,0.008
+earnings22,Whisper,"benchmark counts an error, OpenAI alone counts nothing","back-channel: yes sound (uh-huh, mm-hmm, mhm)",34,0.003
+earnings22,Whisper,"benchmark counts an error, OpenAI alone counts nothing",hyphens and compounds,3,0.0
+earnings22,Whisper,"benchmark counts an error, OpenAI alone counts nothing","same letters, spaced or joined differently (cash flow, cashflow)",2,0.0
+earnings22,Whisper,"benchmark counts an error, OpenAI alone counts nothing","back-channel: no sound (uh-uh, mm-mm, huh-uh)",2,0.0
+earnings22,Whisper,"benchmark counts nothing, NCRA counts an error",hyphens and compounds,7373,0.751
+earnings22,Whisper,"benchmark counts nothing, NCRA counts an error","numbers, money, dates",2406,0.245
+earnings22,Whisper,"benchmark counts nothing, NCRA counts an error","same letters, spaced or joined differently (cash flow, cashflow)",1498,0.153
+earnings22,Whisper,"benchmark counts nothing, NCRA counts an error",gonna,996,0.101
+earnings22,Whisper,"benchmark counts nothing, NCRA counts an error",'re,806,0.082
+earnings22,Whisper,"benchmark counts nothing, NCRA counts an error",initialisms with full stops (U.S.),561,0.057
+earnings22,Whisper,"benchmark counts nothing, NCRA counts an error","'s on a pronoun (it's, that's, he's)",530,0.054
+earnings22,Whisper,"benchmark counts nothing, NCRA counts an error",'ll,378,0.038
+earnings22,Whisper,"benchmark counts nothing, NCRA counts an error",other,276,0.028
+earnings22,Whisper,"benchmark counts nothing, NCRA counts an error",'ve,235,0.024
+earnings22,Whisper,"benchmark counts nothing, NCRA counts an error",wanna,234,0.024
+earnings22,Whisper,"benchmark counts nothing, NCRA counts an error",'s on any other word (court's),186,0.019
+earnings22,Whisper,"benchmark counts nothing, NCRA counts an error",'d,122,0.012
+earnings22,Whisper,"benchmark counts nothing, NCRA counts an error","alternates list (ok, alright, versus, etc.)",88,0.009
+earnings22,Whisper,"benchmark counts nothing, NCRA counts an error",'m,81,0.008
+earnings22,Whisper,"benchmark counts nothing, NCRA counts an error",kinda / sorta,72,0.007
+earnings22,Whisper,"benchmark counts nothing, NCRA counts an error",n't (others),31,0.003
+earnings22,Whisper,"benchmark counts nothing, NCRA counts an error",gotta,30,0.003
+earnings22,Whisper,"benchmark counts nothing, NCRA counts an error","title or abbreviation expanded (mr, dr, st, gen, rep)",26,0.003
+earnings22,Whisper,"benchmark counts nothing, NCRA counts an error",s' (plural possessive),18,0.002
+earnings22,Whisper,"benchmark counts nothing, NCRA counts an error","""subsection"" in a citation",16,0.002
+earnings22,Whisper,"benchmark counts nothing, NCRA counts an error",dunno,10,0.001
+earnings22,Whisper,"benchmark counts nothing, NCRA counts an error",cause (no apostrophe),5,0.001
+earnings22,Whisper,"benchmark counts nothing, NCRA counts an error",won't / shan't,2,0.0
+earnings22,Whisper,"benchmark counts nothing, NCRA counts an error",let's,2,0.0
+earnings22,Whisper,"benchmark counts nothing, NCRA counts an error",can't,2,0.0
+earnings22,Whisper,"benchmark counts nothing, NCRA counts an error",Roman numerals,2,0.0
+earnings22,Whisper,"benchmark counts nothing, NCRA counts an error",oh -> 0,1,0.0
+earnings22,Whisper,"benchmark counts nothing, OpenAI alone counts an error","numbers, money, dates",880,0.09
+earnings22,Whisper,"benchmark counts nothing, OpenAI alone counts an error","same letters, spaced or joined differently (cash flow, cashflow)",745,0.076
+earnings22,Whisper,"benchmark counts nothing, OpenAI alone counts an error",hyphens and compounds,570,0.058
+earnings22,Whisper,"benchmark counts nothing, OpenAI alone counts an error",initialisms with full stops (U.S.),563,0.057
+earnings22,Whisper,"benchmark counts nothing, OpenAI alone counts an error",'s on any other word (court's),167,0.017
+earnings22,Whisper,"benchmark counts nothing, OpenAI alone counts an error",other,150,0.015
+earnings22,Whisper,"benchmark counts nothing, OpenAI alone counts an error","'s on a pronoun (it's, that's, he's)",147,0.015
+earnings22,Whisper,"benchmark counts nothing, OpenAI alone counts an error",'re,76,0.008
+earnings22,Whisper,"benchmark counts nothing, OpenAI alone counts an error","alternates list (ok, alright, versus, etc.)",74,0.008
+earnings22,Whisper,"benchmark counts nothing, OpenAI alone counts an error",'ve,41,0.004
+earnings22,Whisper,"benchmark counts nothing, OpenAI alone counts an error",'ll,38,0.004
+earnings22,Whisper,"benchmark counts nothing, OpenAI alone counts an error",'m,25,0.003
+earnings22,Whisper,"benchmark counts nothing, OpenAI alone counts an error",s' (plural possessive),18,0.002
+earnings22,Whisper,"benchmark counts nothing, OpenAI alone counts an error",'d,16,0.002
+earnings22,Whisper,"benchmark counts nothing, OpenAI alone counts an error",n't (others),5,0.001
+earnings22,Whisper,"benchmark counts nothing, OpenAI alone counts an error","""subsection"" in a citation",3,0.0
+earnings22,Whisper,"benchmark counts nothing, OpenAI alone counts an error",let's,2,0.0
+earnings22,Whisper,"benchmark counts nothing, OpenAI alone counts an error",can't,2,0.0
+earnings22,Whisper,"benchmark counts nothing, OpenAI alone counts an error",Roman numerals,1,0.0
+edacc,Nemotron,"benchmark counts an error, NCRA counts nothing","numbers, money, dates",2,0.001
+edacc,Nemotron,"benchmark counts an error, NCRA counts nothing",other,1,0.0
+edacc,Nemotron,"benchmark counts an error, OpenAI alone counts nothing","back-channel: yes sound (uh-huh, mm-hmm, mhm)",53,0.017
+edacc,Nemotron,"benchmark counts an error, OpenAI alone counts nothing",'s on any other word (court's),30,0.01
+edacc,Nemotron,"benchmark counts an error, OpenAI alone counts nothing","filler nobody drops (er, ah, eh, huh, uhh, umm)",4,0.001
+edacc,Nemotron,"benchmark counts nothing, NCRA counts an error","same letters, spaced or joined differently (cash flow, cashflow)",612,0.201
+edacc,Nemotron,"benchmark counts nothing, NCRA counts an error",'re,370,0.121
+edacc,Nemotron,"benchmark counts nothing, NCRA counts an error","'s on a pronoun (it's, that's, he's)",351,0.115
+edacc,Nemotron,"benchmark counts nothing, NCRA counts an error",kinda / sorta,190,0.062
+edacc,Nemotron,"benchmark counts nothing, NCRA counts an error","alternates list (ok, alright, versus, etc.)",181,0.059
+edacc,Nemotron,"benchmark counts nothing, NCRA counts an error","numbers, money, dates",177,0.058
+edacc,Nemotron,"benchmark counts nothing, NCRA counts an error",'ve,143,0.047
+edacc,Nemotron,"benchmark counts nothing, NCRA counts an error",other,131,0.043
+edacc,Nemotron,"benchmark counts nothing, NCRA counts an error",'m,113,0.037
+edacc,Nemotron,"benchmark counts nothing, NCRA counts an error",wanna,110,0.036
+edacc,Nemotron,"benchmark counts nothing, NCRA counts an error",cause (no apostrophe),103,0.034
+edacc,Nemotron,"benchmark counts nothing, NCRA counts an error",dunno,85,0.028
+edacc,Nemotron,"benchmark counts nothing, NCRA counts an error",'ll,83,0.027
+edacc,Nemotron,"benchmark counts nothing, NCRA counts an error",gonna,76,0.025
+edacc,Nemotron,"benchmark counts nothing, NCRA counts an error",hyphens and compounds,60,0.02
+edacc,Nemotron,"benchmark counts nothing, NCRA counts an error",'d,60,0.02
+edacc,Nemotron,"benchmark counts nothing, NCRA counts an error",n't (others),40,0.013
+edacc,Nemotron,"benchmark counts nothing, NCRA counts an error",'s on any other word (court's),39,0.013
+edacc,Nemotron,"benchmark counts nothing, NCRA counts an error",oh -> 0,14,0.005
+edacc,Nemotron,"benchmark counts nothing, NCRA counts an error",gotta,4,0.001
+edacc,Nemotron,"benchmark counts nothing, NCRA counts an error",can't,2,0.001
+edacc,Nemotron,"benchmark counts nothing, NCRA counts an error",let's,2,0.001
+edacc,Nemotron,"benchmark counts nothing, NCRA counts an error","""subsection"" in a citation",2,0.001
+edacc,Nemotron,"benchmark counts nothing, NCRA counts an error","title or abbreviation expanded (mr, dr, st, gen, rep)",2,0.001
+edacc,Nemotron,"benchmark counts nothing, NCRA counts an error",s' (plural possessive),1,0.0
+edacc,Nemotron,"benchmark counts nothing, OpenAI alone counts an error","same letters, spaced or joined differently (cash flow, cashflow)",287,0.094
+edacc,Nemotron,"benchmark counts nothing, OpenAI alone counts an error","alternates list (ok, alright, versus, etc.)",92,0.03
+edacc,Nemotron,"benchmark counts nothing, OpenAI alone counts an error","'s on a pronoun (it's, that's, he's)",50,0.016
+edacc,Nemotron,"benchmark counts nothing, OpenAI alone counts an error","numbers, money, dates",40,0.013
+edacc,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",other,26,0.009
+edacc,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",'s on any other word (court's),21,0.007
+edacc,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",'m,18,0.006
+edacc,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",'ve,15,0.005
+edacc,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",'d,10,0.003
+edacc,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",cause (no apostrophe),7,0.002
+edacc,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",'re,5,0.002
+edacc,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",kinda / sorta,4,0.001
+edacc,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",'ll,4,0.001
+edacc,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",hyphens and compounds,3,0.001
+edacc,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",n't (others),3,0.001
+edacc,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",can't,2,0.001
+edacc,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",dunno,2,0.001
+edacc,Nemotron,"benchmark counts nothing, OpenAI alone counts an error","""subsection"" in a citation",1,0.0
+edacc,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",s' (plural possessive),1,0.0
+edacc,Parakeet,"benchmark counts an error, NCRA counts nothing","numbers, money, dates",2,0.001
+edacc,Parakeet,"benchmark counts an error, NCRA counts nothing","filler nobody drops (er, ah, eh, huh, uhh, umm)",2,0.001
+edacc,Parakeet,"benchmark counts an error, OpenAI alone counts nothing","back-channel: yes sound (uh-huh, mm-hmm, mhm)",36,0.012
+edacc,Parakeet,"benchmark counts an error, OpenAI alone counts nothing",'s on any other word (court's),24,0.008
+edacc,Parakeet,"benchmark counts an error, OpenAI alone counts nothing","filler nobody drops (er, ah, eh, huh, uhh, umm)",19,0.006
+edacc,Parakeet,"benchmark counts an error, OpenAI alone counts nothing","numbers, money, dates",2,0.001
+edacc,Parakeet,"benchmark counts an error, OpenAI alone counts nothing","'s on a pronoun (it's, that's, he's)",2,0.001
+edacc,Parakeet,"benchmark counts nothing, NCRA counts an error","numbers, money, dates",560,0.184
+edacc,Parakeet,"benchmark counts nothing, NCRA counts an error","same letters, spaced or joined differently (cash flow, cashflow)",362,0.119
+edacc,Parakeet,"benchmark counts nothing, NCRA counts an error","'s on a pronoun (it's, that's, he's)",322,0.106
+edacc,Parakeet,"benchmark counts nothing, NCRA counts an error",hyphens and compounds,313,0.103
+edacc,Parakeet,"benchmark counts nothing, NCRA counts an error",'re,283,0.093
+edacc,Parakeet,"benchmark counts nothing, NCRA counts an error",wanna,274,0.09
+edacc,Parakeet,"benchmark counts nothing, NCRA counts an error",kinda / sorta,186,0.061
+edacc,Parakeet,"benchmark counts nothing, NCRA counts an error",other,185,0.061
+edacc,Parakeet,"benchmark counts nothing, NCRA counts an error",'ve,138,0.045
+edacc,Parakeet,"benchmark counts nothing, NCRA counts an error",gonna,84,0.028
+edacc,Parakeet,"benchmark counts nothing, NCRA counts an error",dunno,84,0.028
+edacc,Parakeet,"benchmark counts nothing, NCRA counts an error",'m,68,0.022
+edacc,Parakeet,"benchmark counts nothing, NCRA counts an error","alternates list (ok, alright, versus, etc.)",65,0.021
+edacc,Parakeet,"benchmark counts nothing, NCRA counts an error",'ll,63,0.021
+edacc,Parakeet,"benchmark counts nothing, NCRA counts an error",initialisms with full stops (U.S.),53,0.017
+edacc,Parakeet,"benchmark counts nothing, NCRA counts an error",'d,44,0.014
+edacc,Parakeet,"benchmark counts nothing, NCRA counts an error",'s on any other word (court's),35,0.011
+edacc,Parakeet,"benchmark counts nothing, NCRA counts an error",n't (others),16,0.005
+edacc,Parakeet,"benchmark counts nothing, NCRA counts an error",cause (no apostrophe),12,0.004
+edacc,Parakeet,"benchmark counts nothing, NCRA counts an error","title or abbreviation expanded (mr, dr, st, gen, rep)",7,0.002
+edacc,Parakeet,"benchmark counts nothing, NCRA counts an error",let's,4,0.001
+edacc,Parakeet,"benchmark counts nothing, NCRA counts an error",gotta,2,0.001
+edacc,Parakeet,"benchmark counts nothing, NCRA counts an error","""subsection"" in a citation",2,0.001
+edacc,Parakeet,"benchmark counts nothing, NCRA counts an error",won't / shan't,2,0.001
+edacc,Parakeet,"benchmark counts nothing, NCRA counts an error",oh -> 0,1,0.0
+edacc,Parakeet,"benchmark counts nothing, NCRA counts an error",can't,1,0.0
+edacc,Parakeet,"benchmark counts nothing, NCRA counts an error",s' (plural possessive),1,0.0
+edacc,Parakeet,"benchmark counts nothing, OpenAI alone counts an error","same letters, spaced or joined differently (cash flow, cashflow)",179,0.059
+edacc,Parakeet,"benchmark counts nothing, OpenAI alone counts an error","numbers, money, dates",137,0.045
+edacc,Parakeet,"benchmark counts nothing, OpenAI alone counts an error","'s on a pronoun (it's, that's, he's)",69,0.023
+edacc,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",hyphens and compounds,40,0.013
+edacc,Parakeet,"benchmark counts nothing, OpenAI alone counts an error","alternates list (ok, alright, versus, etc.)",36,0.012
+edacc,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",'m,24,0.008
+edacc,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",'ve,22,0.007
+edacc,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",'s on any other word (court's),15,0.005
+edacc,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",'d,11,0.004
+edacc,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",'re,6,0.002
+edacc,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",n't (others),5,0.002
+edacc,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",other,4,0.001
+edacc,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",'ll,3,0.001
+edacc,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",let's,2,0.001
+edacc,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",oh -> 0,1,0.0
+edacc,Parakeet,"benchmark counts nothing, OpenAI alone counts an error","""subsection"" in a citation",1,0.0
+edacc,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",can't,1,0.0
+edacc,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",s' (plural possessive),1,0.0
+edacc,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",initialisms with full stops (U.S.),1,0.0
+edacc,Qwen3,"benchmark counts an error, NCRA counts nothing","numbers, money, dates",2,0.001
+edacc,Qwen3,"benchmark counts an error, NCRA counts nothing","filler nobody drops (er, ah, eh, huh, uhh, umm)",1,0.0
+edacc,Qwen3,"benchmark counts an error, NCRA counts nothing",other,1,0.0
+edacc,Qwen3,"benchmark counts an error, OpenAI alone counts nothing","back-channel: yes sound (uh-huh, mm-hmm, mhm)",44,0.014
+edacc,Qwen3,"benchmark counts an error, OpenAI alone counts nothing",'s on any other word (court's),22,0.007
+edacc,Qwen3,"benchmark counts an error, OpenAI alone counts nothing","filler nobody drops (er, ah, eh, huh, uhh, umm)",6,0.002
+edacc,Qwen3,"benchmark counts an error, OpenAI alone counts nothing","numbers, money, dates",2,0.001
+edacc,Qwen3,"benchmark counts an error, OpenAI alone counts nothing","'s on a pronoun (it's, that's, he's)",2,0.001
+edacc,Qwen3,"benchmark counts nothing, NCRA counts an error","numbers, money, dates",485,0.159
+edacc,Qwen3,"benchmark counts nothing, NCRA counts an error","same letters, spaced or joined differently (cash flow, cashflow)",390,0.128
+edacc,Qwen3,"benchmark counts nothing, NCRA counts an error","'s on a pronoun (it's, that's, he's)",342,0.112
+edacc,Qwen3,"benchmark counts nothing, NCRA counts an error",'re,335,0.11
+edacc,Qwen3,"benchmark counts nothing, NCRA counts an error",wanna,280,0.092
+edacc,Qwen3,"benchmark counts nothing, NCRA counts an error",hyphens and compounds,225,0.074
+edacc,Qwen3,"benchmark counts nothing, NCRA counts an error",other,217,0.071
+edacc,Qwen3,"benchmark counts nothing, NCRA counts an error",kinda / sorta,188,0.062
+edacc,Qwen3,"benchmark counts nothing, NCRA counts an error",gonna,164,0.054
+edacc,Qwen3,"benchmark counts nothing, NCRA counts an error",'ve,129,0.042
+edacc,Qwen3,"benchmark counts nothing, NCRA counts an error",'m,85,0.028
+edacc,Qwen3,"benchmark counts nothing, NCRA counts an error",dunno,84,0.028
+edacc,Qwen3,"benchmark counts nothing, NCRA counts an error",'ll,81,0.027
+edacc,Qwen3,"benchmark counts nothing, NCRA counts an error","alternates list (ok, alright, versus, etc.)",68,0.022
+edacc,Qwen3,"benchmark counts nothing, NCRA counts an error",initialisms with full stops (U.S.),57,0.019
+edacc,Qwen3,"benchmark counts nothing, NCRA counts an error",'d,49,0.016
+edacc,Qwen3,"benchmark counts nothing, NCRA counts an error",'s on any other word (court's),30,0.01
+edacc,Qwen3,"benchmark counts nothing, NCRA counts an error",cause (no apostrophe),16,0.005
+edacc,Qwen3,"benchmark counts nothing, NCRA counts an error",n't (others),16,0.005
+edacc,Qwen3,"benchmark counts nothing, NCRA counts an error",gotta,12,0.004
+edacc,Qwen3,"benchmark counts nothing, NCRA counts an error","title or abbreviation expanded (mr, dr, st, gen, rep)",7,0.002
+edacc,Qwen3,"benchmark counts nothing, NCRA counts an error",let's,3,0.001
+edacc,Qwen3,"benchmark counts nothing, NCRA counts an error","""subsection"" in a citation",2,0.001
+edacc,Qwen3,"benchmark counts nothing, NCRA counts an error",oh -> 0,1,0.0
+edacc,Qwen3,"benchmark counts nothing, NCRA counts an error",s' (plural possessive),1,0.0
+edacc,Qwen3,"benchmark counts nothing, NCRA counts an error",British spelling -> American,1,0.0
+edacc,Qwen3,"benchmark counts nothing, OpenAI alone counts an error","same letters, spaced or joined differently (cash flow, cashflow)",190,0.062
+edacc,Qwen3,"benchmark counts nothing, OpenAI alone counts an error","numbers, money, dates",91,0.03
+edacc,Qwen3,"benchmark counts nothing, OpenAI alone counts an error","'s on a pronoun (it's, that's, he's)",64,0.021
+edacc,Qwen3,"benchmark counts nothing, OpenAI alone counts an error","alternates list (ok, alright, versus, etc.)",35,0.011
+edacc,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",'m,31,0.01
+edacc,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",hyphens and compounds,30,0.01
+edacc,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",'ve,18,0.006
+edacc,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",'s on any other word (court's),15,0.005
+edacc,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",'re,9,0.003
+edacc,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",'d,8,0.003
+edacc,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",other,5,0.002
+edacc,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",'ll,5,0.002
+edacc,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",n't (others),3,0.001
+edacc,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",initialisms with full stops (U.S.),3,0.001
+edacc,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",oh -> 0,1,0.0
+edacc,Qwen3,"benchmark counts nothing, OpenAI alone counts an error","""subsection"" in a citation",1,0.0
+edacc,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",s' (plural possessive),1,0.0
+edacc,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",let's,1,0.0
+edacc,Whisper,"benchmark counts an error, NCRA counts nothing",'s on any other word (court's),3,0.001
+edacc,Whisper,"benchmark counts an error, NCRA counts nothing","filler nobody drops (er, ah, eh, huh, uhh, umm)",2,0.001
+edacc,Whisper,"benchmark counts an error, NCRA counts nothing",oh -> 0,2,0.001
+edacc,Whisper,"benchmark counts an error, NCRA counts nothing","numbers, money, dates",1,0.0
+edacc,Whisper,"benchmark counts an error, NCRA counts nothing","filler OpenAI drops (uh, um, hmm, mm, mmm)",1,0.0
+edacc,Whisper,"benchmark counts an error, OpenAI alone counts nothing",'s on any other word (court's),19,0.006
+edacc,Whisper,"benchmark counts an error, OpenAI alone counts nothing","filler nobody drops (er, ah, eh, huh, uhh, umm)",9,0.003
+edacc,Whisper,"benchmark counts an error, OpenAI alone counts nothing","back-channel: yes sound (uh-huh, mm-hmm, mhm)",5,0.002
+edacc,Whisper,"benchmark counts an error, OpenAI alone counts nothing","'s on a pronoun (it's, that's, he's)",2,0.001
+edacc,Whisper,"benchmark counts nothing, NCRA counts an error","numbers, money, dates",718,0.235
+edacc,Whisper,"benchmark counts nothing, NCRA counts an error",hyphens and compounds,464,0.152
+edacc,Whisper,"benchmark counts nothing, NCRA counts an error","'s on a pronoun (it's, that's, he's)",351,0.115
+edacc,Whisper,"benchmark counts nothing, NCRA counts an error","same letters, spaced or joined differently (cash flow, cashflow)",320,0.105
+edacc,Whisper,"benchmark counts nothing, NCRA counts an error",wanna,286,0.094
+edacc,Whisper,"benchmark counts nothing, NCRA counts an error",'re,272,0.089
+edacc,Whisper,"benchmark counts nothing, NCRA counts an error",other,204,0.067
+edacc,Whisper,"benchmark counts nothing, NCRA counts an error",gonna,182,0.06
+edacc,Whisper,"benchmark counts nothing, NCRA counts an error",kinda / sorta,176,0.058
+edacc,Whisper,"benchmark counts nothing, NCRA counts an error",'ve,140,0.046
+edacc,Whisper,"benchmark counts nothing, NCRA counts an error",'m,84,0.028
+edacc,Whisper,"benchmark counts nothing, NCRA counts an error","alternates list (ok, alright, versus, etc.)",84,0.028
+edacc,Whisper,"benchmark counts nothing, NCRA counts an error",'ll,82,0.027
+edacc,Whisper,"benchmark counts nothing, NCRA counts an error",dunno,80,0.026
+edacc,Whisper,"benchmark counts nothing, NCRA counts an error",'s on any other word (court's),40,0.013
+edacc,Whisper,"benchmark counts nothing, NCRA counts an error",'d,29,0.01
+edacc,Whisper,"benchmark counts nothing, NCRA counts an error",initialisms with full stops (U.S.),28,0.009
+edacc,Whisper,"benchmark counts nothing, NCRA counts an error",n't (others),12,0.004
+edacc,Whisper,"benchmark counts nothing, NCRA counts an error",cause (no apostrophe),12,0.004
+edacc,Whisper,"benchmark counts nothing, NCRA counts an error","title or abbreviation expanded (mr, dr, st, gen, rep)",9,0.003
+edacc,Whisper,"benchmark counts nothing, NCRA counts an error",let's,4,0.001
+edacc,Whisper,"benchmark counts nothing, NCRA counts an error",gotta,2,0.001
+edacc,Whisper,"benchmark counts nothing, NCRA counts an error",won't / shan't,2,0.001
+edacc,Whisper,"benchmark counts nothing, NCRA counts an error",can't,1,0.0
+edacc,Whisper,"benchmark counts nothing, NCRA counts an error",oh -> 0,1,0.0
+edacc,Whisper,"benchmark counts nothing, NCRA counts an error",s' (plural possessive),1,0.0
+edacc,Whisper,"benchmark counts nothing, OpenAI alone counts an error","numbers, money, dates",187,0.061
+edacc,Whisper,"benchmark counts nothing, OpenAI alone counts an error","same letters, spaced or joined differently (cash flow, cashflow)",157,0.051
+edacc,Whisper,"benchmark counts nothing, OpenAI alone counts an error","'s on a pronoun (it's, that's, he's)",115,0.038
+edacc,Whisper,"benchmark counts nothing, OpenAI alone counts an error",hyphens and compounds,70,0.023
+edacc,Whisper,"benchmark counts nothing, OpenAI alone counts an error","alternates list (ok, alright, versus, etc.)",43,0.014
+edacc,Whisper,"benchmark counts nothing, OpenAI alone counts an error",'m,36,0.012
+edacc,Whisper,"benchmark counts nothing, OpenAI alone counts an error",'ve,25,0.008
+edacc,Whisper,"benchmark counts nothing, OpenAI alone counts an error",'re,17,0.006
+edacc,Whisper,"benchmark counts nothing, OpenAI alone counts an error",'s on any other word (court's),17,0.006
+edacc,Whisper,"benchmark counts nothing, OpenAI alone counts an error",initialisms with full stops (U.S.),15,0.005
+edacc,Whisper,"benchmark counts nothing, OpenAI alone counts an error",other,8,0.003
+edacc,Whisper,"benchmark counts nothing, OpenAI alone counts an error",'d,8,0.003
+edacc,Whisper,"benchmark counts nothing, OpenAI alone counts an error",'ll,6,0.002
+edacc,Whisper,"benchmark counts nothing, OpenAI alone counts an error",n't (others),3,0.001
+edacc,Whisper,"benchmark counts nothing, OpenAI alone counts an error",oh -> 0,2,0.001
+edacc,Whisper,"benchmark counts nothing, OpenAI alone counts an error",let's,2,0.001
+edacc,Whisper,"benchmark counts nothing, OpenAI alone counts an error",can't,1,0.0
+edacc,Whisper,"benchmark counts nothing, OpenAI alone counts an error",s' (plural possessive),1,0.0
+scotus,Nemotron,"benchmark counts an error, NCRA counts nothing","numbers, money, dates",265,0.008
+scotus,Nemotron,"benchmark counts an error, NCRA counts nothing",other,96,0.003
+scotus,Nemotron,"benchmark counts an error, NCRA counts nothing",brackets and parentheses,34,0.001
+scotus,Nemotron,"benchmark counts an error, NCRA counts nothing",s' (plural possessive),1,0.0
+scotus,Nemotron,"benchmark counts an error, OpenAI alone counts nothing",'s on any other word (court's),584,0.018
+scotus,Nemotron,"benchmark counts an error, OpenAI alone counts nothing","numbers, money, dates",295,0.009
+scotus,Nemotron,"benchmark counts an error, OpenAI alone counts nothing","back-channel: yes sound (uh-huh, mm-hmm, mhm)",131,0.004
+scotus,Nemotron,"benchmark counts an error, OpenAI alone counts nothing",brackets and parentheses,25,0.001
+scotus,Nemotron,"benchmark counts an error, OpenAI alone counts nothing",hyphens and compounds,16,0.0
+scotus,Nemotron,"benchmark counts an error, OpenAI alone counts nothing","back-channel: no sound (uh-uh, mm-mm, huh-uh)",1,0.0
+scotus,Nemotron,"benchmark counts an error, OpenAI alone counts nothing",s' (plural possessive),1,0.0
+scotus,Nemotron,"benchmark counts nothing, NCRA counts an error",hyphens and compounds,16191,0.495
+scotus,Nemotron,"benchmark counts nothing, NCRA counts an error",brackets and parentheses,8105,0.248
+scotus,Nemotron,"benchmark counts nothing, NCRA counts an error","numbers, money, dates",3472,0.106
+scotus,Nemotron,"benchmark counts nothing, NCRA counts an error","'s on a pronoun (it's, that's, he's)",3422,0.105
+scotus,Nemotron,"benchmark counts nothing, NCRA counts an error","same letters, spaced or joined differently (cash flow, cashflow)",2838,0.087
+scotus,Nemotron,"benchmark counts nothing, NCRA counts an error",'re,1662,0.051
+scotus,Nemotron,"benchmark counts nothing, NCRA counts an error",initialisms with full stops (U.S.),1178,0.036
+scotus,Nemotron,"benchmark counts nothing, NCRA counts an error",gonna,844,0.026
+scotus,Nemotron,"benchmark counts nothing, NCRA counts an error",n't (others),788,0.024
+scotus,Nemotron,"benchmark counts nothing, NCRA counts an error",'s on any other word (court's),711,0.022
+scotus,Nemotron,"benchmark counts nothing, NCRA counts an error",'d,640,0.02
+scotus,Nemotron,"benchmark counts nothing, NCRA counts an error",'m,565,0.017
+scotus,Nemotron,"benchmark counts nothing, NCRA counts an error",Roman numerals,553,0.017
+scotus,Nemotron,"benchmark counts nothing, NCRA counts an error",'ve,488,0.015
+scotus,Nemotron,"benchmark counts nothing, NCRA counts an error",'ll,372,0.011
+scotus,Nemotron,"benchmark counts nothing, NCRA counts an error",s' (plural possessive),320,0.01
+scotus,Nemotron,"benchmark counts nothing, NCRA counts an error","alternates list (ok, alright, versus, etc.)",136,0.004
+scotus,Nemotron,"benchmark counts nothing, NCRA counts an error",cause (no apostrophe),94,0.003
+scotus,Nemotron,"benchmark counts nothing, NCRA counts an error",other,87,0.003
+scotus,Nemotron,"benchmark counts nothing, NCRA counts an error",gotta,66,0.002
+scotus,Nemotron,"benchmark counts nothing, NCRA counts an error",wanna,48,0.001
+scotus,Nemotron,"benchmark counts nothing, NCRA counts an error","title or abbreviation expanded (mr, dr, st, gen, rep)",48,0.001
+scotus,Nemotron,"benchmark counts nothing, NCRA counts an error",can't,28,0.001
+scotus,Nemotron,"benchmark counts nothing, NCRA counts an error",let's,23,0.001
+scotus,Nemotron,"benchmark counts nothing, NCRA counts an error",kinda / sorta,8,0.0
+scotus,Nemotron,"benchmark counts nothing, NCRA counts an error",woulda / coulda / shoulda,2,0.0
+scotus,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",brackets and parentheses,3450,0.105
+scotus,Nemotron,"benchmark counts nothing, OpenAI alone counts an error","same letters, spaced or joined differently (cash flow, cashflow)",1289,0.039
+scotus,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",hyphens and compounds,921,0.028
+scotus,Nemotron,"benchmark counts nothing, OpenAI alone counts an error","'s on a pronoun (it's, that's, he's)",708,0.022
+scotus,Nemotron,"benchmark counts nothing, OpenAI alone counts an error","numbers, money, dates",643,0.02
+scotus,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",'s on any other word (court's),598,0.018
+scotus,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",Roman numerals,553,0.017
+scotus,Nemotron,"benchmark counts nothing, OpenAI alone counts an error","alternates list (ok, alright, versus, etc.)",507,0.015
+scotus,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",initialisms with full stops (U.S.),326,0.01
+scotus,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",s' (plural possessive),318,0.01
+scotus,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",'m,276,0.008
+scotus,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",'d,82,0.003
+scotus,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",other,65,0.002
+scotus,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",'ve,64,0.002
+scotus,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",'re,54,0.002
+scotus,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",n't (others),29,0.001
+scotus,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",'ll,28,0.001
+scotus,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",let's,15,0.0
+scotus,Nemotron,"benchmark counts nothing, OpenAI alone counts an error",can't,12,0.0
+scotus,Parakeet,"benchmark counts an error, NCRA counts nothing","numbers, money, dates",145,0.004
+scotus,Parakeet,"benchmark counts an error, NCRA counts nothing",brackets and parentheses,25,0.001
+scotus,Parakeet,"benchmark counts an error, NCRA counts nothing",other,17,0.001
+scotus,Parakeet,"benchmark counts an error, NCRA counts nothing",s' (plural possessive),1,0.0
+scotus,Parakeet,"benchmark counts an error, OpenAI alone counts nothing",'s on any other word (court's),597,0.018
+scotus,Parakeet,"benchmark counts an error, OpenAI alone counts nothing","numbers, money, dates",141,0.004
+scotus,Parakeet,"benchmark counts an error, OpenAI alone counts nothing","back-channel: yes sound (uh-huh, mm-hmm, mhm)",134,0.004
+scotus,Parakeet,"benchmark counts an error, OpenAI alone counts nothing",brackets and parentheses,20,0.001
+scotus,Parakeet,"benchmark counts an error, OpenAI alone counts nothing",hyphens and compounds,16,0.0
+scotus,Parakeet,"benchmark counts an error, OpenAI alone counts nothing","back-channel: no sound (uh-uh, mm-mm, huh-uh)",1,0.0
+scotus,Parakeet,"benchmark counts an error, OpenAI alone counts nothing",s' (plural possessive),1,0.0
+scotus,Parakeet,"benchmark counts nothing, NCRA counts an error","'s on a pronoun (it's, that's, he's)",23741,0.726
+scotus,Parakeet,"benchmark counts nothing, NCRA counts an error",hyphens and compounds,9917,0.303
+scotus,Parakeet,"benchmark counts nothing, NCRA counts an error",'re,9455,0.289
+scotus,Parakeet,"benchmark counts nothing, NCRA counts an error",'m,4672,0.143
+scotus,Parakeet,"benchmark counts nothing, NCRA counts an error",brackets and parentheses,4640,0.142
+scotus,Parakeet,"benchmark counts nothing, NCRA counts an error",'ve,3227,0.099
+scotus,Parakeet,"benchmark counts nothing, NCRA counts an error","same letters, spaced or joined differently (cash flow, cashflow)",2012,0.061
+scotus,Parakeet,"benchmark counts nothing, NCRA counts an error",'d,1344,0.041
+scotus,Parakeet,"benchmark counts nothing, NCRA counts an error","numbers, money, dates",1302,0.04
+scotus,Parakeet,"benchmark counts nothing, NCRA counts an error",'s on any other word (court's),941,0.029
+scotus,Parakeet,"benchmark counts nothing, NCRA counts an error",'ll,794,0.024
+scotus,Parakeet,"benchmark counts nothing, NCRA counts an error",gonna,696,0.021
+scotus,Parakeet,"benchmark counts nothing, NCRA counts an error",initialisms with full stops (U.S.),465,0.014
+scotus,Parakeet,"benchmark counts nothing, NCRA counts an error",s' (plural possessive),280,0.009
+scotus,Parakeet,"benchmark counts nothing, NCRA counts an error","alternates list (ok, alright, versus, etc.)",215,0.007
+scotus,Parakeet,"benchmark counts nothing, NCRA counts an error",n't (others),143,0.004
+scotus,Parakeet,"benchmark counts nothing, NCRA counts an error",other,75,0.002
+scotus,Parakeet,"benchmark counts nothing, NCRA counts an error",gotta,58,0.002
+scotus,Parakeet,"benchmark counts nothing, NCRA counts an error",let's,22,0.001
+scotus,Parakeet,"benchmark counts nothing, NCRA counts an error",cause (no apostrophe),21,0.001
+scotus,Parakeet,"benchmark counts nothing, NCRA counts an error","title or abbreviation expanded (mr, dr, st, gen, rep)",17,0.001
+scotus,Parakeet,"benchmark counts nothing, NCRA counts an error",Roman numerals,17,0.001
+scotus,Parakeet,"benchmark counts nothing, NCRA counts an error","""subsection"" in a citation",14,0.0
+scotus,Parakeet,"benchmark counts nothing, NCRA counts an error",wanna,4,0.0
+scotus,Parakeet,"benchmark counts nothing, NCRA counts an error",can't,3,0.0
+scotus,Parakeet,"benchmark counts nothing, NCRA counts an error",kinda / sorta,2,0.0
+scotus,Parakeet,"benchmark counts nothing, NCRA counts an error",oh -> 0,1,0.0
+scotus,Parakeet,"benchmark counts nothing, NCRA counts an error","back-channel: yes sound (uh-huh, mm-hmm, mhm)",1,0.0
+scotus,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",brackets and parentheses,3398,0.104
+scotus,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",hyphens and compounds,1324,0.04
+scotus,Parakeet,"benchmark counts nothing, OpenAI alone counts an error","same letters, spaced or joined differently (cash flow, cashflow)",1001,0.031
+scotus,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",'s on any other word (court's),903,0.028
+scotus,Parakeet,"benchmark counts nothing, OpenAI alone counts an error","'s on a pronoun (it's, that's, he's)",736,0.022
+scotus,Parakeet,"benchmark counts nothing, OpenAI alone counts an error","numbers, money, dates",557,0.017
+scotus,Parakeet,"benchmark counts nothing, OpenAI alone counts an error","alternates list (ok, alright, versus, etc.)",468,0.014
+scotus,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",initialisms with full stops (U.S.),300,0.009
+scotus,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",s' (plural possessive),280,0.009
+scotus,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",'m,216,0.007
+scotus,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",'re,53,0.002
+scotus,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",'d,51,0.002
+scotus,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",other,50,0.002
+scotus,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",'ve,47,0.001
+scotus,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",n't (others),22,0.001
+scotus,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",let's,18,0.001
+scotus,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",'ll,18,0.001
+scotus,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",Roman numerals,17,0.001
+scotus,Parakeet,"benchmark counts nothing, OpenAI alone counts an error","""subsection"" in a citation",14,0.0
+scotus,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",can't,3,0.0
+scotus,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",gonna,2,0.0
+scotus,Parakeet,"benchmark counts nothing, OpenAI alone counts an error",oh -> 0,1,0.0
+scotus,Parakeet,"benchmark counts nothing, OpenAI alone counts an error","back-channel: yes sound (uh-huh, mm-hmm, mhm)",1,0.0
+scotus,Qwen3,"benchmark counts an error, NCRA counts nothing","numbers, money, dates",386,0.012
+scotus,Qwen3,"benchmark counts an error, NCRA counts nothing",other,133,0.004
+scotus,Qwen3,"benchmark counts an error, NCRA counts nothing",brackets and parentheses,20,0.001
+scotus,Qwen3,"benchmark counts an error, NCRA counts nothing",s' (plural possessive),1,0.0
+scotus,Qwen3,"benchmark counts an error, OpenAI alone counts nothing",'s on any other word (court's),431,0.013
+scotus,Qwen3,"benchmark counts an error, OpenAI alone counts nothing","numbers, money, dates",344,0.011
+scotus,Qwen3,"benchmark counts an error, OpenAI alone counts nothing","back-channel: yes sound (uh-huh, mm-hmm, mhm)",137,0.004
+scotus,Qwen3,"benchmark counts an error, OpenAI alone counts nothing",hyphens and compounds,16,0.0
+scotus,Qwen3,"benchmark counts an error, OpenAI alone counts nothing",brackets and parentheses,14,0.0
+scotus,Qwen3,"benchmark counts an error, OpenAI alone counts nothing",initialisms with full stops (U.S.),6,0.0
+scotus,Qwen3,"benchmark counts an error, OpenAI alone counts nothing","back-channel: no sound (uh-uh, mm-mm, huh-uh)",1,0.0
+scotus,Qwen3,"benchmark counts an error, OpenAI alone counts nothing",s' (plural possessive),1,0.0
+scotus,Qwen3,"benchmark counts nothing, NCRA counts an error",hyphens and compounds,13230,0.404
+scotus,Qwen3,"benchmark counts nothing, NCRA counts an error",brackets and parentheses,4392,0.134
+scotus,Qwen3,"benchmark counts nothing, NCRA counts an error","'s on a pronoun (it's, that's, he's)",3732,0.114
+scotus,Qwen3,"benchmark counts nothing, NCRA counts an error",'re,2136,0.065
+scotus,Qwen3,"benchmark counts nothing, NCRA counts an error","numbers, money, dates",2074,0.063
+scotus,Qwen3,"benchmark counts nothing, NCRA counts an error","same letters, spaced or joined differently (cash flow, cashflow)",1936,0.059
+scotus,Qwen3,"benchmark counts nothing, NCRA counts an error",initialisms with full stops (U.S.),1075,0.033
+scotus,Qwen3,"benchmark counts nothing, NCRA counts an error",'m,860,0.026
+scotus,Qwen3,"benchmark counts nothing, NCRA counts an error",'s on any other word (court's),728,0.022
+scotus,Qwen3,"benchmark counts nothing, NCRA counts an error",'d,639,0.02
+scotus,Qwen3,"benchmark counts nothing, NCRA counts an error",Roman numerals,507,0.015
+scotus,Qwen3,"benchmark counts nothing, NCRA counts an error",'ve,441,0.013
+scotus,Qwen3,"benchmark counts nothing, NCRA counts an error","alternates list (ok, alright, versus, etc.)",419,0.013
+scotus,Qwen3,"benchmark counts nothing, NCRA counts an error",'ll,311,0.01
+scotus,Qwen3,"benchmark counts nothing, NCRA counts an error",s' (plural possessive),291,0.009
+scotus,Qwen3,"benchmark counts nothing, NCRA counts an error",other,242,0.007
+scotus,Qwen3,"benchmark counts nothing, NCRA counts an error",n't (others),137,0.004
+scotus,Qwen3,"benchmark counts nothing, NCRA counts an error",gonna,44,0.001
+scotus,Qwen3,"benchmark counts nothing, NCRA counts an error",cause (no apostrophe),34,0.001
+scotus,Qwen3,"benchmark counts nothing, NCRA counts an error","""subsection"" in a citation",27,0.001
+scotus,Qwen3,"benchmark counts nothing, NCRA counts an error","title or abbreviation expanded (mr, dr, st, gen, rep)",22,0.001
+scotus,Qwen3,"benchmark counts nothing, NCRA counts an error",let's,16,0.0
+scotus,Qwen3,"benchmark counts nothing, NCRA counts an error",gotta,14,0.0
+scotus,Qwen3,"benchmark counts nothing, NCRA counts an error",can't,4,0.0
+scotus,Qwen3,"benchmark counts nothing, NCRA counts an error",wanna,4,0.0
+scotus,Qwen3,"benchmark counts nothing, NCRA counts an error",y'all,2,0.0
+scotus,Qwen3,"benchmark counts nothing, NCRA counts an error",won't / shan't,1,0.0
+scotus,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",brackets and parentheses,3455,0.106
+scotus,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",hyphens and compounds,1045,0.032
+scotus,Qwen3,"benchmark counts nothing, OpenAI alone counts an error","same letters, spaced or joined differently (cash flow, cashflow)",931,0.028
+scotus,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",'s on any other word (court's),673,0.021
+scotus,Qwen3,"benchmark counts nothing, OpenAI alone counts an error","'s on a pronoun (it's, that's, he's)",638,0.019
+scotus,Qwen3,"benchmark counts nothing, OpenAI alone counts an error","numbers, money, dates",604,0.018
+scotus,Qwen3,"benchmark counts nothing, OpenAI alone counts an error","alternates list (ok, alright, versus, etc.)",570,0.017
+scotus,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",Roman numerals,506,0.015
+scotus,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",initialisms with full stops (U.S.),297,0.009
+scotus,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",s' (plural possessive),288,0.009
+scotus,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",'m,247,0.008
+scotus,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",other,212,0.006
+scotus,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",'d,76,0.002
+scotus,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",'ve,65,0.002
+scotus,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",'re,40,0.001
+scotus,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",n't (others),24,0.001
+scotus,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",'ll,19,0.001
+scotus,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",let's,14,0.0
+scotus,Qwen3,"benchmark counts nothing, OpenAI alone counts an error","""subsection"" in a citation",13,0.0
+scotus,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",can't,4,0.0
+scotus,Qwen3,"benchmark counts nothing, OpenAI alone counts an error",won't / shan't,1,0.0
+scotus,Whisper,"benchmark counts an error, NCRA counts nothing","numbers, money, dates",45,0.001
+scotus,Whisper,"benchmark counts an error, NCRA counts nothing",brackets and parentheses,37,0.001
+scotus,Whisper,"benchmark counts an error, NCRA counts nothing",other,24,0.001
+scotus,Whisper,"benchmark counts an error, NCRA counts nothing",s' (plural possessive),1,0.0
+scotus,Whisper,"benchmark counts an error, OpenAI alone counts nothing",'s on any other word (court's),423,0.013
+scotus,Whisper,"benchmark counts an error, OpenAI alone counts nothing","back-channel: yes sound (uh-huh, mm-hmm, mhm)",130,0.004
+scotus,Whisper,"benchmark counts an error, OpenAI alone counts nothing",brackets and parentheses,27,0.001
+scotus,Whisper,"benchmark counts an error, OpenAI alone counts nothing","numbers, money, dates",23,0.001
+scotus,Whisper,"benchmark counts an error, OpenAI alone counts nothing",hyphens and compounds,16,0.0
+scotus,Whisper,"benchmark counts an error, OpenAI alone counts nothing","back-channel: no sound (uh-uh, mm-mm, huh-uh)",1,0.0
+scotus,Whisper,"benchmark counts an error, OpenAI alone counts nothing",s' (plural possessive),1,0.0
+scotus,Whisper,"benchmark counts nothing, NCRA counts an error",hyphens and compounds,7624,0.233
+scotus,Whisper,"benchmark counts nothing, NCRA counts an error","'s on a pronoun (it's, that's, he's)",3308,0.101
+scotus,Whisper,"benchmark counts nothing, NCRA counts an error",brackets and parentheses,2485,0.076
+scotus,Whisper,"benchmark counts nothing, NCRA counts an error",'re,1563,0.048
+scotus,Whisper,"benchmark counts nothing, NCRA counts an error","same letters, spaced or joined differently (cash flow, cashflow)",1221,0.037
+scotus,Whisper,"benchmark counts nothing, NCRA counts an error","numbers, money, dates",1033,0.032
+scotus,Whisper,"benchmark counts nothing, NCRA counts an error",'s on any other word (court's),714,0.022
+scotus,Whisper,"benchmark counts nothing, NCRA counts an error",'d,543,0.017
+scotus,Whisper,"benchmark counts nothing, NCRA counts an error",'m,529,0.016
+scotus,Whisper,"benchmark counts nothing, NCRA counts an error",'ve,476,0.015
+scotus,Whisper,"benchmark counts nothing, NCRA counts an error",s' (plural possessive),412,0.013
+scotus,Whisper,"benchmark counts nothing, NCRA counts an error",'ll,304,0.009
+scotus,Whisper,"benchmark counts nothing, NCRA counts an error",initialisms with full stops (U.S.),233,0.007
+scotus,Whisper,"benchmark counts nothing, NCRA counts an error",Roman numerals,159,0.005
+scotus,Whisper,"benchmark counts nothing, NCRA counts an error",n't (others),131,0.004
+scotus,Whisper,"benchmark counts nothing, NCRA counts an error",other,129,0.004
+scotus,Whisper,"benchmark counts nothing, NCRA counts an error","alternates list (ok, alright, versus, etc.)",99,0.003
+scotus,Whisper,"benchmark counts nothing, NCRA counts an error",cause (no apostrophe),25,0.001
+scotus,Whisper,"benchmark counts nothing, NCRA counts an error",let's,20,0.001
+scotus,Whisper,"benchmark counts nothing, NCRA counts an error","""subsection"" in a citation",13,0.0
+scotus,Whisper,"benchmark counts nothing, NCRA counts an error",can't,11,0.0
+scotus,Whisper,"benchmark counts nothing, NCRA counts an error",gonna,8,0.0
+scotus,Whisper,"benchmark counts nothing, NCRA counts an error",British spelling -> American,4,0.0
+scotus,Whisper,"benchmark counts nothing, NCRA counts an error",gotta,2,0.0
+scotus,Whisper,"benchmark counts nothing, NCRA counts an error",won't / shan't,1,0.0
+scotus,Whisper,"benchmark counts nothing, NCRA counts an error","back-channel: yes sound (uh-huh, mm-hmm, mhm)",1,0.0
+scotus,Whisper,"benchmark counts nothing, NCRA counts an error","filler nobody drops (er, ah, eh, huh, uhh, umm)",1,0.0
+scotus,Whisper,"benchmark counts nothing, NCRA counts an error",oh -> 0,1,0.0
+scotus,Whisper,"benchmark counts nothing, OpenAI alone counts an error",brackets and parentheses,3338,0.102
+scotus,Whisper,"benchmark counts nothing, OpenAI alone counts an error",hyphens and compounds,1262,0.039
+scotus,Whisper,"benchmark counts nothing, OpenAI alone counts an error","'s on a pronoun (it's, that's, he's)",834,0.025
+scotus,Whisper,"benchmark counts nothing, OpenAI alone counts an error",'s on any other word (court's),687,0.021
+scotus,Whisper,"benchmark counts nothing, OpenAI alone counts an error","alternates list (ok, alright, versus, etc.)",673,0.021
+scotus,Whisper,"benchmark counts nothing, OpenAI alone counts an error","same letters, spaced or joined differently (cash flow, cashflow)",610,0.019
+scotus,Whisper,"benchmark counts nothing, OpenAI alone counts an error",s' (plural possessive),409,0.012
+scotus,Whisper,"benchmark counts nothing, OpenAI alone counts an error","numbers, money, dates",376,0.011
+scotus,Whisper,"benchmark counts nothing, OpenAI alone counts an error",'m,308,0.009
+scotus,Whisper,"benchmark counts nothing, OpenAI alone counts an error",initialisms with full stops (U.S.),204,0.006
+scotus,Whisper,"benchmark counts nothing, OpenAI alone counts an error",Roman numerals,158,0.005
+scotus,Whisper,"benchmark counts nothing, OpenAI alone counts an error",other,115,0.004
+scotus,Whisper,"benchmark counts nothing, OpenAI alone counts an error",'ve,100,0.003
+scotus,Whisper,"benchmark counts nothing, OpenAI alone counts an error",'d,91,0.003
+scotus,Whisper,"benchmark counts nothing, OpenAI alone counts an error",'re,77,0.002
+scotus,Whisper,"benchmark counts nothing, OpenAI alone counts an error",'ll,30,0.001
+scotus,Whisper,"benchmark counts nothing, OpenAI alone counts an error",n't (others),22,0.001
+scotus,Whisper,"benchmark counts nothing, OpenAI alone counts an error",let's,18,0.001
+scotus,Whisper,"benchmark counts nothing, OpenAI alone counts an error",can't,8,0.0
+scotus,Whisper,"benchmark counts nothing, OpenAI alone counts an error","""subsection"" in a citation",7,0.0
+scotus,Whisper,"benchmark counts nothing, OpenAI alone counts an error",cause (no apostrophe),1,0.0
+scotus,Whisper,"benchmark counts nothing, OpenAI alone counts an error",won't / shan't,1,0.0
+scotus,Whisper,"benchmark counts nothing, OpenAI alone counts an error","back-channel: yes sound (uh-huh, mm-hmm, mhm)",1,0.0
+scotus,Whisper,"benchmark counts nothing, OpenAI alone counts an error","filler nobody drops (er, ah, eh, huh, uhh, umm)",1,0.0
+scotus,Whisper,"benchmark counts nothing, OpenAI alone counts an error",oh -> 0,1,0.0

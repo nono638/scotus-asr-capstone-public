@@ -87,7 +87,7 @@ sys.path.insert(0, str(CAPSTONE / "pipeline"))
 
 from scotus_asr.model_sets import ModelRun, ModelSet, discover, from_pair, load_set  # noqa: E402
 from scotus_asr.scoring.align import align_words  # noqa: E402
-from scotus_asr.scoring.metrics import drop_ignored  # noqa: E402
+from scotus_asr.scoring.metrics import drop_set_aside  # noqa: E402
 from scotus_asr.scoring.normalize import normalize_tokens  # noqa: E402
 from scotus_asr.scoring.pairs import _clock, _turn_at, _turn_lookup  # noqa: E402
 from scotus_asr.stages import _load_asr_result  # noqa: E402
@@ -211,7 +211,7 @@ def load_case(runs_dir: Path | None, docket: str, models: ModelSet | None = None
         # Words inside a stretch the reference leaves out of scoring (EdAcc's
         # read-aloud passages) are dropped, exactly as the scoring stage does;
         # kept, they would all count as words the models added.
-        words = drop_ignored(_load_asr_result(run.asr_file(docket)).words, transcript.ignore)
+        words = drop_set_aside(transcript, _load_asr_result(run.asr_file(docket)).words)
         loaded[run.name] = (transcript, words)
     first_transcript = loaded[names[0]][0]
     vocabulary = set(normalize_tokens(first_transcript.full_text(include_speakers=False).split(),
@@ -257,23 +257,24 @@ def load_case(runs_dir: Path | None, docket: str, models: ModelSet | None = None
 # The vote
 # ---------------------------------------------------------------------------
 
-def vote(hyp_tokens: dict[str, list[str]], pivot: str) -> list[str]:
-    """Combine the models' transcripts without looking at the reference.
+def columns(hyp_tokens: dict[str, list[str]], pivot: str) -> tuple[list[str], list[list[str]], list[dict[str, str]]]:
+    """The models' transcripts laid side by side on the pivot model's words.
 
-    Every model is aligned against the pivot model's words. At each of the
-    pivot's positions the most common word wins, and a tie keeps the pivot's.
-    A word the pivot left out is added only if a majority of all models wrote
-    the same thing in that gap. This is a cut-down ROVER, the usual way of
-    combining recognisers.
+    Every other model is aligned against the pivot's words; the reference is not
+    used. Returns (names, candidates, gaps):
+
+    names          the models, the pivot first
+    candidates[i]  what each model wrote at the pivot's word i, in the order of
+                   `names` (NOTHING where it wrote nothing there)
+    gaps[i]        what each model added just before the pivot's word i, as
+                   {model: its words joined by spaces}; only the models that
+                   added something. gaps has one more entry than the pivot has
+                   words, for what comes after the last one.
     """
     base = hyp_tokens[pivot]
     others = [m for m in hyp_tokens if m != pivot]
-    majority = len(hyp_tokens) // 2 + 1
-
-    # candidates[i] = what each model wrote at pivot position i
     candidates = [[token] for token in base]
-    # gaps[i] = what each model added just before pivot position i
-    gaps: list[Counter] = [Counter() for _ in range(len(base) + 1)]
+    gaps: list[dict[str, str]] = [{} for _ in range(len(base) + 1)]
 
     for model in others:
         out = jiwer.process_words(" ".join(base), " ".join(hyp_tokens[model]) or "<empty>")
@@ -284,15 +285,29 @@ def vote(hyp_tokens: dict[str, list[str]], pivot: str) -> list[str]:
                 for k in range(chunk.ref_end_idx - chunk.ref_start_idx):
                     written[chunk.ref_start_idx + k] = theirs[chunk.hyp_start_idx + k]
             elif chunk.type == "insert":
-                added = " ".join(theirs[chunk.hyp_start_idx:chunk.hyp_end_idx])
-                gaps[chunk.ref_start_idx][added] += 1
+                gaps[chunk.ref_start_idx][model] = " ".join(theirs[chunk.hyp_start_idx:chunk.hyp_end_idx])
         for i, token in enumerate(written):
             candidates[i].append(token)
+    return [pivot, *others], candidates, gaps
+
+
+def vote(hyp_tokens: dict[str, list[str]], pivot: str) -> list[str]:
+    """Combine the models' transcripts without looking at the reference.
+
+    Every model is aligned against the pivot model's words (`columns`). At each of
+    the pivot's positions the most common word wins, and a tie keeps the pivot's.
+    A word the pivot left out is added only if a majority of all models wrote
+    the same thing in that gap. This is a cut-down ROVER, the usual way of
+    combining recognisers.
+    """
+    base = hyp_tokens[pivot]
+    majority = len(hyp_tokens) // 2 + 1
+    _, candidates, gaps = columns(hyp_tokens, pivot)
 
     voted: list[str] = []
     for i in range(len(base) + 1):
         if gaps[i]:
-            added, count = gaps[i].most_common(1)[0]
+            added, count = Counter(gaps[i].values()).most_common(1)[0]
             if count >= majority:
                 voted.extend(added.split())
         if i == len(base):

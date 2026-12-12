@@ -106,7 +106,7 @@ them, are in that file too.
   (`project-overview.md`)
 - Score each model twice: the benchmark way, and as a record. The gap is the
   finding. Result: every model is 2-4x worse as a record.
-  (`WHERE-I-LEFT-OFF.md`)
+  (`WHERE-I-LEFT-OFF-archive.md`, "The numbers")
 - Count runs of missing words and tie them to audio time. A missing stretch is
   invisible in the transcript; a scattered error is not.
 - Compare seven models word by word to find words they all miss (1.6%) and where

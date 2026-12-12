@@ -1,0 +1,188 @@
+Minimal pairs, 6 tokens either side. moved = distance > 0.0917 or a contradiction.
+negation and contradicts: every spot. distance and moved: a random sample ('sampled'),
+weighted back to the pool.
+record minus engines (engines pooled), 95% range from resampling recordings
+    corpus             measure   record  engines  record_minus_engines  range_95_lo  range_95_hi  clear
+    coraal       mean_distance   0.0342   0.0491               -0.0148      -0.0165      -0.0133   True
+    coraal           moved_pct   8.9125  16.4240               -7.5115      -8.6660      -6.4297   True
+    coraal        negation_pct   1.3204   1.6963               -0.3758      -0.5624      -0.1950   True
+    coraal contradicts_per_10k  66.6021  96.6059              -30.0038     -43.5133     -16.4836   True
+earnings22       mean_distance   0.0275   0.0273                0.0002      -0.0012       0.0016  False
+earnings22           moved_pct   6.9625   6.8430                0.1195      -0.8086       1.0027  False
+earnings22        negation_pct   0.5728   0.6353               -0.0626      -0.2518       0.1409  False
+earnings22 contradicts_per_10k  37.8770  36.8368                1.0403     -13.1420      14.9613  False
+     edacc       mean_distance   0.0306   0.0364               -0.0058      -0.0076      -0.0042   True
+     edacc           moved_pct   8.2834  11.6980               -3.4146      -4.4037      -2.4196   True
+     edacc        negation_pct   1.5555   1.8344               -0.2790      -0.6919       0.1220  False
+     edacc contradicts_per_10k 103.0735 106.6303               -3.5568     -38.5542      28.6365  False
+    scotus       mean_distance   0.0240   0.0295               -0.0055      -0.0067      -0.0042   True
+    scotus           moved_pct   4.6125   6.7796               -2.1671      -2.9415      -1.4028   True
+    scotus        negation_pct   1.0971   1.2117               -0.1146      -0.2813       0.0584  False
+    scotus contradicts_per_10k  75.7809  76.8183               -1.0374     -14.4095      12.7463  False
+
+
+by data set and side
+    corpus   side  spots  sampled  mean_distance  median_distance  moved_pct  negation_pct  contradicts_pct  contradicts_per_10k  mean_nli_if_negation
+    coraal engine  66145     8000         0.0491           0.0296      16.42          1.70            0.966                 96.6                 0.572
+    coraal record  25825     8000         0.0342           0.0190       8.91          1.32            0.666                 66.6                 0.501
+earnings22 engine  29590     8000         0.0273           0.0124       6.84          0.64            0.368                 36.8                 0.582
+earnings22 record  21649     8000         0.0275           0.0120       6.96          0.57            0.379                 37.9                 0.658
+     edacc engine  19788    12000         0.0364           0.0170      11.70          1.83            1.066                106.6                 0.580
+     edacc record   5336     5336         0.0306           0.0153       8.28          1.56            1.031                103.1                 0.655
+    scotus engine  63136     8000         0.0295           0.0158       6.78          1.21            0.768                 76.8                 0.626
+    scotus record  22697     8000         0.0240           0.0130       4.61          1.10            0.758                 75.8                 0.678
+
+by data set, side and kind
+    corpus   side    kind  spots  sampled  mean_distance  median_distance  moved_pct  negation_pct  contradicts_pct  contradicts_per_10k  mean_nli_if_negation
+    coraal engine   added  11288     1333         0.0320           0.0197       7.14          1.85            0.983                 98.3                 0.541
+    coraal engine omitted  19905     2360         0.0357           0.0215       8.66          1.80            1.201                120.1                 0.663
+    coraal engine    swap  34952     4307         0.0615           0.0401      23.47          1.59            0.827                 82.7                 0.526
+    coraal record   added   8181     2523         0.0287           0.0175       5.55          1.27            0.758                 75.8                 0.589
+    coraal record omitted   3492     1075         0.0233           0.0122       4.00          1.17            0.830                 83.0                 0.715
+    coraal record    swap  14152     4402         0.0401           0.0226      12.04          1.38            0.572                 57.2                 0.410
+earnings22 engine   added   4856     1340         0.0123           0.0061       1.22          1.01            0.556                 55.6                 0.543
+earnings22 engine omitted   6050     1635         0.0138           0.0068       0.94          0.84            0.413                 41.3                 0.502
+earnings22 engine    swap  18684     5025         0.0355           0.0197      10.18          0.47            0.305                 30.5                 0.650
+earnings22 record   added   5023     1881         0.0116           0.0059       0.74          0.56            0.378                 37.8                 0.664
+earnings22 record omitted   3767     1367         0.0251           0.0106       5.49          0.77            0.451                 45.1                 0.569
+earnings22 record    swap  12859     4752         0.0345           0.0179       9.85          0.52            0.358                 35.8                 0.695
+     edacc engine   added   3629     2117         0.0254           0.0133       5.32          2.34            1.350                135.0                 0.577
+     edacc engine omitted   6350     3898         0.0226           0.0109       4.04          1.26            0.598                 59.8                 0.463
+     edacc engine    swap   9809     5985         0.0496           0.0264      19.08          2.02            1.264                126.4                 0.628
+     edacc record   added   1872     1872         0.0218           0.0124       3.63          1.28            0.908                 90.8                 0.706
+     edacc record omitted    731      731         0.0209           0.0088       4.65          0.96            0.684                 68.4                 0.665
+     edacc record    swap   2733     2733         0.0392           0.0210      12.44          1.90            1.207                120.7                 0.630
+    scotus engine   added  12167     1589         0.0213           0.0103       3.09          1.00            0.690                 69.0                 0.678
+    scotus engine omitted  18297     2437         0.0235           0.0114       4.84          1.67            1.027                102.7                 0.610
+    scotus engine    swap  32672     3974         0.0360           0.0214       9.27          1.03            0.652                 65.2                 0.621
+    scotus record   added   6979     2463         0.0217           0.0118       3.94          1.63            1.075                107.5                 0.651
+    scotus record omitted   3955     1412         0.0174           0.0094       1.63          1.04            0.733                 73.3                 0.689
+    scotus record    swap  11763     4125         0.0277           0.0151       6.04          0.80            0.578                 57.8                 0.707
+
+by data set and source (each engine apart)
+    corpus   source  spots  sampled  mean_distance  median_distance  moved_pct  negation_pct  contradicts_pct  contradicts_per_10k  mean_nli_if_negation
+    coraal Nemotron  15450     2000         0.0454           0.0276      13.75          1.94            1.094                109.4                 0.572
+    coraal Parakeet  17080     2000         0.0593           0.0357      22.65          1.57            1.013                101.3                 0.645
+    coraal    Qwen3  15143     2000         0.0452           0.0278      14.05          1.81            1.030                103.0                 0.574
+    coraal  Whisper  18472     2000         0.0459           0.0284      14.85          1.52            0.763                 76.3                 0.502
+    coraal   record  25825     8000         0.0342           0.0190       8.91          1.32            0.666                 66.6                 0.501
+earnings22 Nemotron   5604     2000         0.0242           0.0109       5.60          0.61            0.268                 26.8                 0.457
+earnings22 Parakeet  10134     2000         0.0327           0.0171       8.85          0.66            0.434                 43.4                 0.642
+earnings22    Qwen3   6159     2000         0.0236           0.0103       5.35          0.62            0.357                 35.7                 0.588
+earnings22  Whisper   7693     2000         0.0254           0.0110       6.30          0.64            0.364                 36.4                 0.582
+earnings22   record  21649     8000         0.0275           0.0120       6.96          0.57            0.379                 37.9                 0.658
+     edacc   Canary   4617     2000         0.0319           0.0127      10.35          1.71            1.018                101.8                 0.587
+     edacc  Granite   3742     2000         0.0365           0.0177      11.55          1.74            0.989                 98.9                 0.570
+     edacc Nemotron   3835     2000         0.0348           0.0188       9.20          2.19            1.121                112.1                 0.511
+     edacc Parakeet   3005     2000         0.0455           0.0231      17.40          1.83            1.032                103.2                 0.569
+     edacc    Qwen3   2013     2000         0.0311           0.0148       8.75          1.89            1.292                129.2                 0.668
+     edacc  Whisper   2576     2000         0.0403           0.0181      13.70          1.63            1.048                104.8                 0.653
+     edacc   record   5336     5336         0.0306           0.0153       8.28          1.56            1.031                103.1                 0.655
+    scotus Nemotron  11916     2000         0.0261           0.0132       5.90          1.40            0.932                 93.2                 0.657
+    scotus Parakeet  22426     2000         0.0331           0.0191       8.30          1.11            0.682                 68.2                 0.603
+    scotus    Qwen3  14006     2000         0.0286           0.0152       6.55          1.46            0.885                 88.5                 0.603
+    scotus  Whisper  14788     2000         0.0276           0.0146       5.40          0.98            0.656                 65.6                 0.660
+    scotus   record  22697     8000         0.0240           0.0130       4.61          1.10            0.758                 75.8                 0.678
+
+leaving out word forms and repeated changes
+    corpus   side  spots  sampled  mean_distance  median_distance  moved_pct  negation_pct  contradicts_pct  contradicts_per_10k  mean_nli_if_negation
+    coraal engine  15227     1866         0.0947           0.0759      42.95          1.88            1.051                105.1                 0.570
+    coraal record   3712     1154         0.0739           0.0569      31.63          2.02            0.916                 91.6                 0.447
+earnings22 engine  11655     3135         0.0482           0.0358      15.16          0.63            0.403                 40.3                 0.644
+earnings22 record   7822     2919         0.0519           0.0410      16.68          0.42            0.243                 24.3                 0.595
+     edacc engine   7242     4438         0.0652           0.0437      27.46          1.71            0.967                 96.7                 0.562
+     edacc record   1690     1690         0.0548           0.0354      20.77          1.72            1.183                118.3                 0.694
+    scotus engine  18299     2241         0.0489           0.0333      14.96          0.90            0.492                 49.2                 0.537
+    scotus record   4807     1674         0.0425           0.0296      11.29          0.83            0.562                 56.2                 0.668
+
+only where every engine agrees (record) / every other engine backs the record (engine)
+    corpus   side  spots  sampled  mean_distance  median_distance  moved_pct  negation_pct  contradicts_pct  contradicts_per_10k  mean_nli_if_negation
+    coraal engine  33114     3939         0.0504           0.0305      17.28          1.73            1.042                104.2                 0.597
+    coraal record  12278     3814         0.0317           0.0178       7.58          1.20            0.611                 61.1                 0.504
+earnings22 engine  15354     4105         0.0276           0.0125       7.21          0.61            0.358                 35.8                 0.573
+earnings22 record  13208     4904         0.0280           0.0124       7.12          0.45            0.356                 35.6                 0.785
+     edacc engine   7800     4478         0.0337           0.0158      10.32          1.67            0.949                 94.9                 0.573
+     edacc record   1804     1804         0.0301           0.0143       8.15          1.22            0.721                 72.1                 0.590
+    scotus engine  32537     4047         0.0293           0.0156       6.44          1.11            0.728                 72.8                 0.649
+    scotus record  11940     4174         0.0222           0.0120       3.74          0.97            0.653                 65.3                 0.660
+
+contradicts, coraal engine, up to 8 drawn:
+  Parakeet  ATL_se0_ag1_f_03_1   231.44: lone [] majority [not]  |  i would not say we a crew like
+  Parakeet  DTA_se2_ag1_f_02_1    127.7: lone [no] majority []  |  what else have you seen
+  Nemotron  DTA_se3_ag1_f_03_1  1672.14: lone [] majority [not]  |  than one instrument and it would not really help me
+  Parakeet  DTA_se1_ag1_f_02_1  1420.18: lone [you] majority [not]  |  i do not know
+  Qwen3     DTA_se2_ag3_m_02_1  1606.08: lone [] majority [not]  |  i would not say he was brainy but he
+  Qwen3     DTA_se3_ag4_f_01_1  1787.72: lone [not] majority [in]  |  course we were in now detroit so much until you
+  Whisper   DTA_se1_ag3_f_02_1   300.96: lone [no] majority [now]  |  he was telling him up there now he likes batman
+  Nemotron  LES_se0_ag2_f_02_1   312.14: lone [not] majority []  |  a l got a little older wanted to be a little more
+
+contradicts, coraal record, up to 8 drawn:
+  record    DCA_se1_ag1_m_07_1   751.22: lone [no] majority [know]  |  do not devote my time to know one subject which i should but
+  record    DTA_se1_ag1_f_01_1   1924.2: lone [cannot] majority [can]  |  i can tell you the toy it is
+  record    PRV_se0_ag3_f_03_1   2416.9: lone [not] majority []  |  where is that i am i am sorry i am not
+  record    DCB_se3_ag1_m_01_1  1409.02: lone [] majority [no]  |  the star on the football team no known
+  record    DCB_se2_ag2_m_01_1  2024.34: lone [not] majority []  |  i have when i got older
+  record    VLD_se0_ag3_m_01_2    556.1: lone [] majority [not]  |  maybe that would not have been the place for me
+  record    DCA_se3_ag4_m_01_1   2049.9: lone [not] majority []  |  he moves in he decides to move into the house
+  record    PRV_se0_ag1_m_02_1  2406.72: lone [aint] majority []  |  i have the slightest idea
+
+contradicts, earnings22 engine, up to 8 drawn:
+  Whisper   4471606  2980.08: lone [now] majority [not]  |  the 3rd quarter but there is not a substantial turkish share depreciation do
+  Qwen3     4480850  1603.52: lone [no] majority []  |  any additional be helpful thank you
+  Whisper   4482682  3376.56: lone [] majority [no]  |  okay no that is that is brilliant i
+  Whisper   4480850  2660.06: lone [no] majority []  |  no more questions okay thank you by that we
+  Qwen3     4471606  2748.48: lone [now] majority [not]  |  early .. and i am also not going to your 1st question address
+  Nemotron  4468715  5627.04: lone [no] majority []  |  deal to be honest with you the more you are the one
+  Nemotron  4482609  4218.14: lone [no] majority [now]  |  shareholder being large or or small now the limitation is is going to
+  Parakeet  4468715  5909.96: lone [not] majority []  |  like to to i i would want to to have your view
+
+contradicts, earnings22 record, up to 8 drawn:
+  record    4483678   2009.6: lone [in] majority [not]  |  peers and now maybe this is not an apples to apples comparison but
+  record    4482264   3638.6: lone [] majority [no]  |  worth seeing the context of this no this is €150000000 on the back
+  record    4432298  1406.08: lone [not] majority []  |  have teams working on unannounced still preparing works on to unannounced aaa
+  record    4372696  1679.86: lone [not] majority [also]  |  also in relation to 21 and also something i would like to highlight
+  record    4468715  4284.78: lone [] majority [no]  |  30% plus v 2019 and also no the the more discretionary products and
+  record    4469836  2307.06: lone [an] majority [no]  |  we just we have no idea when are we going to
+  record    4469075  1557.36: lone [yeah] majority [no]  |  no please please go on sorry
+  record    4485244  1579.12: lone [] majority [not]  |  robert it is craig where do not i begin so you know private
+
+contradicts, edacc engine, up to 8 drawn:
+  Nemotron  EDACC-C40_P2   360.12: lone [no] majority []  |  even if you want to scream so loud you you
+  Nemotron  EDACC-C57_P1  1225.92: lone [not] majority []  |  not about the quantity it is about the quality
+  Qwen3     EDACC-C49   1201.8: lone [no] majority [now]  |  of cheese patty is like what now
+  Nemotron  EDACC-C59   412.16: lone [not] majority []  |  i think it is it is better when you use a motorbike
+  Granite   EDACC-C32_P2    391.5: lone [a] majority [not]  |  i am not good with spice
+  Nemotron  EDACC-C58   1187.4: lone [not] majority []  |  do you wa watch sport like a lot
+  Canary    EDACC-C32_P1   757.44: lone [am] majority [aint]  |  really do anything because i i aint a teenager anymore and it is
+  Parakeet  EDACC-C35_P3   657.52: lone [now] majority [not]  |  0 i i guess that is not where the battle gets its name
+
+contradicts, edacc record, up to 8 drawn:
+  record    EDACC-C29_P1  1609.24: lone [not] majority [one]  |  i know you have one because most of the time we
+  record    EDACC-C13   853.06: lone [] majority [not]  |  but i did not yeah
+  record    EDACC-C05_P0   1375.5: lone [not] majority []  |  am just being a lazy person because i am tired
+  record    EDACC-C67  1144.72: lone [not] majority [or]  |  like the small one or the big one
+  record    EDACC-C38_P1    80.66: lone [not] majority []  |  i did go there indeed i did not
+  record    EDACC-C29_P1  1642.96: lone [so] majority [no]  |  no you prefer that you prefer that
+  record    EDACC-C57_P1   552.32: lone [never] majority []  |  if they told me i have understood but at least my opinion
+  record    EDACC-C35_P2   996.24: lone [now] majority [no]  |  to go to your workplace right no that is better
+
+contradicts, scotus engine, up to 8 drawn:
+  Qwen3     09-1163   1277.6: lone [not] majority [in]  |  went beyond which obviously they did in crooker and obviously you could argue
+  Parakeet  17-494  1325.44: lone [no] majority [now]  |  which finds it easy to enter now you raise with this entry barriers
+  Parakeet  16-1466  3623.44: lone [cannot] majority [can]  |  expressive activity and in the aggregate can have an effect upon the public
+  Nemotron  10-277  3248.96: lone [] majority [no]  |  no justice kennedy the the standardless and
+  Whisper   09-804     49.6: lone [] majority [not]  |  under 502 a 3 equitable remedies not for plan benefits under 502 a
+  Qwen3     16-111  4866.96: lone [cannot] majority [can]  |  respect to public accommodations then we can have a world in which everybody
+  Parakeet  24-109_OT2025  7914.24: lone [no] majority []  |  race is reasonably configured and compact is that what you think
+  Whisper   10-114  2357.68: lone [not] majority []  |  so why do we start with your total fee
+
+contradicts, scotus record, up to 8 drawn:
+  record    20-1530  6638.24: lone [no] majority [now]  |  and then the agency says well now you know we are going to
+  record    21-418  3052.48: lone [not] majority [an]  |  a disclaimer before class this is an instructional or maybe it is before
+  record    09-1454  1747.84: lone [] majority [not]  |  this court on the merits is not that a summary of what you
+  record    16-1432  1353.83: lone [no] majority []  |  go ahead i am sorry
+  record    10-238    493.6: lone [not] majority []  |  understand the hypothetical i really did
+  record    24-872  4723.84: lone [no] majority []  |  i i think just the basic
+  record    21-147  4108.16: lone [no] majority []  |  thank you anything further thank you counsel
+  record    09-1163   903.84: lone [cannot] majority [can]  |  that through the exemption 3 they can limit it to for example in
+

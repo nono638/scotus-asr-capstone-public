@@ -1,0 +1,7 @@
+factors,log_loss,within_one,same_level,auc_serious
+the frozen model's factors,0.7754,0.9581,0.6615,0.7455
+"with RoBERTa, texts as a pair (the first run) added",0.7315,0.9658,0.6897,0.8604
+with RoBERTa added,0.7278,0.9665,0.6934,0.8788
+with DeBERTa added,0.7663,0.9646,0.6583,0.8214
+with Flan-T5 added,0.7618,0.9618,0.6723,0.8088
+with all three models added,0.7438,0.9715,0.7033,0.8382

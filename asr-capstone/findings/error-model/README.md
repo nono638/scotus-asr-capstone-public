@@ -90,7 +90,7 @@ and a word far from any change 3%.
 |---|---|
 | `odds-ratios-scotus.csv`, `odds-ratios-edacc.csv` | every term's odds ratio, 95% interval and p-value (recording terms left out) |
 | `error-rates-scotus.csv`, `error-rates-edacc.csv` | the plain error rate in each condition |
-| `variance-explained.csv` | the table above |
+| `variance-explained.csv` | how much of the error each set of inputs explains beyond the recording alone (McFadden's R²), by data set |
 | `without-parakeet/` | the Supreme Court fit with Parakeet's column dropped, the check on its stall |
 
 To rebuild (the word tables take about 20 minutes; the model a minute). EdAcc's runs are

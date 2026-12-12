@@ -1,0 +1,999 @@
+corpus,rule,scored,reference_wrote,engine_wrote,times_all_four_engines
+coraal,"""subsection"" in a citation",counted as an error,sub,,4
+coraal,"""subsection"" in a citation",counted as an error,sub,the,3
+coraal,"""subsection"" in a citation",counted as an error,som,sub,3
+coraal,"""subsection"" in a citation",counted as an error,sub,subbed,2
+coraal,"""subsection"" in a citation",counted as an error,was something,were sub,1
+coraal,"""subsection"" in a citation",counted as an error,takes up,take sub,1
+coraal,"""subsection"" in a citation",counted as an error,subs,sub,1
+coraal,"""subsection"" in a citation",counted as an error,sub,soup,1
+coraal,"""subsection"" in a citation",counted as an error,sub,sea,1
+coraal,"""subsection"" in a citation",counted as an error,so,to to school and sub,1
+coraal,"""subsection"" in a citation",scored the same,sub plot,subplot,4
+coraal,British spelling -> American,counted as an error,busses,bus,4
+coraal,British spelling -> American,counted as an error,which monologue did you do,,3
+coraal,British spelling -> American,counted as an error,was grey and white,her grand wife,2
+coraal,British spelling -> American,counted as an error,public busses right not the the s,,2
+coraal,British spelling -> American,counted as an error,bussing,bus,2
+coraal,British spelling -> American,counted as an error,wisdom comes,some colour,1
+coraal,British spelling -> American,counted as an error,what's your judgement on that,,1
+coraal,British spelling -> American,counted as an error,was grey and white,or grandwife,1
+coraal,British spelling -> American,counted as an error,traumatize,traumatising,1
+coraal,British spelling -> American,counted as an error,to college,the colour,1
+coraal,British spelling -> American,scored the same,busses,buses,74
+coraal,British spelling -> American,scored the same,theatre,theater,34
+coraal,British spelling -> American,scored the same,judgement,judgment,31
+coraal,British spelling -> American,scored the same,grey,gray,27
+coraal,British spelling -> American,scored the same,bussing,busing,15
+coraal,British spelling -> American,scored the same,worshipping,worshiping,12
+coraal,British spelling -> American,scored the same,cancelled,canceled,11
+coraal,British spelling -> American,scored the same,centre,center,8
+coraal,British spelling -> American,scored the same,aeroplanes,airplanes,8
+coraal,British spelling -> American,scored the same,likeable,likable,5
+coraal,Roman numerals,counted as an error,vi,,5
+coraal,Roman numerals,counted as an error,ii,two,3
+coraal,Roman numerals,counted as an error,vi li,,2
+coraal,Roman numerals,counted as an error,vi,v,2
+coraal,Roman numerals,counted as an error,val,vi,2
+coraal,Roman numerals,counted as an error,vig,vi,1
+coraal,Roman numerals,counted as an error,vi the,,1
+coraal,Roman numerals,counted as an error,vi li,viol like,1
+coraal,Roman numerals,counted as an error,ver,vi,1
+coraal,Roman numerals,counted as an error,iv,ivy,1
+coraal,"a scored token with no letter or digit ("".."" left from ""uh…"")",token on the engine side,.,,484
+coraal,"a scored token with no letter or digit ("".."" left from ""uh…"")",token on the reference side,.,,44
+coraal,"alternates list (ok, alright, versus, etc.)",counted as an error,okay,,2674
+coraal,"alternates list (ok, alright, versus, etc.)",counted as an error,,okay,698
+coraal,"alternates list (ok, alright, versus, etc.)",counted as an error,mkay,okay,353
+coraal,"alternates list (ok, alright, versus, etc.)",counted as an error,alright,,218
+coraal,"alternates list (ok, alright, versus, etc.)",counted as an error,v,,95
+coraal,"alternates list (ok, alright, versus, etc.)",counted as an error,okay okay,,91
+coraal,"alternates list (ok, alright, versus, etc.)",counted as an error,okay mm-hm,,86
+coraal,"alternates list (ok, alright, versus, etc.)",counted as an error,kay,okay,74
+coraal,"alternates list (ok, alright, versus, etc.)",counted as an error,yeah okay,,60
+coraal,"alternates list (ok, alright, versus, etc.)",counted as an error,okay yeah,,42
+coraal,"alternates list (ok, alright, versus, etc.)",scored the same,alright,all right,1317
+coraal,"alternates list (ok, alright, versus, etc.)",scored the same,tv,t v,58
+coraal,"alternates list (ok, alright, versus, etc.)",scored the same,okay,ok,44
+coraal,"alternates list (ok, alright, versus, etc.)",scored the same,ok,okay,12
+coraal,"alternates list (ok, alright, versus, etc.)",scored the same,et cetera,etc,12
+coraal,"alternates list (ok, alright, versus, etc.)",scored the same,v eight,v8,7
+coraal,"alternates list (ok, alright, versus, etc.)",scored the same,vs,versus,4
+coraal,"alternates list (ok, alright, versus, etc.)",scored the same,okay cause,okay.'cause,4
+coraal,"alternates list (ok, alright, versus, etc.)",scored the same,v shaped,v-shaped,2
+coraal,"alternates list (ok, alright, versus, etc.)",scored the same,okay cause,"okay,'cause",2
+coraal,"back-channel: no sound (uh-uh, mm-mm, huh-uh)",counted as an error,uh-uh,,76
+coraal,"back-channel: no sound (uh-uh, mm-mm, huh-uh)",counted as an error,,uh-uh,28
+coraal,"back-channel: no sound (uh-uh, mm-mm, huh-uh)",counted as an error,uh-uh,huh,6
+coraal,"back-channel: no sound (uh-uh, mm-mm, huh-uh)",counted as an error,nuh-uh,no,5
+coraal,"back-channel: no sound (uh-uh, mm-mm, huh-uh)",counted as an error,uh-uh,uh-huh,4
+coraal,"back-channel: no sound (uh-uh, mm-mm, huh-uh)",counted as an error,uh-uh,oh,3
+coraal,"back-channel: no sound (uh-uh, mm-mm, huh-uh)",counted as an error,in there by itself uh-uh but that it's,,3
+coraal,"back-channel: no sound (uh-uh, mm-mm, huh-uh)",counted as an error,i,uh-uh,3
+coraal,"back-channel: no sound (uh-uh, mm-mm, huh-uh)",counted as an error,does uh-uh,,3
+coraal,"back-channel: no sound (uh-uh, mm-mm, huh-uh)",counted as an error,yeah every day nuh-uh,no,2
+coraal,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",counted as an error,mm-hm,,32707
+coraal,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",counted as an error,uh-huh,,3907
+coraal,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",counted as an error,mm-hm mm-hm,,1394
+coraal,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",counted as an error,uh-huh,huh,1095
+coraal,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",counted as an error,mm-hm and,,402
+coraal,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",counted as an error,mm-hm,huh,288
+coraal,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",counted as an error,,mm-hmm,264
+coraal,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",counted as an error,yeah mm-hm,,236
+coraal,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",counted as an error,mm-hm yeah,,180
+coraal,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",counted as an error,mm-hm,and,166
+coraal,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",counted as an error; the NCRA rule counts none,mm-hm,m,1
+coraal,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",scored the same,mm-hm,mm-hmm,4494
+coraal,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",scored the same,mm-hm,mhm,738
+coraal,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",scored the same,mm-hm,uh-huh,429
+coraal,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",scored the same,uh-huh,mm-hmm,74
+coraal,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",scored the same,uh-huh,uhhuh,27
+coraal,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",scored the same,uh-huh,mhm,23
+coraal,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",scored the same,mm-hm,uhhuh,3
+coraal,brackets and parentheses,counted as an error,ts,,13
+coraal,brackets and parentheses,counted as an error,laugh,,6
+coraal,brackets and parentheses,counted as an error,breathy,,4
+coraal,brackets and parentheses,counted as an error,ts ah,,3
+coraal,brackets and parentheses,counted as an error,laugh nothing didn't no,they know,3
+coraal,brackets and parentheses,counted as an error,ts yeah,,2
+coraal,brackets and parentheses,counted as an error,there's there's teachers laugh,,2
+coraal,brackets and parentheses,counted as an error,right l,a,2
+coraal,brackets and parentheses,counted as an error,right l,,2
+coraal,brackets and parentheses,counted as an error,a,,2
+coraal,curly apostrophe in a contraction,counted as an error,i'm'a,i'm gonna,8
+coraal,curly apostrophe in a contraction,counted as an error,i'm'a go,i'm going,1
+coraal,curly apostrophe in a contraction,counted as an error,i'm'a,i'm going to,1
+coraal,curly apostrophe in a contraction,counted as an error,i'm'a,i'll,1
+coraal,curly apostrophe in a contraction,counted as an error,i'm'a,,1
+coraal,"filler OpenAI drops (uh, um, hmm, mm, mmm)",counted as an error,ms uh,,3
+coraal,"filler OpenAI drops (uh, um, hmm, mm, mmm)",counted as an error,what is,is uh,1
+coraal,"filler OpenAI drops (uh, um, hmm, mm, mmm)",counted as an error,well,um,1
+coraal,"filler OpenAI drops (uh, um, hmm, mm, mmm)",counted as an error,uh where are,,1
+coraal,"filler OpenAI drops (uh, um, hmm, mm, mmm)",counted as an error,uh,one,1
+coraal,"filler OpenAI drops (uh, um, hmm, mm, mmm)",counted as an error,right,uh,1
+coraal,"filler OpenAI drops (uh, um, hmm, mm, mmm)",counted as an error,plus and in,and then um,1
+coraal,"filler OpenAI drops (uh, um, hmm, mm, mmm)",counted as an error,jun ruthie live,uh june uh...ruse they were,1
+coraal,"filler OpenAI drops (uh, um, hmm, mm, mmm)",counted as an error,if,uh,1
+coraal,"filler OpenAI drops (uh, um, hmm, mm, mmm)",counted as an error,i think you but,but uh,1
+coraal,"filler OpenAI drops (uh, um, hmm, mm, mmm)",counted as an error; the NCRA rule counts none,,uh,14
+coraal,"filler OpenAI drops (uh, um, hmm, mm, mmm)",counted as an error; the NCRA rule counts none,uh,,6
+coraal,"filler OpenAI drops (uh, um, hmm, mm, mmm)",counted as an error; the NCRA rule counts none,,um,4
+coraal,"filler OpenAI drops (uh, um, hmm, mm, mmm)",counted as an error; the NCRA rule counts none,he's,he's uh,1
+coraal,"filler nobody drops (er, ah, eh, huh, uhh, umm)",counted as an error,huh,,746
+coraal,"filler nobody drops (er, ah, eh, huh, uhh, umm)",counted as an error,ah,,301
+coraal,"filler nobody drops (er, ah, eh, huh, uhh, umm)",counted as an error,,huh,297
+coraal,"filler nobody drops (er, ah, eh, huh, uhh, umm)",counted as an error,,ah,149
+coraal,"filler nobody drops (er, ah, eh, huh, uhh, umm)",counted as an error,ah,oh,144
+coraal,"filler nobody drops (er, ah, eh, huh, uhh, umm)",counted as an error,eh,,73
+coraal,"filler nobody drops (er, ah, eh, huh, uhh, umm)",counted as an error,huh,oh,26
+coraal,"filler nobody drops (er, ah, eh, huh, uhh, umm)",counted as an error,huh mm-hm,,25
+coraal,"filler nobody drops (er, ah, eh, huh, uhh, umm)",counted as an error,huh,right,21
+coraal,"filler nobody drops (er, ah, eh, huh, uhh, umm)",counted as an error,ah okay,,21
+coraal,"filler nobody drops (er, ah, eh, huh, uhh, umm)",counted as an error; the NCRA rule counts none,er,,93
+coraal,"filler nobody drops (er, ah, eh, huh, uhh, umm)",counted as an error; the NCRA rule counts none,uhh,,3
+coraal,"filler nobody drops (er, ah, eh, huh, uhh, umm)",counted as an error; the NCRA rule counts none,uhhh,,1
+coraal,"filler nobody drops (er, ah, eh, huh, uhh, umm)",scored the same,huh cause,huh?'cause,1
+coraal,hyphens and compounds,counted as an error,o-clock,o'clock,26
+coraal,hyphens and compounds,counted as an error,wings-n-things,and,15
+coraal,hyphens and compounds,counted as an error,skin,light-skinned,12
+coraal,hyphens and compounds,counted as an error,salt-n-pepa,and pepper,10
+coraal,hyphens and compounds,counted as an error,yeah-huh,,9
+coraal,hyphens and compounds,counted as an error,uh-oh,,9
+coraal,hyphens and compounds,counted as an error,rock-n-roll,and,8
+coraal,hyphens and compounds,counted as an error,mm-kay,okay,7
+coraal,hyphens and compounds,counted as an error,christmas-y,christmassy,7
+coraal,hyphens and compounds,counted as an error,carts,go-karts,7
+coraal,hyphens and compounds,scored the same,go go,go-go,717
+coraal,hyphens and compounds,scored the same,african american,african-american,53
+coraal,hyphens and compounds,scored the same,go gos,go-go's,52
+coraal,hyphens and compounds,scored the same,hip-hop,hip hop,47
+coraal,hyphens and compounds,scored the same,full time,full-time,43
+coraal,hyphens and compounds,scored the same,so and so,so-and-so,39
+coraal,hyphens and compounds,scored the same,part time,part-time,38
+coraal,hyphens and compounds,scored the same,uh-oh,oh,33
+coraal,hyphens and compounds,scored the same,trick or treat,trick-or-treat,32
+coraal,hyphens and compounds,scored the same,hide and go seek,hide-and-go-seek,32
+coraal,initialisms with full stops (U.S.),counted as an error,on'em mm-h.m,them,4
+coraal,initialisms with full stops (U.S.),counted as an error,i.e,i,4
+coraal,initialisms with full stops (U.S.),counted as an error,i.am.tru.starr,true star,4
+coraal,initialisms with full stops (U.S.),counted as an error,uh-huh.which,,3
+coraal,initialisms with full stops (U.S.),counted as an error,u.s,,3
+coraal,initialisms with full stops (U.S.),counted as an error,dc's,d.c,3
+coraal,initialisms with full stops (U.S.),counted as an error,s.s hope that's the,,2
+coraal,initialisms with full stops (U.S.),counted as an error,rotc,r.l.t.c,2
+coraal,initialisms with full stops (U.S.),counted as an error,r.n,r,2
+coraal,initialisms with full stops (U.S.),counted as an error,mr.newman,victor,2
+coraal,initialisms with full stops (U.S.),scored the same,dc,d.c,926
+coraal,initialisms with full stops (U.S.),scored the same,ph.d,phd,22
+coraal,initialisms with full stops (U.S.),scored the same,am,a.m,22
+coraal,initialisms with full stops (U.S.),scored the same,la,l.a,15
+coraal,initialisms with full stops (U.S.),scored the same,us,u.s,13
+coraal,initialisms with full stops (U.S.),scored the same,uncle,u.n.c.l.e,8
+coraal,initialisms with full stops (U.S.),scored the same,pm,p.m,8
+coraal,initialisms with full stops (U.S.),scored the same,rc,r.c,7
+coraal,initialisms with full stops (U.S.),scored the same,pg,p.g,7
+coraal,initialisms with full stops (U.S.),scored the same,t.w,t w,6
+coraal,"numbers, money, dates",counted as an error,one,,180
+coraal,"numbers, money, dates",counted as an error,,0,104
+coraal,"numbers, money, dates",counted as an error,,02:59.23,91
+coraal,"numbers, money, dates",counted as an error,,one,77
+coraal,"numbers, money, dates",counted as an error,,02:00.00 02:00.00,52
+coraal,"numbers, money, dates",counted as an error,,00:00.30 00:00.00,52
+coraal,"numbers, money, dates",counted as an error,two,ii,44
+coraal,"numbers, money, dates",counted as an error,two,too,41
+coraal,"numbers, money, dates",counted as an error,,02:59.99,39
+coraal,"numbers, money, dates",counted as an error,one,ones,38
+coraal,"numbers, money, dates",counted as an error; the NCRA rule counts none,ninth,9th,103
+coraal,"numbers, money, dates",counted as an error; the NCRA rule counts none,two-thousand fifteen,2015,11
+coraal,"numbers, money, dates",counted as an error; the NCRA rule counts none,one two,one two,10
+coraal,"numbers, money, dates",counted as an error; the NCRA rule counts none,two-thousand nine,two thousand nine,8
+coraal,"numbers, money, dates",counted as an error; the NCRA rule counts none,two-thousand sixteen,2016,7
+coraal,"numbers, money, dates",counted as an error; the NCRA rule counts none,one one,one one,7
+coraal,"numbers, money, dates",counted as an error; the NCRA rule counts none,hundred and ninety-seven,hundred and ninety seven,7
+coraal,"numbers, money, dates",counted as an error; the NCRA rule counts none,two-thousand thirteen,2013,6
+coraal,"numbers, money, dates",counted as an error; the NCRA rule counts none,two point oh,2.0,6
+coraal,"numbers, money, dates",counted as an error; the NCRA rule counts none,two one,two one,5
+coraal,"numbers, money, dates",scored the same,first,1st,799
+coraal,"numbers, money, dates",scored the same,ten,10,422
+coraal,"numbers, money, dates",scored the same,twenty,20,413
+coraal,"numbers, money, dates",scored the same,fifteen,15,412
+coraal,"numbers, money, dates",scored the same,twelve,12,339
+coraal,"numbers, money, dates",scored the same,thirty,30,307
+coraal,"numbers, money, dates",scored the same,thirteen,13,258
+coraal,"numbers, money, dates",scored the same,sixteen,16,253
+coraal,"numbers, money, dates",scored the same,eighteen,18,235
+coraal,"numbers, money, dates",scored the same,fourteen,14,224
+coraal,oh -> 0,counted as an error,oh,,3007
+coraal,oh -> 0,counted as an error,,oh,798
+coraal,oh -> 0,counted as an error,oh yeah,,409
+coraal,oh -> 0,counted as an error,oh okay,,325
+coraal,oh -> 0,counted as an error,oh,well,196
+coraal,oh -> 0,counted as an error,ooh,oh,124
+coraal,oh -> 0,counted as an error,well,oh,122
+coraal,oh -> 0,counted as an error,oh really,,112
+coraal,oh -> 0,counted as an error,oh wow,,109
+coraal,oh -> 0,counted as an error,aw,oh,101
+coraal,oh -> 0,counted as an error; the NCRA rule counts none,oh one,oh one,2
+coraal,oh -> 0,scored the same,o,oh,31
+coraal,oh -> 0,scored the same,oh,0 oh,7
+coraal,oh -> 0,scored the same,oh,uh-oh,4
+coraal,oh -> 0,scored the same,oh,0oh,3
+coraal,oh -> 0,scored the same,oh,0,3
+coraal,oh -> 0,scored the same,oh twenty,oh 20,2
+coraal,oh -> 0,scored the same,oh seven,o seven,2
+coraal,oh -> 0,scored the same,oh,o,2
+coraal,oh -> 0,scored the same,says oh,"says,'oh",1
+coraal,oh -> 0,scored the same,said oh,"said,'oh",1
+coraal,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error,awhile,a while,266
+coraal,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error,in to,into,40
+coraal,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error,on line,online,25
+coraal,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error,onto,on to,24
+coraal,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error,on to,onto,21
+coraal,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error,apart,a part,14
+coraal,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error,maybe,may be,11
+coraal,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error,a piece,apiece,8
+coraal,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error,theyself,they self,7
+coraal,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error,so ba,soba,6
+coraal,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error; the NCRA rule counts none,i,i,2
+coraal,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error; the NCRA rule counts none,you,you,1
+coraal,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error; the NCRA rule counts none,what,what,1
+coraal,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error; the NCRA rule counts none,this,this,1
+coraal,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error; the NCRA rule counts none,at,at,1
+coraal,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error; the NCRA rule counts none,and,and,1
+coraal,"same letters, spaced or joined differently (cash flow, cashflow)",scored the same,everyday,every day,212
+coraal,"same letters, spaced or joined differently (cash flow, cashflow)",scored the same,carry out,carryout,206
+coraal,"same letters, spaced or joined differently (cash flow, cashflow)",scored the same,dc,d c,159
+coraal,"same letters, spaced or joined differently (cash flow, cashflow)",scored the same,go go,gogo,134
+coraal,"same letters, spaced or joined differently (cash flow, cashflow)",scored the same,what not,whatnot,106
+coraal,"same letters, spaced or joined differently (cash flow, cashflow)",scored the same,summer time,summertime,82
+coraal,"same letters, spaced or joined differently (cash flow, cashflow)",scored the same,junk yard,junkyard,76
+coraal,"same letters, spaced or joined differently (cash flow, cashflow)",scored the same,some place,someplace,71
+coraal,"same letters, spaced or joined differently (cash flow, cashflow)",scored the same,mother fucking,motherfucking,70
+coraal,"same letters, spaced or joined differently (cash flow, cashflow)",scored the same,god damn,goddamn,62
+coraal,"title or abbreviation expanded (mr, dr, st, gen, rep)",counted as an error,st,,90
+coraal,"title or abbreviation expanded (mr, dr, st, gen, rep)",counted as an error,dr,,14
+coraal,"title or abbreviation expanded (mr, dr, st, gen, rep)",counted as an error,st,s,13
+coraal,"title or abbreviation expanded (mr, dr, st, gen, rep)",counted as an error,s,st,11
+coraal,"title or abbreviation expanded (mr, dr, st, gen, rep)",counted as an error,st,still,7
+coraal,"title or abbreviation expanded (mr, dr, st, gen, rep)",counted as an error,st,start,5
+coraal,"title or abbreviation expanded (mr, dr, st, gen, rep)",counted as an error,st the,,4
+coraal,"title or abbreviation expanded (mr, dr, st, gen, rep)",counted as an error,st no,strict at all,4
+coraal,"title or abbreviation expanded (mr, dr, st, gen, rep)",counted as an error,sen,sense,4
+coraal,"title or abbreviation expanded (mr, dr, st, gen, rep)",counted as an error,gen,then,4
+coraal,"title or abbreviation expanded (mr, dr, st, gen, rep)",scored the same,saint,st,63
+coraal,"title or abbreviation expanded (mr, dr, st, gen, rep)",scored the same,doctor,dr,55
+coraal,"title or abbreviation expanded (mr, dr, st, gen, rep)",scored the same,st,saint,25
+coraal,"title or abbreviation expanded (mr, dr, st, gen, rep)",scored the same,mr,mister,22
+coraal,"title or abbreviation expanded (mr, dr, st, gen, rep)",scored the same,junior,jr,12
+coraal,"title or abbreviation expanded (mr, dr, st, gen, rep)",scored the same,mister,mr,11
+coraal,"title or abbreviation expanded (mr, dr, st, gen, rep)",scored the same,jr,junior,8
+coraal,"title or abbreviation expanded (mr, dr, st, gen, rep)",scored the same,dr,doctor,7
+coraal,"title or abbreviation expanded (mr, dr, st, gen, rep)",scored the same,pres,president,6
+coraal,"title or abbreviation expanded (mr, dr, st, gen, rep)",scored the same,prof,professor,4
+earnings22,"""subsection"" in a citation",counted as an error,sub,third,11
+earnings22,"""subsection"" in a citation",counted as an error,sub,,7
+earnings22,"""subsection"" in a citation",counted as an error,soup,sub,6
+earnings22,"""subsection"" in a citation",counted as an error,sub 5g,,3
+earnings22,"""subsection"" in a citation",counted as an error,subservicing,sub servicing,2
+earnings22,"""subsection"" in a citation",counted as an error,sub total,,2
+earnings22,"""subsection"" in a citation",counted as an error,sub portfolio,subportfolio,2
+earnings22,"""subsection"" in a citation",counted as an error,sub,total,2
+earnings22,"""subsection"" in a citation",counted as an error,sub,scb,2
+earnings22,"""subsection"" in a citation",counted as an error,some,sub,2
+earnings22,"""subsection"" in a citation",scored the same,sub sectors,subsectors,6
+earnings22,"""subsection"" in a citation",scored the same,sub sector,subsector,4
+earnings22,"""subsection"" in a citation",scored the same,sub millimeter,submillimeter,4
+earnings22,"""subsection"" in a citation",scored the same,subsegment,sub segment,3
+earnings22,"""subsection"" in a citation",scored the same,sub millimeter,sub-millimeter,3
+earnings22,"""subsection"" in a citation",scored the same,sub segments,sub-segments,1
+earnings22,"""subsection"" in a citation",scored the same,sub quarter,sub-quarter,1
+earnings22,"""subsection"" in a citation",scored the same,sub portfolios,sub-portfolios,1
+earnings22,"""subsection"" in a citation",scored the same,sub portfolio,sub-portfolio,1
+earnings22,"""subsection"" in a citation",scored the same,sub 50%,sub-50%,1
+earnings22,British spelling -> American,counted as an error,collar,colour,5
+earnings22,British spelling -> American,counted as an error,liters,metres,4
+earnings22,British spelling -> American,counted as an error,archeology,archaeology,4
+earnings22,British spelling -> American,counted as an error,alumina,aluminium,4
+earnings22,British spelling -> American,counted as an error,,tonnes,4
+earnings22,British spelling -> American,counted as an error,total accounts or,totally cancelled,3
+earnings22,British spelling -> American,counted as an error,shick,sheikh,3
+earnings22,British spelling -> American,counted as an error,nacala,the colour,3
+earnings22,British spelling -> American,counted as an error,febrile,favourable,3
+earnings22,British spelling -> American,counted as an error,utilization,rationalisation,2
+earnings22,British spelling -> American,scored the same,color,colour,101
+earnings22,British spelling -> American,scored the same,tons,tonnes,93
+earnings22,British spelling -> American,scored the same,aluminum,aluminium,68
+earnings22,British spelling -> American,scored the same,labor,labour,67
+earnings22,British spelling -> American,scored the same,ton,tonne,58
+earnings22,British spelling -> American,scored the same,mould,mold,51
+earnings22,British spelling -> American,scored the same,favorable,favourable,37
+earnings22,British spelling -> American,scored the same,defense,defence,29
+earnings22,British spelling -> American,scored the same,program,programme,28
+earnings22,British spelling -> American,scored the same,center,centre,28
+earnings22,Roman numerals,counted as an error,we,vi,13
+earnings22,Roman numerals,counted as an error,ii,two,11
+earnings22,Roman numerals,counted as an error,iii,three,8
+earnings22,Roman numerals,counted as an error,ii,2,8
+earnings22,Roman numerals,counted as an error,iii,3,6
+earnings22,Roman numerals,counted as an error,vi,book,4
+earnings22,Roman numerals,counted as an error,vi,,4
+earnings22,Roman numerals,counted as an error,we can,vi kan,2
+earnings22,Roman numerals,counted as an error,pepe pepe iii,the pp3,2
+earnings22,Roman numerals,counted as an error,głogow ii melting,gogov two smelting,2
+earnings22,Roman numerals,scored the same,chenxi,chen xi,3
+earnings22,"a scored token with no letter or digit ("".."" left from ""uh…"")",token on the engine side,.,,27
+earnings22,"a scored token with no letter or digit ("".."" left from ""uh…"")",token on the reference side,..,,8976
+earnings22,"a scored token with no letter or digit ("".."" left from ""uh…"")",token on the reference side,.,,80
+earnings22,"a scored token with no letter or digit ("".."" left from ""uh…"")",token on the reference side,$,,24
+earnings22,"a scored token with no letter or digit ("".."" left from ""uh…"")",token on the reference side,€,,8
+earnings22,"a scored token with no letter or digit ("".."" left from ""uh…"")",token on the reference side,%,,4
+earnings22,"alternates list (ok, alright, versus, etc.)",counted as an error,okay,,171
+earnings22,"alternates list (ok, alright, versus, etc.)",counted as an error,,okay,166
+earnings22,"alternates list (ok, alright, versus, etc.)",counted as an error,great,okay,10
+earnings22,"alternates list (ok, alright, versus, etc.)",counted as an error,versus the,vis-a-vis,7
+earnings22,"alternates list (ok, alright, versus, etc.)",counted as an error,verus,versus,5
+earnings22,"alternates list (ok, alright, versus, etc.)",counted as an error,versus the,vis a vis,5
+earnings22,"alternates list (ok, alright, versus, etc.)",counted as an error,thank you,okay,5
+earnings22,"alternates list (ok, alright, versus, etc.)",counted as an error,okay thank you,,5
+earnings22,"alternates list (ok, alright, versus, etc.)",counted as an error,okay and,,5
+earnings22,"alternates list (ok, alright, versus, etc.)",counted as an error,okay,yeah,5
+earnings22,"alternates list (ok, alright, versus, etc.)",counted as an error; the NCRA rule counts none,versus,versus,3
+earnings22,"alternates list (ok, alright, versus, etc.)",scored the same,et cetera,etc,174
+earnings22,"alternates list (ok, alright, versus, etc.)",scored the same,all right,alright,30
+earnings22,"alternates list (ok, alright, versus, etc.)",scored the same,et cetera,etcetera,25
+earnings22,"alternates list (ok, alright, versus, etc.)",scored the same,okay,ok,21
+earnings22,"alternates list (ok, alright, versus, etc.)",scored the same,mt,mount,16
+earnings22,"alternates list (ok, alright, versus, etc.)",scored the same,etc,et cetera,15
+earnings22,"alternates list (ok, alright, versus, etc.)",scored the same,etc,etcetera,12
+earnings22,"alternates list (ok, alright, versus, etc.)",scored the same,vs,versus,10
+earnings22,"alternates list (ok, alright, versus, etc.)",scored the same,vs,v,6
+earnings22,"alternates list (ok, alright, versus, etc.)",scored the same,alright,all right,5
+earnings22,"back-channel: no sound (uh-uh, mm-mm, huh-uh)",counted as an error,uh-uh,,8
+earnings22,"back-channel: no sound (uh-uh, mm-mm, huh-uh)",counted as an error,safety uh-uh,sales team,1
+earnings22,"back-channel: no sound (uh-uh, mm-mm, huh-uh)",counted as an error,safety uh-uh,sais team,1
+earnings22,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",counted as an error,mm-hmm,,124
+earnings22,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",counted as an error,uh-huh,,6
+earnings22,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",counted as an error,uh-huh so yeah,,4
+earnings22,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",counted as an error,mm-hmm,okay,4
+earnings22,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",counted as an error,mm-hmm,cds,4
+earnings22,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",counted as an error,sir mm-hmm so,,3
+earnings22,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",counted as an error,mm-hmm yeah,,3
+earnings22,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",counted as an error,mm-hmm e,,3
+earnings22,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",counted as an error,disclosure mm-hmm,disclosures,3
+earnings22,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",counted as an error,,uh-huh,3
+earnings22,brackets and parentheses,counted as an error,tuik,tui,1
+earnings22,brackets and parentheses,counted as an error,rosi,roce,1
+earnings22,brackets and parentheses,counted as an error,motie,moti,1
+earnings22,brackets and parentheses,counted as an error,cvm,cbm,1
+earnings22,brackets and parentheses,counted as an error,bkm,ikm,1
+earnings22,"filler OpenAI drops (uh, um, hmm, mm, mmm)",counted as an error,uh,it's,6
+earnings22,"filler OpenAI drops (uh, um, hmm, mm, mmm)",counted as an error,um a,,5
+earnings22,"filler OpenAI drops (uh, um, hmm, mm, mmm)",counted as an error,and uh,,5
+earnings22,"filler OpenAI drops (uh, um, hmm, mm, mmm)",counted as an error,you uh,your,4
+earnings22,"filler OpenAI drops (uh, um, hmm, mm, mmm)",counted as an error,um yeah,the,4
+earnings22,"filler OpenAI drops (uh, um, hmm, mm, mmm)",counted as an error,um with our technical colleagues,,4
+earnings22,"filler OpenAI drops (uh, um, hmm, mm, mmm)",counted as an error,um tha,,4
+earnings22,"filler OpenAI drops (uh, um, hmm, mm, mmm)",counted as an error,um tell what our,terawatt hour,4
+earnings22,"filler OpenAI drops (uh, um, hmm, mm, mmm)",counted as an error,um and,our,4
+earnings22,"filler OpenAI drops (uh, um, hmm, mm, mmm)",counted as an error,uh our company's,our company is,4
+earnings22,"filler OpenAI drops (uh, um, hmm, mm, mmm)",counted as an error; the NCRA rule counts none,uh,,467
+earnings22,"filler OpenAI drops (uh, um, hmm, mm, mmm)",counted as an error; the NCRA rule counts none,um,,223
+earnings22,"filler OpenAI drops (uh, um, hmm, mm, mmm)",counted as an error; the NCRA rule counts none,hmm,,7
+earnings22,"filler OpenAI drops (uh, um, hmm, mm, mmm)",counted as an error; the NCRA rule counts none,um um,,3
+earnings22,"filler nobody drops (er, ah, eh, huh, uhh, umm)",counted as an error,eh,,1290
+earnings22,"filler nobody drops (er, ah, eh, huh, uhh, umm)",counted as an error,ah,,430
+earnings22,"filler nobody drops (er, ah, eh, huh, uhh, umm)",counted as an error,eh eh,,42
+earnings22,"filler nobody drops (er, ah, eh, huh, uhh, umm)",counted as an error,,ah,32
+earnings22,"filler nobody drops (er, ah, eh, huh, uhh, umm)",counted as an error,huh,,23
+earnings22,"filler nobody drops (er, ah, eh, huh, uhh, umm)",counted as an error,eh,the,15
+earnings22,"filler nobody drops (er, ah, eh, huh, uhh, umm)",counted as an error,,eh,9
+earnings22,"filler nobody drops (er, ah, eh, huh, uhh, umm)",counted as an error,eh the,,8
+earnings22,"filler nobody drops (er, ah, eh, huh, uhh, umm)",counted as an error,eh of,,8
+earnings22,"filler nobody drops (er, ah, eh, huh, uhh, umm)",counted as an error,eh,a,8
+earnings22,"filler nobody drops (er, ah, eh, huh, uhh, umm)",counted as an error; the NCRA rule counts none,er,,19
+earnings22,hyphens and compounds,counted as an error,in-in,,37
+earnings22,hyphens and compounds,counted as an error,the-the,,29
+earnings22,hyphens and compounds,counted as an error,q-o-q,qoq,25
+earnings22,hyphens and compounds,counted as an error,a-a,,24
+earnings22,hyphens and compounds,counted as an error,quarter-on-quarter,and,22
+earnings22,hyphens and compounds,counted as an error,of-of,,22
+earnings22,hyphens and compounds,counted as an error,months,nine-month,22
+earnings22,hyphens and compounds,counted as an error,p-d-o,pdo,16
+earnings22,hyphens and compounds,counted as an error,like-for-like,life,16
+earnings22,hyphens and compounds,counted as an error,and-and,,16
+earnings22,hyphens and compounds,scored the same,long term,long-term,477
+earnings22,hyphens and compounds,scored the same,year-on-year,year on year,350
+earnings22,hyphens and compounds,scored the same,follow up,follow-up,260
+earnings22,hyphens and compounds,scored the same,year on year,year-on-year,251
+earnings22,hyphens and compounds,scored the same,forward looking,forward-looking,214
+earnings22,hyphens and compounds,scored the same,year-over-year,year over year,169
+earnings22,hyphens and compounds,scored the same,spinoff,spin-off,167
+earnings22,hyphens and compounds,scored the same,long-term,long term,152
+earnings22,hyphens and compounds,scored the same,quarter-on-quarter,quarter on quarter,132
+earnings22,hyphens and compounds,scored the same,ecommerce,e-commerce,123
+earnings22,initialisms with full stops (U.S.),counted as an error,trip.com,trip.com's,10
+earnings22,initialisms with full stops (U.S.),counted as an error,oled.ex,x,9
+earnings22,initialisms with full stops (U.S.),counted as an error,,u.s dollar,5
+earnings22,initialisms with full stops (U.S.),counted as an error,necessarily.q,,4
+earnings22,initialisms with full stops (U.S.),counted as an error,www.leattcorp.com,www.liatcorp.com,3
+earnings22,initialisms with full stops (U.S.),counted as an error,www.enel.cl,www.nl.cl,3
+earnings22,initialisms with full stops (U.S.),counted as an error,the u.s,youth,3
+earnings22,initialisms with full stops (U.S.),counted as an error,south reserve,southeast u.s region,3
+earnings22,initialisms with full stops (U.S.),counted as an error,oled.ex,ex's,3
+earnings22,initialisms with full stops (U.S.),counted as an error,i.e,that is,3
+earnings22,initialisms with full stops (U.S.),scored the same,us,u.s,726
+earnings22,initialisms with full stops (U.S.),scored the same,u.s,us,352
+earnings22,initialisms with full stops (U.S.),scored the same,uk,u.k,46
+earnings22,initialisms with full stops (U.S.),scored the same,oled.ex,oled ex,33
+earnings22,initialisms with full stops (U.S.),scored the same,jp,j.p,25
+earnings22,initialisms with full stops (U.S.),scored the same,ie,i.e,21
+earnings22,initialisms with full stops (U.S.),scored the same,u.k,uk,20
+earnings22,initialisms with full stops (U.S.),scored the same,am,a.m,17
+earnings22,initialisms with full stops (U.S.),scored the same,j.p,jp,16
+earnings22,initialisms with full stops (U.S.),scored the same,u.s,u s,8
+earnings22,"numbers, money, dates",counted as an error,,percent,140
+earnings22,"numbers, money, dates",counted as an error,22,2022,62
+earnings22,"numbers, money, dates",counted as an error,first,fourth,61
+earnings22,"numbers, money, dates",counted as an error,21,2021,44
+earnings22,"numbers, money, dates",counted as an error,,one,42
+earnings22,"numbers, money, dates",counted as an error,one,,37
+earnings22,"numbers, money, dates",counted as an error,two,,36
+earnings22,"numbers, money, dates",counted as an error,to,two,36
+earnings22,"numbers, money, dates",counted as an error,first,third,35
+earnings22,"numbers, money, dates",counted as an error,third,first,33
+earnings22,"numbers, money, dates",counted as an error; the NCRA rule counts none,one one,one one,28
+earnings22,"numbers, money, dates",counted as an error; the NCRA rule counts none,$3 billion,three billion dollars,17
+earnings22,"numbers, money, dates",counted as an error; the NCRA rule counts none,$2 billion,two billion dollars,10
+earnings22,"numbers, money, dates",counted as an error; the NCRA rule counts none,one two,one two,9
+earnings22,"numbers, money, dates",counted as an error; the NCRA rule counts none,$5 billion,five billion dollars,9
+earnings22,"numbers, money, dates",counted as an error; the NCRA rule counts none,$1.6 billion,1.6 billion dollars,9
+earnings22,"numbers, money, dates",counted as an error; the NCRA rule counts none,$7 million,seven million dollars,8
+earnings22,"numbers, money, dates",counted as an error; the NCRA rule counts none,$60 million,sixty million dollars,8
+earnings22,"numbers, money, dates",counted as an error; the NCRA rule counts none,$4 billion,four billion dollars,8
+earnings22,"numbers, money, dates",counted as an error; the NCRA rule counts none,$200 million,200 million dollars,8
+earnings22,"numbers, money, dates",scored the same,2021,twenty twenty one,886
+earnings22,"numbers, money, dates",scored the same,2022,twenty twenty two,829
+earnings22,"numbers, money, dates",scored the same,2020,twenty twenty,469
+earnings22,"numbers, money, dates",scored the same,q3,q three,386
+earnings22,"numbers, money, dates",scored the same,q4,q four,362
+earnings22,"numbers, money, dates",scored the same,q1,q one,341
+earnings22,"numbers, money, dates",scored the same,12,twelve,331
+earnings22,"numbers, money, dates",scored the same,10,ten,325
+earnings22,"numbers, money, dates",scored the same,2021,two thousand twenty one,319
+earnings22,"numbers, money, dates",scored the same,1,one,274
+earnings22,oh -> 0,counted as an error,oh,,97
+earnings22,oh -> 0,counted as an error,,oh,38
+earnings22,oh -> 0,counted as an error,oh,or,14
+earnings22,oh -> 0,counted as an error,the oh,,8
+earnings22,oh -> 0,counted as an error,oh,well,7
+earnings22,oh -> 0,counted as an error,oh,no,6
+earnings22,oh -> 0,counted as an error,nim oh,,5
+earnings22,oh -> 0,counted as an error,this oh,that,4
+earnings22,oh -> 0,counted as an error,oh oh,,4
+earnings22,oh -> 0,counted as an error,oh no,,4
+earnings22,oh -> 0,scored the same,oh,o,2
+earnings22,oh -> 0,scored the same,o,oh,1
+earnings22,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error,onto,on to,123
+earnings22,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error,inline,in line,35
+earnings22,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error,may be,maybe,30
+earnings22,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error,maybe,may be,18
+earnings22,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error,on to,onto,16
+earnings22,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error,in to,into,12
+earnings22,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error,a sk,ask,12
+earnings22,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error,onboard,on board,10
+earnings22,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error,l'amali,la mali,10
+earnings22,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error,standby,stand by,8
+earnings22,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error; the NCRA rule counts none,the,the,8
+earnings22,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error; the NCRA rule counts none,i,i,7
+earnings22,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error; the NCRA rule counts none,us,us,6
+earnings22,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error; the NCRA rule counts none,we,we,5
+earnings22,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error; the NCRA rule counts none,where,where,3
+earnings22,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error; the NCRA rule counts none,to,to,3
+earnings22,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error; the NCRA rule counts none,you,you,2
+earnings22,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error; the NCRA rule counts none,on,on,2
+earnings22,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error; the NCRA rule counts none,in,in,2
+earnings22,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error; the NCRA rule counts none,with,with,1
+earnings22,"same letters, spaced or joined differently (cash flow, cashflow)",scored the same,cashflow,cash flow,386
+earnings22,"same letters, spaced or joined differently (cash flow, cashflow)",scored the same,q&a,qa,252
+earnings22,"same letters, spaced or joined differently (cash flow, cashflow)",scored the same,m&a,ma,84
+earnings22,"same letters, spaced or joined differently (cash flow, cashflow)",scored the same,timeframe,time frame,67
+earnings22,"same letters, spaced or joined differently (cash flow, cashflow)",scored the same,r&d,rd,65
+earnings22,"same letters, spaced or joined differently (cash flow, cashflow)",scored the same,us,u s,53
+earnings22,"same letters, spaced or joined differently (cash flow, cashflow)",scored the same,breakeven,break even,53
+earnings22,"same letters, spaced or joined differently (cash flow, cashflow)",scored the same,slow down,slowdown,43
+earnings22,"same letters, spaced or joined differently (cash flow, cashflow)",scored the same,sugar cane,sugarcane,36
+earnings22,"same letters, spaced or joined differently (cash flow, cashflow)",scored the same,ecommerce,e commerce,36
+earnings22,"title or abbreviation expanded (mr, dr, st, gen, rep)",counted as an error,gen,generation,13
+earnings22,"title or abbreviation expanded (mr, dr, st, gen, rep)",counted as an error,st,,10
+earnings22,"title or abbreviation expanded (mr, dr, st, gen, rep)",counted as an error,prof,,9
+earnings22,"title or abbreviation expanded (mr, dr, st, gen, rep)",counted as an error,gen med,genmed,8
+earnings22,"title or abbreviation expanded (mr, dr, st, gen, rep)",counted as an error,gdn,gen,8
+earnings22,"title or abbreviation expanded (mr, dr, st, gen, rep)",counted as an error,gen edition,generation,6
+earnings22,"title or abbreviation expanded (mr, dr, st, gen, rep)",counted as an error,dr,,5
+earnings22,"title or abbreviation expanded (mr, dr, st, gen, rep)",counted as an error,,mr,5
+earnings22,"title or abbreviation expanded (mr, dr, st, gen, rep)",counted as an error,is the issue there,mr yoshida,4
+earnings22,"title or abbreviation expanded (mr, dr, st, gen, rep)",counted as an error,high rep two,higher approval,4
+earnings22,"title or abbreviation expanded (mr, dr, st, gen, rep)",scored the same,dr,doctor,31
+earnings22,"title or abbreviation expanded (mr, dr, st, gen, rep)",scored the same,mr,mister,26
+earnings22,"title or abbreviation expanded (mr, dr, st, gen, rep)",scored the same,next gen,next-gen,15
+earnings22,"title or abbreviation expanded (mr, dr, st, gen, rep)",scored the same,st,saint,6
+earnings22,"title or abbreviation expanded (mr, dr, st, gen, rep)",scored the same,mister,mr,4
+earnings22,"title or abbreviation expanded (mr, dr, st, gen, rep)",scored the same,last gen,last-gen,1
+earnings22,"title or abbreviation expanded (mr, dr, st, gen, rep)",scored the same,gen med,gen-med,1
+earnings22,"title or abbreviation expanded (mr, dr, st, gen, rep)",scored the same,current gen,current-gen,1
+edacc,"""subsection"" in a citation",counted as an error,sub,that's a,2
+edacc,"""subsection"" in a citation",counted as an error,sub genre,subgenre,1
+edacc,"""subsection"" in a citation",counted as an error,sub,sharp,1
+edacc,"""subsection"" in a citation",counted as an error,soap yeah,sub,1
+edacc,"""subsection"" in a citation",counted as an error,go no no,do a sub,1
+edacc,"""subsection"" in a citation",scored the same,subgames,sub games,3
+edacc,British spelling -> American,counted as an error,her archaeology little,that archaeological,3
+edacc,British spelling -> American,counted as an error,yeah favorites like i,favourites i by that,1
+edacc,British spelling -> American,counted as an error,we have to take an aeroplane,so they can never plan,1
+edacc,British spelling -> American,counted as an error,specialized,specialise,1
+edacc,British spelling -> American,counted as an error,sector,centre,1
+edacc,British spelling -> American,counted as an error,realized,realising,1
+edacc,British spelling -> American,counted as an error,pedestrianizing,pedestrianised easy,1
+edacc,British spelling -> American,counted as an error,pedestrianizing,pedestrianised areas,1
+edacc,British spelling -> American,counted as an error,pedestrianizing,pedestrianised,1
+edacc,British spelling -> American,counted as an error,have to take an aeroplane,today can aeroplanes,1
+edacc,British spelling -> American,scored the same,favorite,favourite,66
+edacc,British spelling -> American,scored the same,center,centre,32
+edacc,British spelling -> American,scored the same,traveling,travelling,21
+edacc,British spelling -> American,scored the same,canceled,cancelled,19
+edacc,British spelling -> American,scored the same,theatre,theater,12
+edacc,British spelling -> American,scored the same,glamor,glamour,12
+edacc,British spelling -> American,scored the same,traveled,travelled,10
+edacc,British spelling -> American,scored the same,favorites,favourites,10
+edacc,British spelling -> American,scored the same,realize,realise,9
+edacc,British spelling -> American,scored the same,color,colour,8
+edacc,Roman numerals,counted as an error,iii,three,2
+edacc,Roman numerals,counted as an error,ii,two,2
+edacc,Roman numerals,counted as an error,ii,2,2
+edacc,Roman numerals,counted as an error,world war ii,one or two,1
+edacc,Roman numerals,counted as an error,war iii,or three,1
+edacc,Roman numerals,counted as an error,vik,vi,1
+edacc,Roman numerals,counted as an error,iii,3,1
+edacc,Roman numerals,counted as an error,ii in,two,1
+edacc,Roman numerals,counted as an error,ii,too,1
+edacc,Roman numerals,counted as an error,,vi,1
+edacc,"a scored token with no letter or digit ("".."" left from ""uh…"")",token on the engine side,.,,25
+edacc,"a scored token with no letter or digit ("".."" left from ""uh…"")",token on the engine side,..,,1
+edacc,"alternates list (ok, alright, versus, etc.)",counted as an error,okay,,688
+edacc,"alternates list (ok, alright, versus, etc.)",counted as an error,,okay,270
+edacc,"alternates list (ok, alright, versus, etc.)",counted as an error,okay okay,,34
+edacc,"alternates list (ok, alright, versus, etc.)",counted as an error,okay yeah,,21
+edacc,"alternates list (ok, alright, versus, etc.)",counted as an error,yeah okay,,17
+edacc,"alternates list (ok, alright, versus, etc.)",counted as an error,yeah,okay,13
+edacc,"alternates list (ok, alright, versus, etc.)",counted as an error,v,,8
+edacc,"alternates list (ok, alright, versus, etc.)",counted as an error,okay okay okay,,8
+edacc,"alternates list (ok, alright, versus, etc.)",counted as an error,okay and,,8
+edacc,"alternates list (ok, alright, versus, etc.)",counted as an error,it's okay,,7
+edacc,"alternates list (ok, alright, versus, etc.)",scored the same,et cetera,etc,73
+edacc,"alternates list (ok, alright, versus, etc.)",scored the same,tv,t v,46
+edacc,"alternates list (ok, alright, versus, etc.)",scored the same,all right,alright,42
+edacc,"alternates list (ok, alright, versus, etc.)",scored the same,vs,versus,9
+edacc,"alternates list (ok, alright, versus, etc.)",scored the same,k v two,kv2,8
+edacc,"alternates list (ok, alright, versus, etc.)",scored the same,okay,ok,6
+edacc,"alternates list (ok, alright, versus, etc.)",scored the same,alright,all right,5
+edacc,"alternates list (ok, alright, versus, etc.)",scored the same,et cetera,etcetera,4
+edacc,"alternates list (ok, alright, versus, etc.)",scored the same,vhs,v h s,2
+edacc,"alternates list (ok, alright, versus, etc.)",scored the same,ok,okay,2
+edacc,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",counted as an error,,mm-hmm,90
+edacc,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",counted as an error,,mhm,28
+edacc,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",counted as an error,,uh-huh,15
+edacc,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",counted as an error,mhm,,14
+edacc,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",counted as an error,,mm-hmm mm-hmm,3
+edacc,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",counted as an error,yeah,mm-hmm,2
+edacc,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",counted as an error,yeah,mhm,2
+edacc,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",counted as an error,right,mm-hmm well,2
+edacc,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",counted as an error,you kind of,me mm-hmm last,1
+edacc,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",counted as an error,you get me,again mm-hmm,1
+edacc,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",scored the same,mhm,mm-hmm,1
+edacc,"filler OpenAI drops (uh, um, hmm, mm, mmm)",counted as an error; the NCRA rule counts none,,um,1
+edacc,"filler nobody drops (er, ah, eh, huh, uhh, umm)",counted as an error,,ah,311
+edacc,"filler nobody drops (er, ah, eh, huh, uhh, umm)",counted as an error,huh,,203
+edacc,"filler nobody drops (er, ah, eh, huh, uhh, umm)",counted as an error,ah,,156
+edacc,"filler nobody drops (er, ah, eh, huh, uhh, umm)",counted as an error,,huh,100
+edacc,"filler nobody drops (er, ah, eh, huh, uhh, umm)",counted as an error,eh,,86
+edacc,"filler nobody drops (er, ah, eh, huh, uhh, umm)",counted as an error,huh,uh-huh,30
+edacc,"filler nobody drops (er, ah, eh, huh, uhh, umm)",counted as an error,,eh,15
+edacc,"filler nobody drops (er, ah, eh, huh, uhh, umm)",counted as an error,huh,ah,13
+edacc,"filler nobody drops (er, ah, eh, huh, uhh, umm)",counted as an error,ah,oh,13
+edacc,"filler nobody drops (er, ah, eh, huh, uhh, umm)",counted as an error,ah yeah,,10
+edacc,"filler nobody drops (er, ah, eh, huh, uhh, umm)",counted as an error; the NCRA rule counts none,uhh,,5
+edacc,hyphens and compounds,counted as an error,firefly,sci-fi,3
+edacc,hyphens and compounds,counted as an error,commercial,e-commerce,3
+edacc,hyphens and compounds,counted as an error,see more,hear non-japanese,2
+edacc,hyphens and compounds,counted as an error,saute,saber-toothed,2
+edacc,hyphens and compounds,counted as an error,old,o-town,2
+edacc,hyphens and compounds,counted as an error,not on,non-focus,2
+edacc,hyphens and compounds,counted as an error,jollof,jell-o,2
+edacc,hyphens and compounds,counted as an error,firsthand,first-hand,2
+edacc,hyphens and compounds,counted as an error,driving,drive-in,2
+edacc,hyphens and compounds,counted as an error,autobiography,semi-autobiographical,2
+edacc,hyphens and compounds,scored the same,sci fi,sci-fi,50
+edacc,hyphens and compounds,scored the same,ecommerce,e-commerce,27
+edacc,hyphens and compounds,scored the same,spider man,spider-man,17
+edacc,hyphens and compounds,scored the same,t shirts,t-shirts,13
+edacc,hyphens and compounds,scored the same,t shirt,t-shirt,13
+edacc,hyphens and compounds,scored the same,stand up,stand-up,13
+edacc,hyphens and compounds,scored the same,rewatch,re-watch,12
+edacc,hyphens and compounds,scored the same,go to,go-to,9
+edacc,hyphens and compounds,scored the same,face to face,face-to-face,9
+edacc,hyphens and compounds,scored the same,e commerce,e-commerce,9
+edacc,initialisms with full stops (U.S.),counted as an error,upworkcom,work.com,1
+edacc,initialisms with full stops (U.S.),counted as an error,message i like the effie trinket's,f.e trinket's,1
+edacc,initialisms with full stops (U.S.),counted as an error,indeed is,in the u.s you,1
+edacc,initialisms with full stops (U.S.),counted as an error,deejaying,d j.ing,1
+edacc,initialisms with full stops (U.S.),counted as an error,,hundred.唉,1
+edacc,initialisms with full stops (U.S.),scored the same,p m,p.m,67
+edacc,initialisms with full stops (U.S.),scored the same,a m,a.m,13
+edacc,initialisms with full stops (U.S.),scored the same,us,u.s,11
+edacc,initialisms with full stops (U.S.),scored the same,uk,u.k,3
+edacc,initialisms with full stops (U.S.),scored the same,jk,j.k,2
+edacc,initialisms with full stops (U.S.),scored the same,c s,c.s,2
+edacc,initialisms with full stops (U.S.),scored the same,upworkcom,upwork.com,1
+edacc,initialisms with full stops (U.S.),scored the same,t j,t.j,1
+edacc,initialisms with full stops (U.S.),scored the same,la,l.a,1
+edacc,initialisms with full stops (U.S.),scored the same,cs,c.s,1
+edacc,"numbers, money, dates",counted as an error,,0,42
+edacc,"numbers, money, dates",counted as an error,one,,27
+edacc,"numbers, money, dates",counted as an error,,02:59.00 02:59.00,19
+edacc,"numbers, money, dates",counted as an error,three,two,18
+edacc,"numbers, money, dates",counted as an error,,one,15
+edacc,"numbers, money, dates",counted as an error,one,ones,13
+edacc,"numbers, money, dates",counted as an error,two,,12
+edacc,"numbers, money, dates",counted as an error,on,one,10
+edacc,"numbers, money, dates",counted as an error,yeah,0,9
+edacc,"numbers, money, dates",counted as an error,two,to,9
+edacc,"numbers, money, dates",counted as an error; the NCRA rule counts none,one oh,one oh,8
+edacc,"numbers, money, dates",counted as an error; the NCRA rule counts none,one one,one one,4
+edacc,"numbers, money, dates",counted as an error; the NCRA rule counts none,one two,one two,2
+edacc,"numbers, money, dates",counted as an error; the NCRA rule counts none,one twenty four,one twenty-four,2
+edacc,"numbers, money, dates",counted as an error; the NCRA rule counts none,three and a half four,three and a half four,1
+edacc,"numbers, money, dates",counted as an error; the NCRA rule counts none,ten five,10 five,1
+edacc,"numbers, money, dates",counted as an error; the NCRA rule counts none,sunset's ten,sunset's ten,1
+edacc,"numbers, money, dates",counted as an error; the NCRA rule counts none,sunset's ten,sunset's 10,1
+edacc,"numbers, money, dates",counted as an error; the NCRA rule counts none,one third,one 3rd,1
+edacc,"numbers, money, dates",scored the same,ten,10,146
+edacc,"numbers, money, dates",scored the same,fifteen,15,117
+edacc,"numbers, money, dates",scored the same,first,1st,103
+edacc,"numbers, money, dates",scored the same,twenty,20,93
+edacc,"numbers, money, dates",scored the same,thirty,30,69
+edacc,"numbers, money, dates",scored the same,twelve,12,66
+edacc,"numbers, money, dates",scored the same,p one,p1,55
+edacc,"numbers, money, dates",scored the same,forty,40,51
+edacc,"numbers, money, dates",scored the same,p two,p2,45
+edacc,"numbers, money, dates",scored the same,eleven,11,36
+edacc,oh -> 0,counted as an error,oh,,587
+edacc,oh -> 0,counted as an error,,oh,301
+edacc,oh -> 0,counted as an error,oh,ah,88
+edacc,oh -> 0,counted as an error,well,oh,39
+edacc,oh -> 0,counted as an error,oh yeah,,38
+edacc,oh -> 0,counted as an error,oh,or,31
+edacc,oh -> 0,counted as an error,oh okay,,25
+edacc,oh -> 0,counted as an error,ooh,oh,24
+edacc,oh -> 0,counted as an error,oh wow,,21
+edacc,oh -> 0,counted as an error,oh oh,oh,21
+edacc,oh -> 0,counted as an error; the NCRA rule counts none,oh one,oh one,1
+edacc,oh -> 0,counted as an error; the NCRA rule counts none,oh fourteen dollars,oh fourteen dollars,1
+edacc,oh -> 0,counted as an error; the NCRA rule counts none,oh fourteen dollars,oh $14,1
+edacc,oh -> 0,scored the same,oh,0,7
+edacc,oh -> 0,scored the same,oh,0 oh,5
+edacc,oh -> 0,scored the same,like''oh,like oh,4
+edacc,oh -> 0,scored the same,oh'cause,oh because,3
+edacc,oh -> 0,scored the same,oh twenty six,oh 26,3
+edacc,oh -> 0,scored the same,o,oh,2
+edacc,oh -> 0,scored the same,oh'cause,oh cause,1
+edacc,oh -> 0,scored the same,oh forty,oh 40,1
+edacc,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error,may be,maybe,7
+edacc,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error,into,in to,6
+edacc,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error,thewestern,the western,4
+edacc,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error,onto,on to,4
+edacc,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error,itis,it is,4
+edacc,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error,ajar,a jar,4
+edacc,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error,a go,ago,4
+edacc,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error,within,with in,3
+edacc,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error,informationof,information of,3
+edacc,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error,imessage,i message,3
+edacc,"same letters, spaced or joined differently (cash flow, cashflow)",scored the same,f c,fc,53
+edacc,"same letters, spaced or joined differently (cash flow, cashflow)",scored the same,roleplay,role play,49
+edacc,"same letters, spaced or joined differently (cash flow, cashflow)",scored the same,ghostfreak,ghost freak,28
+edacc,"same letters, spaced or joined differently (cash flow, cashflow)",scored the same,heatwave,heat wave,21
+edacc,"same letters, spaced or joined differently (cash flow, cashflow)",scored the same,skytrain,sky train,17
+edacc,"same letters, spaced or joined differently (cash flow, cashflow)",scored the same,p m,pm,16
+edacc,"same letters, spaced or joined differently (cash flow, cashflow)",scored the same,glen coe,glencoe,15
+edacc,"same letters, spaced or joined differently (cash flow, cashflow)",scored the same,any time,anytime,11
+edacc,"same letters, spaced or joined differently (cash flow, cashflow)",scored the same,uk,u k,10
+edacc,"same letters, spaced or joined differently (cash flow, cashflow)",scored the same,o' groats,o'groats,10
+edacc,"title or abbreviation expanded (mr, dr, st, gen, rep)",counted as an error,rev,,4
+edacc,"title or abbreviation expanded (mr, dr, st, gen, rep)",counted as an error,st,,2
+edacc,"title or abbreviation expanded (mr, dr, st, gen, rep)",counted as an error,gen like jumps the gun i think genuinely,generally,2
+edacc,"title or abbreviation expanded (mr, dr, st, gen, rep)",counted as an error,gen gen,,2
+edacc,"title or abbreviation expanded (mr, dr, st, gen, rep)",counted as an error,and is there,mr,2
+edacc,"title or abbreviation expanded (mr, dr, st, gen, rep)",counted as an error,you know,now st,1
+edacc,"title or abbreviation expanded (mr, dr, st, gen, rep)",counted as an error,where it casts like,rev cast,1
+edacc,"title or abbreviation expanded (mr, dr, st, gen, rep)",counted as an error,that,rep,1
+edacc,"title or abbreviation expanded (mr, dr, st, gen, rep)",counted as an error,st to to,,1
+edacc,"title or abbreviation expanded (mr, dr, st, gen, rep)",counted as an error,st,s,1
+edacc,"title or abbreviation expanded (mr, dr, st, gen, rep)",scored the same,saint,st,14
+edacc,"title or abbreviation expanded (mr, dr, st, gen, rep)",scored the same,doctor,dr,6
+edacc,"title or abbreviation expanded (mr, dr, st, gen, rep)",scored the same,st,saint,5
+edacc,"title or abbreviation expanded (mr, dr, st, gen, rep)",scored the same,mr,mister,5
+edacc,"title or abbreviation expanded (mr, dr, st, gen, rep)",scored the same,dr,doctor,2
+scotus,"""subsection"" in a citation",counted as an error,,sub,37
+scotus,"""subsection"" in a citation",counted as an error,,subsection,33
+scotus,"""subsection"" in a citation",counted as an error,sub,,13
+scotus,"""subsection"" in a citation",counted as an error,,subparagraph,7
+scotus,"""subsection"" in a citation",counted as an error,supp,sub,4
+scotus,"""subsection"" in a citation",counted as an error,sub silentio,subsolentious,3
+scotus,"""subsection"" in a citation",counted as an error,substantial,sub,2
+scotus,"""subsection"" in a citation",counted as an error,subsection of,subsections,2
+scotus,"""subsection"" in a citation",counted as an error,subsection,subsect,2
+scotus,"""subsection"" in a citation",counted as an error,subsection,section,2
+scotus,"""subsection"" in a citation",scored the same,subparagraph,sub paragraph,10
+scotus,"""subsection"" in a citation",scored the same,subparagraph,sub-paragraph,9
+scotus,"""subsection"" in a citation",scored the same,sub b,sub-b,5
+scotus,"""subsection"" in a citation",scored the same,subclause,sub clause,3
+scotus,"""subsection"" in a citation",scored the same,subclass,sub class,3
+scotus,"""subsection"" in a citation",scored the same,sub c,sub-c,2
+scotus,"""subsection"" in a citation",scored the same,sub 12,sub-12,2
+scotus,"""subsection"" in a citation",scored the same,sub subsection,sub-subsection,1
+scotus,"""subsection"" in a citation",scored the same,sub silentio,sub-silentio,1
+scotus,"""subsection"" in a citation",scored the same,sub f,sub-f,1
+scotus,British spelling -> American,counted as an error,wooley,woolly,13
+scotus,British spelling -> American,counted as an error,,disc,4
+scotus,British spelling -> American,counted as an error,axe,x,3
+scotus,British spelling -> American,counted as an error,counselor,councillor,2
+scotus,British spelling -> American,counted as an error,yeah,dialogue,1
+scotus,British spelling -> American,counted as an error,wooleys,woolly,1
+scotus,British spelling -> American,counted as an error,uncounseled,un counselled,1
+scotus,British spelling -> American,counted as an error,theatres,thief's,1
+scotus,British spelling -> American,counted as an error,the prologue,,1
+scotus,British spelling -> American,counted as an error,thank you your honor the case,case is submitted the honourable court,1
+scotus,British spelling -> American,scored the same,analogue,analog,141
+scotus,British spelling -> American,scored the same,analogues,analogs,47
+scotus,British spelling -> American,scored the same,catalogue,catalog,24
+scotus,British spelling -> American,scored the same,judgement,judgment,16
+scotus,British spelling -> American,scored the same,armour,armor,16
+scotus,British spelling -> American,scored the same,canceled,cancelled,14
+scotus,British spelling -> American,scored the same,channelled,channeled,12
+scotus,British spelling -> American,scored the same,gasses,gases,8
+scotus,British spelling -> American,scored the same,counsellor,counselor,8
+scotus,British spelling -> American,scored the same,cataloguing,cataloging,8
+scotus,Roman numerals,counted as an error,ii,two,165
+scotus,Roman numerals,counted as an error,ii,2,70
+scotus,Roman numerals,counted as an error,iii,three,52
+scotus,Roman numerals,counted as an error,ii,too,29
+scotus,Roman numerals,counted as an error,iii,3,21
+scotus,Roman numerals,counted as an error,viii,eight,12
+scotus,Roman numerals,counted as an error,viii,8,10
+scotus,Roman numerals,counted as an error,iv,four,9
+scotus,Roman numerals,counted as an error,aro ii,arrow two,8
+scotus,Roman numerals,counted as an error,romanette iii,romanet three,7
+scotus,Roman numerals,counted as an error; the NCRA rule counts none,vii,vii,1
+scotus,Roman numerals,counted as an error; the NCRA rule counts none,iii,iii,1
+scotus,Roman numerals,scored the same,iii,three,687
+scotus,Roman numerals,scored the same,vii,seven,155
+scotus,Roman numerals,scored the same,iii,3,108
+scotus,Roman numerals,scored the same,ii,two,104
+scotus,Roman numerals,scored the same,ix,nine,88
+scotus,Roman numerals,scored the same,ii,2,40
+scotus,Roman numerals,scored the same,vi,six,21
+scotus,Roman numerals,scored the same,viii,eight,15
+scotus,Roman numerals,scored the same,iv,four,7
+scotus,Roman numerals,scored the same,viii,8,4
+scotus,"a scored token with no letter or digit ("".."" left from ""uh…"")",token on the engine side,.,,470
+scotus,"a scored token with no letter or digit ("".."" left from ""uh…"")",token on the engine side,..,,50
+scotus,"a scored token with no letter or digit ("".."" left from ""uh…"")",token on the reference side,.,,52
+scotus,"alternates list (ok, alright, versus, etc.)",counted as an error,okay,,1490
+scotus,"alternates list (ok, alright, versus, etc.)",counted as an error,,okay,98
+scotus,"alternates list (ok, alright, versus, etc.)",counted as an error,v,against,58
+scotus,"alternates list (ok, alright, versus, etc.)",counted as an error,against,v,34
+scotus,"alternates list (ok, alright, versus, etc.)",counted as an error,okay so,,31
+scotus,"alternates list (ok, alright, versus, etc.)",counted as an error,okay okay,,27
+scotus,"alternates list (ok, alright, versus, etc.)",counted as an error,yeah okay,,26
+scotus,"alternates list (ok, alright, versus, etc.)",counted as an error,okay yeah,,21
+scotus,"alternates list (ok, alright, versus, etc.)",counted as an error,okay all right,,19
+scotus,"alternates list (ok, alright, versus, etc.)",counted as an error,v,five,18
+scotus,"alternates list (ok, alright, versus, etc.)",scored the same,v,versus,1088
+scotus,"alternates list (ok, alright, versus, etc.)",scored the same,versus,v,626
+scotus,"alternates list (ok, alright, versus, etc.)",scored the same,et cetera,etc,320
+scotus,"alternates list (ok, alright, versus, etc.)",scored the same,mt,mount,64
+scotus,"alternates list (ok, alright, versus, etc.)",scored the same,okay,ok,25
+scotus,"alternates list (ok, alright, versus, etc.)",scored the same,v,five,14
+scotus,"alternates list (ok, alright, versus, etc.)",scored the same,all right,alright,13
+scotus,"alternates list (ok, alright, versus, etc.)",scored the same,v,5,10
+scotus,"alternates list (ok, alright, versus, etc.)",scored the same,etcetera,etc,9
+scotus,"alternates list (ok, alright, versus, etc.)",scored the same,et cetera,etcetera,9
+scotus,"back-channel: no sound (uh-uh, mm-mm, huh-uh)",counted as an error,uh-uh,,3
+scotus,"back-channel: no sound (uh-uh, mm-mm, huh-uh)",counted as an error,huh-uh,,2
+scotus,"back-channel: no sound (uh-uh, mm-mm, huh-uh)",counted as an error,uh-uh 13 1446,,1
+scotus,"back-channel: no sound (uh-uh, mm-mm, huh-uh)",counted as an error,huh-uh yes,,1
+scotus,"back-channel: no sound (uh-uh, mm-mm, huh-uh)",counted as an error,huh-uh,uh-huh,1
+scotus,"back-channel: no sound (uh-uh, mm-mm, huh-uh)",counted as an error,da da,uh-uh,1
+scotus,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",counted as an error,mm-hmm,,523
+scotus,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",counted as an error,uh-huh,,232
+scotus,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",counted as an error,yeah mm-hmm,,7
+scotus,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",counted as an error,,mm-hmm,7
+scotus,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",counted as an error,yeah uh-huh,,4
+scotus,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",counted as an error,uh-huh so,,4
+scotus,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",counted as an error,uh-huh okay,,4
+scotus,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",counted as an error,uh-huh mr mcguire,,4
+scotus,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",counted as an error,uh-huh,aha,4
+scotus,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",counted as an error,right mm-hmm,,4
+scotus,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",scored the same,uh-huh,mm-hmm,1
+scotus,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",scored the same,mm-hmm,uh-huh,1
+scotus,brackets and parentheses,counted as an error,iii,three,73
+scotus,brackets and parentheses,counted as an error,ii,two,60
+scotus,brackets and parentheses,counted as an error,b)(ii,two,30
+scotus,brackets and parentheses,counted as an error,b)(i,one,28
+scotus,brackets and parentheses,counted as an error,3582(c)(1)(a)(i,3582c1a1,27
+scotus,brackets and parentheses,counted as an error,ii,2,25
+scotus,brackets and parentheses,counted as an error,b)(ii,b2,24
+scotus,brackets and parentheses,counted as an error,b)(i,b1,23
+scotus,brackets and parentheses,counted as an error,iii,3,20
+scotus,brackets and parentheses,counted as an error,3582(c)(1)(a)(i,3582 c1a1,17
+scotus,brackets and parentheses,counted as an error; the NCRA rule counts none,b)(1,,7
+scotus,brackets and parentheses,counted as an error; the NCRA rule counts none,706(1,7061,5
+scotus,brackets and parentheses,counted as an error; the NCRA rule counts none,3702(1,37021,5
+scotus,brackets and parentheses,counted as an error; the NCRA rule counts none,e,,4
+scotus,brackets and parentheses,counted as an error; the NCRA rule counts none,d)(5,,4
+scotus,brackets and parentheses,counted as an error; the NCRA rule counts none,b)(3)(e,,3
+scotus,brackets and parentheses,counted as an error; the NCRA rule counts none,a)(1,,3
+scotus,brackets and parentheses,counted as an error; the NCRA rule counts none,a,,3
+scotus,brackets and parentheses,counted as an error; the NCRA rule counts none,706(1,seven oh six one,3
+scotus,brackets and parentheses,counted as an error; the NCRA rule counts none,53,,3
+scotus,brackets and parentheses,scored the same,924(c,924c,273
+scotus,brackets and parentheses,scored the same,b)(1,b1,210
+scotus,brackets and parentheses,scored the same,b)(1,b one,210
+scotus,brackets and parentheses,scored the same,3553(a,3553a,175
+scotus,brackets and parentheses,scored the same,b)(2,b2,139
+scotus,brackets and parentheses,scored the same,924(c,nine twenty four c,133
+scotus,brackets and parentheses,scored the same,b)(4,b four,125
+scotus,brackets and parentheses,scored the same,b)(2,b two,121
+scotus,brackets and parentheses,scored the same,b)(4,b4,119
+scotus,brackets and parentheses,scored the same,b)(3,b3,107
+scotus,curly apostrophe in a contraction,counted as an error,there's,is,4
+scotus,"filler nobody drops (er, ah, eh, huh, uhh, umm)",counted as an error,ah,,56
+scotus,"filler nobody drops (er, ah, eh, huh, uhh, umm)",counted as an error,,ah,30
+scotus,"filler nobody drops (er, ah, eh, huh, uhh, umm)",counted as an error,ahh,ah,21
+scotus,"filler nobody drops (er, ah, eh, huh, uhh, umm)",counted as an error,huh,,9
+scotus,"filler nobody drops (er, ah, eh, huh, uhh, umm)",counted as an error,ah okay,,8
+scotus,"filler nobody drops (er, ah, eh, huh, uhh, umm)",counted as an error,,eh,7
+scotus,"filler nobody drops (er, ah, eh, huh, uhh, umm)",counted as an error,eh,,6
+scotus,"filler nobody drops (er, ah, eh, huh, uhh, umm)",counted as an error,ah,oh,5
+scotus,"filler nobody drops (er, ah, eh, huh, uhh, umm)",counted as an error,ah i see okay,,4
+scotus,"filler nobody drops (er, ah, eh, huh, uhh, umm)",counted as an error,ah but we don't know,,4
+scotus,"filler nobody drops (er, ah, eh, huh, uhh, umm)",scored the same,ah,what—ah,1
+scotus,hyphens and compounds,counted as an error,elias-zacarias,zacharias,77
+scotus,hyphens and compounds,counted as an error,curtiss-wright,curtis,69
+scotus,hyphens and compounds,counted as an error,parte,ex-party,47
+scotus,hyphens and compounds,counted as an error,miller-el,l,46
+scotus,hyphens and compounds,counted as an error,rooker-feldman,rucker,45
+scotus,hyphens and compounds,counted as an error,base,cocaine-based,44
+scotus,hyphens and compounds,counted as an error,for-cause,four-cause,28
+scotus,hyphens and compounds,counted as an error,for-cause,four,28
+scotus,hyphens and compounds,counted as an error,bobbs-merrill,bob's,24
+scotus,hyphens and compounds,counted as an error,arm's-length,arm's,23
+scotus,hyphens and compounds,scored the same,aiding-and-abetting,aiding and abetting,367
+scotus,hyphens and compounds,scored the same,choice-of-law,choice of law,360
+scotus,hyphens and compounds,scored the same,third-party,third party,345
+scotus,hyphens and compounds,scored the same,as-applied,as applied,328
+scotus,hyphens and compounds,scored the same,race-neutral,race neutral,312
+scotus,hyphens and compounds,scored the same,notice-and-comment,notice and comment,235
+scotus,hyphens and compounds,scored the same,bright-line,bright line,196
+scotus,hyphens and compounds,scored the same,separation-of-powers,separation of powers,194
+scotus,hyphens and compounds,scored the same,preexisting,pre-existing,186
+scotus,hyphens and compounds,scored the same,rooker-feldman,rooker feldman,180
+scotus,initialisms with full stops (U.S.),counted as an error,u.s,united states,77
+scotus,initialisms with full stops (U.S.),counted as an error,s.b 8,sba,49
+scotus,initialisms with full stops (U.S.),counted as an error,r.a.v,rab,8
+scotus,initialisms with full stops (U.S.),counted as an error,userra,u.s.a.r.a,6
+scotus,initialisms with full stops (U.S.),counted as an error,i.e,that is,6
+scotus,initialisms with full stops (U.S.),counted as an error,yeah a u.s exporter,,4
+scotus,initialisms with full stops (U.S.),counted as an error,userra,u.s.c.a,4
+scotus,initialisms with full stops (U.S.),counted as an error,u.s.c.c.a.n,you scan,4
+scotus,initialisms with full stops (U.S.),counted as an error,u.s.'s,,4
+scotus,initialisms with full stops (U.S.),counted as an error,mr.mcleese,,4
+scotus,initialisms with full stops (U.S.),scored the same,u.s,u s,351
+scotus,initialisms with full stops (U.S.),scored the same,d.c,dc,241
+scotus,initialisms with full stops (U.S.),scored the same,d.c,d c,231
+scotus,initialisms with full stops (U.S.),scored the same,u.s.c,usc,119
+scotus,initialisms with full stops (U.S.),scored the same,s.b 8,sb8,119
+scotus,initialisms with full stops (U.S.),scored the same,s.b,sb,102
+scotus,initialisms with full stops (U.S.),scored the same,b.p.j,bpj,74
+scotus,initialisms with full stops (U.S.),scored the same,u.s.c,u s c,41
+scotus,initialisms with full stops (U.S.),scored the same,s.b 8,sb-8,40
+scotus,initialisms with full stops (U.S.),scored the same,c.f.r,cfr,33
+scotus,"numbers, money, dates",counted as an error,one,,218
+scotus,"numbers, money, dates",counted as an error,two,,132
+scotus,"numbers, money, dates",counted as an error,,02:59.88 02:59.88,115
+scotus,"numbers, money, dates",counted as an error,for,four,80
+scotus,"numbers, money, dates",counted as an error,2,ii,69
+scotus,"numbers, money, dates",counted as an error,i,one,65
+scotus,"numbers, money, dates",counted as an error,,one,42
+scotus,"numbers, money, dates",counted as an error,3,iii,36
+scotus,"numbers, money, dates",counted as an error,,percent,32
+scotus,"numbers, money, dates",counted as an error,,09:57.10 09:57.10,32
+scotus,"numbers, money, dates",counted as an error; the NCRA rule counts none,one one,one one,71
+scotus,"numbers, money, dates",counted as an error; the NCRA rule counts none,$1.35 billion,1.35 billion dollars,16
+scotus,"numbers, money, dates",counted as an error; the NCRA rule counts none,$10 million,ten million dollars,15
+scotus,"numbers, money, dates",counted as an error; the NCRA rule counts none,ninth,9th,14
+scotus,"numbers, money, dates",counted as an error; the NCRA rule counts none,$4 million,four million dollars,12
+scotus,"numbers, money, dates",counted as an error; the NCRA rule counts none,$4 trillion,four trillion dollars,9
+scotus,"numbers, money, dates",counted as an error; the NCRA rule counts none,$100 million,a hundred million dollars,9
+scotus,"numbers, money, dates",counted as an error; the NCRA rule counts none,$1.35 billion,one point three five billion dollars,9
+scotus,"numbers, money, dates",counted as an error; the NCRA rule counts none,$8 billion,eight billion dollars,8
+scotus,"numbers, money, dates",counted as an error; the NCRA rule counts none,$100 million,one hundred million dollars,8
+scotus,"numbers, money, dates",scored the same,2,two,2073
+scotus,"numbers, money, dates",scored the same,1,one,1375
+scotus,"numbers, money, dates",scored the same,3,three,985
+scotus,"numbers, money, dates",scored the same,10,ten,845
+scotus,"numbers, money, dates",scored the same,5,five,649
+scotus,"numbers, money, dates",scored the same,4,four,566
+scotus,"numbers, money, dates",scored the same,8,eight,383
+scotus,"numbers, money, dates",scored the same,6,six,364
+scotus,"numbers, money, dates",scored the same,30,thirty,357
+scotus,"numbers, money, dates",scored the same,50,fifty,354
+scotus,oh -> 0,counted as an error,oh,,230
+scotus,oh -> 0,counted as an error,,oh,165
+scotus,oh -> 0,counted as an error,well,oh,44
+scotus,oh -> 0,counted as an error,oh,well,27
+scotus,oh -> 0,counted as an error,oh,no,21
+scotus,oh -> 0,counted as an error,oh okay,,18
+scotus,oh -> 0,counted as an error,no,oh,15
+scotus,oh -> 0,counted as an error,oh sorry,,14
+scotus,oh -> 0,counted as an error,oh i'm sorry,,11
+scotus,oh -> 0,counted as an error,oh,ah,10
+scotus,oh -> 0,scored the same,say oh,"say,'oh",1
+scotus,oh -> 0,scored the same,oh,second oh,1
+scotus,oh -> 0,scored the same,oh,first oh,1
+scotus,oh -> 0,scored the same,not oh,not—oh,1
+scotus,oh -> 0,scored the same,my oh,my—oh,1
+scotus,oh -> 0,scored the same,me oh,me—oh,1
+scotus,oh -> 0,scored the same,counsel oh,counsel—oh,1
+scotus,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error,onto,on to,91
+scotus,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error,on to,onto,65
+scotus,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error,in to,into,59
+scotus,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error,may be,maybe,58
+scotus,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error,into,in to,57
+scotus,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error,where as,whereas,32
+scotus,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error,insofar,in so far,31
+scotus,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error,maybe,may be,20
+scotus,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error,atextual,a textual,12
+scotus,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error,abood,a bood,10
+scotus,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error; the NCRA rule counts none,i,i,4
+scotus,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error; the NCRA rule counts none,the,the,1
+scotus,"same letters, spaced or joined differently (cash flow, cashflow)",counted as an error; the NCRA rule counts none,if,if,1
+scotus,"same letters, spaced or joined differently (cash flow, cashflow)",scored the same,anytime,any time,210
+scotus,"same letters, spaced or joined differently (cash flow, cashflow)",scored the same,decisionmaker,decision maker,185
+scotus,"same letters, spaced or joined differently (cash flow, cashflow)",scored the same,healthcare,health care,178
+scotus,"same letters, spaced or joined differently (cash flow, cashflow)",scored the same,at&t,att,128
+scotus,"same letters, spaced or joined differently (cash flow, cashflow)",scored the same,recordkeeping,record keeping,89
+scotus,"same letters, spaced or joined differently (cash flow, cashflow)",scored the same,web site,website,74
+scotus,"same letters, spaced or joined differently (cash flow, cashflow)",scored the same,commonsense,common sense,68
+scotus,"same letters, spaced or joined differently (cash flow, cashflow)",scored the same,and/or,and or,67
+scotus,"same letters, spaced or joined differently (cash flow, cashflow)",scored the same,freebase,free base,60
+scotus,"same letters, spaced or joined differently (cash flow, cashflow)",scored the same,kim ark,kimark,55
+scotus,"title or abbreviation expanded (mr, dr, st, gen, rep)",counted as an error,,mr,865
+scotus,"title or abbreviation expanded (mr, dr, st, gen, rep)",counted as an error,mr mccloud,,254
+scotus,"title or abbreviation expanded (mr, dr, st, gen, rep)",counted as an error,,trevor burrus jr,223
+scotus,"title or abbreviation expanded (mr, dr, st, gen, rep)",counted as an error,mr,,188
+scotus,"title or abbreviation expanded (mr, dr, st, gen, rep)",counted as an error,mr mcguire,,99
+scotus,"title or abbreviation expanded (mr, dr, st, gen, rep)",counted as an error,justice,mrs,90
+scotus,"title or abbreviation expanded (mr, dr, st, gen, rep)",counted as an error,mr mcleese,,84
+scotus,"title or abbreviation expanded (mr, dr, st, gen, rep)",counted as an error,mr mcallister,,81
+scotus,"title or abbreviation expanded (mr, dr, st, gen, rep)",counted as an error,mr clement,,56
+scotus,"title or abbreviation expanded (mr, dr, st, gen, rep)",counted as an error,justice,mr,52
+scotus,"title or abbreviation expanded (mr, dr, st, gen, rep)",scored the same,mr,mister,555
+scotus,"title or abbreviation expanded (mr, dr, st, gen, rep)",scored the same,dr,doctor,97
+scotus,"title or abbreviation expanded (mr, dr, st, gen, rep)",scored the same,st,saint,81
+scotus,"title or abbreviation expanded (mr, dr, st, gen, rep)",scored the same,mister,mr,6
+scotus,"title or abbreviation expanded (mr, dr, st, gen, rep)",scored the same,saint,st,2
+scotus,"title or abbreviation expanded (mr, dr, st, gen, rep)",scored the same,doctor,dr,2
+scotus,"title or abbreviation expanded (mr, dr, st, gen, rep)",scored the same,to mr,to—mr,1
+scotus,"title or abbreviation expanded (mr, dr, st, gen, rep)",scored the same,rep if,rep-if,1
+scotus,"title or abbreviation expanded (mr, dr, st, gen, rep)",scored the same,president,pres,1
+scotus,"title or abbreviation expanded (mr, dr, st, gen, rep)",scored the same,mrs,missus,1

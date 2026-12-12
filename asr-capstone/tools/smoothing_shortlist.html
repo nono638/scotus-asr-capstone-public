@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smoothing shortlist</title>
+<style>
+:root { color-scheme: light dark; --line: light-dark(#d8d4cc, #444); --soft: light-dark(#f4f1ea, #262626); --on: light-dark(#1f5f8b, #7db8de); }
+body { font: 17px/1.5 system-ui, sans-serif; max-width: 46rem; margin: 24px auto 80px; padding: 0 16px; }
+h1 { font-size: 20px; margin: 0; } .where, .small { font-size: 14px; opacity: .75; }
+.top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+audio { width: 100%; margin: 14px 0; }
+.row { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 8px 0; }
+.who { font-size: 13px; font-weight: 700; opacity: .75; }
+mark { background: light-dark(#ffe28a, #6b5300); color: inherit; padding: 0 3px; border-radius: 3px; }
+.q { margin: 18px 0 6px; font-weight: 600; }
+button { font: inherit; font-size: 15px; padding: 7px 12px; margin: 0 6px 6px 0; border: 1px solid var(--line); border-radius: 8px; background: var(--soft); color: inherit; cursor: pointer; }
+button[aria-pressed=true] { background: var(--on); border-color: var(--on); color: light-dark(#fff, #111); }
+button:disabled { opacity: .5; cursor: default; }
+kbd { font: 12px ui-monospace, monospace; opacity: .7; margin-left: 5px; }
+input { font: inherit; width: 100%; box-sizing: border-box; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: inherit; }
+#error { color: light-dark(#a00, #f99); }
+</style></head><body>
+<div class="top"><h1 id="group"></h1><span class="small" id="count"></span></div>
+<p class="where" id="where"></p>
+<audio id="audio" controls></audio>
+<div id="lines"></div>
+<p class="small" id="reason"></p>
+<p class="q">What was said at the marked spot?</p><div id="heard"></div>
+<p class="q">Show it on the smoothing page?</p><div id="show"></div>
+<p><input id="note" placeholder="Note (optional)" maxlength="500"></p>
+<p><button id="back">Back</button><button id="next">Save and next <kbd>Enter</kbd></button></p>
+<p id="error" role="alert"></p>
+<p class="small">Space plays the clip. You can stop at any point: each answer is saved as you go, and the page reopens at the first one you haven't answered. “What was said” only helps choose examples. It isn't a blind test, so no rate comes from it.</p>
+<script>
+const $ = s => document.querySelector(s);
+let items = [], at = 0, pick = {};
+const HEARD = [["1", "reference", "The reference"], ["2", "parakeet", "Parakeet"], ["3", "other", "other"], ["4", "neither", "None of them"], ["5", "unclear", "Can't tell"]];
+const SHOW = [["y", "yes", "Yes"], ["m", "maybe", "Maybe"], ["n", "no", "No"]];
+function buttons(root, list, field, name) {
+  root.textContent = "";
+  for (const [key, value, label] of list) {
+    const b = document.createElement("button");
+    b.append(value === "other" ? name : label);
+    const k = document.createElement("kbd"); k.textContent = key; b.append(k);
+    b.setAttribute("aria-pressed", pick[field] === value);
+    b.onclick = () => choose(field, value);
+    root.append(b);
+  }
+}
+function choose(field, value) { pick[field] = value; draw(false); }
+function line(who, part) {
+  const d = document.createElement("div"); d.className = "row";
+  const w = document.createElement("div"); w.className = "who"; w.textContent = who;
+  const m = document.createElement("mark"); m.textContent = part.mark || "(nothing here)";
+  d.append(w, part.before + " ", m, " " + part.after);
+  return d;
+}
+function draw(fresh = true) {
+  const e = items[at];
+  if (fresh) {
+    pick = e.answer ? { show: e.answer.show, heard: e.answer.heard } : {};
+    $("#note").value = e.answer ? e.answer.note : "";
+    $("#audio").src = `/clip/${e.case}.mp3`;
+    $("#audio").play().catch(() => {});
+    $("#error").textContent = "";
+  }
+  $("#group").textContent = e.group;
+  $("#count").textContent = `${at + 1} of ${items.length}, ${items.filter(i => i.answer).length} answered`;
+  $("#where").textContent = `${e.dataset}, ${e.recording}, at ${e.at}${e.smoothing ? ". " + e.smoothing : ""}`;
+  $("#lines").replaceChildren(line("Reference", e.reference), line("Parakeet", e.parakeet), line(e.other, e.otherLine));
+  $("#reason").textContent = "Claude Sonnet's reason: " + e.reason;
+  buttons($("#heard"), HEARD, "heard", e.other);
+  buttons($("#show"), SHOW, "show");
+  $("#next").disabled = !(pick.show && pick.heard);
+  $("#back").disabled = at === 0;
+}
+async function save() {
+  if (!(pick.show && pick.heard)) return;
+  const answer = { case: items[at].case, ...pick, note: $("#note").value };
+  try {
+    const r = await fetch("/api/answer", { method: "POST", body: JSON.stringify(answer) });
+    if (!r.ok) throw new Error(await r.text());
+  } catch (x) { $("#error").textContent = "Not saved: " + x.message; return; }
+  items[at].answer = answer;
+  if (at < items.length - 1) { at++; draw(); }
+  else { draw(false); $("#error").textContent = "That was the last one. All saved."; }
+}
+$("#next").onclick = save;
+$("#back").onclick = () => { at--; draw(); };
+document.addEventListener("keydown", ev => {
+  if (ev.ctrlKey || ev.altKey || ev.metaKey) return;
+  if (ev.key === "Enter") { ev.preventDefault(); return save(); }
+  if (ev.target.id === "note") return;
+  if (ev.key === " ") { ev.preventDefault(); const a = $("#audio"); a.paused ? a.play() : a.pause(); return; }
+  const h = HEARD.find(x => x[0] === ev.key), s = SHOW.find(x => x[0] === ev.key);
+  if (h) choose("heard", h[1]); else if (s) choose("show", s[1]);
+});
+fetch("/api/items").then(r => r.json()).then(list => { items = list; at = Math.max(0, items.findIndex(i => !i.answer)); draw(); });
+</script></body></html>

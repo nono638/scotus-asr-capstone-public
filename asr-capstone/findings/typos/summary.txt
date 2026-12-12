@@ -1,0 +1,37 @@
+Candidates: every engine wrote the same single word in place of the record's,
+with the words on either side matching. Per 10,000 record words.
+
+All words
+group      record words     word_form repeated_pair  not_a_word steno_one_key  one_letter sound_alike    other_word           all
+corpus                                                                                                                           
+coraal        1,633,297  2272 (13.91)   2140 (13.1)   213 (1.3)     131 (0.8)  156 (0.96)  170 (1.04)   1136 (6.96)  6218 (38.07)
+earnings22      978,683  2344 (23.95)  1542 (15.76)  281 (2.87)    258 (2.64)  224 (2.29)  312 (3.19)  2668 (27.26)  7629 (77.95)
+edacc           304,557    291 (9.55)    110 (3.61)   38 (1.25)     28 (0.92)   43 (1.41)   51 (1.67)   355 (11.66)   916 (30.08)
+scotus        3,266,400   2241 (6.86)   1811 (5.54)   458 (1.4)    176 (0.54)  128 (0.39)  315 (0.96)    856 (2.62)  5985 (18.32)
+
+Words of 4+ letters
+group      record words     word_form repeated_pair  not_a_word steno_one_key  one_letter sound_alike    other_word           all
+corpus                                                                                                                           
+coraal        1,633,297   1287 (7.88)   1067 (6.53)  192 (1.18)     131 (0.8)   64 (0.39)  104 (0.64)    628 (3.84)  3473 (21.26)
+earnings22      978,683  1898 (19.39)    614 (6.27)  242 (2.47)    258 (2.64)  122 (1.25)  265 (2.71)  2086 (21.31)  5485 (56.04)
+edacc           304,557    212 (6.96)     43 (1.41)   37 (1.21)     28 (0.92)   11 (0.36)   34 (1.12)     204 (6.7)   569 (18.68)
+scotus        3,266,400   1377 (4.22)    851 (2.61)  429 (1.31)    176 (0.54)   83 (0.25)  263 (0.81)    583 (1.78)  3762 (11.52)
+
+steno_one_key, 15 drawn at random per data set (record -> engines):
+  coraal: graph -> grasp; breaks -> brakes; bare -> bear; asleep -> sleep; gave -> give; david -> dave; built -> build; build -> built; whenever -> whatever; house -> hours; wound -> wind; hard -> heard; breaks -> brakes; hard -> heard; give -> gave
+  earnings22: market -> mark; extinction -> extension; proceeding -> preceding; that -> this; cover -> cost; plants -> plans; talk -> take; target -> starting; significant -> significance; near -> neither; topic -> topical; reuse -> reduce; reuse -> reduce; flexible -> flexibility; goggle -> google
+  edacc: island -> ireland; when -> where; hearing -> here; star -> start; that -> this; happier -> happy; emotion -> emotional; there -> that; live -> leave; that -> what; science -> signs; failing -> filling; forgot -> forget; make -> maybe; this -> that
+  scotus: note -> know; those -> these; staph -> staff; await -> away; that -> than; negligence -> negligent; principal -> principle; flier -> flyer; directly -> correctly; bryan -> brian; know -> note; affect -> effect; bryan -> brian; taking -> talking; given -> giving
+
+not_a_word, 15 drawn at random per data set (record -> engines):
+  coraal: nissi -> nisi; jee -> gee; scenari -> scenario; foodetarian -> fooditarian; prospectives -> perspectives; mea -> mean; agt -> azt; raes -> rays; oppontunity -> opportunity; ecstablishing -> establishing; familiy -> family; roos -> rose; pecific -> specific; cdt -> cpt; bricking -> breaking
+  earnings22: similia -> simulia; icee -> ic; moura -> mora; biond -> beyond; icee -> ic; sassa -> sasa; daniella -> daniela; abour -> about; yuban -> urban; garda -> gorda; cpop -> cplp; tec -> tech; upsale -> upsell; bck -> btk; calender -> calendar
+  edacc: templar -> tempura; galactik -> galactic; waverley -> waverly; jonny -> johnny; galactik -> galactic; galactik -> galactic; covariant -> covariate; tanka -> tank; majorca -> mallorca; galactik -> galactic; cannonbolt -> cannonball; flinstone -> flintstone; galactik -> galactic; casava -> cassava; galactik -> galactic
+  scotus: administerability -> administrability; ahlborn -> alborn; lora -> laura; bruens -> bruins; trbovich -> turbovich; fluor -> floor; empaneled -> impaneled; ackermann -> ackerman; fluor -> floor; mcghees -> mcgees; burtch -> birch; lora -> laura; setser -> setzer; ballenger -> ballinger; razatos -> rosatos
+
+one_letter, 15 drawn at random per data set (record -> engines):
+  coraal: sink -> sick; dg -> dj; as -> has; then -> the; wither -> either; so -> to; part -> park; could -> would; our -> your; wold -> world; as -> a; head -> ahead; u -> up; proved -> proven; is -> as
+  earnings22: my -> by; it -> at; no -> nor; email -> mail; or -> nor; on -> an; explorer -> explore; officers -> offices; racket -> bracket; reals -> reais; is -> it; contrast -> contract; eid -> eib; tsunakawa -> sunakawa; we -> be
+  edacc: hat -> that; any -> many; of -> if; this -> his; pay -> play; where -> there; or -> of; or -> of; could -> would; clay -> play; put -> but; do -> so; try -> fry; to -> so; she -> he
+  scotus: of -> if; chiles -> childs; z -> a; in -> is; nor -> or; now -> not; owning -> owing; if -> in; effected -> affected; to -> so; chiles -> childs; chiles -> childs; geier -> geyer; overbreadth -> overbreath; chiles -> childs
+

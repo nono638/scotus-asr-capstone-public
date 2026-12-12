@@ -1627,3 +1627,591 @@ on OT2025 (58); about 30 hours in all by `--queue`. Parakeet OT2021 resumes at
   'Thank you.' (+0.08 points); all Parakeet loop-guard warnings were fast real speech or
   the same 'hit its ceiling' pieces -reread had. Figures table updated (Qwen3 OT2022,
   Parakeet -capped).
+
+## 14 Nov 2026, 22:27 - Whisper W1 re-run (the window-jump fix)
+
+- Card: RTX 5090 Laptop, 24.1 GB free at start (Qwen judge paused, Ollama empty). Runner
+  process 25156. Code at da89da5.
+- Queued (about 33 h at the usual 19x; the aligner pass makes it a little slower): EdAcc test,
+  EdAcc dev, CORAAL (271), Earnings-22 (125), Supreme Court OT2010/2017/2021/2025 (258), all
+  with config/corpus.yaml + config/whisper-w1.yaml into new -whisper-w1 runs. The old Whisper
+  runs are only read, never changed.
+- What to check on each first output: `settings.word_timestamps` false, `word_times` aligner,
+  `aligner_spread_segments` 0 or near it, every segment with words, speed about 14-20x.
+- 22:35 (supervisor): First W1 result checked: EDACC-C08, right call, same opening and ending
+  as the old Whisper run (2,304 words against its 2,296; record 2,393, 0.96x), 13.9x (first
+  of the run, model loads), 1.93 GB reserved. Settings: word_timestamps false, word_times
+  aligner, aligner_spread_segments 0; all 394 segments have words. One new sanity flag:
+  182 words "start before the word before them". All 182 sit at a segment seam, none inside
+  a segment: the aligner is given 0.5 s either side of each segment, so a segment's first
+  word can land up to 0.7 s (median 0.2 s) before the previous segment's last word. The
+  words are untouched and scoring ignores times; anything that cuts clips or measures gaps
+  by word time would need the times put in order (a step after transcription, no GPU).
+  Also 170 zero-length words (old run 9; Qwen3 on the same call 264) and 34.7% of the call
+  with no word (aligner times words tightly, as with Qwen3). Left running.
+- 23:24 (supervisor): EdAcc test W1 finished 23:17, exit 0: 40 of 40, no failures, 13.9-29.1x
+  (median 22.0), peak 7.94 GB used (2.6 reserved). aligner_spread_segments 0 on all 40, no
+  segment without words, word counts 0.97-1.03x the old Whisper run's (median 1.00).
+  Sanity check: the only flag, on all 40, is the seam-order one from 22:35 (31-348 words a
+  call) - expected for every W1 recording, not looked into again. Row marked done.
+  **The EdAcc dev row was skipped:** the runner goes straight to CORAAL. overnight.ps1 keys
+  the rows it has tried by "run terms" (line 103/106), and the dev row has the same run
+  (run-edacc-whisper-w1) and the same empty terms as the test row, so it counts as tried.
+  It stays todo; it runs if the runner is started again after this queue ends (a fresh
+  start forgets what it tried). Not fixed in the running script.
+  First CORAAL W1 result checked: ROC_se0_ag1_f_01_1, right interview, same opening and
+  ending as the old run (8,936 words against 8,879; record 8,966), 18.4x, 2.17 GB reserved,
+  7.5 used; settings right, spread 0, every segment has words; only the seam-order flag
+  (263 words). Left running.
+- 00:20 (supervisor): CORAAL W1 23 of 271, no failures, spread 0 on all but PRV_se0_ag1_f_02_1
+  (4 segments spread evenly), word counts within 2% of the old run. Speed was 15-21x (old
+  run 17-23x on the same interviews) until about 23:50, then 9-14x (old 18-25x): the
+  processor is at 100% with tools/semantic_distance.py and pause_smoke.py running beside
+  it (expected, the aligner pass and audio loading need the processor). Card 58-69% busy,
+  76-81 W, on mains power.
+- 01:22 (supervisor): CORAAL W1 50 of 271, no failures, 8.5-22x (mostly 9-14x). Processor
+  still at 100% (semantic_distance.py, and now parakeet_smoke.py on the card too, 39% busy).
+  Spread segments 10 across the 50, no segment without words.
+- 02:18 (supervisor): CORAAL W1 65 of 271, no failures, 9-14x while the processor stays busy.
+  Word counts within 3% of the old run on 57 of 65; the rest are Princeville, 0.96-1.13x
+  (more words, as expected when skipped speech comes back). Spread 10 segments in all, none
+  without words.
+- 03:21 (supervisor): CORAAL W1 81 of 271, no failures, 9.5-14.8x (processor still at 100%).
+- 04:20 supervisor hands back (watched 22:28 - 04:20, about 6 h). Queue running, process
+  25156, on CORAAL W1: 93 of 271, no failures, no restarts. Finished while watching:
+  EdAcc test W1 (40 of 40, median 22.0x, row done). CORAAL so far: 7.8-22.2x (median 11.7;
+  15-21x until about 23:50, then slower with the processor at 100% from
+  semantic_distance.py, pause_smoke.py and parakeet_smoke.py), peak 2.71 GB reserved, 9.08
+  used; spread segments 12 in 93 recordings, no segment without words, word counts 0.96-1.13x
+  the old run's (median 1.00). Sanity check, apart from the seam-order flag on every
+  recording: three "faster than speech" flags at 252-259 words a minute (DCB_se1_ag2_m_01_1
+  seg 1070, PRV_se0_ag1_m_02_1 seg 227, ROC_se0_ag2_f_04_1 seg 273) - read, all fast real
+  speech, no repeating; three "eight words twice" seam flags (DCB_se1_ag2_f_02_1,
+  DCB_se2_ag4_f_03_1, PRV_se0_ag2_m_01_1), the same kind the old run had on 5 interviews.
+  Still to decide: (1) the EdAcc dev row was skipped (same run key as the test row) and
+  needs the runner started again once this queue ends; (2) whether W1's out-of-order word
+  times at segment seams need putting in order before anything cuts clips or measures gaps
+  by time. Figures table gained a Whisper W1 row.
+- 04:18 (new supervisor) takes over. Queue running, process 25156, CORAAL W1 94 of 271.
+- 05:31 (supervisor): CORAAL W1 120 of 271, no failures. tools/semantic_distance.py finished
+  between 05:04 and 05:22; processor down from 100% to about 80%, and speed back to 12.6-17.8x
+  (9-14x while it ran). Newest finished transcript loads as JSON.
+- 06:35 (supervisor): CORAAL W1 156 of 271, no failures (ledger all ok), 13.4-20.6x with
+  the processor free. 2.71 GB reserved.
+- 07:40 (supervisor): CORAAL W1 191 of 271, no failures, 12.7-20.6x.
+- 08:35 (supervisor): CORAAL W1 220 of 271, no failures, 12.6-20.1x.
+- 09:15 (supervisor): next job after the W1 queue (and the EdAcc dev re-start) is done and the
+  runner has exited: Parakeet guarded re-read (tools/reread_parakeet_guarded.py scotus edacc
+  coraal earnings22, approved by Noah 15 Nov), 730 recordings, 12-18 GPU h, about 3.5 GB,
+  log D:/scotus-corpus/runs/guarded-reread.log. Not alongside Whisper.
+- 09:39 (supervisor): CORAAL W1 248 of 271, no failures, 12.3-22.2x.
+- 10:55 (supervisor): CORAAL W1 finished 10:46, exit 0: 271 of 271, no failures, 7.8-24.8x
+  (median 15.0; 9-14x while the processor was shared until about 05:15), peak 2.71 GB
+  reserved, 9.08 used; spread segments 19 in all, no segment without words, word counts
+  0.96-1.13x the old run's (median 1.00). Sanity check: the seam-order flag on all 271 (3-693
+  words a recording); five "faster than speech" flags, the three read at 04:20 plus two new
+  ones read now - DCB_se1_ag2_m_03_2 chunk 248 (308 a minute) and DTA_se3_ag4_m_01_1 chunk
+  288 (250) - both real speech, the same words as the old run, no repeating; five "eight
+  words twice" seam flags (the three from 04:20 plus DTA_se3_ag1_f_02_1, VLD_se0_ag4_f_01_1).
+  Row marked done.
+  First Earnings-22 W1 result checked: 4468679 (Pampa Energia), right call, same opening and
+  ending as the record, 5,592 words (old run 5,615, record 5,934), 19.1x, 2.51 GB reserved,
+  7.84 used; settings right, spread 0, every segment has words; only the seam-order flag
+  (156 words). Left running.
+- 11:45 (supervisor): Earnings-22 W1 22 of 125, no failures, 15.2-24.4x, 2.73 GB reserved.
+- 12:49 (supervisor): Earnings-22 W1 43 of 125, no failures, 15.2-24.4x.
+- 13:53 (supervisor): Earnings-22 W1 63 of 125, no failures, 15.9-24.4x.
+- 14:57 (supervisor): Earnings-22 W1 81 of 125, no failures, 15.7-22.5x this hour.
+- 16:02 (supervisor): Earnings-22 W1 101 of 125, no failures. 11.7-16x around 15:30 while
+  a new tools/semantic_distance.py run (scotus coraal earnings22 --refresh) shared the
+  processor; 17-24x since.
+- 17:06 (supervisor): Earnings-22 W1 119 of 125, no failures, 15.9-18.5x this hour.
+- 17:35 (supervisor): Earnings-22 W1 finished 17:28, exit 0: 125 of 125, no failures,
+  11.7-24.5x (median 18.2), peak 2.73 GB reserved, 9.07 used; spread segments 2 in all, no
+  segment without words, word counts 0.98-1.05x the old run's (median 1.00). Sanity check:
+  only the seam-order flag (23-547 words a call) on all 125; no fast chunks, no repeated
+  seams; 0.86-1.18x the record (median 0.94). Row marked done; no rescore_harmonised for
+  Earnings-22.
+  First Supreme Court W1 result checked: 09-907 (Ransom v. FIA Card Services, OT2010), right
+  case, same opening and ending as the record, 9,952 words (old run-20260918-035220 10,087;
+  record 10,279), 14.5x (first of the run), 2.21 GB reserved, 7.55 used; settings right,
+  spread 0, every segment has words; only the seam-order flag (279 words). The stray
+  "MR." segments Whisper writes on this audio are there as in the old run (28 now, 46
+  before). Left running.
+- 18:38 (supervisor): Supreme Court W1 18 of 258 (OT2010), no failures, 14.0-16.9x, 2.75 GB
+  reserved.
+- 19:42 (supervisor): Supreme Court W1 34 of 258, no failures, 14.8-17.4x.
+- 20:46 (supervisor): Supreme Court W1 51 of 258, no failures, 14.4-18.0x.
+- 21:51 (supervisor): Supreme Court W1 68 of 258, no failures, 14.0-16.7x.
+- 22:55 (supervisor): Supreme Court W1 85 of 258, no failures. OT2010 all 77 done
+  (14.0-18.0x); OT2017 started 22:28, first three within 1% of run-20260918-035220's word
+  counts, same openings and endings, 14.4-17.0x.
+- 23:45 (supervisor): queued after the guarded Parakeet re-read (Noah, 15 Nov): Qwen3 engine
+  integrity check (tools/integrity_check.py decode --engine Qwen3; a 2-clip test first, then
+  400 clips, 6.7 h of audio; report; commit findings/integrity/decodes.csv and
+  verdicts.csv). Not Nemotron, not Whisper or Parakeet; the Qwen judge stays paused.
+
+## 16 Nov 2026
+
+- 00:08 (supervisor): Supreme Court W1 104 of 258 (OT2017 27 of 62), no failures, 14.2-17.0x.
+- 01:12 (supervisor): Supreme Court W1 120 of 258, no failures, 14.3-16.9x.
+- 02:16 (supervisor): Supreme Court W1 137 of 258, no failures, 14.3-16.8x.
+- 03:20 (supervisor): Supreme Court W1 150 of 258, no failures. OT2017 all 62 done
+  (14.2-17.0x); OT2021 under way, 14.0-16.8x.
+- 04:25 (supervisor): Supreme Court W1 161 of 258 (OT2021 22 of 62), no failures,
+  14.0-18.0x.
+- 05:29 (supervisor): Supreme Court W1 174 of 258 (OT2021 35 of 62), no failures,
+  14.7-17.5x.
+- 06:33 (supervisor): Supreme Court W1 185 of 258 (OT2021 46 of 62), no failures,
+  14.5-17.5x.
+- 07:38 (supervisor): Supreme Court W1 198 of 258 (OT2021 59 of 62), no failures,
+  14.9-17.2x.
+- 08:42 (supervisor): Supreme Court W1 209 of 258, no failures. OT2021 all 62 done
+  (14.0-18.0x); OT2025 started 07:50, 11 of 58, 14.6-15.9x.
+- 09:46 (supervisor): Supreme Court W1 222 of 258 (OT2025 24 of 58), no failures,
+  14.1-17.2x.
+- 10:51 (supervisor): Supreme Court W1 231 of 258 (OT2025 33 of 58), no failures,
+  14.2-17.6x.
+- 11:55 (supervisor): Supreme Court W1 241 of 258 (OT2025 43 of 58), no failures,
+  13.9-15.8x (OT2025 arguments run long; 13.9 is the slowest so far).
+- 12:59 (supervisor): Supreme Court W1 253 of 258, no failures, 13.7-15.8x
+  (tools/screen_spots.py serve running beside it, processor about 77%).
+- 13:45 (supervisor): Supreme Court W1 finished 13:38, exit 0: 258 of 258 (OT2010 77,
+  OT2017 61 scored, OT2021 62, OT2025 58), no failures, 13.7-18.0x, 2.75 GB reserved.
+  Sanity check: the seam-order flag on all 258 (145-973 words an argument); two "eight
+  words twice" seams (09-150, 24-345), removed by scoring; 0.88-0.99x the record (median
+  0.94). rescore_harmonised: standard matches 'before', lowercase_nopunct and verbatim match
+  'after'. Standard after harmonising: OT2010 5.93%, OT2017 5.50%, OT2021 5.20%, OT2025
+  5.53%. Row marked done. Queue state 'done', card empty; restarting the runner once
+  (code 0363083) so the skipped EdAcc dev row runs.
+- 13:48 (supervisor): new runner process 40956 started 13:40 on the EdAcc dev row. First
+  result checked: EDACC-C06, right call (opens with the read-aloud passage the record leaves
+  out, ends where the record ends), 2,794 words (old run 2,795; record 2,820), 10.6x (first
+  of the run, model loads), 2.06 GB reserved; settings right, spread 0, every segment has
+  words; only the seam-order flag (153 words). Left running.
+- 14:35 (supervisor): EdAcc dev W1 finished 14:29, exit 0: 36 of 36, no failures, 10.6x
+  (first, model load) then 18-27x (median 21.7), peak 2.79 GB reserved, 8.13 used. Sanity
+  check over all 76 EdAcc W1 calls: only the seam-order flag; word counts 0.97-1.03x the
+  old run's, spread 1 segment, none without words. Row marked done. Every Whisper W1 row is
+  now done (EdAcc 76, CORAAL 271, Earnings-22 125, Supreme Court 258); runner exited, queue
+  'done'. Next: Parakeet guarded re-read.
+- 14:40 (supervisor): Parakeet guarded re-read started 14:31 (cmd process 43472;
+  tools/reread_parakeet_guarded.py scotus edacc coraal earnings22, log
+  D:/scotus-corpus/runs/guarded-reread.log). First lines sane: 08-1314 +45 words from 74
+  decodes (56.6 s), 08-1423 +42 (48.1 s), 08-1438 +11 (26.6 s), 08-1448 +44 (42.5 s); the
+  written files load and equal the -reread transcript plus the words added (9,599 + 45 =
+  9,644; 8,957 + 11 = 8,968). Card 2.1 GB used, 39% busy.
+- 15:34 (supervisor): Parakeet guarded re-read: scotus 169 of 258 (14-60 s a recording,
+  about 22 s typical), no errors. Card 2.7 GB used.
+- 16:35 (supervisor): Parakeet guarded re-read: scotus done ("257 written, 0 still to do";
+  24-38 was done before), edacc under way (about 22 s a call). No errors.
+- 17:30 (supervisor): Parakeet guarded re-read: edacc done (76 written, 0 still to do);
+  coraal 71 of 271. No errors.
+- 18:25 (supervisor): Parakeet guarded re-read: coraal 151 of 271 (up to 136 s on
+  DCA_se1_ag4_m_02_1, +304 words from 605 decodes). No errors.
+- 19:20 (supervisor): Parakeet guarded re-read: coraal 207 of 271 (DTA interviews 50-135 s
+  each). No errors.
+- 20:15 (supervisor): Parakeet guarded re-read: coraal 264 of 271. No errors.
+- 20:28 (supervisor): Parakeet guarded re-read: coraal done (271 written, 0 still to do);
+  earnings22 under way. One libmpg123 line "part2_3_length (768) too large for available
+  bit count" while loading an Earnings-22 MP3: a decoder message about one bad frame, the
+  run carries on and keeps writing. Expected "cannot be split further; keeping what came
+  back" lines so far: a handful.
+- 21:23 (supervisor): Parakeet guarded re-read: earnings22 83 of 125, no errors. Card
+  11.4 GB used now (2.7 GB on the other corpora; only the re-read's process is on the
+  card), 12.8 GB free.
+- 21:48 (supervisor): Parakeet guarded re-read finished 21:47 (started 14:31, about 7.3 h,
+  well under the 12-18 h estimate). All four print "0 still to do": scotus 257 written (+
+  24-38 from before = 258 files), edacc 76, coraal 271, earnings22 125 - 730 transcripts in
+  the four -parakeet-guarded runs. 31,361 words added from 115,898 decodes in all (most on
+  one recording: +304, CORAAL DCA_se1_ag4_m_02_1); 87 "cannot be split further" pieces left
+  to the agreement guard; "Runaway chunks: 98"; 17 libmpg123 bad-frame messages on
+  Earnings-22 MP3s (harmless). No crash, no restart. Peak card use 11.4 GB used on
+  Earnings-22 (2.7 GB elsewhere). lineup.py not touched.
+  Next: Qwen3 engine integrity check.
+- 21:55 (supervisor): Qwen3 integrity check, 2-clip test: card empty (24.1 GB free; Ollama
+  running with no model loaded). f08795 clips a (3201-3261 s) and b (3186-3246 s) both came
+  back as real text (Masterpiece Cakeshop, the same passage in both), 60 s windows; report
+  runs. Starting the full 400-clip decode.
+- 22:35 (supervisor): Qwen3 integrity check finished 22:31: 400 clips (2 from the test +
+  398 in 41.6 min), no ERROR rows, no empty text, every clip 60-65 s of speech; two
+  libmpg123 bad-frame messages (harmless). Report (200 spots, two clips each): Qwen3 says
+  the error is the engine's on both clips in 112 (scotus 38, earnings22 31, edacc 22,
+  coraal 21 of 50 each), gone on both clips in 51, mixed 22, unclear 7, one-clip calls 8.
+  Nemotron (from before, not re-run): engine 52, gone 77. Committed decodes.csv and
+  verdicts.csv. Nemotron part, Whisper and Parakeet sampling not run (waiting on Noah / the
+  line-up switch).
+- 22:40 supervisor hands back (watched 15 Nov 04:18 - 16 Nov 22:40). Everything asked is
+  done; card idle, no runner, nothing running. Finished: Whisper W1 on CORAAL (271),
+  Earnings-22 (125), Supreme Court (258) and EdAcc dev (36, after one planned restart) -
+  no failures, no crashes; Parakeet guarded re-read (730 transcripts in four
+  -parakeet-guarded runs, lineup.py not switched); Qwen3 integrity check (400 clips,
+  report run, committed). Figures table in supervisor.md gained the W1 speeds.
+  Still for Noah or the main session: switch lineup.py to the -parakeet-guarded runs (and
+  the W1 runs); put W1's word times in order at segment seams before anything cuts clips
+  by time; the Nemotron integrity part (RunPod) and Whisper/Parakeet sampling. The Qwen
+  judge is still paused.
+
+## 24 November 2026, 19:31 - OT2016 on three engines
+
+- Noah paused the Qwen judge for this. Card: RTX 5090 Laptop, 24.1 GB free, Ollama empty. **Power
+  limit 45 W of 175** at the start (probably not on the 330 W brick; Noah told), so expect slow runs.
+- Queued: Parakeet, Whisper W1, Qwen3 on OT2016 (64 arguments), in new folders
+  `run-scotus-ot2016-parakeet-guarded`, `-whisper-w1`, `-qwen3`. About 11 h at the usual speeds.
+  Runner process 18680.
+- Parakeet's engine now does both re-reads as it runs (reread_gaps, then reread_gaps_guarded), so
+  expect slower than the table's 30-50x.
+- 19:38 (supervisor): Parakeet's first recording (15-537, 51 min): 9,438 words against the record's
+  9,471, right case, same start and end, no flags from the sanity check. 15.6x (the 3 minutes of
+  reading ran at about 25x; both re-reads took the rest: 117 + 9 words restored). 2.56 GB
+  reserved. Power limit still 45 W.
+- 20:55 (supervisor): Parakeet 30 of 64, no failures, no warnings; median about 22x, up to 26x
+  (both re-reads included). Power limit still 45 W; 2.7 GB reserved at most.
+- 21:46 (supervisor): Parakeet 48 of 64, no failures. Speeds 16-26x, median about 22.
+- 22:40 (supervisor): Parakeet finished OT2016 at 22:29, exit 0: 64 of 64, no failures. Speed
+  15.6-26.4x, median 22.2 with both re-reads, at 45 W; 2.68 GB reserved, 4.03 used. 9,445 words
+  restored by the first re-read, 2,290 by the guarded one. Sanity check: words 0.94-1.01x the
+  record (median 0.98); one flag, 15-1194 (one chunk pair overlaps; scoring removes the repeat).
+  One warning: 5 s of 16-6219 at 3073 s "cannot be split further". WER in the run's ledger 3.7-8.5%,
+  median 6.3%. Row marked done; not rescored (main session will score).
+- 22:40 (supervisor): Whisper W1's first recording (15-537): 9,180 words (0.97x), right case, same
+  start and end, no flags - and no "words start before the word before them" flag, as expected since
+  the fix. 8.7x (45 W), 2.37 GB reserved, 7.7 used. At that speed the row takes about 7 hours.
+- 23:37 (supervisor): Whisper W1 12 of 64, no failures, 9-12x. About 4.7 hours left on the row.
+- 00:37, 25 Nov (supervisor): Whisper W1 21 of 64, no failures. Power limit now 35 W (was 45);
+  the last two ran at 8.0x and 8.8x against a median of 11.6. About 5 hours left on the row.
+  Windows says plugged in, battery 44% and charging at only 3.6 W - an underpowered supply, so the
+  laptop is keeping the card low. I will watch the battery; a drain would be the thing to worry about.
+- 00:40 supervisor hands back (watched 24 Nov 19:35 - 25 Nov 00:40). The queue had already stopped
+  when the 00:37 lines were written: a stop was asked for at 00:25 (`overnight-STOP`), and the runner
+  ended cleanly at 00:35 after 15-1262, exit code 130. Not restarted. Nothing is on the card; Ollama
+  empty. Whisper W1: 22 of 64 transcribed, none scored yet (it scores at the end), no failures, no
+  warnings, no half-written file; sanity check finds nothing in any of the 22 (words 0.91-0.98x the
+  record, median 0.96). Speeds 8.7-12.6x until about 00:08, then 8.0, 8.8 and 5.2x as the power limit
+  fell to 35 W. 2.7 GB reserved, 8.04 used. Its row stays todo and carries on at the 23rd recording.
+  Qwen3 not started. Speeds added to supervisor.md's table. Left: about 3.7 h of W1 and 6.4 h of Qwen3
+  at 45 W or better, more at 35 W. The power supply is the thing to fix before the next start.
+- 03:32, 25 Nov (main session): queue restarted at the time Noah asked for (runner process 37072).
+  On mains; battery 79%, not charging (0 W) and not draining; card idle with 24.1 GB free, power
+  limit still 35 W; no Ollama model loaded; sleep on mains off. Whisper W1 carries on at 23 of 64,
+  then Qwen3. A StenoCAT night run (another Claude session) is running tests on the processor.
+- 03:50 (supervisor): first recording since the restart, 14-1538 (59 min): 9,191 words (0.90x the
+  record's 10,232, the lowest of the 23, but right case, same start and end, no flags). 3.8x - slower
+  than the 5-9x before; the card sits at its 35 W limit. 2.45 GB reserved. Mains on, battery 79%,
+  0 W either way. At that speed the 41 left take about 10 hours.
+- 04:50 (supervisor): Whisper W1 26 of 64 (4 since the restart), no failures, 3.7-4.0x. The card holds at
+  its 35 W limit with its memory clock at 810 MHz (a low-power state), which is why it is slow.
+  Mains on, battery 79% and not moving. The 38 left take about 9.5 hours at this speed.
+- 05:50 (supervisor): Whisper W1 about 30 of 64, no failures, 3.5-4.4x, about 4 recordings an hour.
+  Power unchanged: 35 W limit, memory clock 810 MHz, mains on, battery 79% and not moving.
+- 06:50 (supervisor): Whisper W1 35 of 64, no failures, 3.5-4.5x. Sanity check on the first 34: nothing
+  flagged (words 0.90-0.98x the record, median 0.95). Power unchanged: 35 W, mains on, battery 79%.
+- 07:47 (supervisor): Whisper W1 38 of 64, no failures, about 4x. Power unchanged: 35 W, mains on,
+  battery 79%.
+- 08:14, 25 Nov (main session): Noah asked to pause at 08:09 (ordinary stop), then to end it at once
+  because they had to leave: `-Stop -Now`, state `killed`, card at 0 MiB. The recording in progress
+  (the 41st) is discarded and will be cleared on the next start. Whisper W1 40 of 64, no failures, none
+  scored; 3.5-4.5x all night at the 35 W limit. Qwen3 not started. Supervisor stopped with it. Battery
+  79% throughout. Both rows stay todo. Use the 330 W brick before the next start.
+- 09:01, 25 Nov (main session): queue resumed at Noah's request (runner process 3524). On mains, battery 77%,
+  0 W either way; card idle with 24.1 GB free, power limit 76 W and memory clock 14001 MHz (35 W and 810 MHz
+  last night); no Ollama model loaded; sleep on mains off. Whisper W1 carries on at 41 of 64, then Qwen3.
+- 09:10 (supervisor): first recording since the 09:01 start, 15-214 (72 min): 12,459 words (0.94x the record's
+  13,227), right case, same start and end; sanity check finds nothing in all 41. 9.9x (first of a run, warming
+  up). 2.43 GB reserved, 7.8 used. Power good: 70-76 W limit, memory clock 14001 MHz, battery 77%, 0 W either way.
+- 10:03 (supervisor): Whisper W1 52 of 64 (12 since 09:01), no failures, 9.8-15.0x, about 12 recordings an hour.
+  Newest file loads; sanity check on all 52 finds nothing (words 0.90-0.98x the record, median 0.94). 2.83 GB
+  reserved. Power steady: 70 W limit, memory clock 14001 MHz, battery 77%, 0 W. About an hour of W1 left.
+- 10:58 (supervisor, new one since 10:53; nobody watched 10:30-10:53, the queue ran on): Whisper W1 finished OT2016,
+  exit 0: 64 of 64, no failures, no omitted spans on 62 and 2 in all, no warnings but the stop requests. Speeds by
+  session: 22 at 5.2-12.6x (median 11.5, 45 W falling to 35 W), 18 at 3.5-4.5x (median 4.0, 35 W with the memory
+  clock at 810 MHz), 24 at 9.8-15.0x (median 12.8, 70 W). 2.83 GB reserved, 8.17 used at most. Sanity check: all 64
+  coherent, words 0.90-0.98x the record (median 0.95). WER in the run's ledger 3.5-9.4%, median 6.0%. Row marked
+  done; not rescored (main session will score). Qwen3 started at 10:58. Battery 77% on mains, 0 W either way, 70 W.
+- 11:10 (supervisor): Qwen3's first recording (15-537, 51 min): 9,491 words (1.00x the record's 9,471), right case,
+  same start and end; one flag, words repeated at one seam (scoring removes them). 5.1x - first of a run, and under
+  the usual 7-9. 13.22 GB reserved, 14.55 used. Memory clock down to 9001 MHz (it was 14001 through Whisper) as the
+  power limit of 70-72 W holds the card back; battery 77% on mains, 0 W either way.
+- 12:00 (supervisor): Qwen3 5 of 64 in an hour, no failures, no warnings. Below the usual 7-9x: the 70 W limit
+  (the card asks for more: "SW power cap" is on), memory clock moving between 9001 and 14001 MHz. Another program
+  (a game) has been on the card since about 11:38, 2 GB; 13-14 GB still free, so no danger of running out, but it
+  shares the power. Battery 77% on mains, 0 W either way.
+- 13:00 (supervisor): Qwen3 9 of 64, no failures, no warnings. 3.9x while the game was on the card (about 11:38-12:30),
+  5.3-5.4x since it closed. Sanity check: words 0.98-1.00x the record, nothing flagged but words repeated at seams.
+  Power unchanged: 70 W limit, memory clock mostly 14001 MHz, battery 77% on mains, 0 W either way.
+  About 4.5 an hour, so the 55 left take about 12 hours at this power.
+- 14:44 (supervisor, new one since 14:43; nobody watched 13:00-14:43, the queue ran on): mains power is off. Windows
+  says not on mains, battery 17% (16.0 of 94.3 Wh) and draining at 91 W, about 10 minutes left; the card is held to
+  60 W (70 W at 13:00) with its memory clock at 9001 MHz. Asked for an ordinary stop at once (`-Stop`): Qwen3 19 of
+  64 saved, no failures, 15-1204 in progress at 59 of 65 minutes. Plug in the brick before the next start.
+- 14:47 (supervisor): the queue stopped cleanly at 14:45 (state `stopped`, exit 130) after finishing 15-1204. Qwen3
+  20 of 64, no failures, row stays todo, nothing scored; next is 15-680. Windows' event log has mains going off at
+  14:16:40 and back on at 14:46:19, a minute after the stop: battery 13% (12.3 Wh) and charging, card limit 92 W,
+  memory clock 14001 MHz, card at 0 MiB. Not restarted (exit 130): left for the main session to restart.
+  Speeds: 5.0-5.6x on the first 4 alone, 3.9-4.7x beside the game, 5.1-5.6x then 6.8-7.5x (13:10-14:10), and on
+  battery 5.4x (15-797, half of it) and 2.8x (15-1204). 13.97 GB reserved, 15.30 used at most, no warnings.
+  PROBLEM, 15-797: Qwen3 wrote nothing for one whole chunk, number 5 at 1360-1632 s (no words from 1358 to 1636 s;
+  Whisper W1 has 701 words there), so it is 0.92x the record. The chunk came back in 3 s (14:14:01-14:14:04; the
+  others take about 40 s), two and a half minutes before the power went, so the power is not the cause. No warning,
+  and the sanity check calls it coherent. It is the known empty-chunk fault (Earnings-22's 4426736). Transcript left
+  as it is. The other 19 have no gap over 25 s; words 0.98-1.01x the record (the median is 1.00x), and the only flags are words
+  repeated at one seam on 14-9496, 15-537 and 15-777, which scoring removes.
+- 14:59: restarted by the main session, runner process 24400, once the battery was back to 30% on mains (charging at 70 W).
+  Card free (24,137 MiB), power limit 95-108 W. Closed the old runner's leftover window (3524, nothing running in it).
+  15-797's empty chunk is to be redone when the queue ends, before scoring.
+- 15:10 (supervisor, new one since 15:01): first recording since the restart, 15-680 (62 min): 10,950 words (0.98x
+  the record's 11,171), right case, same start and end, 7.2x, no gap over 25 s, no warnings, 12.94 GB reserved.
+  Qwen3 21 of 64, no failures. Battery 42% on mains, charging at 71 W; card limit 82-108 W, memory clock 14001 MHz.
+- 16:08 (supervisor): Qwen3 27 of 64 (7 since 14:59), no failures, no new warnings, 5.6-7.5x. No gaps over 25 s in the 7.
+  Sanity check: words 0.98-1.01x the record (15-797's 0.92x aside); one new flag, words repeated at a seam in 15-1500
+  (scoring removes them). 13.81 GB reserved, 15.14 used at most. Battery 80% since 15:40 and held there, on mains, 0 W;
+  card limit 80-95 W, memory clock 14001 MHz. About 6.5 an hour, so the 37 left take until about 22:00.
+- 20:10 (supervisor): the laptop slept from 16:49:38 to 20:06:12 (Windows: "Sleep Reason: Application API", i.e. a
+  program or the Start menu asked for it, not the battery). The runner (24400) and the queue came back by themselves
+  and carry on mid-recording: 15-1293 was at 27 of 56 min when it slept, the next chunk logged at 20:06:55. Qwen3 31
+  of 64 saved before the sleep (16-348 at 5.8x, 15-827 at 4.5x - its chunks all ran slow, about 60 s each, likely
+  another program on the card), no failures, no gaps over 25 s. Since waking: on mains, battery 74% (80% before)
+  and not charging (0-8 W), card limit 45 W (80-95 W before the sleep), memory clock 9001-11001 MHz - looks like a
+  weaker charger than the brick, so expect about half speed. 15-1293's chunk across the sleep gets a gap check.
+- 16:46: ordinary stop asked for by the main session (Noah: "pause the qwen 3. I want to sleep this laptop soon").
+  Noah slept the laptop at 16:49 with 15-1293 part-way through (27:20 of 56:27); it woke at 20:06 and the same
+  process carried on. 15-1293 finished at 20:12 and the queue stopped (state `stopped`). Qwen3 OT2016: 32 of 64,
+  0 failures; the row stays todo. 15-1293 checked after the sleep: 8,805 words against the record's 8,999 (0.98x),
+  13 chunks back to back, no gap over 25 s; its "0.3 times_realtime" counts the 3 hours asleep. Kept.
+  Card at 0 MiB; the runner's leftover window closed. 15-797's empty chunk still to redo before scoring.
+- 20:17 (supervisor, handing back): agrees with the 16:46 entry; the supervisor's 20:10 entry did not yet know Noah
+  asked for the pause and slept the laptop himself. Not restarted (exit 130). Sanity check on all 32: words 0.92-1.01x
+  the record (median 0.99x; the 0.92x is 15-797's empty chunk), the only flags words repeated at a seam (14-9496,
+  15-1500, 15-537, 15-777). Gap scan against Whisper W1 on the 12 since 14:59: no gap over 25 s; 15-797 (1358-1636 s)
+  is still the only one. 12 saved since 14:59 at 4.5-7.5x (median 6.6x; 15-1293's 0.27x counts the sleep), 13.81 GB
+  reserved, 15.14 used at most, no warnings but the two stop requests. Not scored. After waking: battery 73%, card
+  limit 45 W, charging only 8-17 W - if the brick is not plugged in, Qwen3 will run at about half speed.
+- 20:20 (main session): restarted at Noah's request ("resume the qwen 3 work"). Runner process 38060. RTX 5090 Laptop,
+  24.1 of 24.5 GB free, Ollama empty, no sleep on mains. Qwen3 OT2016 resumes at 33 of 64 (next 15-1358), about 5.5 h
+  at full speed. Card power limit still 45 W (default 95 W), charging at 15 W: the weaker charger, so likely slower
+  until the 330 W brick is in. 15-797's empty chunk still to redo before scoring.
+- 20:35 (supervisor, new one since 20:20): first recording since the restart, 15-1358 (Ziglar v. Abbasi, 58 min):
+  9,478 words (0.99x the record's 9,589), right case, same start and end, 4.8x at the 45 W card limit (memory clock
+  9001 MHz), 13 chunks of 50-60 s each, no gap over 25 s, sanity check coherent, no warnings, 12.93 GB reserved,
+  14.26 used at most. Qwen3 33 of 64, no failures.
+- 21:25 (supervisor): Qwen3 37 of 64 (5 since 20:20), no failures, no warnings, 4.7-5.3x at the 45 W limit (memory
+  clock 9001 MHz). Words 0.97-0.99x the record, no gap over 25 s; one new flag, words repeated at a seam in 15-1248
+  (scoring removes them). 13.47 GB reserved, 14.80 used at most. On mains, battery 58 Wh, neither charging nor
+  draining. About 5 an hour, so the 27 left take until about 02:45.
+- 22:25 (supervisor): Qwen3 42 of 64 (10 since 20:20), no failures, no warnings, 4.4-5.0x at the 45 W limit.
+  Words 0.97-0.99x the record, no gap over 25 s; one new flag, words repeated at a seam in 16-149 (scoring removes
+  them). 13.59 GB reserved, 14.92 used at most. Card limit still 45 W. 22 left, about 4.5 hours, so until about 03:00.
+- 23:07 (supervisor, handing back): the queue stopped at 23:05 (state `stopped`, exit 130) after finishing 16-369;
+  the STOP file was written at 22:57, not by this supervisor. Not restarted. Qwen3 OT2016: 45 of 64, 0 failures, the
+  row stays todo, nothing scored; next is 16-254. Card at 0 MiB.
+  Since 20:20: 13 saved (15-1358 to 16-369) at 4.0-5.3x (median 4.8x), all at the 45 W card limit (default 95 W;
+  it never went back up), memory clock 9001 MHz. Words 0.97-0.99x the record, no gap over 25 s in any of the 13,
+  sanity check coherent on all; new flags only words repeated at a seam in 15-1248 and 16-149 (scoring removes
+  them). 13.70 GB reserved, 15.03 used at most, no warnings but the stop request. 15-797's empty chunk
+  (1358-1636 s) is still the only gap, and is to be re-decoded once the row ends, before scoring.
+- 23:10 (main session): the 22:57 stop file was the main session's `overnight.ps1 -Stop`, at Noah's request
+  ("we can pause the ASR, my battery is draining": battery 75% at 20:20, 34% at 22:57, plugged in but not
+  charging). Qwen3 OT2016 at 45 of 64; next 16-254. Restart with the 330 W brick.
+- 23:28 (main session): restarted at Noah's request ("you can resume the asr work"). Runner process 16404.
+  RTX 5090 Laptop, 24.1 of 24.5 GB free, Ollama empty, no sleep on mains. Qwen3 OT2016 resumes at 46 of 64
+  (next 16-254). Still not the 330 W brick: card limit 35 W, battery 40%, charging at 17 W with the card idle.
+  The supervisor stops the queue (ordinary -Stop) if the battery falls to 20%.
+- 00:05 (supervisor, new one since 23:28): running, but far slower than at 45 W. 16-254 (51 min) has moved about
+  4.5 min of audio every 4-5 min since 23:28, about 1.1x, so it should save near 00:15. At the 35 W limit the card
+  sits in P5 with its memory clock at 810 MHz (it was 9001 MHz at 45 W) and "SW Power Cap" active; Qwen3 leans on
+  memory speed, so this costs far more than the 10 W suggests. At this rate the 19 left would take most of a day.
+  Not a fault and not stopped; the 330 W brick would fix it. Battery rising, 40% at 23:27 to 44% at 00:03.
+- 00:22 (supervisor): first recording since the restart, 16-254 (WaterSplash v. Menon, 51 min): 8,203 words (0.97x
+  the record's 8,462), right case, same start and end, 12 chunks with no gap over 18 s, sanity check coherent, no
+  warnings, 13.40 GB reserved, 14.73 used at most. Speed 1.02x (50.5 min to run): the 35 W limit, card in P5 with
+  the memory clock at 810 MHz. Checked. Battery 46% and rising. Qwen3 47 of 64.
+- 01:28 (supervisor): Qwen3 48 of 64 (2 since 23:28), no failures, no warnings. 16-74 (62 min): 10,771 words
+  (0.95x the record), 14 chunks, no gap over 19 s, coherent, 0.92x. Still the 35 W limit, about 1x: one recording
+  an hour, so the 16 left take about 16 hours unless the brick goes in. Battery 55% and rising (about 9 points an
+  hour). 13.40 GB reserved, 14.73 used at most.
+- 02:38 (supervisor): Qwen3 49 of 64 (3 since 23:28), no failures, no warnings. 16-341 (61 min): 10,487 words
+  (0.98x the record), 14 chunks, no gap over 15 s, coherent, 0.92x. Still 35 W, about one an hour. Battery 63%.
+- 03:47 (supervisor): Qwen3 50 of 64 (4 since 23:28), no failures, no warnings. 16-327 (61 min): 11,126 words
+  (0.96x the record), 14 chunks, no gap over 11 s, coherent, 0.87x. Still 35 W. Battery 69%. 13.52 GB reserved,
+  14.85 used at most.
+- 04:53 (supervisor): Qwen3 51 of 64 (5 since 23:28), no failures, no warnings. 15-1503 (60 min): 10,342 words
+  (1.00x the record), 14 chunks, no gap over 10 s, coherent, 0.92x. Still 35 W. Battery 77%.
+- 05:27 (supervisor, handing back after 6 hours): still running (process 16404), now on 16-142 (57 min, half done).
+  Qwen3 OT2016: 50 of 64 by `--queue`, 0 failures, nothing scored. Since 23:28: 5 saved (16-254, 16-74, 16-341,
+  16-327, 15-1503) at 0.87-1.02x (median 0.92x), words 0.95-1.00x the record, no gap over 18 s, all coherent, no
+  new sanity flags, no warnings, 13.52 GB reserved, 14.85 used at most. The card's limit stayed 35 W all night
+  (P5, memory clock 810 MHz): about one recording an hour, so the 14 left take about 14 hours at this power
+  (`--queue`'s "2.7 h at 5.2x" uses older speeds). Battery rose from 40% to 80%; the 20% stop was never near.
+  Not pushed. 15-797's empty chunk (1358-1636 s) still to be re-decoded before scoring.
+- 06:10 (supervisor, new one since 05:30): Qwen3 51 of 64 by the watcher (6 since 23:28), no failures, no warnings.
+  16-142 (Honeycutt, 57 min): 11,584 words (0.99x the record's 11,703), 13 chunks, no gap over 11 s, coherent,
+  0.77x (74 min to run), a little under the 0.87-1.02x seen before at 35 W. 14.00 GB reserved, 15.33 used at
+  most. Still 35 W, P5, memory clock 810 MHz. Now on 16-399 (58 min). Battery 79%, flat since 05:26.
+- 07:15 (supervisor): Qwen3 52 of 64 by the watcher (7 since 23:28), no failures, no new warnings. 16-399 (58 min):
+  11,067 words (0.97x the record's 11,440), 13 chunks, no gap over 16 s, coherent, 0.82x (70 min to run).
+  14.12 GB reserved, 15.45 used at most. Still 35 W. Now on 16-605. Battery 79%, flat since 05:26.
+- 08:28 (supervisor): Qwen3 53 of 64 by the watcher (8 since 23:28), no failures, no new warnings. 16-605 (61 min):
+  11,216 words (0.98x the record's 11,496), 14 chunks, no gap over 8 s, coherent, 0.87x (70 min to run).
+  13.55 GB reserved, 14.88 used at most. Still 35 W. Now on 16-373 (58 min). Battery 79%, flat since 05:26.
+- 09:42 (supervisor): Qwen3 54 of 64 by the watcher (9 since 23:28), no failures, no new warnings. 16-373 (58 min):
+  11,280 words (0.98x the record's 11,466), 13 chunks, no gap over 11 s, coherent, 0.82x (71 min to run).
+  13.60 GB reserved, 14.92 used at most. Still 35 W. Now on 16-529 (61 min). Battery 79%, flat since 05:26.
+- 10:57 (supervisor, handing back after 5.5 hours): still running (process 16404), now on 16-349 (61 min, started
+  10:48, should save near 12:05). Qwen3 OT2016: 55 of 64 by `--queue`, 0 failures, nothing scored. Since 05:30:
+  5 saved (16-142, 16-399, 16-605, 16-373, 16-529) at 0.77-0.87x (median 0.82x), 70-76 min each; words 0.97-0.99x
+  the record, no gap over 16 s, all coherent, no new sanity flags or warnings, 14.12 GB reserved, 15.45 used at
+  most. Card held at 35 W all morning (P5, memory clock 810 MHz). The 9 left take about 11 hours at this power
+  (`--queue`'s "1.8 h at 5.1x" uses older speeds). Battery stuck at 79% since 05:26 (not charging further, not
+  falling). Not pushed. 15-797's empty chunk (1358-1636 s) still to be re-decoded before scoring. The 35 W line
+  in supervisor.md's reference figures now reads 0.77-1.02x, median 0.87.
+- 12:02 (supervisor, new one since 10:56): Qwen3 56 of 64 by the watcher (11 since 23:28), no failures, no new
+  warnings. 16-349 (Henson, 61 min): 10,688 words (0.99x the record's 10,795), 14 chunks, no gap over 9 s,
+  coherent, opening and ending match the record, 0.94x (65 min to run). One seam repeats eight words (scoring
+  removes it). 13.23 GB reserved, 14.56 used at most. Still 35 W, P5, memory clock 810 MHz. Now on 15-577 (58 min).
+  Battery 79%, flat since 05:26.
+- 13:06 (supervisor): Qwen3 57 of 64 by the watcher (12 since 23:28), no failures, no new warnings. 15-577
+  (Trinity Lutheran, 58 min): 10,108 words (0.96x the record's 10,489), 13 chunks, no gap over 11 s, coherent,
+  opening and ending match the record, 0.94x (62 min to run). 13.53 GB reserved, 14.86 used at most. Still 35 W,
+  P5, memory clock 810 MHz. Now on 16-240. Battery 79%, flat since 05:26.
+- 14:10 (supervisor): Qwen3 58 of 64 by the watcher (13 since 23:28), no failures, no new warnings. 16-240
+  (Weaver, 60 min): 10,427 words (0.97x the record's 10,753), 14 chunks, no gap over 14 s, coherent, opening and
+  ending match the record, 0.92x (65 min to run). 13.42 GB reserved, 14.75 used at most. Still 35 W, P5, memory
+  clock 810 MHz. Now on 16-5294. Battery 79%, flat since 05:26.
+- 15:05 (supervisor): Qwen3 59 of 64 by the watcher (14 since 23:28), no failures, no new warnings. 16-5294
+  (McWilliams, 56 min): 9,856 words (0.97x the record's 10,168), 13 chunks, no gap over 15 s, coherent, opening
+  and ending match the record, 0.93x (61 min to run). 13.31 GB reserved, 14.64 used at most. Still 35 W, P5,
+  memory clock 810 MHz. Now on 16-6219. Battery 79%, flat since 05:26.
+- 16:10 (supervisor, handing back after 5.2 hours): still running (process 16404), now on 16-466 (61 min, started
+  16:03, should save near 17:10). Qwen3 OT2016: 60 of 64 by `--queue`, 0 failures, nothing scored. Since 10:56:
+  5 saved (16-349, 15-577, 16-240, 16-5294, 16-6219) at 0.92-0.94x, 61-65 min each; words 0.96-0.99x the record,
+  no gap over 15 s, all coherent, openings and endings match, no new sanity flags or warnings (one eight-word seam
+  repeat on 16-349, removed by scoring), 13.53 GB reserved, 14.86 used at most. Card held at 35 W all day (P5,
+  memory clock 810 MHz), a little faster than the morning (0.92-0.94x against 0.77-0.87x). The 4 left take about
+  4.5 hours at this power, so the row should end near 20:30 (`--queue`'s "0.8 h at 5x" uses older speeds). It is the
+  only row marked todo: when it ends the queue is done. Battery 79% all day. Not pushed. 15-797's empty chunk
+  (1358-1636 s) still to be re-decoded before scoring.
+- 17:24 (supervisor, new one since 16:12): Qwen3 61 of 64 by the watcher (16 since 23:28), no failures, no new
+  warnings. 16-466 (Bristol-Myers Squibb, 61 min): 11,086 words (0.98x the record's 11,353), 14 segments, no gap
+  over 9 s, coherent, opening and ending match the record, 0.87x (70 min to run). 13.46 GB reserved, 14.78 used at
+  most. Still 35 W, P5, memory clock 810 MHz. Now on 16-405 (45 min).
+- 18:10 (supervisor): Qwen3 62 of 64 by the watcher (17 since 23:28), no failures, no new warnings. 16-405 (BNSF
+  v. Tyrrell, 45 min): 7,752 words (0.98x the record's 7,947), 10 segments, no gap over 12 s, coherent, opening and
+  ending match the record, 0.93x (48 min to run). 13.07 GB reserved, 14.40 used at most. Still 35 W. Now on 15-1039
+  (71 min, started 18:02, should save near 19:20).
+- 19:15 (supervisor): Qwen3 63 of 64 by the watcher (18 since 23:28), no failures, no new warnings. 15-1039 (Sandoz
+  v. Amgen, 71 min): 11,079 words (0.97x the record's 11,375), 16 segments, no gap over 13 s, coherent, opening and
+  ending match the record, 1.03x (69 min to run). 13.11 GB reserved, 14.44 used at most. Still 35 W. Now on 16-309,
+  the last recording of the row (started 19:11).
+- 20:20 (supervisor, handing back, queue ended): Qwen3 OT2016 finished 64 of 64 at 20:17, exit 0, queue `done`, no
+  failures; row marked done in `overnight-queue.csv`. Nothing left marked todo. Since 16:12: 4 saved (16-466,
+  16-405, 15-1039, 16-309) at 0.87-1.03x, 48-70 min each; words 0.96-0.98x the record, no gap over 13 s, all
+  coherent, openings and endings match, 13.46 GB reserved, 14.78 used at most. Card held at 35 W all evening (P5,
+  memory clock 810 MHz). Sanity check on all 64: coverage at least 99.9%, words 0.92-1.01x the record (median 0.98x);
+  the only flags are one eight-word seam repeat each on 14-9496, 15-1248, 15-1500, 15-537, 15-777, 16-149, 16-309
+  (new) and 16-349, which scoring removes. The runner's own scoring step ran at the end as usual (64 scored,
+  3.06-11.5% WER, median 4.75%); the worst is 15-797 at 11.5% with 2 omitted spans, its empty chunk (1358-1636 s).
+  `rescore_harmonised.py` not run and nothing re-decoded: the main session re-decodes 15-797's chunk first, then
+  scores. The 35 W line in supervisor.md now reads 0.77-1.03x over 19 recordings, median 0.92. Not pushed.
+- 20:40 (main session): 15-797 repaired. `redecode_chunks.py --missing-only` first found nothing: it skipped every
+  OT2016 recording without a word, because their audio is not in the explorer's `local-audio.json` (the term is not
+  on the site). Fixed in the tool: a Supreme Court recording missing from that list is found in its case folder
+  (re-arguments such as `15-1204_OT2016` included), and any recording still without audio is now named in a warning.
+  Then: chunk 5 of 15-797 (missing, Qwen3 gave up on the whole 280 s) read again in halves, 0 -> 701 words, into
+  `run-scotus-ot2016-qwen3-reread` (the other 63 copied unchanged). Scored there with `scotus_asr.cli score`:
+  15-797 11.5% -> 4.94%, 0 omitted spans. `rescore_harmonised.py --run` on the -reread folder: every rule matches.
+  Qwen3 OT2016, 64 recordings: leaderboard 4.79%, standard 4.32% after harmonising (OT2017's 61: 4.46%, 4.24%).
+  Without `--missing-only` the dry run lists 5 more chunks (thin or stripped) in 5 recordings; not re-decoded.
+
+## 2 December 2026, 22:25 - OT2018 on three engines (the fresh term for hypotheses 8, 9 and 9b)
+
+- Queued by the main session after Noah approved the plan (hypothesis-tests.md, "Hypotheses 8 to
+  13"): the trust table was committed first (f99f024), then this term is transcribed, then the
+  frozen table is scored on it once. OT2018 is 71 arguments, Heritage, never transcribed.
+- Card: RTX 5090 Laptop, 24.1 GB free, Ollama empty (the Qwen judge unloaded itself at 22:24).
+  **Power limit 45 W of 175** at the start, as for OT2016, so probably not on the 330 W brick:
+  Noah told. Sleep on mains is off. Qwen3 ran at about real-time speed at 35 W on OT2016, so it
+  needs the brick before its row starts.
+- Queued: Parakeet, Whisper W1, Qwen3 on OT2018, in new folders `run-scotus-ot2018-parakeet-guarded`,
+  `-whisper-w1`, `-qwen3`. About 12 h at the usual speeds by the watcher. Runner window process 23648.
+- Afterwards, by the main session: `tools/redecode_chunks.py --missing-only` into
+  `run-scotus-ot2018-qwen3-reread`; Nemotron on RunPod (about $2, Community cloud); then
+  `tools/combine.py apply ot2018`, once. OT2018 stays out of `lineup.PARTS`, so the site's numbers
+  do not move and `rebuild.py` has nothing to redo for it.
+- 22:35 (supervisor): first Parakeet result checked: 17-71 9,796 words (0.94x record), coherent, start and end match the record, 23.0x at 45 W, 2.56 GB reserved. Marked checked.
+- 23:25 (supervisor): Parakeet OT2018 about 17 of 71 saved, no failures, 2.56 GB reserved. Speeds 9-31x; the last six were 9-17x at 45 W (limit unchanged), probably the 45 W cap plus processor load from the main session. Not a fault.
+- 00:45 (supervisor): Parakeet OT2018 about 37 of 71 saved, no failures, 1.4-2.6 GB reserved, 12-15x at 45 W (unchanged).
+- 03:35 (supervisor): Parakeet OT2018 finished 71 of 71 at 03:20, exit 0, no failures, row marked done. Speeds 9.2-31x (first 15 recordings 20-31x, then 9-17x, median about 14x) at 45 W all night; peak 2.56 GB reserved. Sanity check: all 71 coherent, coverage at least 99.9%, words 0.94-1.00x the record (median 0.96x). Runner scoring (harmonised check): every rule matches before or after. Whisper W1 row started 03:20.
+- 03:32 (supervisor): first Whisper W1 result checked: 17-71 9,304 words (0.90x record), coherent, start and end match, 9.5x at 45 W (table: 13.7-18 at full power), 2.4 GB reserved. Marked checked.
+- 04:25 (supervisor, handing back, queue still running): Parakeet row done (see 03:35). Whisper W1 OT2018 is 9 of 71 saved, no failures, 7.8-10.0x (median about 9.3x) at 45 W, 2.93 GB reserved, 15.6 GB free; about 6.4 h left. Qwen3 row not started; about 7 h at the usual speed, far slower at 45 W or lower. Power limit still 45 W of 175 at 04:24. No restarts needed.
+- 06:05 (supervisor 2): Whisper W1 OT2018 about 25 of 71 saved, no failures, 8.1-10.1x at 45 W, 2.93 GB reserved. Routine.
+- 07:05 (supervisor 2): Whisper W1 OT2018 about 34 of 71 saved, no failures, about 9x at 45 W, routine.
+- 08:10 (supervisor 2): Whisper W1 OT2018 about 45 of 71 saved, no failures, about 9x at 45 W, routine.
+- 08:30 (supervisor 2, handing back): the queue was ended at once at 08:23 (state `killed`, `overnight-STOP` present; the user ran `overnight.ps1 -Stop -Now`). Not restarted, as the rules say. Whisper W1 OT2018 stopped at 46 of 71 saved (the recording in progress, 17-1672 at 40 of 56 minutes, was lost on purpose), no failures, 7.8-10.2x at 45 W, 2.93-3.05 GB reserved. Sanity check on the 46: all coherent, coverage at least 99.9%, words 0.90-0.96x the record; only flag besides the expected seam flag is one eight-word seam repeat on 17-8151 (scoring removes it). Row stays `todo` (a restart carries on from the next recording); `rescore_harmonised.py` not run. Qwen3 row not started. Power limit 45 W at 06:07.
+- 08:35 (main session): the stop at 08:23 was Noah's: he asked to halt the ASR so he could sleep the laptop, and said losing progress was fine, so `overnight.ps1 -Stop -Now`. Card idle afterwards (0 MiB used). Section closed. Left for the next start: Whisper W1 from recording 47 of 71, then Qwen3 (both rows `todo`); the 330 W brick first. No site rebuild: OT2018 is not in `lineup.PARTS`.
+
+## 3 December 2026, 09:06 - OT2018 resumed (Whisper W1 from recording 47, then Qwen3)
+
+- Restarted by the main session when Noah said "resume", after his stop at 08:23 to sleep the laptop.
+- Card: RTX 5090 Laptop, 24.1 GB free, Ollama empty. **Power limit 110 W of 175** (45 W all last
+  night), on mains, battery 53%, so the bigger charger appears to be in. Sleep on mains is off.
+- Queue: Whisper W1 OT2018 at 46 of 71 (about 2.7 h left at last night's 9.2x, less at this
+  power), then Qwen3 OT2018, 0 of 71 (about 7 h at the usual speed). Runner window process 33876.
+- Afterwards, by the main session, unchanged: `tools/redecode_chunks.py --missing-only` into
+  `run-scotus-ot2018-qwen3-reread`; Nemotron on RunPod; `tools/combine.py apply ot2018`, once.
+- 09:12 (supervisor 3): started; power limit 110 W of 175 on mains. First new Whisper W1 result checked: 17-1672 8,517 words (0.94x record), coherent, start and end match, 15.4x, 2.54 GB reserved. Marked checked.
+- 09:30 (supervisor 3): Whisper W1 OT2018 4 new saved (47-50 of 71), no failures, 9.5-15.4x at power limit 106-110 W, 2.86 GB reserved. Routine.
+- 10:10 (supervisor 3): Whisper W1 OT2018 about 12 new saved (58 of 71), no failures, 9.5-17x, 2.86 GB reserved, power limit about 106-110 W. Routine.
+- 10:55 (supervisor 3): Whisper W1 OT2018 about 20 new saved (66 of 71), no failures, 9.7-17x, 2.86 GB reserved. Routine.
+- 11:35 (supervisor 3): Whisper W1 OT2018 finished 71 of 71 at 11:25, exit 0, no failures. Last 25 run 9.5-17x at power limit 106-110 W (the new ones median about 10.5x, below the table's 13.7-18; processor load or clocks, not the cap), 2.86 GB reserved. Sanity check: all 71 coherent, coverage at least 99.9%, words 0.90-0.96x record, only the known eight-word seam repeat on 17-8151. rescore_harmonised.py: every rule matches before or after. Row marked done. Qwen3 row started 11:25; power limit 110 W.
+- 11:45 (supervisor 3): first Qwen3 OT2018 result checked: 17-71 9,812 words (0.94x record), coherent, start and end match, 4.2x (table 7-9x; power limit 110 W of 175, P0, so not the cap - slower than expected, watching), 12.82 GB reserved so far. Marked checked.
+- 17:30 (supervisor 4): started 17:26 after supervisor 3 died at about 17:20 (network error, not the queue). Qwen3 OT2018 23 of 71 saved, 0 failures, newest 3.8-4.0x (Windows on Best power efficiency, one processor thread limits; known, not touched), 8.2 GB reserved. Routine.
+- 18:20 (supervisor 4): Qwen3 OT2018 27 of 71 saved, 0 failures. Newest speeds 3.5-6.7x (17-1174 6.7, 17-1094 5.6, 17-1107 3.6, 17-1091 3.5); power draw about 90 W, GPU 25-30%. Sanity check on the 27: all coherent, coverage at least 99.9%, words 0.94-0.98x record; only flag is one eight-word seam repeat on 17-1094 (scoring removes it). Routine.
+- 20:10 (supervisor 4): Qwen3 OT2018 34 of 71 saved, 0 failures. Newest speeds 4.0-4.5x (17-646 4.2, 17-290 4.5, 17-1307 4.0), earlier 3.5-6.7x; draw about 94 W, GPU 31%. Sanity check on the 34: all coherent, coverage at least 99.9%, words 0.94-0.98x record; only flag is the 17-1094 eight-word seam repeat. Routine.
+- 21:10 (supervisor 4): Qwen3 OT2018 38 of 71 saved, 0 failures. Newest speeds 4.3-4.6x (17-532 4.3, 17-571 4.3, 17-1299 4.6, 17-1201 4.5), steady. Sanity check on the 38: all coherent, only the known 17-1094 seam repeat flagged. Routine.
+- 22:00 (supervisor 4): Qwen3 OT2018 42 of 71 saved, 0 failures. Newest speeds 3.8-4.3x (17-1471 3.8, 17-1484 4.3, 17-647 second 4.3). Sanity check on the 42: all coherent, only the known 17-1094 seam repeat flagged. Routine.
+- 23:00 (supervisor 4): Qwen3 OT2018 46 of 71 saved, 0 failures. Newest speeds 4.0-4.6x (17-1594 4.3, 17-1657 4.6, 17-1702 4.0). Sanity check on the 46: all coherent, only the known 17-1094 seam repeat flagged. Routine.
+- 23:35 (supervisor 4, handing back, queue still running): Qwen3 OT2018 49 of 71 saved, 0 failures, no restarts. Newest speeds 3.8-5.0x (17-1672 4.6, 17-8995 5.0, 17-1717 3.8); overall 3.5-6.7x since 17:26, power mode apparently unchanged. About 5.4 h left (done about 05:00). Sanity check on the 49: all coherent, coverage at least 99.9%; only seam-repeat flags (eight words, scoring removes them) on 17-1094, 17-1717, 18-96; no empty, missing or thin chunk. Row left todo for the main session; redecode_chunks.py and rescore_harmonised.py not run. supervisor.md table got the OT2018 figures.
+- 00:50 (supervisor 5): started 23:35. Qwen3 OT2018 54 of 71 saved, 0 failures, no restarts. Newest speeds 3.8-4.3x (18-315 3.9, 17-9572 4.3, 17-1705 3.8). Routine.
+- 02:00 (supervisor 5): Qwen3 OT2018 59 of 71 saved, 0 failures. Newest speeds about 3.8-4.4x. Sanity check on the 59: all coherent, coverage at least 99.9%; only eight-word seam repeats (17-1094, 17-1717, 18-266, 18-96), scoring removes them. Routine.
+- 03:15 (supervisor 5): Qwen3 OT2018 64 of 71 saved, 0 failures, speeds about 4x. Sanity check on the 64: only eight-word seam repeats (17-1094, 17-1717, 18-266, 18-459, 18-96). About 1.7 h left. Routine.
+- 04:40 (supervisor 5, handing back, queue ended): Qwen3 OT2018 finished 71 of 71 at 04:33, exit 0, 0 failures, no restarts; queue state done. Speeds about 3.8-4.6x throughout, 8.17 GB reserved when idle (peak 12-13 GB). Sanity check on all 71: all coherent, coverage at least 99.9% (worst), words 0.93-0.99x record (median 0.97x); only flags are eight-word seam repeats on 17-1094, 17-1717, 17-9560, 18-266, 18-459, 18-96, 18-966 (scoring removes them). Row left todo for the main session; redecode_chunks.py, rescore_harmonised.py, combine.py, rebuild.py not run.
+- 04:50 (main session): Qwen3 row marked done. `redecode_chunks.py --missing-only`: no chunk of the 71 is empty, so
+  nothing was read again; `run-scotus-ot2018-qwen3-reread` is an unchanged copy (the folder `combine.OT2018_RUNS`
+  names). The tool had skipped 17-647's two arguments (argued twice in one term, so the names carry the date,
+  `17-647_2018-10-03`): fixed, both checked. Without `--missing-only` the dry run lists 10 thin or stripped chunks in
+  9 recordings; not re-decoded, as for OT2016 (the plan said empty chunks only). Scored there (`scotus_asr.cli score`),
+  then `rescore_harmonised.py --run`: every rule matches. Qwen3 OT2018, 71 recordings: leaderboard 4.45%, standard
+  4.04% after harmonising (Parakeet 5.52%, Whisper W1 5.62%). Section closed for the local engines.
+- 04:50 (main session): Nemotron for OT2018. `nemotron_jobs.py` and `nemotron_fallback.py` take `--extra-term OT2018`
+  (a term outside `lineup.PARTS`); job folders `run-scotus-ot2018-nemotron` (280 s pieces) and `-nemotron-3300s`
+  (whole recordings), audio cut (70.9 h, free). RunPod balance $22.24, no pods. Both runs on one Community pod over a
+  direct connection, NeMo pinned to the November commit (ac40fded), session capped at $3.
+- 06:25 (main session): Nemotron OT2018 done on RunPod. One Community pod (RTX PRO 6000 Workstation, $1.69/h), direct
+  connection, 04:46 to 06:17: 280 s pieces 71 of 71 (27 min), whole recordings 71 of 71 (28 min), smoke test all
+  gates passed (1.6% against Qwen3 on the same minute), pod terminated, 0 pods left. **$2.57** (balance $22.24 to
+  $19.67); about 20 cents of it lost when the runner sat for ten minutes beside a serving pod: something on the route
+  dropped every plain-HTTP request named `python-requests` (curl got an answer in 54 ms). Fixed: the client sends its
+  own User-Agent (`nemotron_client.py`); the runner was restarted and reused the pod. `nemotron_fallback.py
+  --extra-term OT2018`: 2 of 133 long pieces looped (18-389, 18-459) and take the 280 s run's words, into
+  `run-scotus-ot2018-nemotron-3300s-fallback`. Scored; `rescore_harmonised.py --run`: every rule matches. Nemotron
+  OT2018: leaderboard 6.05%, standard 5.58% after harmonising; worst 17-1594 at 13.6%.
+- 06:45 (main session): `combine.py apply ot2018` run once (f0bbf46), notebooks 8 and 9 re-executed, results written
+  into `hypothesis-tests.md`, `findings/combine/README.md` and `WHERE-I-LEFT-OFF.md`. Hypothesis 8 holds on the fresh
+  term (4.07 to 3.78 per 100 words, 7.1% fewer, p 0.0001); 9 as planned fails again (p 0.85); 9b supported (p 0.0002).
+  Nothing is queued; the card is idle. No site rebuild: OT2018 is not in `lineup.PARTS`. Section closed.
+- 06:50 (main session): RunPod's balance settled at $19.62 with nothing running, so the Nemotron session cost
+  **$2.62**, not the $2.57 read a few seconds after the pod ended.
+
+## 4 December 2026, 14:58 - Nemotron on OT2016 (RunPod), for hypothesis 14's test
+
+- Main session; Noah said "proceed", and again after asking what RunPod was being used for. One Community pod (RTX
+  PRO 6000 Workstation, $1.69/h), direct connection, NeMo pinned as before. No card was free for 2 minutes; rented
+  15:00, serving 15:28. 280 s pieces 64 of 64 by 15:42. Whole recordings: 48 of 64 by 16:00, then the laptop sat
+  waiting on answers while the pod's watchdog showed nothing running (idle 8 min; two connection resets earlier in
+  the log, so the long requests were probably dropped in transit and never timed out). Runner stopped and restarted
+  on the same pod at 16:09; the last 16 finished by 16:17; pod terminated, 0 pods left. **$2.19** (balance $19.62 to
+  $17.43, settled). `nemotron_fallback.py --extra-term OT2016`: 7 of 121 long pieces fell back (14-9496, 15-118,
+  15-1500, 15-797, 15-8544, 16-54, 16-74). Scored; every rule matches. Nemotron OT2016: leaderboard 7.34%,
+  standard 6.87% after harmonising.
+- Worth fixing before the next run: a whole-recording request has no way to notice a dead connection, so a network
+  blip stalls the run until the stall guard (15 min) or the pod's idle watchdog (20 min) ends it.

@@ -1,0 +1,5 @@
+model,term,cases,leaderboard,standard_before,standard_after,standard_change,lowercase_nopunct_before,lowercase_nopunct_after,lowercase_nopunct_change,verbatim_before,verbatim_after,verbatim_change
+whisper-large-v3,OT2010,77,6.34,6.356,5.926,-0.43,6.913,6.501,-0.412,14.973,14.806,-0.167
+whisper-large-v3,OT2017,61,5.874,5.889,5.496,-0.393,6.013,5.632,-0.381,14.018,13.853,-0.165
+whisper-large-v3,OT2021,62,5.551,5.571,5.198,-0.373,5.695,5.33,-0.365,14.057,13.91,-0.147
+whisper-large-v3,OT2025,58,5.883,5.928,5.532,-0.396,6.035,5.664,-0.371,14.526,14.342,-0.184

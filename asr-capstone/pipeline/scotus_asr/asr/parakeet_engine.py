@@ -65,9 +65,12 @@ comes back clean at full length, with no halving needed.
 
 from __future__ import annotations
 
+import difflib
 import json
 import logging
+import re
 import time
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -164,6 +167,41 @@ GAP_REREAD_SECONDS = 4.0
 #: a gap inside the gap; that is read again, and so on, three levels in all, as in
 #: the same fix. No test recording needed more.
 MAX_REREAD_DEPTH = 3
+
+#: The guarded re-read (15 November 2026), run after the 4-second one above.
+#:
+#: The 4-second pass still left skips: the smoke test of 14-15 November
+#: (`findings/failures/skips/smoke-test-2026-11-14.md`) found 58 on 30 recordings,
+#: most of them stretches of 2-4 s, or stretches the re-read stalled on again. Reading
+#: shorter stretches with no guard wrote gibberish over speech Rev's English
+#: reference leaves out (Korean interpreting on Earnings-22) and looped over silence.
+#: Parakeet gives no word confidence, so the guard is agreement: each stretch is read
+#: with several lead-ins, and kept only when two readings agree on
+#: `GUARD_AGREEMENT` of their words, in order. Real speech reads the same from
+#: different starting points; guesses do not. Of the variants tried this one (P2cw8)
+#: had the lowest error rate (10.33% against 10.57%) and left 20 of the 58 skips.
+GUARD_MIN_GAP_SECONDS = 2.0
+#: Lead-ins tried in order, in seconds of audio before the stretch; a pair is
+#: (seconds before, seconds after) for the two wide readings, which give the decoder
+#: enough context for skips that short lead-ins cannot fix.
+GUARD_LEADS: tuple = (1.5, 0.75, 2.5, 0.5, 3.0, (8.0, 8.0), (10.0, 10.0))
+#: Share of words two readings must share, in order. 0.6 let more extra words in on
+#: Earnings-22 (264 against 148).
+GUARD_AGREEMENT = 0.8
+#: Audio after the stretch given to a short reading, and how many of the last words
+#: already written are looked for in the lead-in.
+GUARD_TAIL_SECONDS = 0.25
+GUARD_MATCH_WORDS = 6
+#: Words of one reading stamped at the same moment, at or above which they are dropped.
+#: A reading whose lead-in is not found by text (the words before the stretch read
+#: differently: "can't stand it" against "can't stand them") falls back to cutting by
+#: time, and Parakeet sometimes stamps the whole lead-in at its last moment, so the
+#: repeat passed as new words. In the first guarded runs (16 Nov 2026) 130 added
+#: stretches had four or more words at one moment (1,275 words, dropped afterwards by
+#: tools/drop_guarded_piles.py); every one read a copy or a garble of the words before
+#: the stretch; no real speech puts four words on one
+#: moment (see MAX_PIECES_PER_FRAME). Dropped by `drop_piles`.
+GUARD_PILE_WORDS = 4
 
 #: Most word pieces written on one frame before the decoder is moved on a frame.
 #:
@@ -270,6 +308,7 @@ class ParakeetEngine:
             "min_split_seconds": MIN_SPLIT_SECONDS,
             "gap_reread_seconds": GAP_REREAD_SECONDS,
             "max_reread_depth": MAX_REREAD_DEPTH,
+            "guarded_reread": guarded_settings(),
             **loop_settings(),
         }
 
@@ -378,6 +417,31 @@ class ParakeetEngine:
         Returns:
             How many words were restored.
         """
+        existing = [w for segment in segments for w in segment.words]
+        added = fill_gaps(self._gap_decoder(audio), existing, 0.0, total_seconds)
+        _place(segments, added)
+        self.words_restored += len(added)
+        return len(added)
+
+    def reread_gaps_guarded(self, audio, segments: list[Segment], total_seconds: float) -> dict:
+        """The guarded re-read: shorter stretches, kept only when readings agree.
+
+        Runs after `reread_gaps`, on the same segments (changed in place the same
+        way). See `GUARD_MIN_GAP_SECONDS` for why, and `guarded_fill` for how. Public
+        because `tools/reread_parakeet_guarded.py` applies it to finished runs.
+
+        Returns:
+            What it did: decodes, words added, stretches found on a later lead-in,
+            and stretches whose readings disagreed and were left blank.
+        """
+        existing = [w for segment in segments for w in segment.words]
+        added, stats = guarded_fill(self._gap_decoder(audio), existing, total_seconds)
+        _place(segments, added)
+        self.words_restored += len(added)
+        return stats
+
+    def _gap_decoder(self, audio):
+        """`decode(start, end)`: that stretch of the recording decoded from a fresh start."""
         def decode(start: float, end: float) -> list[Word]:
             self.gap_rereads += 1
             piece = audio[int(start * SAMPLE_RATE): int(end * SAMPLE_RATE)]
@@ -388,12 +452,7 @@ class ParakeetEngine:
             # word here carries one; without it the text would read "grow.uh".
             return [w if w.text.startswith(" ") else
                     Word(" " + w.text, w.start, w.end, w.probability) for w in words]
-
-        existing = [w for segment in segments for w in segment.words]
-        added = fill_gaps(decode, existing, 0.0, total_seconds)
-        _place(segments, added)
-        self.words_restored += len(added)
-        return len(added)
+        return decode
 
     def transcribe(
         self,
@@ -489,6 +548,11 @@ class ParakeetEngine:
         if restored:
             logger.info("[%s] %d words restored by reading blank stretches again.",
                         docket, restored)
+        guarded = self.reread_gaps_guarded(audio, segments, total_seconds)
+        if guarded["words_added"]:
+            logger.info("[%s] %d more words from the guarded re-read (%d stretches left "
+                        "blank because the readings disagreed).",
+                        docket, guarded["words_added"], guarded["rejected"])
 
         result = AsrResult(
             docket=docket,
@@ -609,6 +673,137 @@ def fill_gaps(decode, words: list[Word], start: float, end: float,
         if found and depth + 1 < MAX_REREAD_DEPTH:
             added += fill_gaps(decode, found, gap_from, gap_to, depth + 1)
     return sorted(added, key=lambda w: w.start)
+
+
+def guarded_settings() -> dict[str, Any]:
+    """The guarded re-read's settings, as a run records them."""
+    return {"min_gap_seconds": GUARD_MIN_GAP_SECONDS,
+            "leads": [list(x) if isinstance(x, tuple) else x for x in GUARD_LEADS],
+            "agreement": GUARD_AGREEMENT, "tail_seconds": GUARD_TAIL_SECONDS,
+            "match_words": GUARD_MATCH_WORDS, "pile_words": GUARD_PILE_WORDS,
+            "max_depth": MAX_REREAD_DEPTH}
+
+
+def _key(text: str) -> str:
+    """A word as the guard compares it: lower case, letters, digits and apostrophes."""
+    return re.sub(r"[^\w']", "", text.lower())
+
+
+def lead_in_cut(got: list[Word], before: list[Word], gap_from: float, gap_to: float) -> list[Word]:
+    """The words of one reading that are new: after the lead-in, before the stretch ends.
+
+    A reading starts some seconds before the stretch, so it repeats the last words
+    already written. They are found by text, not time - the longest run of the last
+    `GUARD_MATCH_WORDS` words that the reading repeats, ending inside the lead-in -
+    and everything up to them dropped. Text, because Parakeet stamps the word before
+    a stall late (16-1161: "the state." at 3046.08 with Kagan's question starting at
+    about 3045.0), so a cut by time would drop the question's opening. With no match,
+    words starting before the stretch (less 0.1 s) are dropped. Words starting at or
+    after its end (less 0.05 s) belong to what follows and are dropped too. Starts
+    are clamped to the stretch's start and kept in order.
+    """
+    keys = [_key(w.text) for w in got]
+    tail = [_key(w.text) for w in before[-GUARD_MATCH_WORDS:]]
+    cut = None
+    for k in range(min(GUARD_MATCH_WORDS, len(tail)), 0, -1):
+        want = tail[-k:]
+        if not any(want):
+            continue
+        for i in range(len(got) - k, -1, -1):          # the latest match inside the lead-in
+            if keys[i:i + k] == want and got[i + k - 1].start < gap_from + 0.5:
+                cut = i + k
+                break
+        if cut is not None:
+            break
+    kept = got[cut:] if cut is not None else [w for w in got if w.start >= gap_from - 0.1]
+    kept = [w for w in kept if w.start < gap_to - 0.05]
+    out, floor = [], gap_from
+    for w in kept:
+        start = max(w.start, floor)
+        out.append(Word(w.text, start, max(w.end, start), w.probability))
+        floor = start
+    return drop_piles(out)
+
+
+def drop_piles(words: list[Word]) -> list[Word]:
+    """The words without any whose start `GUARD_PILE_WORDS` or more of them share."""
+    count = Counter(round(w.start, 2) for w in words)
+    return [w for w in words if count[round(w.start, 2)] < GUARD_PILE_WORDS]
+
+
+def agreement(x: list[Word], y: list[Word]) -> float:
+    """Share of words two readings have in common, in order (of the longer one)."""
+    a, b = [_key(w.text) for w in x], [_key(w.text) for w in y]
+    if not a or not b:
+        return 0.0
+    same = sum(m.size for m in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks())
+    return same / max(len(a), len(b))
+
+
+def guarded_fill(decode, words: list[Word], total_seconds: float) -> tuple[list[Word], dict]:
+    """The words found by reading each blank stretch of 2+ s again, under the guard.
+
+    For each stretch with no word, readings are taken with the lead-ins in
+    `GUARD_LEADS` in turn, each cut to its new words (`lead_in_cut`). As soon as two
+    readings agree on `GUARD_AGREEMENT` of their words, the earlier of the two is
+    kept; if none agree, the stretch stays blank. When the first two short readings
+    both find nothing, the other short ones are skipped (they would find nothing
+    too) and only the wide ones are tried. The new words are added and the whole
+    recording looked at again for stretches inside the new ones, `MAX_REREAD_DEPTH`
+    passes at most; a stretch is never read twice.
+
+    Args:
+        decode: `decode(start, end)` returns timed words for that audio, decoded
+            from a fresh start. An argument so this can be tested without a model.
+        words: What is already there, in order. Not changed.
+        total_seconds: Length of the recording.
+
+    Returns:
+        The new words in order, and counts: decodes, words_added, found_on_retry
+        (stretches kept from a reading after the first two), rejected (stretches
+        where something was read but no two readings agreed).
+    """
+    words = sorted(words, key=lambda w: w.start)
+    tried: set = set()
+    added: list[Word] = []
+    stats = {"decodes": 0, "words_added": 0, "found_on_retry": 0, "rejected": 0}
+
+    def read(lo: float, hi: float) -> list[Word]:
+        stats["decodes"] += 1
+        return decode(lo, hi)
+
+    for _ in range(MAX_REREAD_DEPTH):
+        found: list[Word] = []
+        edges = [0.0] + [t for w in words for t in (w.start, w.end)] + [total_seconds]
+        for i, (gap_from, gap_to) in enumerate(zip(edges[::2], edges[1::2])):
+            key = (round(gap_from, 2), round(gap_to, 2))
+            if gap_to - gap_from < GUARD_MIN_GAP_SECONDS or key in tried:
+                continue
+            tried.add(key)
+            before = words[max(0, i - GUARD_MATCH_WORDS):i]
+            readings: list[list[Word]] = []
+            fresh: list[Word] = []
+            for n, lead in enumerate(GUARD_LEADS):
+                wide = isinstance(lead, tuple)
+                if n >= 2 and not any(readings) and not wide:
+                    continue
+                lead_s, tail_s = lead if wide else (lead, GUARD_TAIL_SECONDS)
+                got = read(max(0.0, gap_from - lead_s), min(total_seconds, gap_to + tail_s))
+                readings.append(lead_in_cut(got, before, gap_from, gap_to))
+                pair = next(((x, y) for x in range(len(readings)) for y in range(x + 1, len(readings))
+                             if agreement(readings[x], readings[y]) >= GUARD_AGREEMENT), None)
+                if pair:
+                    fresh = readings[pair[0]]
+                    stats["found_on_retry"] += n > 1
+                    break
+            stats["rejected"] += bool(any(readings) and not fresh)
+            found += fresh
+        if not found:
+            break
+        added += found
+        words = sorted(words + found, key=lambda w: w.start)
+    stats["words_added"] = len(added)
+    return sorted(added, key=lambda w: w.start), stats
 
 
 def _place(segments: list[Segment], added: list[Word]) -> None:

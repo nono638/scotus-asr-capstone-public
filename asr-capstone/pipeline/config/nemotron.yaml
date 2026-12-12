@@ -1,0 +1,21 @@
+# NVIDIA Nemotron 3.5 Transcribe (34B, 4.3B active, October 2026), verbatim prompt.
+#
+# The biggest and newest engine in the study, and far too big for the laptop, so it
+# runs on a rented RunPod card (scotus_asr/remote/, runpod-nemotron-estimate.md).
+# This file is for scoring on the laptop, like any other engine:
+#
+#   python -m scotus_asr.cli score --config config/nemotron.yaml --run-id run-scotus250-nemotron
+#
+# with config/corpora/<corpus>.yaml added for the other data sets. The model name
+# must match the transcript files, which carry precision and prompt in the name.
+
+paths:
+  sample_dir: "{scotus_corpus}/cases"
+  runs_dir: "{scotus_corpus}/runs"
+
+asr:
+  engine: nemotron
+  model: Nemotron-3.5-Transcribe-30B-A4B
+  device: remote
+  language: en
+  word_timestamps: true

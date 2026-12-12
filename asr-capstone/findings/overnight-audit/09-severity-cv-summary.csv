@@ -1,0 +1,69 @@
+sample,target,training,scored,metric,forest,forest_sd_folds,logistic,logistic_sd_folds,forest_minus_logistic,difference_sd_folds,difference_lowest_seed,difference_highest_seed,folds_forest_better,folds,pooled_forest,pooled_logistic,pooled_difference,pooled_difference_lo,pooled_difference_hi
+first draw,five levels,weighted,weighted,auc,0.92824,0.02226,0.90535,0.04125,0.02289,0.02597,0.01903,0.02764,21,25,0.92567,0.90206,0.02361,0.00416,0.04326
+first draw,five levels,weighted,weighted,average_precision,0.22808,0.07294,0.23166,0.08757,-0.00358,0.0975,-0.03966,0.043,14,25,0.19051,0.20933,-0.01882,-0.10295,0.05596
+first draw,five levels,weighted,weighted,brier,0.01781,0.00586,0.01822,0.0062,-0.00041,0.00131,-0.00078,5e-05,16,25,0.01767,0.01784,-0.00018,-0.00126,0.0011
+first draw,five levels,weighted,weighted,log_loss_five_levels,0.69157,0.04275,0.74095,0.04485,-0.04937,0.01942,-0.05191,-0.04672,25,25,,,,,
+first draw,five levels,weighted,unweighted,auc,0.88117,0.02048,0.85876,0.02087,0.02241,0.01282,0.01919,0.02775,24,25,0.883,0.86248,0.02052,0.00825,0.03486
+first draw,five levels,weighted,unweighted,average_precision,0.33168,0.06606,0.29425,0.05122,0.03744,0.07195,0.00793,0.07089,17,25,0.30799,0.28482,0.02318,-0.02849,0.08088
+first draw,five levels,weighted,unweighted,brier,0.04833,0.001,0.0487,0.00269,-0.00038,0.00231,-0.00159,0.00075,16,25,0.04826,0.04792,0.00034,-0.0022,0.00307
+first draw,five levels,weighted,unweighted,log_loss_five_levels,0.88906,0.02009,0.96049,0.0387,-0.07143,0.03059,-0.07284,-0.07006,25,25,,,,,
+first draw,five levels,unweighted,weighted,auc,0.93712,0.02153,0.90591,0.05892,0.03122,0.05178,0.02139,0.0408,19,25,0.93722,0.89642,0.0408,0.00298,0.09254
+first draw,five levels,unweighted,weighted,average_precision,0.32769,0.06929,0.23828,0.07575,0.08941,0.07814,0.06296,0.11418,20,25,0.28731,0.20147,0.08584,0.01584,0.17472
+first draw,five levels,unweighted,weighted,brier,0.01678,0.00542,0.01775,0.00637,-0.00098,0.00122,-0.00125,-0.00079,18,25,0.01663,0.01752,-0.00088,-0.00198,3e-05
+first draw,five levels,unweighted,weighted,log_loss_five_levels,0.68447,0.03988,0.74645,0.04056,-0.06198,0.0183,-0.06399,-0.05901,25,25,,,,,
+first draw,five levels,unweighted,unweighted,auc,0.89184,0.02085,0.87066,0.02204,0.02118,0.01437,0.01919,0.02695,23,25,0.89324,0.87399,0.01925,0.00601,0.03464
+first draw,five levels,unweighted,unweighted,average_precision,0.44172,0.06028,0.32533,0.05649,0.11639,0.0524,0.09539,0.1367,25,25,0.41986,0.31204,0.10782,0.03944,0.17912
+first draw,five levels,unweighted,unweighted,brier,0.04331,0.00167,0.04656,0.00268,-0.00325,0.00212,-0.00438,-0.00252,24,25,0.0432,0.04603,-0.00283,-0.00482,-0.00074
+first draw,five levels,unweighted,unweighted,log_loss_five_levels,0.85259,0.01756,0.92899,0.02467,-0.0764,0.02259,-0.07962,-0.07118,25,25,,,,,
+first draw,serious or not,weighted,weighted,auc,0.92758,0.03636,0.88116,0.06863,0.04642,0.0477,0.03389,0.0574,23,25,0.92145,0.87217,0.04928,0.01567,0.08727
+first draw,serious or not,weighted,weighted,average_precision,0.30223,0.08035,0.23679,0.09122,0.06544,0.09121,0.02167,0.10675,20,25,0.25643,0.21268,0.04374,-0.0239,0.1248
+first draw,serious or not,weighted,weighted,brier,0.017,0.00572,0.01856,0.00619,-0.00156,0.0012,-0.00199,-0.0012,24,25,0.01683,0.01824,-0.00141,-0.00254,-0.00035
+first draw,serious or not,weighted,unweighted,auc,0.89134,0.02278,0.84529,0.03705,0.04606,0.03091,0.03267,0.05125,25,25,0.89253,0.84994,0.04259,0.02299,0.06902
+first draw,serious or not,weighted,unweighted,average_precision,0.41729,0.07396,0.29544,0.06166,0.12185,0.08554,0.09222,0.13723,24,25,0.39134,0.28179,0.10955,0.0431,0.18688
+first draw,serious or not,weighted,unweighted,brier,0.04403,0.00178,0.05148,0.00373,-0.00745,0.00296,-0.00815,-0.00626,25,25,0.04391,0.05096,-0.00705,-0.00972,-0.00421
+first draw,serious or not,unweighted,weighted,auc,0.93486,0.02816,0.86546,0.09141,0.0694,0.07766,0.06038,0.08058,25,25,0.93255,0.83972,0.09283,0.02031,0.19074
+first draw,serious or not,unweighted,weighted,average_precision,0.34837,0.08411,0.24152,0.08921,0.10685,0.07118,0.08069,0.1291,24,25,0.30581,0.20348,0.10233,0.03556,0.18887
+first draw,serious or not,unweighted,weighted,brier,0.01643,0.00554,0.01782,0.00644,-0.00138,0.00112,-0.00154,-0.00116,24,25,0.01627,0.01764,-0.00136,-0.00243,-0.00055
+first draw,serious or not,unweighted,unweighted,auc,0.89613,0.0221,0.86066,0.02882,0.03547,0.01747,0.03168,0.03953,24,25,0.89707,0.86288,0.03419,0.0182,0.05245
+first draw,serious or not,unweighted,unweighted,average_precision,0.45182,0.06776,0.32569,0.06497,0.12613,0.05867,0.11991,0.13875,25,25,0.43085,0.30785,0.123,0.05778,0.18903
+first draw,serious or not,unweighted,unweighted,brier,0.04199,0.00235,0.04722,0.00293,-0.00523,0.0022,-0.00568,-0.00474,25,25,0.04182,0.04697,-0.00514,-0.00716,-0.00292
+first draw,serious or not,"weighted, settings tuned inside the training folds",weighted,auc,0.92817,0.03597,0.88284,0.06693,0.04534,0.04522,0.02744,0.059,24,25,0.92235,0.87819,0.04416,0.02021,0.07483
+first draw,serious or not,"weighted, settings tuned inside the training folds",weighted,average_precision,0.30097,0.08316,0.24306,0.09097,0.05792,0.08852,0.01599,0.10007,21,25,0.26624,0.21922,0.04702,-0.01485,0.11495
+first draw,serious or not,"weighted, settings tuned inside the training folds",weighted,brier,0.01703,0.00571,0.01816,0.00623,-0.00113,0.00121,-0.00158,-0.00063,22,25,0.01682,0.01791,-0.00109,-0.00207,-4e-05
+first draw,serious or not,"weighted, settings tuned inside the training folds",unweighted,auc,0.89063,0.02308,0.84915,0.03645,0.04148,0.028,0.02713,0.04895,25,25,0.89234,0.857,0.03533,0.02238,0.05194
+first draw,serious or not,"weighted, settings tuned inside the training folds",unweighted,average_precision,0.41328,0.08071,0.30325,0.06248,0.11003,0.09124,0.08522,0.13041,22,25,0.40736,0.28877,0.11859,0.05032,0.19529
+first draw,serious or not,"weighted, settings tuned inside the training folds",unweighted,brier,0.04421,0.00207,0.0501,0.00342,-0.00589,0.00321,-0.00697,-0.00438,24,25,0.04397,0.04969,-0.00571,-0.00833,-0.00307
+both draws,five levels,weighted,weighted,auc,0.92475,0.02139,0.91816,0.02272,0.00659,0.00791,0.0041,0.01105,19,25,0.92332,0.91668,0.00664,-0.00034,0.01355
+both draws,five levels,weighted,weighted,average_precision,0.30534,0.04563,0.2681,0.04432,0.03724,0.02981,0.03059,0.04595,22,25,0.29885,0.26536,0.03349,0.00458,0.06437
+both draws,five levels,weighted,weighted,brier,0.01574,0.002,0.01591,0.00207,-0.00017,0.00035,-0.00023,-9e-05,20,25,0.01569,0.01586,-0.00016,-0.00042,0.0001
+both draws,five levels,weighted,weighted,log_loss_five_levels,0.65314,0.01522,0.70871,0.01634,-0.05556,0.00759,-0.0566,-0.05427,25,25,,,,,
+both draws,five levels,weighted,unweighted,auc,0.90456,0.01232,0.88944,0.01188,0.01513,0.00712,0.01378,0.01771,24,25,0.90508,0.89003,0.01505,0.01054,0.02014
+both draws,five levels,weighted,unweighted,average_precision,0.41152,0.03222,0.32606,0.03054,0.08546,0.03214,0.07626,0.09034,25,25,0.40785,0.32257,0.08528,0.05863,0.11228
+both draws,five levels,weighted,unweighted,brier,0.0444,0.00105,0.04592,0.00151,-0.00152,0.00135,-0.00164,-0.00139,23,25,0.04434,0.04578,-0.00143,-0.00236,-0.00052
+both draws,five levels,weighted,unweighted,log_loss_five_levels,0.83909,0.01061,0.9167,0.01476,-0.07761,0.01102,-0.07868,-0.07615,25,25,,,,,
+both draws,five levels,unweighted,weighted,auc,0.92676,0.02037,0.91846,0.02228,0.0083,0.00881,0.00421,0.01285,21,25,0.92559,0.91772,0.00787,-0.00027,0.01553
+both draws,five levels,unweighted,weighted,average_precision,0.32603,0.04469,0.26619,0.03457,0.05984,0.03106,0.05397,0.06651,25,25,0.31857,0.26409,0.05448,0.02608,0.08188
+both draws,five levels,unweighted,weighted,brier,0.01529,0.00193,0.01593,0.00207,-0.00064,0.00035,-0.00068,-0.00057,24,25,0.01525,0.0159,-0.00065,-0.00095,-0.00028
+both draws,five levels,unweighted,weighted,log_loss_five_levels,0.64847,0.01489,0.71987,0.01504,-0.0714,0.00737,-0.07308,-0.06949,25,25,,,,,
+both draws,five levels,unweighted,unweighted,auc,0.91036,0.01159,0.89319,0.01207,0.01717,0.00454,0.01581,0.01817,25,25,0.91083,0.89343,0.0174,0.01284,0.02194
+both draws,five levels,unweighted,unweighted,average_precision,0.45149,0.04089,0.34636,0.02949,0.10513,0.03945,0.09879,0.11397,25,25,0.44803,0.34409,0.10394,0.07292,0.12961
+both draws,five levels,unweighted,unweighted,brier,0.04145,0.00135,0.04481,0.00135,-0.00336,0.0011,-0.00346,-0.00332,25,25,0.04136,0.04472,-0.00336,-0.00409,-0.0025
+both draws,five levels,unweighted,unweighted,log_loss_five_levels,0.81793,0.01086,0.89412,0.01045,-0.07619,0.00662,-0.07807,-0.07454,25,25,,,,,
+both draws,serious or not,weighted,weighted,auc,0.92002,0.0238,0.9074,0.0311,0.01262,0.01598,0.00892,0.01814,20,25,0.91888,0.90529,0.01359,0.00207,0.02732
+both draws,serious or not,weighted,weighted,average_precision,0.33641,0.05431,0.25627,0.03989,0.08014,0.03969,0.07215,0.08944,25,25,0.32887,0.25172,0.07715,0.04394,0.10574
+both draws,serious or not,weighted,weighted,brier,0.01521,0.00206,0.01654,0.00203,-0.00133,0.00048,-0.0014,-0.00125,25,25,0.01515,0.0165,-0.00134,-0.00174,-0.00087
+both draws,serious or not,weighted,unweighted,auc,0.90725,0.01265,0.8878,0.01207,0.01945,0.00595,0.01813,0.02101,25,25,0.9078,0.88804,0.01976,0.01518,0.02435
+both draws,serious or not,weighted,unweighted,average_precision,0.45572,0.04012,0.31097,0.03114,0.14475,0.0452,0.13551,0.15227,25,25,0.45291,0.30631,0.14659,0.1161,0.17743
+both draws,serious or not,weighted,unweighted,brier,0.04155,0.00144,0.04927,0.00182,-0.00772,0.00197,-0.00791,-0.0075,25,25,0.04144,0.04914,-0.0077,-0.00906,-0.00637
+both draws,serious or not,unweighted,weighted,auc,0.92381,0.02106,0.9009,0.03139,0.0229,0.01686,0.01714,0.02577,23,25,0.92299,0.90021,0.02278,0.00986,0.03805
+both draws,serious or not,unweighted,weighted,average_precision,0.33702,0.04949,0.25598,0.03565,0.08103,0.03331,0.0784,0.08286,25,25,0.33107,0.2516,0.07947,0.05045,0.10718
+both draws,serious or not,unweighted,weighted,brier,0.01508,0.00199,0.01627,0.00209,-0.00119,0.00044,-0.00124,-0.00115,25,25,0.01503,0.01624,-0.00121,-0.00162,-0.00078
+both draws,serious or not,unweighted,unweighted,auc,0.91109,0.01156,0.8881,0.01324,0.02299,0.00496,0.02111,0.02379,25,25,0.91188,0.88824,0.02365,0.01859,0.029
+both draws,serious or not,unweighted,unweighted,average_precision,0.46125,0.04252,0.3359,0.03256,0.12535,0.04447,0.12346,0.12719,25,25,0.45764,0.3313,0.12633,0.09422,0.15735
+both draws,serious or not,unweighted,unweighted,brier,0.04071,0.00157,0.046,0.00148,-0.00528,0.00149,-0.00536,-0.00519,25,25,0.04057,0.04594,-0.00536,-0.0065,-0.00426
+both draws,serious or not,"weighted, settings tuned inside the training folds",weighted,auc,0.92012,0.02398,0.90745,0.03114,0.01268,0.01602,0.00825,0.0183,20,25,0.91838,0.90538,0.01301,0.00165,0.02659
+both draws,serious or not,"weighted, settings tuned inside the training folds",weighted,average_precision,0.33177,0.04928,0.25602,0.03991,0.07576,0.03757,0.07063,0.08559,25,25,0.32155,0.25154,0.07001,0.03675,0.10064
+both draws,serious or not,"weighted, settings tuned inside the training folds",weighted,brier,0.01529,0.00202,0.01655,0.00203,-0.00126,0.00046,-0.0014,-0.00113,25,25,0.01522,0.0165,-0.00129,-0.00167,-0.00084
+both draws,serious or not,"weighted, settings tuned inside the training folds",unweighted,auc,0.90678,0.01223,0.88781,0.01208,0.01897,0.00614,0.01697,0.02102,25,25,0.9075,0.88806,0.01944,0.01493,0.0239
+both draws,serious or not,"weighted, settings tuned inside the training folds",unweighted,average_precision,0.45305,0.03721,0.31072,0.03109,0.14233,0.04316,0.13635,0.15276,25,25,0.44491,0.30592,0.13899,0.10773,0.17043
+both draws,serious or not,"weighted, settings tuned inside the training folds",unweighted,brier,0.04182,0.00135,0.04932,0.00185,-0.0075,0.00199,-0.00795,-0.00706,25,25,0.04165,0.04919,-0.00754,-0.00888,-0.00625

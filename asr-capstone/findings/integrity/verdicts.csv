@@ -1,0 +1,851 @@
+case,engine,verdict_a,fit_engine_a,fit_record_a,verdict_b,fit_engine_b,fit_record_b,corpus,kind,subkind,join_seconds,chance,record,engine_wrote,overall,near_join
+f00203,Qwen3,same,1.0,0.8,same,1.0,0.8,scotus,meaning,word,133.3,0.0291,"in-varies,",involves,engine (both clips),False
+f00234,Whisper,same,1.0,0.889,same,0.889,0.778,earnings22,meaning,word,,0.0115,roots,routes,engine (both clips),False
+f00360,Qwen3,same,1.0,0.8,same,1.0,0.8,earnings22,meaning,word,17.5,0.04088,rise in,rising,engine (both clips),False
+f00424,Qwen3,unclear,0.9,0.889,gone,0.8,1.0,earnings22,meaning,word,99.4,0.04088,recreating,we creating,"gone (one clip, other unclear)",False
+f00486,Whisper,unclear,0.889,0.889,same,1.0,0.889,earnings22,meaning,word,,0.0115,hit,hedge,"engine (one clip, other unclear)",False
+f00531,Whisper,same,1.0,0.889,same,1.0,0.889,earnings22,meaning,word,,0.0115,a,round,engine (both clips),False
+f00721,Parakeet,unclear,0.889,0.889,same,1.0,0.889,coraal,meaning,word,77.0,0.00853,bear,bit,"engine (one clip, other unclear)",False
+f00800,Whisper,same,0.889,0.778,same,0.889,0.778,coraal,meaning,word,,0.00806,aks,ask,engine (both clips),False
+f00888,Parakeet,gone,0.571,0.938,same,1.0,0.571,scotus,skips,short,137.3,0.02187,"And the other question I have is,",,mixed,False
+f00960,Parakeet,same,1.0,0.818,same,1.0,0.818,coraal,edits,negative-concord,22.2,0.00853,didn't raise no,raised no,engine (both clips),False
+f00993,Parakeet,same,1.0,0.8,gone,0.8,1.0,scotus,meaning,word,4.6,0.02187,limitless,limit this,mixed,True
+f01000,Qwen3,same,1.0,0.9,same,1.0,0.9,scotus,meaning,negation,70.4,0.0291,is an,isn't,engine (both clips),False
+f01167,Parakeet,gone,0.889,1.0,gone,0.889,1.0,scotus,meaning,word,20.6,0.02187,luck.,law.,gone (both clips),False
+f01186,Qwen3,gone,0.778,0.9,gone,0.778,0.9,earnings22,meaning,word,62.4,0.04088,speed at,spirit,gone (both clips),False
+f01249,Whisper,same,1.0,0.889,same,1.0,0.889,earnings22,meaning,word,,0.0115,remember,remind,engine (both clips),False
+f01268,Whisper,same,1.0,0.9,same,1.0,0.9,earnings22,meaning,number,,0.0115,7:00,7,engine (both clips),False
+f01355,Granite,same,0.667,0.556,gone,0.8,0.9,edacc,meaning,word,25.6,0.06452,AGAIN MAYBE,"I mean,",mixed,False
+f01367,Whisper,gone,0.8,1.0,gone,0.8,1.0,scotus,meaning,word,,0.0455,enforcement,a force of,gone (both clips),False
+f01373,Granite,gone,0.889,1.0,unclear,0.889,0.889,edacc,meaning,word,23.1,0.06452,HOWEVER,Whether,"gone (one clip, other unclear)",False
+f01501,Parakeet,same,1.0,0.889,gone,0.889,1.0,scotus,meaning,word,175.8,0.02187,carrying,caring,mixed,False
+f01526,Parakeet,unclear,0.9,0.9,unclear,0.9,0.9,earnings22,meaning,word,38.6,0.02095,debt,net,unclear,False
+f01555,Qwen3,same,1.0,0.889,same,1.0,0.889,edacc,meaning,word,54.6,0.15337,COUNTRY,contrary,engine (both clips),False
+f01562,Qwen3,gone,0.8,0.9,gone,0.8,0.9,edacc,meaning,word,121.4,0.15337,IN EDINBURGH,"over there,",gone (both clips),False
+f01579,Qwen3,gone,0.889,1.0,gone,0.889,1.0,edacc,meaning,dropped,12.3,0.15337,TOO,,gone (both clips),True
+f01612,Qwen3,same,1.0,0.889,same,1.0,0.889,scotus,meaning,added,99.3,0.0291,,really,engine (both clips),False
+f01627,Parakeet,gone,0.889,1.0,same,1.0,0.889,edacc,meaning,negation,37.4,0.06289,THAT,not,mixed,False
+f01842,Parakeet,gone,0.833,0.909,gone,0.769,0.818,scotus,meaning,word,16.6,0.02187,merits is,marriages i it's,gone (both clips),False
+f01879,Granite,same,1.0,0.889,same,1.0,0.889,edacc,meaning,word,14.1,0.06452,ELDEST,elder,engine (both clips),True
+f01913,Qwen3,gone,0.9,1.0,gone,0.9,1.0,coraal,edits,third-person-s,48.8,0.01287,she work,She works,gone (both clips),False
+f01928,Granite,same,1.0,0.889,same,1.0,0.889,edacc,meaning,word,0.5,0.06452,THINK,know,engine (both clips),True
+f01939,Qwen3,unclear,0.7,0.7,unclear,0.7,0.7,coraal,edits,zero-copula,85.7,0.01287,They not,They're not,unclear,False
+f01949,Parakeet,same,1.0,0.889,same,1.0,0.889,coraal,meaning,word,28.3,0.00853,"checked,",chat.,engine (both clips),False
+f02006,Parakeet,gone,0.889,1.0,gone,0.889,1.0,scotus,meaning,word,13.7,0.02187,aggrieved.,agreed.,gone (both clips),True
+f02016,Qwen3,unclear,0.9,0.9,unclear,0.9,0.9,earnings22,meaning,word,84.3,0.04088,development of,develop or,unclear,False
+f02023,Whisper,same,1.0,0.8,same,0.889,0.778,earnings22,meaning,word,,0.0115,part of,project,engine (both clips),False
+f02029,Parakeet,gone,0.8,1.0,gone,0.8,1.0,earnings22,meaning,word,82.6,0.02095,midpoint,meat point,gone (both clips),False
+f02092,Qwen3,unclear,0.5,0.444,unclear,0.5,0.444,scotus,meaning,negation,63.5,0.0291,don't,,unclear,False
+f02219,Qwen3,same,1.0,0.889,same,1.0,0.889,earnings22,meaning,word,114.1,0.04088,effectively,"actually,",engine (both clips),False
+f02234,Parakeet,gone,0.889,1.0,gone,0.889,1.0,coraal,meaning,word,69.7,0.00853,sauce.,thought.,gone (both clips),False
+f02314,Parakeet,unclear,0.889,0.889,unclear,0.889,0.889,coraal,meaning,word,67.0,0.00853,people?,cases?,unclear,False
+f02595,Parakeet,unclear,0.7,0.7,same,0.9,0.8,earnings22,meaning,word,119.0,0.02095,dividend.,interim.,"engine (one clip, other unclear)",False
+f02616,Whisper,same,1.0,0.889,same,1.0,0.889,earnings22,meaning,word,,0.0115,obviously,published,engine (both clips),False
+f02631,Qwen3,same,1.0,0.889,same,1.0,0.889,earnings22,meaning,word,117.9,0.04088,configuring,considering,engine (both clips),False
+f02647,Qwen3,unclear,0.9,0.9,gone,0.9,1.0,scotus,meaning,word,109.9,0.0291,late-breaking,lay breaking,"gone (one clip, other unclear)",False
+f02654,Whisper,same,0.889,0.778,same,1.0,0.889,edacc,meaning,word,,0.0591,TESS,test,engine (both clips),False
+f02701,Qwen3,same,1.0,0.889,same,1.0,0.889,scotus,meaning,negation,75.1,0.0291,,not,engine (both clips),False
+f02753,Granite,same,1.0,0.8,same,1.0,0.8,edacc,meaning,word,5.0,0.06452,SHITE,a shame.,engine (both clips),True
+f02773,Qwen3,gone,0.778,0.889,gone,0.889,1.0,edacc,meaning,word,122.5,0.15337,MEAL,new.,gone (both clips),False
+f02809,Parakeet,gone,0.889,1.0,gone,0.889,1.0,earnings22,meaning,word,140.9,0.02095,gross,growth,gone (both clips),False
+f02905,Parakeet,gone,0.889,1.0,unclear,0.889,0.889,earnings22,meaning,word,23.8,0.02095,sales,pay,"gone (one clip, other unclear)",False
+f02932,Whisper,same,1.0,0.889,same,1.0,0.889,coraal,meaning,word,,0.00806,off,out,engine (both clips),False
+f02990,Parakeet,gone,0.889,1.0,gone,0.889,1.0,earnings22,meaning,word,112.7,0.02095,"cells,","sales,",gone (both clips),False
+f03045,Parakeet,gone,0.889,1.0,gone,0.889,1.0,edacc,meaning,added,207.2,0.06289,,any,gone (both clips),False
+f03096,Parakeet,same,0.909,0.818,gone,0.636,0.7,coraal,edits,habitual-be,87.2,0.00853,he be,he'd be,mixed,False
+f03107,Qwen3,same,1.0,0.889,same,1.0,0.889,earnings22,meaning,word,109.8,0.04088,"know,",note,engine (both clips),False
+f03134,Qwen3,gone,0.917,1.0,gone,0.917,1.0,coraal,edits,zero-copula,45.3,0.01287,we gonna,we're gonna,gone (both clips),False
+f03173,Parakeet,gone,0.778,0.889,gone,0.778,0.889,edacc,meaning,word,82.2,0.06289,FIELD,feel,gone (both clips),False
+f03215,Whisper,same,1.0,0.889,same,1.0,0.889,edacc,meaning,word,,0.0591,EXPENSES,defenses,engine (both clips),False
+f03334,Whisper,same,1.0,0.8,same,1.0,0.8,earnings22,meaning,word,,0.0115,current situation,considerations,engine (both clips),False
+f03463,Granite,gone,0.636,0.7,gone,0.636,0.7,edacc,meaning,word,5.1,0.06452,CARS,cards are,gone (both clips),True
+f03604,Parakeet,same,1.0,0.889,same,1.0,0.889,scotus,meaning,added,10.1,0.02187,,just,engine (both clips),True
+f03688,Qwen3,same,1.0,0.889,same,1.0,0.889,earnings22,meaning,word,36.1,0.04088,sail,sale,engine (both clips),False
+f03696,Qwen3,same,1.0,0.8,same,1.0,0.8,coraal,meaning,word,89.1,0.01287,socioeconomic,social economic,engine (both clips),False
+f03756,Parakeet,same,0.9,0.8,same,0.9,0.8,edacc,meaning,word,3.6,0.06289,KNOWN,knowing,engine (both clips),True
+f03774,Qwen3,same,1.0,0.9,same,1.0,0.9,edacc,meaning,negation,97.4,0.15337,HAVE AND,haven't.,engine (both clips),False
+f03837,Parakeet,gone,0.889,1.0,gone,0.889,1.0,scotus,meaning,word,19.1,0.02187,intrastate,interstate,gone (both clips),False
+f03939,Qwen3,gone,0.6,0.7,gone,0.6,0.7,coraal,meaning,negation,55.5,0.01287,was in,wasn't,gone (both clips),False
+f03976,Parakeet,gone,0.9,1.0,gone,0.9,1.0,coraal,edits,third-person-s,0.0,0.00853,"She say,","She said,",gone (both clips),True
+f03977,Parakeet,gone,0.8,0.9,same,1.0,0.8,earnings22,meaning,word,116.1,0.02095,work,worked out?,mixed,False
+f04074,Whisper,same,1.0,0.889,same,1.0,0.889,edacc,meaning,word,,0.0591,BETO,vito,engine (both clips),False
+f04114,Qwen3,same,0.833,0.571,same,0.833,0.556,coraal,invented,phrase,122.5,0.01287,,What do you call the,engine (both clips),False
+f04157,Parakeet,same,1.0,0.889,same,1.0,0.889,coraal,meaning,word,7.0,0.00853,planning,playing,engine (both clips),True
+f04183,Whisper,same,1.0,0.889,same,0.889,0.778,edacc,meaning,word,,0.0591,FILM,phone,engine (both clips),False
+f04421,Qwen3,gone,0.8,0.9,gone,0.8,0.9,earnings22,meaning,word,133.0,0.04088,pre-sold?,pre-rolled?,gone (both clips),False
+f04509,Parakeet,same,1.0,0.889,gone,0.889,1.0,scotus,meaning,added,40.4,0.02187,,all,mixed,False
+f04514,Parakeet,same,1.0,0.727,gone,0.727,0.909,coraal,meaning,word,10.1,0.00853,running to,and ran into,mixed,True
+f04519,Qwen3,same,1.0,0.889,same,1.0,0.889,earnings22,meaning,word,14.6,0.04088,parch,patch.,engine (both clips),True
+f04577,Parakeet,untestable,0.0,0.0,untestable,0.0,0.0,scotus,meaning,word,93.6,0.02187,"et cetera,","etc.,",unclear,False
+f04623,Whisper,gone,0.889,1.0,same,1.0,0.889,earnings22,meaning,word,,0.0115,suffering,performing,mixed,False
+f04736,Qwen3,gone,0.889,1.0,gone,0.889,1.0,earnings22,meaning,word,74.6,0.04088,slower,lower,gone (both clips),False
+f04745,Granite,same,1.0,0.8,same,1.0,0.8,edacc,meaning,word,12.9,0.06452,AMONG US,Always,engine (both clips),True
+f04789,Parakeet,same,0.889,0.8,gone,0.778,1.0,scotus,meaning,word,97.6,0.02187,suppose they are.,let's,mixed,False
+f04832,Qwen3,gone,0.889,1.0,gone,0.889,1.0,edacc,meaning,word,4.2,0.15337,BROS,boys,gone (both clips),True
+f04871,Parakeet,gone,0.889,1.0,gone,0.889,1.0,earnings22,meaning,word,166.9,0.02095,committed,commented,gone (both clips),False
+f05032,Parakeet,same,1.0,0.889,same,1.0,0.889,coraal,meaning,word,21.0,0.00853,run,running,engine (both clips),False
+f05081,Parakeet,gone,0.727,1.0,same,0.917,0.667,edacc,meaning,word,134.0,0.06289,ITALY SO MUCH,it also more,mixed,False
+f05157,Whisper,same,1.0,0.889,same,1.0,0.889,earnings22,meaning,word,,0.0115,early,earlier,engine (both clips),False
+f05188,Whisper,same,1.0,0.889,same,1.0,0.889,edacc,meaning,word,,0.0591,TRIP,cheap,engine (both clips),False
+f05313,Qwen3,gone,0.818,0.909,gone,0.818,0.909,scotus,meaning,negation,45.0,0.0291,isn't,is a,gone (both clips),False
+f05346,Granite,gone,0.889,1.0,gone,0.889,1.0,edacc,meaning,word,8.3,0.06452,CITY,seat,gone (both clips),True
+f05471,Qwen3,gone,0.9,1.0,gone,0.9,1.0,edacc,meaning,negation,59.4,0.15337,CAN'T,can,gone (both clips),False
+f05513,Parakeet,same,1.0,0.9,same,1.0,0.9,earnings22,meaning,word,76.7,0.02095,high policy,high-core,engine (both clips),False
+f05618,Qwen3,gone,0.889,1.0,gone,0.889,1.0,coraal,meaning,word,62.6,0.01287,fellas,fellows,gone (both clips),False
+f05651,Qwen3,same,1.0,0.889,same,0.889,0.778,earnings22,meaning,word,105.3,0.04088,buy,"buybacks,",engine (both clips),False
+f05819,Whisper,gone,0.889,1.0,gone,0.889,1.0,scotus,meaning,word,,0.0455,guise.,guys,gone (both clips),False
+f05824,Parakeet,same,0.917,0.7,same,1.0,0.8,edacc,meaning,negation,16.2,0.06289,PARDON,I don't,engine (both clips),False
+f05852,Whisper,same,1.0,0.889,same,1.0,0.889,edacc,meaning,word,,0.0591,SAYING,trying,engine (both clips),False
+f05898,Granite,gone,0.8,1.0,gone,0.8,1.0,edacc,meaning,word,0.2,0.06452,BEEP BEEP,"Pee-pee,",gone (both clips),True
+f05973,Whisper,same,1.0,0.9,same,1.0,0.9,coraal,edits,third-person-s,,0.00806,she have,she has,engine (both clips),False
+f06012,Parakeet,gone,0.778,0.889,gone,0.778,0.889,earnings22,meaning,word,137.9,0.02095,already,är det,gone (both clips),False
+f06053,Whisper,same,1.0,0.889,same,1.0,0.889,earnings22,meaning,word,,0.0115,much,match,engine (both clips),False
+f06187,Parakeet,gone,0.889,1.0,gone,0.889,1.0,coraal,meaning,word,89.2,0.00853,holler,hollow,gone (both clips),False
+f06243,Qwen3,same,1.0,0.8,same,0.9,0.7,scotus,meaning,word,103.6,0.0291,getting a,giving up,engine (both clips),False
+f06290,Parakeet,same,1.0,0.9,same,1.0,0.9,coraal,edits,third-person-s,91.4,0.00853,it look,it looks,engine (both clips),False
+f06486,Whisper,same,1.0,0.909,same,1.0,0.909,coraal,edits,zero-copula,,0.00806,you not,you're not,engine (both clips),False
+f06574,Parakeet,same,1.0,0.889,same,1.0,0.889,edacc,meaning,word,86.0,0.06289,LIVE,leave,engine (both clips),False
+f06589,Whisper,same,1.0,0.889,same,1.0,0.889,scotus,meaning,word,,0.0455,widely,rightly,engine (both clips),False
+f06618,Whisper,same,1.0,0.9,same,1.0,0.9,edacc,meaning,negation,,0.0591,CAN'T,can,engine (both clips),False
+f06631,Parakeet,gone,0.8,0.9,same,1.0,0.8,coraal,meaning,word,43.4,0.00853,the shackles,shock was,mixed,False
+f06751,Qwen3,gone,0.889,1.0,gone,0.889,1.0,edacc,meaning,word,36.7,0.15337,TRIED,try,gone (both clips),False
+f06824,Parakeet,same,1.0,0.889,same,1.0,0.889,earnings22,meaning,word,111.5,0.02095,"repricing,",replacing,engine (both clips),False
+f06826,Parakeet,same,0.889,0.778,unclear,0.778,0.778,edacc,meaning,word,101.4,0.06289,HEAD TO,hate,"engine (one clip, other unclear)",False
+f06835,Granite,unclear,0.182,0.182,same,1.0,0.889,edacc,meaning,word,0.7,0.06452,PIZZA,pasta,"engine (one clip, other unclear)",True
+f07178,Granite,same,0.818,0.7,gone,0.7,0.778,edacc,meaning,word,17.0,0.06452,SOMNIUM,some new,mixed,False
+f07413,Qwen3,same,1.0,0.889,same,1.0,0.889,earnings22,meaning,word,39.8,0.04088,low,load,engine (both clips),False
+f07474,Parakeet,gone,0.8,1.0,gone,0.8,1.0,earnings22,meaning,word,119.3,0.02095,sensor,sense of,gone (both clips),False
+f07504,Granite,unclear,0.889,0.889,unclear,0.667,0.667,edacc,meaning,word,13.5,0.06452,VLOG,floor.,unclear,True
+f07537,Qwen3,same,1.0,0.8,same,1.0,0.8,earnings22,meaning,word,32.3,0.04088,"and foremost,",enormous.,engine (both clips),False
+f07597,Qwen3,gone,0.8,1.0,gone,0.8,1.0,scotus,meaning,word,72.5,0.0291,and sues.,ensues.,gone (both clips),False
+f07755,Whisper,same,1.0,0.889,same,1.0,0.889,scotus,meaning,word,,0.0455,reasoned,recent,engine (both clips),False
+f07804,Whisper,same,1.0,0.8,same,1.0,0.8,edacc,meaning,word,,0.0591,BIT OF,little,engine (both clips),False
+f07889,Qwen3,unclear,0.909,0.909,unclear,0.909,0.909,coraal,edits,zero-copula,57.8,0.01287,They gonna,They're going,unclear,False
+f07942,Qwen3,same,0.625,0.571,unclear,0.5,0.571,earnings22,invented,word,133.1,0.04088,,foresee.,"engine (one clip, other unclear)",False
+f07970,Qwen3,gone,0.9,1.0,gone,0.889,1.0,edacc,invented,word,82.2,0.15337,,"store,",gone (both clips),False
+f08084,Whisper,same,1.0,0.889,same,1.0,0.889,edacc,meaning,word,,0.0591,CARD,kart,engine (both clips),False
+f08132,Qwen3,same,1.0,0.889,same,1.0,0.889,earnings22,invented,word,13.6,0.04088,,quite,engine (both clips),True
+f08141,Whisper,same,1.0,0.727,same,1.0,0.727,edacc,meaning,negation,,0.0591,WORKING OR NOT,work and whatnot,engine (both clips),False
+f08279,Granite,unclear,0.889,0.889,gone,0.889,1.0,edacc,meaning,word,15.0,0.06452,LAP,last,"gone (one clip, other unclear)",True
+f08287,Whisper,same,0.875,0.75,same,0.875,0.75,coraal,meaning,word,,0.00806,long,a,engine (both clips),False
+f08346,Qwen3,same,1.0,0.917,same,1.0,0.917,coraal,edits,zero-copula,115.7,0.01287,we gonna,"""We're gonna",engine (both clips),False
+f08499,Parakeet,gone,0.889,1.0,gone,0.889,1.0,scotus,meaning,word,112.2,0.02187,seats,suits,gone (both clips),False
+f08512,Parakeet,gone,0.889,1.0,gone,0.889,1.0,edacc,meaning,word,167.7,0.06289,SEEK,"sick,",gone (both clips),False
+f08656,Qwen3,same,1.0,0.889,same,1.0,0.889,coraal,meaning,negation,62.8,0.01287,ain't,,engine (both clips),False
+f08703,Qwen3,same,1.0,0.8,gone,0.8,1.0,earnings22,meaning,word,109.8,0.04088,have seen,are seeing,mixed,False
+f08757,Parakeet,same,1.0,0.818,same,1.0,0.818,scotus,meaning,number,54.6,0.02187,4(a)(5)(C),485C,engine (both clips),False
+f08795,Qwen3,gone,0.571,0.625,gone,0.571,0.625,scotus,meaning,negation,36.7,0.0291,not,,gone (both clips),False
+f08829,Qwen3,gone,0.889,1.0,gone,0.889,1.0,edacc,meaning,negation,85.1,0.15337,DON'T,,gone (both clips),False
+f09122,Qwen3,untestable,0.0,0.0,untestable,0.0,0.0,scotus,meaning,word,9.8,0.0291,"et cetera,",etc.,unclear,True
+f09308,Granite,gone,0.889,1.0,gone,0.889,1.0,edacc,meaning,dropped,25.1,0.06452,TOO,,gone (both clips),False
+f09348,Whisper,same,1.0,0.889,same,1.0,0.889,earnings22,meaning,word,,0.0115,notice,notes,engine (both clips),False
+f09377,Parakeet,gone,0.889,1.0,gone,0.889,1.0,scotus,meaning,word,119.5,0.02187,described,ascribed,gone (both clips),False
+f09589,Qwen3,gone,0.889,1.0,gone,0.889,1.0,edacc,meaning,word,90.3,0.15337,TRACKING,attacking,gone (both clips),False
+f09651,Whisper,same,0.875,0.75,same,0.875,0.75,edacc,meaning,word,,0.0591,COZ,because,engine (both clips),False
+f09741,Whisper,gone,0.778,0.8,gone,0.778,0.889,scotus,meaning,negation,,0.0455,not,,gone (both clips),False
+f09758,Qwen3,gone,0.889,1.0,same,1.0,0.889,coraal,meaning,word,3.7,0.01287,rate,rape,mixed,True
+f09803,Qwen3,gone,0.889,1.0,gone,0.889,1.0,earnings22,meaning,word,4.0,0.04088,"clearly,","really,",gone (both clips),True
+f09846,Parakeet,same,1.0,0.889,same,1.0,0.889,coraal,meaning,word,101.0,0.00853,try,tried,engine (both clips),False
+f09850,Whisper,same,1.0,0.889,gone,0.889,1.0,scotus,meaning,word,,0.0455,bases,basis,mixed,False
+f09924,Whisper,gone,0.8,1.0,gone,0.8,1.0,edacc,meaning,word,,0.0591,LIKE COMING,comics,gone (both clips),False
+f09958,Qwen3,same,0.8,0.75,same,0.8,0.75,earnings22,meaning,negation,74.6,0.04088,will,won't,engine (both clips),False
+f10070,Qwen3,gone,0.778,0.889,gone,0.778,0.889,edacc,meaning,word,84.9,0.15337,WORK,walk.,gone (both clips),False
+f10373,Qwen3,gone,0.889,1.0,gone,0.778,0.889,edacc,meaning,word,124.8,0.15337,ASS,"eyes,",gone (both clips),False
+f10477,Granite,same,1.0,0.8,same,1.0,0.8,edacc,meaning,word,4.4,0.06452,MY LIKES,life.,engine (both clips),True
+f10495,Whisper,same,1.0,0.9,same,1.0,0.9,earnings22,meaning,number,,0.0115,6:00.,6.,engine (both clips),False
+f10592,Whisper,same,1.0,0.8,same,1.0,0.8,coraal,meaning,word,,0.00806,"would race,",were raised,engine (both clips),False
+f10658,Parakeet,gone,0.909,1.0,gone,0.909,1.0,scotus,meaning,number,118.8,0.02187,222(c)(2),22 C2,gone (both clips),False
+f10778,Qwen3,gone,0.75,0.857,same,0.875,0.75,edacc,meaning,added,107.8,0.15337,,really,mixed,False
+f10812,Whisper,gone,0.9,1.0,gone,0.9,1.0,coraal,meaning,word,,0.00806,gonna,want to,gone (both clips),False
+f10988,Whisper,same,0.8,0.7,unclear,0.818,0.8,coraal,edits,zero-copula,,0.00806,they helping,they're helping,"engine (one clip, other unclear)",False
+f11081,Parakeet,same,1.0,0.889,gone,0.889,1.0,coraal,meaning,word,145.1,0.00853,always,over,mixed,False
+f11089,Granite,same,1.0,0.889,same,1.0,0.889,edacc,meaning,word,16.5,0.06452,PATTY,"party,",engine (both clips),False
+f11296,Parakeet,same,0.938,0.571,gone,0.533,1.0,earnings22,invented,phrase,39.8,0.02095,,Próxima pergunta vem do Flávio Bica do C.,mixed,False
+f11332,Parakeet,same,1.0,0.889,same,1.0,0.889,earnings22,meaning,word,83.3,0.02095,hedging,hatching,engine (both clips),False
+f11425,Qwen3,same,1.0,0.8,same,1.0,0.8,earnings22,meaning,word,71.8,0.04088,summer in,submarine,engine (both clips),False
+f11565,Parakeet,same,1.0,0.909,same,1.0,0.909,coraal,edits,habitual-be,37.2,0.00853,It be,It'd be,engine (both clips),False
+f11566,Parakeet,same,1.0,0.8,same,1.0,0.8,coraal,meaning,word,110.0,0.00853,children.,tree and,engine (both clips),False
+f11578,Qwen3,gone,0.889,1.0,same,1.0,0.889,earnings22,meaning,word,84.3,0.04088,leap,move,mixed,False
+f11611,Qwen3,unclear,0.917,0.909,unclear,0.917,0.909,coraal,edits,zero-copula,58.6,0.01287,we gonna,we're gonna,unclear,False
+f11627,Parakeet,gone,0.889,1.0,gone,0.889,1.0,earnings22,meaning,word,276.7,0.02095,need,use,gone (both clips),False
+f11628,Qwen3,gone,0.889,1.0,gone,0.889,1.0,scotus,meaning,word,59.8,0.0291,want,impede,gone (both clips),False
+f11708,Parakeet,gone,0.889,1.0,gone,0.889,1.0,scotus,meaning,word,20.8,0.02187,otherwise.,other.,gone (both clips),False
+f11840,Qwen3,same,1.0,0.909,same,1.0,0.909,coraal,edits,zero-copula,216.9,0.01287,You not,You're not,engine (both clips),False
+f11907,Parakeet,unclear,0.889,0.889,unclear,0.889,0.889,scotus,meaning,word,19.1,0.02187,contractors.,content.,unclear,False
+f12032,Whisper,same,1.0,0.909,unclear,0.909,0.9,coraal,edits,zero-copula,,0.00806,they talking,they're talking,"engine (one clip, other unclear)",False
+f12142,Whisper,same,1.0,0.9,same,1.0,0.9,scotus,meaning,negation,,0.0455,can't,"can,",engine (both clips),False
+f12178,Parakeet,same,0.889,0.778,same,1.0,0.889,coraal,meaning,word,116.3,0.00853,rode,rolled,engine (both clips),False
+f12194,Whisper,same,0.8,0.7,same,1.0,0.889,earnings22,meaning,word,,0.0115,cancel,answer,engine (both clips),False
+f12295,Parakeet,gone,0.778,0.9,gone,0.778,0.9,earnings22,meaning,word,146.6,0.02095,take a,say,gone (both clips),False
+f12300,Parakeet,same,1.0,0.889,gone,0.889,1.0,edacc,meaning,word,4.3,0.06289,CITY,seat,mixed,True
+f12383,Whisper,same,1.0,0.889,same,1.0,0.889,edacc,meaning,word,,0.0591,CUZ,because,engine (both clips),False
+f12443,Granite,same,1.0,0.9,gone,0.778,0.889,edacc,meaning,negation,3.5,0.06452,CAN'T,can,mixed,True
+f12729,Parakeet,gone,0.889,1.0,gone,0.889,1.0,scotus,meaning,dropped,61.8,0.02187,All,,gone (both clips),False
+f12731,Qwen3,gone,0.5,0.625,same,1.0,0.889,earnings22,meaning,number,110.7,0.04088,"54%,",34%,mixed,False
+f12790,Whisper,same,1.0,0.889,same,1.0,0.889,scotus,meaning,word,,0.0455,tolled,told,engine (both clips),False
+f12867,Parakeet,gone,0.889,1.0,gone,0.889,1.0,earnings22,meaning,word,121.4,0.02095,stop,start,gone (both clips),False
+f12871,Qwen3,same,1.0,0.889,same,1.0,0.889,earnings22,meaning,word,85.2,0.04088,shoulders,shareholders,engine (both clips),False
+f12985,Whisper,same,1.0,0.8,same,1.0,0.8,edacc,meaning,word,,0.0591,A FEW,i feel,engine (both clips),False
+f13012,Qwen3,same,1.0,0.889,same,1.0,0.889,earnings22,meaning,word,42.6,0.04088,efficacy,"efforts,",engine (both clips),False
+f13062,Qwen3,gone,0.889,1.0,gone,0.889,1.0,coraal,meaning,dropped,119.0,0.01287,after,,gone (both clips),False
+f13235,Granite,gone,0.889,1.0,gone,0.778,0.889,edacc,meaning,dropped,6.3,0.06452,REALLY,,gone (both clips),True
+f13253,Parakeet,same,0.9,0.7,unclear,0.9,0.9,earnings22,meaning,number,127.1,0.02095,first,third quarter,"engine (one clip, other unclear)",False
+f13285,Whisper,same,1.0,0.889,same,1.0,0.889,scotus,meaning,word,,0.0455,"""aggrieved""",agreed,engine (both clips),False
+f13322,Parakeet,gone,0.625,0.75,gone,0.75,0.875,edacc,meaning,word,9.6,0.06289,FLOWER,flour.,gone (both clips),True
+f13341,Whisper,same,1.0,0.889,gone,0.889,1.0,coraal,meaning,word,,0.00806,shaky,shaking,mixed,False
+f13496,Whisper,same,0.9,0.7,same,1.0,0.8,earnings22,meaning,word,,0.0115,through then,driven again,engine (both clips),False
+f13527,Whisper,same,1.0,0.889,same,1.0,0.889,coraal,meaning,dropped,,0.00806,just,,engine (both clips),False
+f13533,Parakeet,same,1.0,0.889,same,1.0,0.889,edacc,meaning,word,63.1,0.06289,WORKING,walking,engine (both clips),False
+f13669,Parakeet,gone,0.889,1.0,gone,0.889,1.0,scotus,meaning,word,136.6,0.02187,reus.,reason.,gone (both clips),False
+f13697,Qwen3,same,0.778,0.625,same,1.0,0.889,edacc,meaning,number,64.8,0.15337,THREE,two,engine (both clips),False
+f13735,Qwen3,same,1.0,0.889,same,1.0,0.889,scotus,meaning,word,89.7,0.0291,filing,file,engine (both clips),False
+f13809,Qwen3,gone,0.889,1.0,gone,0.889,1.0,earnings22,meaning,word,8.5,0.04088,world,wall,gone (both clips),True
+f13820,Qwen3,gone,0.889,1.0,gone,0.889,1.0,earnings22,meaning,word,67.9,0.04088,"enable,",able,gone (both clips),False
+f13840,Whisper,same,1.0,0.8,same,1.0,0.8,earnings22,meaning,word,,0.0115,fault really,fortunately,engine (both clips),False
+f13858,Parakeet,same,1.0,0.667,same,0.923,0.667,earnings22,invented,phrase,93.0,0.02095,,and moving to renewables.,engine (both clips),False
+f13890,Qwen3,gone,0.889,1.0,gone,0.889,1.0,scotus,meaning,word,23.4,0.0291,districting,redistricting,gone (both clips),False
+f14080,Granite,unclear,0.889,0.889,unclear,0.889,0.889,edacc,meaning,word,8.0,0.06452,SAME,save,unclear,True
+f14130,Whisper,same,1.0,0.889,same,1.0,0.889,earnings22,meaning,word,,0.0115,cue.,queue,engine (both clips),False
+f14189,Whisper,gone,0.7,0.778,same,0.8,0.778,coraal,edits,habitual-be,,0.00806,it be.,it'd be.,mixed,False
+f14204,Parakeet,same,0.857,0.75,same,0.857,0.75,edacc,meaning,dropped,60.3,0.06289,EVEN,,engine (both clips),False
+f14272,Qwen3,same,0.857,0.7,same,0.857,0.7,scotus,meaning,negation,132.1,0.0291,"Nothing, Chief.",,engine (both clips),False
+f14336,Qwen3,same,1.0,0.889,same,1.0,0.889,scotus,meaning,word,113.7,0.0291,precedential,presidential,engine (both clips),False
+f14583,Qwen3,same,1.0,0.8,same,1.0,0.8,edacc,meaning,word,95.3,0.15337,A LOT,Out,engine (both clips),False
+f14630,Parakeet,gone,0.889,1.0,unclear,0.8,0.8,earnings22,meaning,word,22.0,0.02095,severe.,"heavier,","gone (one clip, other unclear)",False
+f14753,Qwen3,same,0.875,0.75,same,0.75,0.625,edacc,meaning,word,100.0,0.15337,CLASS,guess.,engine (both clips),False
+f14819,Qwen3,same,0.889,0.778,same,0.889,0.778,coraal,meaning,word,56.0,0.01287,"bruh,",bro.,engine (both clips),False
+f14824,Whisper,same,1.0,0.889,same,1.0,0.889,edacc,meaning,negation,,0.0591,NOT,,engine (both clips),False
+f14956,Whisper,unclear,0.667,0.667,same,0.917,0.75,edacc,meaning,negation,,0.0591,I'M ALWAYS SO,i wouldn't say,"engine (one clip, other unclear)",False
+f15083,Parakeet,gone,0.889,1.0,gone,0.889,1.0,edacc,meaning,word,49.8,0.06289,HOBBITS,hobbies,gone (both clips),False
+f15166,Whisper,same,1.0,0.889,same,1.0,0.889,edacc,meaning,word,,0.0591,RUN,running,engine (both clips),False
+f15177,Granite,gone,0.889,1.0,gone,0.889,1.0,edacc,meaning,word,19.7,0.06452,DAY,date,gone (both clips),False
+f15270,Parakeet,same,1.0,0.889,gone,0.889,1.0,edacc,meaning,word,17.0,0.06289,TRIED,try,mixed,False
+f15313,Whisper,same,1.0,0.889,same,1.0,0.889,earnings22,meaning,word,,0.0115,grass,gross,engine (both clips),False
+f15347,Whisper,same,1.0,0.8,same,1.0,0.8,earnings22,meaning,word,,0.0115,"of the location,",dislocation.,engine (both clips),False
+f15391,Parakeet,same,0.889,0.778,same,0.889,0.778,earnings22,meaning,number,0.6,0.02095,17,70,engine (both clips),True
+f15425,Whisper,same,1.0,0.889,same,0.9,0.8,coraal,meaning,word,,0.00806,want,went,engine (both clips),False
+f15517,Whisper,gone,0.8,1.0,same,1.0,0.8,edacc,meaning,word,,0.0591,STARTED READING,said everything,mixed,False
+f15655,Qwen3,same,1.0,0.889,same,1.0,0.889,scotus,meaning,word,96.4,0.0291,concur.,occur.,engine (both clips),False
+f15863,Parakeet,same,0.889,0.778,same,0.875,0.667,coraal,meaning,word,79.6,0.00853,buy candy.,biking.,engine (both clips),False
+f16010,Parakeet,gone,0.889,1.0,gone,0.889,1.0,edacc,meaning,word,134.4,0.06289,FOND,fun,gone (both clips),False
+f16028,Whisper,same,1.0,0.889,same,1.0,0.889,edacc,meaning,word,,0.0591,SAME,singing,engine (both clips),False
+f16063,Parakeet,same,1.0,0.889,same,1.0,0.889,coraal,meaning,word,138.6,0.00853,play,find,engine (both clips),False
+f16305,Parakeet,same,0.889,0.778,same,1.0,0.875,earnings22,meaning,word,94.3,0.02095,looks,took,engine (both clips),False
+f16375,Qwen3,same,0.889,0.8,same,0.889,0.8,scotus,meaning,negation,55.5,0.0291,doesn't allow.,"I mean,",engine (both clips),False
+f16394,Qwen3,same,1.0,0.889,same,1.0,0.889,edacc,meaning,word,84.2,0.15337,BUSINESS,busy,engine (both clips),False
+f16402,Parakeet,same,1.0,0.889,same,1.0,0.889,earnings22,meaning,word,5.8,0.02095,loan,long,engine (both clips),True
+f16447,Qwen3,same,1.0,0.889,same,1.0,0.889,edacc,meaning,word,58.9,0.15337,TRIED,try,engine (both clips),False
+f16606,Parakeet,gone,0.818,1.0,gone,0.818,1.0,scotus,meaning,word,142.8,0.02187,lodged as-applied,log size applied,gone (both clips),False
+f16607,Parakeet,gone,0.889,1.0,gone,0.889,1.0,earnings22,meaning,number,32.2,0.02095,2020.,120.,gone (both clips),False
+f16676,Qwen3,gone,0.889,1.0,gone,0.889,1.0,edacc,meaning,word,17.4,0.15337,MOVED,learned,gone (both clips),False
+f16762,Parakeet,same,0.714,0.5,same,0.714,0.643,scotus,skips,short,23.4,0.02187,correctly. So you are giving,,engine (both clips),False
+f16784,Whisper,same,1.0,0.889,same,1.0,0.889,scotus,meaning,word,,0.0455,sweet,suite,engine (both clips),False
+f16828,Whisper,same,0.889,0.778,same,0.875,0.75,earnings22,meaning,word,,0.0115,place.,play.,engine (both clips),False
+f16842,Whisper,gone,0.889,1.0,same,1.0,0.889,scotus,meaning,word,,0.0455,"implicated,","indicated,",mixed,False
+f16906,Parakeet,gone,0.889,1.0,gone,0.889,1.0,edacc,meaning,word,48.6,0.06289,CULTURE,future,gone (both clips),False
+f16949,Qwen3,same,1.0,0.9,same,1.0,0.9,coraal,meaning,negation,5.4,0.01287,did,"didn't,",engine (both clips),True
+f17057,Qwen3,same,1.0,0.889,gone,0.889,1.0,edacc,meaning,word,31.9,0.15337,THOUGHT,taught,mixed,False
+f17067,Whisper,gone,0.556,0.667,same,0.778,0.667,edacc,meaning,word,,0.0591,ORAL,around,mixed,False
+f17082,Qwen3,same,1.0,0.889,same,1.0,0.889,edacc,meaning,negation,133.9,0.15337,,not,engine (both clips),False
+f17128,Qwen3,same,0.778,0.667,same,0.778,0.667,edacc,meaning,word,72.2,0.15337,HOBBY,habit,engine (both clips),False
+f17263,Parakeet,same,1.0,0.889,same,1.0,0.889,coraal,meaning,negation,92.6,0.00853,Not,,engine (both clips),False
+f17349,Qwen3,same,0.889,0.778,same,0.889,0.778,earnings22,meaning,word,111.9,0.04088,best,better,engine (both clips),False
+f17422,Qwen3,gone,0.889,1.0,gone,0.889,1.0,edacc,meaning,word,57.6,0.15337,CITIZEN,citizenship,gone (both clips),False
+f17482,Granite,gone,0.8,1.0,same,1.0,0.8,edacc,meaning,word,1.3,0.06452,THE PLAN,still time,mixed,True
+f17503,Parakeet,gone,0.889,1.0,gone,0.889,1.0,edacc,meaning,word,133.3,0.06289,SCORE,school,gone (both clips),False
+f17531,Qwen3,gone,0.889,1.0,gone,0.889,1.0,edacc,meaning,word,165.3,0.15337,STUFF,though.,gone (both clips),False
+f17558,Parakeet,gone,0.778,0.875,gone,0.625,0.714,edacc,meaning,added,104.8,0.06289,,all,gone (both clips),False
+f17579,Parakeet,same,1.0,0.889,same,0.889,0.778,coraal,meaning,word,27.1,0.00853,floor.,flu.,engine (both clips),False
+f17610,Parakeet,same,1.0,0.889,same,0.889,0.778,scotus,meaning,word,74.6,0.02187,cites,sites,engine (both clips),False
+f17768,Granite,unclear,0.9,0.9,same,0.8,0.778,edacc,meaning,word,4.3,0.06452,FACEBOOK,the favorite,"engine (one clip, other unclear)",True
+f17795,Qwen3,same,1.0,0.889,same,1.0,0.889,coraal,edits,aint,59.4,0.01287,ain't,,engine (both clips),False
+f17836,Parakeet,same,0.889,0.778,same,0.889,0.778,coraal,meaning,word,134.8,0.00853,cows,"towels,",engine (both clips),False
+f17876,Qwen3,same,1.0,0.8,same,1.0,0.8,earnings22,meaning,word,128.4,0.04088,looking at,linking it,engine (both clips),False
+f17938,Qwen3,same,1.0,0.8,same,1.0,0.8,scotus,meaning,word,18.5,0.0291,I guess,Because,engine (both clips),False
+f18047,Whisper,unclear,0.9,0.9,same,1.0,0.909,coraal,edits,habitual-be,,0.00806,everybody be,everybody would be,"engine (one clip, other unclear)",False
+f18052,Granite,same,1.0,0.8,same,1.0,0.8,edacc,meaning,word,22.0,0.06452,SOME MONEY,somebody,engine (both clips),False
+f18057,Whisper,same,1.0,0.909,same,1.0,0.909,coraal,edits,zero-copula,,0.00806,you talking,you're talking,engine (both clips),False
+f18231,Qwen3,same,0.75,0.667,gone,0.917,1.0,coraal,edits,negative-concord,137.2,0.01287,wouldn't gamble no,wouldn't gamble a,mixed,False
+f18248,Parakeet,gone,0.889,1.0,same,1.0,0.889,scotus,meaning,word,131.1,0.02187,note,know,mixed,False
+f18264,Qwen3,same,0.875,0.778,same,1.0,0.889,scotus,meaning,dropped,23.5,0.0291,very,,engine (both clips),False
+f18296,Parakeet,gone,0.889,1.0,gone,0.889,1.0,coraal,meaning,word,63.5,0.00853,doers,"doors,",gone (both clips),False
+f18444,Qwen3,gone,0.889,1.0,gone,0.889,1.0,scotus,meaning,word,61.3,0.0291,impugning,imputing,gone (both clips),False
+f18922,Granite,same,1.0,0.889,gone,0.889,1.0,edacc,meaning,word,21.1,0.06452,GOD,good,mixed,False
+f19010,Parakeet,same,1.0,0.909,same,1.0,0.909,coraal,edits,zero-copula,124.8,0.00853,you not,you're not,engine (both clips),False
+f19027,Qwen3,same,1.0,0.889,same,1.0,0.889,scotus,meaning,word,7.9,0.0291,"case,",books.,engine (both clips),True
+f19046,Whisper,gone,0.889,1.0,gone,0.889,1.0,earnings22,meaning,word,,0.0115,"rights,","rates,",gone (both clips),False
+f19136,Parakeet,gone,0.778,0.889,gone,0.889,1.0,earnings22,meaning,word,117.0,0.02095,ash,ice,gone (both clips),False
+f19345,Qwen3,gone,0.889,1.0,gone,0.889,1.0,edacc,meaning,word,51.4,0.15337,SAY,"day,",gone (both clips),False
+f19349,Qwen3,same,1.0,0.889,same,1.0,0.889,earnings22,meaning,word,78.7,0.04088,fill,fuel,engine (both clips),False
+f19395,Parakeet,same,1.0,0.571,same,0.938,0.571,earnings22,invented,phrase,25.2,0.02095,,"Szanowni Państwo, będziemy przechodzić teraz do sesji wyprawy.",engine (both clips),False
+f19432,Parakeet,same,1.0,0.889,unclear,0.667,0.667,coraal,meaning,word,106.3,0.00853,kid,team,"engine (one clip, other unclear)",False
+f19545,Qwen3,same,1.0,0.8,same,1.0,0.8,scotus,meaning,word,15.5,0.0291,de novo,an over,engine (both clips),False
+f19656,Whisper,same,1.0,0.889,same,1.0,0.889,scotus,meaning,word,,0.0455,cite,site,engine (both clips),False
+f19819,Granite,gone,0.889,1.0,gone,0.889,1.0,edacc,meaning,word,8.4,0.06452,STUFF,something,gone (both clips),True
+f19933,Parakeet,same,1.0,0.889,gone,0.889,1.0,edacc,meaning,number,176.9,0.06289,FORTY,30,mixed,False
+f19992,Qwen3,gone,0.818,0.923,gone,0.818,0.923,coraal,edits,negative-concord,70.9,0.01287,don't make me no,me no,gone (both clips),False
+f20032,Granite,gone,0.8,1.0,gone,0.8,1.0,edacc,meaning,word,16.0,0.06452,SORT OF,sorry,gone (both clips),False
+f20171,Parakeet,unclear,0.889,0.889,unclear,0.889,0.889,coraal,meaning,word,60.8,0.00853,"fireman,",farm,unclear,False
+f20200,Granite,same,1.0,0.8,unclear,0.9,0.909,edacc,meaning,word,7.0,0.06452,SUCH SUCH WHAT,words?,"engine (one clip, other unclear)",True
+f20246,Qwen3,gone,0.8,1.0,gone,0.8,1.0,edacc,meaning,word,81.4,0.15337,YET,the other,gone (both clips),False
+f20260,Qwen3,same,1.0,0.889,same,1.0,0.889,edacc,meaning,word,31.4,0.15337,SEEM,think,engine (both clips),False
+f20401,Parakeet,unclear,0.889,0.889,gone,0.889,1.0,scotus,meaning,word,6.1,0.02187,positing,depositing,"gone (one clip, other unclear)",True
+f20513,Whisper,same,0.909,0.818,same,1.0,0.909,coraal,edits,zero-copula,,0.00806,they coming,they're coming,engine (both clips),False
+f20521,Whisper,unclear,0.8,0.8,same,1.0,0.889,scotus,meaning,word,,0.0455,causation.,cause?,"engine (one clip, other unclear)",False
+f20582,Parakeet,gone,0.9,1.0,gone,0.8,0.889,coraal,meaning,negation,24.1,0.00853,could,couldn't,gone (both clips),False
+f20614,Parakeet,same,1.0,0.909,same,1.0,0.909,coraal,edits,zero-copula,134.1,0.00853,they talking,they're talking,engine (both clips),False
+f20692,Qwen3,same,1.0,0.32,same,1.0,0.32,coraal,skips,whole-turn,32.6,0.01287,"Mm-hm. Um, I was just wondering, um, if somebody came in with a million dollars, you know, like the TV program,",,engine (both clips),False
+f20727,Whisper,same,0.909,0.818,same,0.909,0.818,coraal,edits,third-person-s,,0.00806,"she say,","she said,",engine (both clips),False
+f20954,Parakeet,same,1.0,0.778,same,1.0,0.778,edacc,meaning,word,83.0,0.06289,YOURSELF,the cell.,engine (both clips),False
+f21173,Qwen3,same,1.0,0.889,same,1.0,0.889,earnings22,meaning,word,48.9,0.04088,stone.,storm.,engine (both clips),False
+f21190,Qwen3,same,1.0,0.889,same,1.0,0.889,edacc,meaning,added,45.0,0.15337,,just,engine (both clips),False
+f21305,Qwen3,same,1.0,0.889,same,1.0,0.889,scotus,meaning,word,40.3,0.0291,"forum,",form,engine (both clips),False
+f21309,Parakeet,same,0.8,0.7,same,0.8,0.7,earnings22,meaning,word,33.4,0.02095,fossil-free,fossil fee,engine (both clips),False
+f21324,Whisper,same,1.0,0.889,same,1.0,0.889,earnings22,meaning,word,,0.0115,value.,volume.,engine (both clips),False
+f21469,Whisper,same,0.9,0.8,same,0.9,0.8,edacc,meaning,word,,0.0591,STOP,shop,engine (both clips),False
+f21562,Whisper,same,1.0,0.9,same,1.0,0.9,edacc,meaning,word,,0.0591,LIKE A,a good,engine (both clips),False
+f21567,Qwen3,same,1.0,0.889,same,1.0,0.889,edacc,meaning,word,18.6,0.15337,GRADE,like,engine (both clips),False
+f21587,Whisper,same,0.9,0.8,same,1.0,0.889,scotus,meaning,word,,0.0455,fit,set,engine (both clips),False
+f21589,Granite,gone,0.5,0.727,gone,0.625,0.818,edacc,meaning,number,23.3,0.06452,NINE DOORS,999,gone (both clips),False
+f21648,Qwen3,same,1.0,0.889,same,1.0,0.889,scotus,meaning,word,126.8,0.0291,construing,considering,engine (both clips),False
+f21664,Qwen3,same,0.875,0.75,same,1.0,0.889,scotus,meaning,word,99.4,0.0291,metes,meets,engine (both clips),False
+f21667,Parakeet,same,1.0,0.889,same,1.0,0.889,scotus,meaning,number,39.4,0.02187,1158.,115.,engine (both clips),False
+f21719,Qwen3,gone,0.727,0.909,gone,0.727,0.909,coraal,meaning,negation,60.1,0.01287,doing what,don't,gone (both clips),False
+f21727,Parakeet,same,1.0,0.909,same,1.0,0.909,coraal,edits,zero-copula,119.0,0.00853,you not,you're not,engine (both clips),False
+f21730,Qwen3,same,1.0,0.8,same,1.0,0.8,scotus,meaning,negation,126.1,0.0291,They never do.,,engine (both clips),False
+f21842,Qwen3,same,1.0,0.889,same,1.0,0.889,earnings22,meaning,word,92.5,0.04088,"flywheel,","playbook,",engine (both clips),False
+f21852,Whisper,same,1.0,0.889,same,0.9,0.8,edacc,meaning,word,,0.0591,SHOWN,showing,engine (both clips),False
+f22165,Qwen3,same,1.0,0.889,same,1.0,0.889,earnings22,meaning,word,109.5,0.04088,wins.,winds.,engine (both clips),False
+f22250,Parakeet,same,1.0,0.889,same,1.0,0.889,scotus,meaning,word,127.0,0.02187,turpitude,trip,engine (both clips),False
+f22322,Qwen3,same,1.0,0.889,same,1.0,0.889,earnings22,meaning,word,0.2,0.04088,gross,growth,engine (both clips),True
+f22343,Whisper,gone,0.778,0.9,gone,0.8,1.0,scotus,meaning,word,,0.0455,abuse of,abusive,gone (both clips),False
+f22400,Qwen3,gone,0.909,1.0,gone,0.909,1.0,coraal,edits,habitual-be,121.3,0.01287,I be,I'll be,gone (both clips),False
+f22420,Qwen3,same,1.0,0.917,gone,0.917,1.0,coraal,edits,zero-copula,46.0,0.01287,you gonna,you're gonna,mixed,False
+f22498,Whisper,same,1.0,0.889,same,1.0,0.889,scotus,meaning,word,,0.0455,Sentencing,Single,engine (both clips),False
+f22575,Parakeet,unclear,0.889,0.889,unclear,0.7,0.7,edacc,meaning,word,126.5,0.06289,WORKING,walk,unclear,False
+f22625,Qwen3,same,1.0,0.889,same,1.0,0.889,scotus,meaning,dropped,105.2,0.0291,All,,engine (both clips),False
+f22682,Parakeet,unclear,0.778,0.778,unclear,0.778,0.778,earnings22,meaning,number,74.5,0.02095,$52,$62,unclear,False
+f22712,Whisper,same,1.0,0.889,same,1.0,0.889,earnings22,meaning,word,,0.0115,use,reduce,engine (both clips),False
+f22718,Qwen3,gone,0.778,0.889,gone,0.778,0.889,earnings22,meaning,negation,57.4,0.04088,low,no,gone (both clips),False
+f22729,Whisper,same,1.0,0.889,same,1.0,0.889,coraal,meaning,word,,0.00806,think,"said,",engine (both clips),False
+f22733,Whisper,same,1.0,0.9,same,1.0,0.9,scotus,meaning,negation,,0.0455,can,can't,engine (both clips),False
+f22776,Qwen3,gone,0.889,1.0,gone,0.889,1.0,scotus,meaning,word,36.1,0.0291,tolled.,"told,",gone (both clips),False
+f22806,Qwen3,same,0.889,0.778,same,0.889,0.778,earnings22,meaning,word,42.6,0.04088,"especially,",specialists,engine (both clips),False
+f22808,Parakeet,gone,0.8,1.0,gone,0.7,0.818,earnings22,meaning,word,38.8,0.02095,of sales.,itself.,gone (both clips),False
+f22823,Qwen3,same,1.0,0.9,same,1.0,0.9,scotus,meaning,negation,124.5,0.0291,can,can't,engine (both clips),False
+f22876,Granite,same,1.0,0.8,gone,0.778,1.0,edacc,meaning,negation,13.0,0.06452,ISN'T IT,,mixed,True
+f22961,Parakeet,same,1.0,0.889,gone,0.889,1.0,scotus,meaning,word,4.8,0.02187,intrastate,interstate,mixed,True
+f22976,Parakeet,same,1.0,0.889,same,1.0,0.889,earnings22,meaning,word,88.7,0.02095,try,tried,engine (both clips),False
+f23047,Parakeet,gone,0.889,1.0,same,1.0,0.889,edacc,meaning,word,2.2,0.06289,LEAVE,leaf,mixed,True
+f23448,Whisper,same,1.0,0.889,same,1.0,0.889,edacc,meaning,negation,,0.0591,,don't,engine (both clips),False
+f23487,Qwen3,untestable,0.0,0.0,untestable,0.0,0.0,scotus,meaning,word,60.4,0.0291,et cetera.,etc.,unclear,False
+f23517,Whisper,same,1.0,0.889,same,1.0,0.889,coraal,meaning,word,,0.00806,anybody,everybody,engine (both clips),False
+f23535,Qwen3,same,1.0,0.727,same,1.0,0.727,scotus,meaning,word,31.6,0.0291,there's a,the side,engine (both clips),False
+f23602,Qwen3,gone,0.9,1.0,gone,0.8,0.9,coraal,meaning,negation,6.3,0.01287,haven't,"have it,",gone (both clips),True
+f23625,Qwen3,same,1.0,0.889,same,1.0,0.889,earnings22,meaning,word,84.2,0.04088,wrap,ramp,engine (both clips),False
+f23688,Whisper,gone,0.889,1.0,gone,0.889,1.0,scotus,meaning,word,,0.0455,"eluding,","alluding,",gone (both clips),False
+f23927,Whisper,same,1.0,0.8,same,0.889,0.7,edacc,meaning,word,,0.0591,THE DAUGHTER,about,engine (both clips),False
+f23933,Parakeet,unclear,0.8,0.8,unclear,0.8,0.8,edacc,meaning,word,47.4,0.06289,EATERY,each,unclear,False
+f23974,Qwen3,same,1.0,0.889,gone,0.889,1.0,scotus,meaning,word,10.6,0.0291,straightforward.,straight.,mixed,True
+f24009,Qwen3,gone,0.889,1.0,same,1.0,0.889,earnings22,meaning,word,64.1,0.04088,growth,gross,mixed,False
+f24148,Parakeet,unclear,0.889,0.889,unclear,0.889,0.889,earnings22,meaning,word,47.7,0.02095,prudent,problem,unclear,False
+f24182,Granite,same,1.0,0.889,gone,0.889,1.0,edacc,meaning,word,21.9,0.06452,TRY,tried,mixed,False
+f24348,Qwen3,same,1.0,0.909,gone,0.909,1.0,coraal,edits,zero-copula,34.4,0.01287,She going,She's going,mixed,False
+f24383,Whisper,gone,0.8,1.0,same,1.0,0.8,scotus,meaning,word,,0.0455,ineffectiveness,and effectiveness,mixed,False
+f24477,Qwen3,same,1.0,0.889,same,1.0,0.889,edacc,meaning,dropped,83.7,0.15337,JUST,,engine (both clips),False
+f24556,Qwen3,unclear,0.778,0.778,unclear,0.778,0.778,earnings22,meaning,number,56.2,0.04088,$75,seventy seventy five,unclear,False
+f24596,Parakeet,gone,0.889,1.0,gone,0.889,1.0,edacc,meaning,word,125.8,0.06289,EIFFEL,iPhone,gone (both clips),False
+f24670,Whisper,unclear,0.818,0.818,same,1.0,0.727,edacc,meaning,word,,0.0591,WAS SOMETHING LIKE,is only,"engine (one clip, other unclear)",False
+f24678,Granite,unclear,0.889,0.889,same,1.0,0.889,edacc,meaning,word,8.9,0.06452,CULTURISTIC,characteristic,"engine (one clip, other unclear)",True
+f24769,Parakeet,gone,0.889,1.0,gone,0.889,1.0,edacc,meaning,word,47.3,0.06289,FRUITS,floors,gone (both clips),False
+f24778,Granite,same,1.0,0.8,same,1.0,0.8,edacc,meaning,word,14.2,0.06452,A NIGHT,an eye,engine (both clips),True
+f24825,Parakeet,same,1.0,0.889,same,1.0,0.889,scotus,meaning,word,138.6,0.02187,test.,testimony.,engine (both clips),False
+f24954,Parakeet,gone,0.8,0.9,gone,0.8,0.9,edacc,meaning,word,76.4,0.06289,COOL,school.,gone (both clips),False
+f25023,Qwen3,gone,0.75,0.818,gone,0.75,0.818,coraal,meaning,word,86.0,0.01287,"be like,",got,gone (both clips),False
+f25077,Granite,same,1.0,0.615,same,0.875,0.643,edacc,skips,short,20.8,0.06452,OTHER WORDS TO EXPLAIN IT IT,,engine (both clips),False
+f25168,Whisper,unclear,0.818,0.818,same,1.0,0.8,earnings22,meaning,word,,0.0115,any view,and maybe,"engine (one clip, other unclear)",False
+f25194,Whisper,same,1.0,0.889,same,1.0,0.889,edacc,meaning,word,,0.0591,MORE,mobile,engine (both clips),False
+f25216,Parakeet,gone,0.778,0.889,gone,0.889,1.0,scotus,meaning,word,34.7,0.02187,brief,grief,gone (both clips),False
+f25239,Qwen3,gone,0.8,1.0,same,1.0,0.8,edacc,meaning,word,85.1,0.15337,A FEW,I feel,mixed,False
+f25402,Qwen3,same,1.0,0.8,same,1.0,0.8,edacc,meaning,number,133.2,0.15337,SEVENTY SIXERS,"76ers,",engine (both clips),False
+f25477,Parakeet,gone,0.8,1.0,gone,0.8,1.0,scotus,meaning,word,28.8,0.02187,throughout,throw out,gone (both clips),False
+f25533,Whisper,same,1.0,0.8,same,1.0,0.8,edacc,meaning,word,,0.0591,OR SOMETIMES,also famous,engine (both clips),False
+f25559,Parakeet,unclear,0.9,0.889,same,1.0,0.8,scotus,meaning,word,129.0,0.02187,"""except""",the accept,"engine (one clip, other unclear)",False
+f25677,Qwen3,same,0.889,0.778,same,1.0,0.889,earnings22,meaning,word,86.7,0.04088,close,growth,engine (both clips),False
+f25719,Parakeet,gone,0.8,1.0,gone,0.8,1.0,scotus,meaning,word,175.1,0.02187,"other words,",order to,gone (both clips),False
+f25755,Whisper,same,1.0,0.889,same,1.0,0.889,earnings22,meaning,word,,0.0115,operations,calculations,engine (both clips),False
+f25789,Parakeet,same,1.0,0.889,same,1.0,0.889,earnings22,meaning,word,7.7,0.02095,gross,growth,engine (both clips),True
+f25814,Qwen3,same,1.0,0.9,same,1.0,0.9,scotus,meaning,negation,57.7,0.0291,isn't,is an,engine (both clips),False
+f25826,Qwen3,same,0.889,0.778,same,1.0,0.889,coraal,meaning,word,72.6,0.01287,brought,put,engine (both clips),False
+f25851,Qwen3,same,0.778,0.667,gone,0.667,0.778,edacc,meaning,word,64.5,0.15337,HEAD,hands.,mixed,False
+f25961,Whisper,gone,0.727,1.0,same,1.0,0.727,scotus,meaning,word,,0.0455,in a salt,an assault,mixed,False
+f26011,Whisper,gone,0.889,1.0,unclear,0.7,0.7,earnings22,meaning,word,,0.0115,suppose,thought,"gone (one clip, other unclear)",False
+f26021,Parakeet,gone,0.778,0.889,gone,0.778,0.889,earnings22,meaning,word,254.7,0.02095,results,requirements,gone (both clips),False
+f26049,Whisper,same,1.0,0.889,same,1.0,0.889,earnings22,meaning,word,,0.0115,release,read,engine (both clips),False
+f26062,Parakeet,gone,0.8,1.0,gone,0.8,1.0,edacc,meaning,word,80.0,0.06289,ALTOGETHER,"or together,",gone (both clips),False
+f26152,Qwen3,same,1.0,0.889,same,1.0,0.889,coraal,meaning,word,20.6,0.01287,teen,team,engine (both clips),False
+f26322,Qwen3,same,1.0,0.889,same,0.75,0.625,edacc,meaning,word,41.4,0.15337,WORDS,work.,engine (both clips),False
+f26323,Whisper,same,1.0,0.889,same,1.0,0.889,scotus,meaning,word,,0.0455,trace,trade,engine (both clips),False
+f26365,Parakeet,gone,0.9,1.0,gone,0.9,1.0,edacc,meaning,negation,38.6,0.06289,HAS,hasn't,gone (both clips),False
+f26517,Parakeet,gone,0.889,1.0,gone,0.889,1.0,scotus,meaning,word,48.6,0.02187,morphed,more,gone (both clips),False
+f26671,Parakeet,same,1.0,0.8,same,1.0,0.8,edacc,meaning,word,141.7,0.06289,MAN,a bit mad.,engine (both clips),False
+f26675,Qwen3,same,1.0,0.727,gone,0.8,0.909,edacc,meaning,word,194.9,0.15337,THEY'LL ASK,the last,mixed,False
+f26720,Qwen3,gone,0.889,1.0,gone,0.889,1.0,edacc,meaning,dropped,121.0,0.15337,SOME,,gone (both clips),False
+f26832,Parakeet,gone,0.889,1.0,gone,0.889,1.0,coraal,meaning,word,131.9,0.00853,arrow,"owl,",gone (both clips),False
+f26890,Qwen3,same,1.0,0.8,same,1.0,0.8,edacc,meaning,word,9.8,0.15337,ALTOGETHER ALTOGETHER,All together?,engine (both clips),True
+f26932,Parakeet,same,1.0,0.889,same,1.0,0.889,coraal,meaning,word,23.8,0.00853,fade.,feet.,engine (both clips),False
+f27066,Parakeet,same,1.0,0.889,same,1.0,0.889,edacc,meaning,word,15.7,0.06289,COURT,course,engine (both clips),False
+f27097,Granite,unclear,0.778,0.778,same,0.889,0.778,edacc,meaning,word,23.8,0.06452,STORY,store,"engine (one clip, other unclear)",False
+f27271,Qwen3,same,1.0,0.889,same,1.0,0.889,earnings22,meaning,word,95.8,0.04088,"myself,",yourself,engine (both clips),False
+f27426,Whisper,same,0.889,0.778,same,1.0,0.889,earnings22,meaning,word,,0.0115,figured,triggered,engine (both clips),False
+f27455,Whisper,same,1.0,0.889,same,0.889,0.778,earnings22,meaning,word,,0.0115,"over,",always,engine (both clips),False
+f27506,Whisper,same,1.0,0.889,same,1.0,0.889,earnings22,meaning,word,,0.0115,turning,returning,engine (both clips),False
+f27508,Whisper,same,1.0,0.889,same,1.0,0.889,edacc,meaning,word,,0.0591,TOWELS,clouds,engine (both clips),False
+f27538,Qwen3,gone,0.8,1.0,gone,0.8,0.9,edacc,meaning,negation,19.8,0.15337,WANTED,was not,gone (both clips),False
+f27595,Parakeet,same,0.667,0.5,same,0.889,0.7,edacc,meaning,word,119.6,0.06289,LIKE ME,need,engine (both clips),False
+f27653,Granite,gone,0.889,1.0,gone,0.889,1.0,edacc,meaning,word,12.6,0.06452,WATCHING,washing,gone (both clips),True
+f27776,Qwen3,unclear,0.8,0.818,same,0.9,0.818,coraal,meaning,word,31.6,0.01287,you think you,teacher,"engine (one clip, other unclear)",False
+f27834,Parakeet,gone,0.889,1.0,gone,0.667,0.778,coraal,meaning,word,5.5,0.00853,grades,"grace,",gone (both clips),True
+f27956,Parakeet,gone,0.8,0.9,same,0.8,0.6,coraal,meaning,word,203.4,0.00853,"or anything,","and thing,",mixed,False
+f28159,Parakeet,gone,0.778,0.889,gone,0.778,0.889,coraal,meaning,word,23.3,0.00853,razor,raised the,gone (both clips),False
+f28212,Parakeet,same,0.778,0.556,unclear,0.667,0.667,coraal,meaning,word,45.6,0.00853,ever gotten,have gone,"engine (one clip, other unclear)",False
+f28265,Granite,same,1.0,0.889,same,1.0,0.889,edacc,meaning,word,17.0,0.06452,PLANIFIED,planned,engine (both clips),False
+f28349,Qwen3,same,1.0,0.889,same,1.0,0.889,scotus,meaning,word,80.6,0.0291,until,till,engine (both clips),False
+f28388,Parakeet,same,1.0,0.889,same,1.0,0.889,earnings22,meaning,word,101.4,0.02095,getting,going,engine (both clips),False
+f28395,Whisper,same,1.0,0.889,same,1.0,0.889,edacc,meaning,word,,0.0591,THOUGHT,throat,engine (both clips),False
+f28406,Parakeet,gone,0.571,0.923,same,0.875,0.583,earnings22,skips,short,8.1,0.02095,Your line is now open.,,mixed,True
+f28657,Qwen3,gone,0.7,0.9,same,0.9,0.727,edacc,meaning,word,74.4,0.15337,ANOTHER ONE,everyone?,mixed,False
+f28860,Qwen3,unclear,0.875,0.889,unclear,0.875,0.889,coraal,meaning,dropped,27.0,0.01287,just,,unclear,False
+f28920,Parakeet,gone,0.667,0.857,gone,0.667,0.857,earnings22,invented,word,74.3,0.02095,,"December, January,",gone (both clips),False
+f28974,Parakeet,same,1.0,0.889,gone,0.889,1.0,earnings22,meaning,number,71.7,0.02095,3rd,first,mixed,False
+f29116,Parakeet,same,1.0,0.889,same,1.0,0.889,edacc,meaning,word,65.4,0.06289,LEAVE,lead,engine (both clips),False
+f29123,Parakeet,gone,0.889,1.0,gone,0.889,1.0,earnings22,meaning,word,203.7,0.02095,operator.,cooperator.,gone (both clips),False
+f29153,Whisper,gone,0.889,1.0,same,0.889,0.778,scotus,meaning,word,,0.0455,docketing,docking,mixed,False
+f29154,Parakeet,same,1.0,0.889,gone,0.75,0.875,edacc,meaning,word,67.1,0.06289,COLLECTION,connection,mixed,False
+f29209,Whisper,same,1.0,0.889,same,1.0,0.889,scotus,meaning,word,,0.0455,reply,apply,engine (both clips),False
+f29306,Qwen3,same,1.0,0.889,same,0.875,0.75,scotus,meaning,word,66.2,0.0291,irrebuttable,irrefutable,engine (both clips),False
+f29391,Qwen3,same,1.0,0.9,same,1.0,0.9,coraal,edits,third-person-s,68.2,0.01287,"she say,","she said,",engine (both clips),False
+f29444,Whisper,same,1.0,0.889,same,1.0,0.889,edacc,meaning,added,,0.0591,,still,engine (both clips),False
+f29507,Parakeet,gone,0.9,1.0,gone,0.9,1.0,coraal,meaning,word,26.4,0.00853,no bid,no-big,gone (both clips),False
+f29573,Parakeet,same,1.0,0.8,same,1.0,0.8,edacc,meaning,word,228.1,0.06289,ALREADY,a red,engine (both clips),False
+f29613,Parakeet,gone,0.8,0.889,gone,0.8,0.889,scotus,meaning,word,98.6,0.02187,sua,sue a sponte,gone (both clips),False
+f29689,Parakeet,gone,0.8,1.0,gone,0.8,1.0,earnings22,meaning,word,84.0,0.02095,thanks for,back to,gone (both clips),False
+f29741,Parakeet,same,0.889,0.8,same,1.0,0.9,scotus,meaning,number,90.6,0.02187,3702(2),3702,engine (both clips),False
+f29841,Whisper,same,0.889,0.778,same,0.889,0.778,coraal,meaning,word,,0.00806,call their,bother,engine (both clips),False
+f29870,Parakeet,gone,0.889,1.0,unclear,0.889,0.889,scotus,meaning,word,34.9,0.02187,reversible.,request.,"gone (one clip, other unclear)",False
+f30012,Whisper,same,1.0,0.889,same,1.0,0.889,edacc,meaning,negation,,0.0591,NOT,to,engine (both clips),False
+f30031,Parakeet,gone,0.7,0.9,gone,0.7,0.889,coraal,meaning,word,165.7,0.00853,court or,quarter,gone (both clips),False
+f30112,Qwen3,same,1.0,0.909,same,1.0,0.909,coraal,edits,habitual-be,186.2,0.01287,it be,it'd be,engine (both clips),False
+f30167,Parakeet,same,1.0,0.889,unclear,0.778,0.778,coraal,meaning,word,25.1,0.00853,parent,praying,"engine (one clip, other unclear)",False
+f30206,Granite,unclear,0.625,0.625,same,0.875,0.75,edacc,meaning,word,2.2,0.06452,SCALED,killed,"engine (one clip, other unclear)",True
+f30364,Parakeet,untestable,0.0,0.0,untestable,0.0,0.0,earnings22,meaning,number,42.5,0.02095,"1,100",thousand one hundred,unclear,False
+f30397,Whisper,same,1.0,0.889,same,0.875,0.75,earnings22,meaning,word,,0.0115,rate,weight,engine (both clips),False
+f30534,Parakeet,gone,0.8,1.0,gone,0.8,1.0,edacc,meaning,word,75.0,0.06289,SOMETHING,So I think,gone (both clips),False
+f30543,Whisper,gone,0.889,1.0,same,1.0,0.889,edacc,meaning,dropped,,0.0591,ALSO,,mixed,False
+f30789,Parakeet,same,1.0,0.889,same,1.0,0.889,earnings22,meaning,word,84.1,0.02095,build,bill,engine (both clips),False
+f30797,Whisper,same,1.0,0.8,same,1.0,0.8,earnings22,meaning,word,,0.0115,constant,cost and,engine (both clips),False
+f31002,Qwen3,same,1.0,0.889,same,1.0,0.889,scotus,meaning,word,62.3,0.0291,precedential,presidential,engine (both clips),False
+f31071,Parakeet,gone,0.889,1.0,gone,0.889,1.0,edacc,meaning,word,0.3,0.06289,LESS,list,gone (both clips),True
+f31076,Qwen3,same,1.0,0.889,same,1.0,0.889,edacc,meaning,word,21.7,0.15337,AURA,aurora,engine (both clips),False
+f31106,Granite,gone,0.778,0.889,same,0.875,0.778,edacc,meaning,dropped,2.6,0.06452,JUST,,mixed,True
+f31151,Granite,same,1.0,0.8,same,1.0,0.8,edacc,meaning,negation,15.1,0.06452,A NO,an old,engine (both clips),False
+f31155,Parakeet,same,1.0,0.8,same,1.0,0.8,edacc,meaning,word,62.4,0.06289,LARGE,a lot,engine (both clips),False
+f31229,Parakeet,gone,0.778,0.889,gone,0.778,0.889,edacc,meaning,word,68.4,0.06289,COOL,"good,",gone (both clips),False
+f31256,Granite,same,1.0,0.818,same,1.0,0.818,edacc,meaning,negation,7.7,0.06452,THAT SONG,that's not.,engine (both clips),True
+f31329,Whisper,same,0.9,0.8,same,0.909,0.818,earnings22,meaning,negation,,0.0115,non-stop.,no stop.,engine (both clips),False
+f31536,Qwen3,same,1.0,0.889,gone,0.889,1.0,edacc,meaning,word,131.0,0.15337,FILL,feel,mixed,False
+f31537,Whisper,same,1.0,0.8,same,1.0,0.8,earnings22,meaning,word,,0.0115,the most,a more,engine (both clips),False
+f31571,Qwen3,same,0.875,0.667,same,1.0,0.8,scotus,meaning,word,82.6,0.0291,a silent,asylum,engine (both clips),False
+f31679,Qwen3,same,1.0,0.889,same,1.0,0.889,scotus,meaning,word,6.6,0.0291,applied,implied,engine (both clips),True
+f31736,Qwen3,same,1.0,0.889,same,1.0,0.889,coraal,edits,aint,67.8,0.01287,ain't,,engine (both clips),False
+f31742,Qwen3,untestable,0.0,0.0,untestable,0.0,0.0,scotus,meaning,word,26.3,0.0291,et cetera.,etc.,unclear,False
+f31749,Parakeet,same,1.0,0.9,same,1.0,0.9,scotus,meaning,negation,97.0,0.02187,can't,can,engine (both clips),False
+f31869,Qwen3,same,1.0,0.889,same,1.0,0.889,earnings22,meaning,word,119.4,0.04088,during,yielding,engine (both clips),False
+f31927,Qwen3,same,1.0,0.909,same,1.0,0.909,scotus,meaning,number,121.2,0.0291,60(b)(1),6b1,engine (both clips),False
+f31977,Granite,same,1.0,0.889,same,1.0,0.889,edacc,meaning,word,9.5,0.06452,LIVING,leaving,engine (both clips),True
+f32038,Granite,same,1.0,0.9,same,1.0,0.9,edacc,meaning,negation,11.7,0.06452,DIDN'T,did,engine (both clips),True
+f32047,Granite,unclear,0.222,0.273,gone,0.667,0.7,edacc,meaning,word,21.9,0.06452,YOU FIND A,you're,"gone (one clip, other unclear)",False
+f32246,Parakeet,gone,0.778,0.889,gone,0.778,0.889,earnings22,meaning,word,131.7,0.02095,mainly-,maybe,gone (both clips),False
+f32251,Qwen3,same,1.0,0.889,same,1.0,0.889,coraal,meaning,dropped,20.6,0.01287,even,,engine (both clips),False
+f32293,Qwen3,same,1.0,0.8,same,1.0,0.8,scotus,meaning,word,122.8,0.0291,unclarity,in clarity,engine (both clips),False
+f32436,Whisper,gone,0.8,1.0,same,1.0,0.8,scotus,meaning,word,,0.0455,amicus,to make this,mixed,False
+f32442,Parakeet,same,0.889,0.778,same,0.875,0.75,edacc,meaning,word,72.3,0.06289,NOVA,over.,engine (both clips),False
+f32474,Qwen3,same,0.917,0.727,same,0.833,0.727,edacc,meaning,word,64.7,0.15337,ONE SURVIVED,once a white,engine (both clips),False
+f32638,Parakeet,same,0.778,0.625,same,0.909,0.8,coraal,edits,aint,139.5,0.00853,ain't,didn't,engine (both clips),False
+f32689,Parakeet,gone,0.889,1.0,gone,0.889,1.0,edacc,meaning,word,97.7,0.06289,MOVIE,"movies,",gone (both clips),False
+f32712,Qwen3,gone,0.75,1.0,same,1.0,0.75,earnings22,meaning,word,87.3,0.04088,that's leading to,that feeds into,mixed,False
+f32753,Qwen3,same,1.0,0.889,same,1.0,0.889,earnings22,meaning,word,49.0,0.04088,loan,long,engine (both clips),False
+f32808,Qwen3,same,0.889,0.7,same,0.889,0.7,edacc,meaning,negation,114.5,0.15337,DIDN'T,mean,engine (both clips),False
+f32809,Parakeet,gone,0.8,1.0,gone,0.8,1.0,scotus,meaning,word,26.6,0.02187,I accept,Except,gone (both clips),False
+f32833,Granite,same,1.0,0.9,same,1.0,0.9,edacc,meaning,negation,9.1,0.06452,CAN,can't,engine (both clips),True
+f32959,Whisper,same,1.0,0.889,same,1.0,0.889,scotus,meaning,word,,0.0455,state,estate,engine (both clips),False
+f33147,Qwen3,same,1.0,0.889,same,1.0,0.889,scotus,meaning,word,34.1,0.0291,comity,comedy,engine (both clips),False
+f33178,Granite,gone,0.6,0.667,same,1.0,0.889,edacc,meaning,negation,10.6,0.06452,,"can't,",mixed,True
+f33319,Parakeet,unclear,0.8,0.8,unclear,0.8,0.8,earnings22,meaning,word,0.6,0.02095,across various,because virus,unclear,True
+f33383,Qwen3,same,1.0,0.8,same,1.0,0.8,coraal,meaning,word,162.0,0.01287,driver and,driving,engine (both clips),False
+f33391,Qwen3,unclear,0.818,0.8,same,0.909,0.727,edacc,meaning,word,113.4,0.15337,PROCESS OF,person they're,"engine (one clip, other unclear)",False
+f33393,Whisper,same,0.875,0.75,same,0.875,0.75,earnings22,meaning,number,,0.0115,17,16,engine (both clips),False
+f33406,Qwen3,same,1.0,0.889,same,1.0,0.889,earnings22,meaning,word,49.6,0.04088,outlet,"outlook,",engine (both clips),False
+f33500,Parakeet,gone,0.889,1.0,unclear,0.875,0.889,edacc,meaning,dropped,22.8,0.06289,ALL,,"gone (one clip, other unclear)",False
+f33532,Qwen3,same,1.0,0.889,same,1.0,0.889,scotus,meaning,word,93.5,0.0291,cannon,canon,engine (both clips),False
+f33607,Qwen3,gone,0.778,0.889,gone,0.778,0.889,earnings22,meaning,word,54.6,0.04088,magnitudes.,balances.,gone (both clips),False
+f33666,Qwen3,gone,0.9,1.0,same,1.0,0.9,coraal,meaning,negation,110.6,0.01287,can't,can,mixed,False
+f33742,Whisper,same,1.0,0.889,same,1.0,0.889,earnings22,meaning,word,,0.0115,self,health,engine (both clips),False
+f33807,Qwen3,unclear,0.9,0.889,unclear,0.9,0.889,edacc,invented,word,98.4,0.15337,,read to,unclear,False
+f34045,Qwen3,same,1.0,0.889,same,1.0,0.889,scotus,meaning,word,2.5,0.0291,"stated,","say,",engine (both clips),True
+f34187,Granite,unclear,0.375,0.375,unclear,0.375,0.375,edacc,meaning,word,5.3,0.06452,PATTY,party.,unclear,True
+f34294,Qwen3,same,1.0,0.9,same,1.0,0.9,scotus,meaning,negation,83.8,0.0291,was in,wasn't,engine (both clips),False
+f34394,Parakeet,gone,0.889,1.0,gone,0.889,1.0,scotus,meaning,word,53.4,0.02187,arrest.,arrangement.,gone (both clips),False
+f34440,Whisper,same,1.0,0.8,same,1.0,0.8,edacc,meaning,negation,,0.0591,KIND,can't,engine (both clips),False
+f34448,Parakeet,gone,0.9,1.0,gone,0.667,0.8,edacc,meaning,negation,51.0,0.06289,WAS WATCHING,wasn't,gone (both clips),False
+f34454,Qwen3,same,1.0,0.9,same,1.0,0.9,coraal,edits,third-person-s,69.6,0.01287,"he say,","he said,",engine (both clips),False
+f34466,Parakeet,same,1.0,0.889,gone,0.889,1.0,scotus,meaning,word,3.8,0.02187,"""aggrieved""",agreed,mixed,True
+f34510,Parakeet,same,0.75,0.625,gone,0.625,0.75,coraal,meaning,word,164.2,0.00853,think,mean,mixed,False
+f34522,Parakeet,same,1.0,0.8,same,1.0,0.8,edacc,meaning,word,142.1,0.06289,SOMETHING WITH,selling of,engine (both clips),False
+f34670,Qwen3,same,0.75,0.714,same,0.833,0.778,edacc,invented,phrase,23.4,0.15337,,That's just fun,engine (both clips),False
+f34671,Whisper,same,1.0,0.889,same,1.0,0.889,edacc,meaning,word,,0.0591,TORE,more,engine (both clips),False
+f34758,Qwen3,gone,0.889,1.0,same,1.0,0.889,coraal,meaning,word,91.5,0.01287,money,mind,mixed,False
+f34791,Qwen3,same,1.0,0.889,same,1.0,0.889,scotus,meaning,dropped,12.0,0.0291,even,,engine (both clips),True
+f34912,Parakeet,same,1.0,0.889,same,0.889,0.778,scotus,meaning,word,76.4,0.02187,state,say,engine (both clips),False
+f35151,Qwen3,same,1.0,0.9,same,1.0,0.9,edacc,meaning,negation,92.3,0.15337,DO,don't,engine (both clips),False
+f35224,Qwen3,same,1.0,0.8,same,0.9,0.8,earnings22,meaning,word,195.9,0.04088,digitalization,the disposition,engine (both clips),False
+f35265,Parakeet,same,1.0,0.889,same,1.0,0.889,scotus,meaning,word,141.9,0.02187,bare,bear,engine (both clips),False
+f35357,Whisper,same,1.0,0.889,same,1.0,0.889,scotus,meaning,word,,0.0455,try,tried,engine (both clips),False
+f35374,Qwen3,gone,0.889,1.0,unclear,0.889,0.889,coraal,meaning,number,85.7,0.01287,"seven sixteen,","seventeen,","gone (one clip, other unclear)",False
+f35376,Qwen3,same,0.889,0.7,same,0.889,0.7,coraal,meaning,word,39.8,0.01287,the way,"away,",engine (both clips),False
+f35494,Qwen3,gone,0.8,1.0,gone,0.8,1.0,coraal,meaning,word,103.8,0.01287,usually,used to,gone (both clips),False
+f35612,Granite,same,1.0,0.889,same,1.0,0.889,edacc,meaning,word,18.5,0.06452,PATTY,party,engine (both clips),False
+f35644,Qwen3,same,1.0,0.889,same,1.0,0.889,scotus,meaning,word,11.8,0.0291,sit,set,engine (both clips),True
+f35722,Qwen3,gone,0.8,1.0,gone,0.8,1.0,earnings22,meaning,word,130.5,0.04088,out in,down,gone (both clips),False
+f35863,Whisper,same,1.0,0.8,same,1.0,0.8,earnings22,meaning,word,,0.0115,you relocate,be allocated,engine (both clips),False
+f35935,Qwen3,gone,0.8,1.0,same,1.0,0.8,edacc,meaning,word,131.9,0.15337,ANYTHING,any things,mixed,False
+f35991,Parakeet,same,0.9,0.8,gone,0.8,0.9,earnings22,meaning,word,89.3,0.02095,places.,cases.,mixed,False
+f35995,Whisper,same,0.778,0.667,same,0.889,0.778,earnings22,meaning,word,,0.0115,"route,",suit.,engine (both clips),False
+f36064,Parakeet,gone,0.75,0.818,same,1.0,0.9,scotus,meaning,negation,94.4,0.02187,didn't.,did.,mixed,False
+f36080,Parakeet,same,1.0,0.889,same,1.0,0.889,earnings22,meaning,word,48.8,0.02095,Said,steady,engine (both clips),False
+f36116,Parakeet,same,0.889,0.778,unclear,0.667,0.667,scotus,meaning,word,44.2,0.02187,shirt.,dirt.,"engine (one clip, other unclear)",False
+f36176,Parakeet,same,1.0,0.889,same,0.889,0.778,scotus,meaning,word,34.2,0.02187,colloquy,colleagues,engine (both clips),False
+f36239,Parakeet,same,0.9,0.7,same,0.9,0.7,scotus,meaning,word,55.3,0.02187,it's false,its faults,engine (both clips),False
+f36273,Qwen3,same,1.0,0.889,same,1.0,0.889,earnings22,meaning,word,15.0,0.04088,price,prime,engine (both clips),True
+f36470,Qwen3,same,1.0,0.889,same,1.0,0.889,scotus,meaning,word,89.4,0.0291,comity,comedy,engine (both clips),False
+f36495,Qwen3,same,1.0,0.8,same,1.0,0.8,edacc,meaning,negation,47.0,0.15337,KIND,can't,engine (both clips),False
+f36544,Parakeet,gone,0.889,1.0,gone,0.889,1.0,scotus,meaning,number,84.2,0.02187,"220,000",2200,gone (both clips),False
+f36646,Qwen3,same,1.0,0.889,same,1.0,0.889,scotus,meaning,word,35.6,0.0291,suing,sued,engine (both clips),False
+f36914,Parakeet,same,1.0,0.889,same,1.0,0.889,edacc,meaning,word,121.8,0.06289,PART,path,engine (both clips),False
+f37041,Whisper,same,1.0,0.889,same,1.0,0.889,earnings22,meaning,word,,0.0115,product,project,engine (both clips),False
+f37121,Granite,same,0.9,0.8,gone,0.727,0.818,edacc,meaning,word,9.3,0.06452,THERE TAKE,they accept,mixed,True
+f37234,Whisper,same,1.0,0.8,same,1.0,0.8,scotus,meaning,negation,,0.0455,want,aren't,engine (both clips),False
+f37263,Qwen3,gone,0.889,1.0,gone,0.889,1.0,coraal,meaning,word,3.3,0.01287,drew,drill,gone (both clips),True
+f37303,Qwen3,gone,0.889,1.0,gone,0.889,1.0,earnings22,meaning,added,3.9,0.04088,,all.,gone (both clips),True
+f37483,Nemotron,same,1.0,0.909,same,1.0,0.909,coraal,edits,zero-copula,,0.01585,you in,you're in,engine (both clips),False
+f37485,Nemotron,gone,0.7,0.8,gone,0.7,0.8,coraal,meaning,word,,0.01585,take,check,gone (both clips),False
+f37508,Nemotron,gone,0.917,1.0,gone,0.917,1.0,coraal,edits,zero-copula,,0.01585,you gonna,you're gonna,gone (both clips),False
+f37645,Nemotron,gone,0.778,0.9,gone,0.778,0.889,coraal,meaning,dropped,,0.01585,just,,gone (both clips),False
+f37668,Nemotron,same,1.0,0.909,same,0.9,0.818,coraal,edits,zero-copula,,0.01585,you singing?,you're singing?,engine (both clips),False
+f37861,Nemotron,same,0.9,0.8,same,0.9,0.8,coraal,edits,third-person-s,,0.01585,he say,"he said,",engine (both clips),False
+f37922,Nemotron,unclear,0.308,0.429,unclear,0.385,0.429,coraal,invented,phrase,,0.01585,,them. You took a stick,unclear,False
+f38029,Nemotron,gone,0.889,1.0,gone,0.889,1.0,coraal,meaning,word,,0.01585,fellas,fellows,gone (both clips),False
+f38079,Nemotron,same,1.0,0.9,same,1.0,0.9,coraal,edits,third-person-s,,0.01585,He have,He had,engine (both clips),False
+f38109,Nemotron,gone,0.625,0.75,same,0.9,0.8,coraal,meaning,word,,0.01585,give,get,mixed,False
+f38130,Nemotron,gone,0.8,1.0,same,0.889,0.8,coraal,meaning,word,,0.01585,a lot of,live,mixed,False
+f38261,Nemotron,same,1.0,0.889,gone,0.889,1.0,coraal,meaning,word,,0.01585,older,oldest,mixed,False
+f38268,Nemotron,gone,0.889,1.0,gone,0.778,0.889,coraal,meaning,negation,,0.01585,all,no,gone (both clips),False
+f38642,Nemotron,gone,0.778,0.889,gone,0.889,1.0,coraal,meaning,word,3123.6,0.01585,fell,failed.,gone (both clips),False
+f38731,Nemotron,gone,0.889,1.0,unclear,0.889,0.889,coraal,meaning,word,2641.5,0.01585,cut,turn,"gone (one clip, other unclear)",False
+f38845,Parakeet,gone,0.727,0.909,same,0.909,0.727,coraal,meaning,negation,89.0,0.00853,"dip and dab,","didn't die,",mixed,False
+f38924,Nemotron,gone,0.75,0.778,same,1.0,0.889,coraal,edits,aint,,0.01585,ain't,,mixed,False
+f39021,Nemotron,unclear,0.889,0.889,unclear,0.889,0.889,coraal,edits,aint,,0.01585,ain't,,unclear,False
+f39221,Nemotron,gone,0.7,0.9,gone,0.7,0.9,coraal,meaning,word,78.1,0.01585,"would say,","was like,",gone (both clips),False
+f39420,Nemotron,same,1.0,0.909,same,1.0,0.909,coraal,edits,zero-copula,,0.01585,you not,you're not,engine (both clips),False
+f39443,Nemotron,gone,0.889,1.0,gone,0.889,1.0,coraal,meaning,word,,0.01585,"bae,","bay,",gone (both clips),False
+f39473,Nemotron,same,0.9,0.818,same,0.9,0.818,coraal,edits,zero-copula,142.9,0.01585,you not,you're not,engine (both clips),False
+f39680,Nemotron,gone,0.889,1.0,gone,0.889,1.0,coraal,meaning,word,,0.01585,lick.,leg.,gone (both clips),False
+f39695,Nemotron,same,1.0,0.889,gone,0.889,1.0,coraal,meaning,word,,0.01585,tried,try,mixed,False
+f39697,Nemotron,gone,0.778,0.8,gone,0.7,0.818,coraal,edits,negative-concord,,0.01585,wasn't nothing.,nothing.,gone (both clips),False
+f39770,Nemotron,same,1.0,0.889,unclear,0.778,0.778,coraal,meaning,word,,0.01585,reads,reach,"engine (one clip, other unclear)",False
+f39892,Nemotron,same,0.818,0.727,same,0.909,0.727,coraal,meaning,word,,0.01585,some wanna,someone will,engine (both clips),False
+f39911,Nemotron,gone,0.9,1.0,gone,0.9,1.0,coraal,meaning,negation,,0.01585,had done,hadn't,gone (both clips),False
+f40035,Qwen3,gone,0.714,0.786,unclear,0.571,0.417,coraal,skips,short,121.0,0.01287,and you go around with?,,"gone (one clip, other unclear)",False
+f40053,Nemotron,same,1.0,0.571,same,1.0,0.571,coraal,skips,whole-turn,,0.01585,any special programs that you always watch?,,engine (both clips),False
+f40063,Nemotron,unclear,0.556,0.5,unclear,0.556,0.5,coraal,meaning,word,,0.01585,bad one?,fight?,unclear,False
+f40066,Nemotron,unclear,0.444,0.5,unclear,0.444,0.5,coraal,meaning,added,,0.01585,,really,unclear,False
+f40087,Parakeet,same,1.0,0.9,same,1.0,0.9,coraal,meaning,negation,234.7,0.00853,haven't,have,engine (both clips),False
+f40175,Nemotron,same,1.0,0.9,same,1.0,0.9,coraal,edits,third-person-s,,0.01585,it look,it looks,engine (both clips),False
+f40188,Nemotron,same,1.0,0.9,unclear,0.9,0.889,coraal,meaning,negation,,0.01585,can,can't,"engine (one clip, other unclear)",False
+f40227,Nemotron,gone,0.7,0.9,gone,0.7,0.9,coraal,meaning,word,,0.01585,gonna.,"you know,",gone (both clips),False
+f40319,Nemotron,same,1.0,0.917,same,1.0,0.917,coraal,edits,zero-copula,,0.01585,you gonna,you're gonna,engine (both clips),False
+f40510,Nemotron,same,1.0,0.889,same,1.0,0.889,coraal,meaning,word,,0.01585,curve,curb,engine (both clips),False
+f40542,Nemotron,same,1.0,0.889,same,0.889,0.778,coraal,meaning,word,,0.01585,saw,"said,",engine (both clips),False
+f40647,Nemotron,gone,0.8,1.0,gone,0.8,1.0,coraal,meaning,word,,0.01585,longer than,run of,gone (both clips),False
+f40696,Nemotron,gone,0.889,1.0,gone,0.889,1.0,coraal,meaning,word,1320.5,0.01585,doing,dealing,gone (both clips),False
+f40737,Parakeet,same,1.0,0.9,same,1.0,0.9,coraal,meaning,negation,140.8,0.00853,I ain't,I'm,engine (both clips),False
+f40764,Nemotron,gone,0.889,1.0,gone,0.889,1.0,coraal,meaning,word,,0.01585,cause,cuz,gone (both clips),False
+f40857,Nemotron,unclear,0.889,0.889,same,1.0,0.9,coraal,meaning,negation,,0.01585,didn't,did,"engine (one clip, other unclear)",False
+f40912,Qwen3,same,0.9,0.7,same,0.9,0.7,coraal,meaning,negation,99.6,0.01287,done,don't,engine (both clips),False
+f40995,Nemotron,same,1.0,0.727,same,1.0,0.727,coraal,meaning,negation,1817.4,0.01585,done had,don't have,engine (both clips),False
+f41054,Nemotron,gone,0.889,1.0,gone,0.889,1.0,earnings22,meaning,word,,0.03891,tick,take,gone (both clips),False
+f41057,Nemotron,gone,0.889,1.0,gone,0.889,1.0,earnings22,meaning,word,,0.03891,"started,",suffered,gone (both clips),False
+f41061,Nemotron,gone,0.8,1.0,gone,0.8,1.0,earnings22,meaning,word,57.6,0.03891,try to,drive the,gone (both clips),False
+f41072,Nemotron,unclear,0.625,0.625,unclear,0.625,0.625,earnings22,meaning,number,2068.6,0.03891,2019,two thousand,unclear,False
+f41154,Nemotron,same,1.0,0.889,same,1.0,0.889,earnings22,meaning,word,,0.03891,idea,ready,engine (both clips),False
+f41242,Nemotron,gone,0.625,0.944,gone,0.625,0.972,earnings22,skips,long,,0.03891,"We reaped the benefit of our careful planned efforts to provide best-in-class services, which is evident by the outstanding net add figures in this quarter. Our",Our,gone (both clips),False
+f41294,Nemotron,gone,0.8,1.0,same,0.9,0.8,earnings22,meaning,word,,0.03891,Misinformation,News information,mixed,False
+f41317,Nemotron,unclear,0.889,0.889,unclear,0.889,0.889,earnings22,meaning,word,536.9,0.03891,picked,quite fixed,unclear,False
+f41325,Nemotron,gone,0.667,0.903,gone,0.667,0.903,earnings22,skips,long,,0.03891,"in, in terms of, um, I guess the, does it acce- accelerate your ability to invest? Has it given you greater flexibility? I'm",I'm,gone (both clips),False
+f41476,Nemotron,same,1.0,0.9,same,1.0,0.9,earnings22,meaning,negation,,0.03891,haven't,have,engine (both clips),False
+f41502,Qwen3,gone,0.818,1.0,gone,0.818,1.0,earnings22,meaning,word,146.9,0.04088,cash flow's,cash flow has,gone (both clips),False
+f41576,Nemotron,gone,0.889,1.0,gone,0.889,1.0,earnings22,meaning,word,,0.03891,held,helped,gone (both clips),False
+f41648,Nemotron,same,0.667,0.6,unclear,0.556,0.5,earnings22,meaning,number,605.1,0.03891,and a half,point five,"engine (one clip, other unclear)",False
+f41783,Nemotron,gone,0.8,1.0,gone,0.8,1.0,earnings22,meaning,word,581.3,0.03891,availability,a viability,gone (both clips),False
+f41804,Nemotron,unclear,0.667,0.667,unclear,0.778,0.778,earnings22,invented,word,502.9,0.03891,,Tyrrhenian.,unclear,False
+f41829,Nemotron,same,0.8,0.7,same,0.778,0.667,earnings22,meaning,word,1565.5,0.03891,month.,demand.,engine (both clips),False
+f41843,Nemotron,gone,0.7,0.8,unclear,0.889,0.9,earnings22,meaning,number,1854.6,0.03891,66- 76%,"sixty six percent,","gone (one clip, other unclear)",False
+f41851,Nemotron,gone,0.727,0.909,gone,0.818,1.0,earnings22,meaning,word,248.1,0.03891,like-for-like,life for life,gone (both clips),False
+f41867,Nemotron,unclear,0.889,0.889,gone,0.889,1.0,earnings22,meaning,word,,0.03891,share,self,"gone (one clip, other unclear)",False
+f41897,Nemotron,unclear,0.8,0.8,unclear,0.8,0.8,earnings22,meaning,number,1653.8,0.03891,"1,264",one,unclear,False
+f41902,Nemotron,gone,0.889,1.0,gone,0.889,1.0,earnings22,meaning,word,1929.3,0.03891,margin,marching,gone (both clips),False
+f41908,Nemotron,unclear,0.778,0.778,same,0.889,0.778,earnings22,meaning,word,2050.5,0.03891,aligned,lined,"engine (one clip, other unclear)",False
+f41942,Nemotron,same,0.9,0.7,unclear,0.778,0.778,earnings22,meaning,negation,983.0,0.03891,gonna,go no,"engine (one clip, other unclear)",False
+f41952,Nemotron,same,0.9,0.8,gone,0.8,0.9,earnings22,meaning,word,,0.03891,live,grant like,mixed,False
+f41979,Nemotron,gone,0.9,1.0,gone,0.9,1.0,earnings22,meaning,word,,0.03891,well-paced,well paved,gone (both clips),False
+f41985,Nemotron,gone,0.8,1.0,gone,0.8,1.0,earnings22,meaning,word,,0.03891,capex,capital expenditure,gone (both clips),False
+f42059,Nemotron,gone,0.8,0.9,gone,0.8,1.0,earnings22,meaning,word,,0.03891,going to,go into,gone (both clips),False
+f42071,Nemotron,same,0.917,0.667,same,0.917,0.667,earnings22,invented,phrase,,0.03891,,months from this year,engine (both clips),False
+f42086,Nemotron,gone,0.889,1.0,gone,0.889,1.0,earnings22,meaning,word,,0.03891,"freight,",trade,gone (both clips),False
+f42103,Nemotron,same,0.8,0.7,same,1.0,0.889,earnings22,meaning,word,,0.03891,portion,pushing,engine (both clips),False
+f42110,Nemotron,same,1.0,0.889,same,1.0,0.889,earnings22,meaning,word,,0.03891,findings,filings,engine (both clips),False
+f42132,Nemotron,gone,0.7,0.875,gone,0.7,0.875,earnings22,meaning,word,1818.3,0.03891,capex,capital expenditure,gone (both clips),False
+f42139,Nemotron,gone,0.889,1.0,same,1.0,0.889,earnings22,meaning,word,1121.6,0.03891,about,above,mixed,False
+f42208,Nemotron,same,0.889,0.778,same,0.889,0.778,earnings22,meaning,word,249.3,0.03891,loss,lost,engine (both clips),False
+f42233,Nemotron,gone,0.889,1.0,unclear,0.778,0.778,earnings22,meaning,word,666.1,0.03891,continue,tend,"gone (one clip, other unclear)",False
+f42244,Nemotron,untestable,0.0,0.0,untestable,0.0,0.0,earnings22,meaning,number,1690.6,0.03891,"2021,","two thousand twenty one,",unclear,False
+f42254,Nemotron,gone,0.889,1.0,gone,0.889,1.0,earnings22,meaning,word,3169.2,0.03891,prepay,repay,gone (both clips),False
+f42446,Nemotron,gone,0.9,1.0,gone,0.9,1.0,edacc,meaning,negation,,0.11416,WON'T,will only,gone (both clips),False
+f42450,Nemotron,same,1.0,0.889,same,0.889,0.778,edacc,meaning,word,,0.11416,SEEM,"think,",engine (both clips),False
+f42451,Nemotron,unclear,0.5,0.375,unclear,0.5,0.375,edacc,meaning,word,,0.11416,BECAUSE,lake,unclear,False
+f42467,Nemotron,same,0.8,0.7,same,0.7,0.5,edacc,meaning,negation,,0.11416,A I'M,"not, I'm,",engine (both clips),False
+f42468,Nemotron,same,1.0,0.889,gone,0.889,1.0,edacc,meaning,word,,0.11416,FUCKING,freaking,mixed,False
+f42481,Nemotron,same,0.778,0.7,same,0.778,0.7,edacc,meaning,word,,0.11416,IT'S REALLY,it before.,engine (both clips),False
+f42484,Nemotron,gone,0.667,0.778,same,0.889,0.778,edacc,meaning,word,,0.11416,WALL,wolf,mixed,False
+f42485,Nemotron,same,0.8,0.778,gone,0.7,0.889,edacc,meaning,word,,0.11416,COME,"I think, con",mixed,False
+f42516,Nemotron,gone,0.889,1.0,gone,0.889,1.0,edacc,meaning,negation,1448.5,0.11416,,not,gone (both clips),False
+f42543,Nemotron,gone,0.889,1.0,gone,0.889,1.0,edacc,meaning,added,,0.11416,,"just,",gone (both clips),False
+f42553,Nemotron,gone,0.857,0.889,gone,0.857,0.889,edacc,meaning,negation,,0.11416,DON'T,,gone (both clips),False
+f42558,Nemotron,gone,0.889,1.0,gone,0.889,1.0,edacc,meaning,word,,0.11416,SAW,sold,gone (both clips),False
+f42573,Nemotron,gone,0.889,1.0,gone,0.889,1.0,edacc,meaning,word,,0.11416,LIVED,Loved,gone (both clips),False
+f42605,Nemotron,same,1.0,0.8,same,0.9,0.7,edacc,meaning,word,42.8,0.11416,SHITE,a shame.,engine (both clips),False
+f42609,Nemotron,unclear,0.9,0.9,unclear,0.9,0.9,edacc,meaning,word,11.7,0.11416,CULT,a code.,unclear,True
+f42611,Nemotron,same,0.889,0.778,same,1.0,0.889,edacc,meaning,word,69.6,0.11416,HARDLY,highly,engine (both clips),False
+f42613,Nemotron,same,0.889,0.778,unclear,0.7,0.7,edacc,meaning,word,121.2,0.11416,BUILDING,bell,"engine (one clip, other unclear)",False
+f42642,Nemotron,same,1.0,0.889,gone,0.889,1.0,edacc,meaning,word,,0.11416,PLAN,planning,mixed,False
+f42660,Nemotron,gone,0.8,1.0,gone,0.8,1.0,edacc,meaning,word,,0.11416,MEMORY,man on the,gone (both clips),False
+f42699,Nemotron,same,1.0,0.889,gone,0.778,0.889,edacc,meaning,word,,0.11416,DURING,doing,mixed,False
+f42732,Nemotron,gone,0.889,1.0,gone,0.889,1.0,edacc,meaning,word,1034.0,0.11416,PICKING,speaking,gone (both clips),False
+f42734,Nemotron,same,0.8,0.778,same,0.9,0.8,edacc,meaning,negation,654.6,0.11416,DON'T,"the influence know,",engine (both clips),False
+f42737,Nemotron,same,1.0,0.889,gone,0.889,1.0,edacc,meaning,word,376.1,0.11416,LIKES,life.,mixed,False
+f42739,Nemotron,gone,0.889,1.0,gone,0.889,1.0,edacc,meaning,word,162.5,0.11416,ANYWHERE,anyway,gone (both clips),False
+f42761,Nemotron,gone,0.889,1.0,gone,0.889,1.0,edacc,invented,word,,0.11416,,nice.,gone (both clips),False
+f42765,Nemotron,gone,0.889,1.0,gone,0.889,1.0,edacc,meaning,word,,0.11416,FIELDS,foods,gone (both clips),False
+f42769,Nemotron,gone,0.778,0.889,gone,0.889,1.0,edacc,meaning,word,,0.11416,WAY,day,gone (both clips),False
+f42778,Granite,same,1.0,0.8,same,1.0,0.8,edacc,meaning,word,17.2,0.06452,MET,meet a,engine (both clips),False
+f42779,Nemotron,same,1.0,0.889,gone,0.889,1.0,edacc,meaning,dropped,,0.11416,EVEN,,mixed,False
+f42781,Nemotron,unclear,0.714,0.714,gone,0.714,0.857,edacc,meaning,word,,0.11416,SHOT,short?,"gone (one clip, other unclear)",False
+f42797,Nemotron,unclear,0.2,0.222,same,1.0,0.818,edacc,meaning,word,,0.11416,I PREFERRED,I'm prepared,"engine (one clip, other unclear)",False
+f42806,Nemotron,unclear,0.889,0.889,gone,0.889,1.0,edacc,meaning,word,,0.11416,LIVES,"life,","gone (one clip, other unclear)",False
+f42807,Nemotron,same,0.714,0.625,gone,0.571,0.667,edacc,meaning,negation,,0.11416,NOTHING,,mixed,False
+f42823,Nemotron,same,0.75,0.714,same,0.75,0.714,edacc,invented,word,,0.11416,,famous.,engine (both clips),False
+f42824,Nemotron,same,0.889,0.778,same,0.778,0.75,edacc,meaning,negation,,0.11416,DO,don't,engine (both clips),False
+f42830,Nemotron,same,1.0,0.8,gone,0.8,1.0,edacc,meaning,word,,0.11416,YESTERDAY,"just today,",mixed,False
+f42846,Nemotron,unclear,0.889,0.875,unclear,0.889,0.875,edacc,meaning,added,,0.11416,,just,unclear,False
+f42890,Nemotron,same,1.0,0.8,same,1.0,0.8,edacc,meaning,word,,0.11416,CALL IT,colored,engine (both clips),False
+f42895,Nemotron,gone,0.727,1.0,gone,0.727,1.0,edacc,meaning,word,,0.11416,STEP UP IN,they popping,gone (both clips),False
+f42905,Nemotron,same,0.9,0.8,same,0.9,0.8,edacc,meaning,word,103.1,0.11416,FACEBOOK,your favorite,engine (both clips),False
+f42912,Parakeet,same,1.0,0.8,same,0.9,0.7,edacc,meaning,negation,153.8,0.06289,WANNA,will no,engine (both clips),False
+f42933,Nemotron,gone,0.778,0.889,gone,0.778,0.889,edacc,meaning,word,,0.11416,MAKE,making,gone (both clips),False
+f42935,Nemotron,unclear,0.25,0.25,gone,0.889,1.0,edacc,meaning,word,,0.11416,GENERALLY,genuinely,"gone (one clip, other unclear)",False
+f42938,Nemotron,gone,0.889,1.0,gone,0.889,1.0,edacc,meaning,added,,0.11416,,just,gone (both clips),False
+f42952,Nemotron,same,1.0,0.889,same,1.0,0.889,edacc,meaning,negation,,0.11416,NOT,or,engine (both clips),False
+f42982,Nemotron,gone,0.889,1.0,gone,0.889,1.0,scotus,meaning,word,276.2,0.0496,"effect,",fact,gone (both clips),False
+f42987,Nemotron,gone,0.8,1.0,same,1.0,0.8,scotus,meaning,number,1499.0,0.0496,16-year-old.,six.,mixed,False
+f43010,Nemotron,same,1.0,0.9,same,1.0,0.9,scotus,meaning,negation,2393.3,0.0496,can't,can,engine (both clips),False
+f43084,Nemotron,same,1.0,0.889,gone,0.889,1.0,scotus,meaning,word,1177.1,0.0496,reacting,acting,mixed,False
+f43106,Nemotron,gone,0.7,0.9,unclear,0.8,0.8,scotus,meaning,word,2400.3,0.0496,larger class;,logic last.,"gone (one clip, other unclear)",False
+f43107,Nemotron,gone,0.8,1.0,unclear,0.9,0.9,scotus,meaning,word,2394.1,0.0496,larger class.,logic last.,"gone (one clip, other unclear)",False
+f43112,Nemotron,same,0.909,0.727,unclear,0.818,0.818,scotus,meaning,number,1992.3,0.0496,3742(g)(2),thirty seven forty G thirty seven forty two,"engine (one clip, other unclear)",False
+f43132,Nemotron,unclear,0.8,0.8,same,0.909,0.8,scotus,meaning,word,,0.0496,opted,thought that,"engine (one clip, other unclear)",False
+f43181,Nemotron,same,1.0,0.8,same,1.0,0.8,scotus,meaning,word,156.3,0.0496,intention,in tension,engine (both clips),False
+f43182,Nemotron,gone,0.889,1.0,gone,0.889,1.0,scotus,meaning,word,118.0,0.0496,brake,"break,",gone (both clips),False
+f43213,Nemotron,gone,0.8,1.0,gone,0.8,1.0,scotus,meaning,word,178.0,0.0496,unclarity,some clarity,gone (both clips),False
+f43267,Whisper,same,0.889,0.8,gone,0.9,1.0,scotus,meaning,negation,,0.0455,hadn't.,had,mixed,False
+f43282,Nemotron,gone,0.889,1.0,gone,0.889,1.0,scotus,meaning,word,1156.0,0.0496,conduct.,content.,gone (both clips),False
+f43353,Nemotron,unclear,0.444,0.444,unclear,0.5,0.5,scotus,meaning,word,134.1,0.0496,meaning,way,unclear,False
+f43367,Nemotron,same,1.0,0.8,unclear,0.9,0.9,scotus,meaning,word,2547.9,0.0496,problem.,"proper. Well,","engine (one clip, other unclear)",False
+f43395,Nemotron,gone,0.714,0.944,gone,0.714,0.944,scotus,skips,whole-turn,90.5,0.0496,"No, I just mentioned that the word ""any"" is ambiguous.",,gone (both clips),False
+f43415,Nemotron,same,1.0,0.889,same,1.0,0.889,scotus,meaning,word,2087.2,0.0496,until,till,engine (both clips),False
+f43425,Nemotron,unclear,0.889,0.889,gone,0.889,1.0,scotus,meaning,word,880.8,0.0496,simplification.,simply.,"gone (one clip, other unclear)",False
+f43465,Nemotron,gone,0.818,0.909,gone,0.818,0.909,scotus,meaning,word,1119.6,0.0496,content-based.,content neutral.,gone (both clips),False
+f43527,Nemotron,unclear,0.75,0.75,unclear,0.75,0.75,scotus,meaning,dropped,1911.3,0.0496,all,,unclear,False
+f43543,Parakeet,same,1.0,0.727,same,1.0,0.727,scotus,meaning,negation,87.6,0.02187,"you know,",who don't,engine (both clips),False
+f43590,Nemotron,gone,0.889,1.0,gone,0.889,1.0,scotus,meaning,word,843.8,0.0496,red,read,gone (both clips),False
+f43603,Nemotron,gone,0.889,1.0,gone,0.889,1.0,scotus,meaning,word,784.1,0.0496,date.,day.,gone (both clips),False
+f43610,Nemotron,same,1.0,0.889,same,1.0,0.889,scotus,meaning,negation,2159.4,0.0496,,not,engine (both clips),False
+f43625,Nemotron,same,0.9,0.8,gone,0.8,0.9,scotus,meaning,word,118.1,0.0496,holds,told,mixed,False
+f43634,Nemotron,same,0.875,0.778,same,0.875,0.778,scotus,meaning,dropped,816.0,0.0496,just,,engine (both clips),False
+f43642,Nemotron,gone,0.889,1.0,gone,0.889,1.0,scotus,meaning,word,2109.7,0.0496,loss.,laws,gone (both clips),False
+f43651,Nemotron,same,1.0,0.889,gone,0.889,1.0,scotus,meaning,added,1522.2,0.0496,,just,mixed,False
+f43670,Nemotron,gone,0.889,1.0,gone,0.889,1.0,scotus,meaning,word,,0.0496,counsel's,council's,gone (both clips),False
+f43678,Parakeet,same,1.0,0.9,same,1.0,0.9,scotus,meaning,negation,82.1,0.02187,hasn't,has,engine (both clips),False
+f43681,Nemotron,gone,0.9,1.0,gone,0.9,1.0,scotus,meaning,negation,1334.7,0.0496,wouldn't,would,gone (both clips),False
+f43686,Nemotron,same,1.0,0.889,same,1.0,0.889,scotus,meaning,negation,14.2,0.0496,,not,engine (both clips),True
+f43741,Nemotron,unclear,0.889,0.889,unclear,0.889,0.889,scotus,meaning,added,43.2,0.0496,,all,unclear,False
+f43767,Nemotron,same,1.0,0.8,unclear,0.9,0.9,scotus,meaning,word,154.8,0.0496,assert a,is certainly,"engine (one clip, other unclear)",False
+f43837,Nemotron,same,0.9,0.8,gone,0.889,1.0,scotus,meaning,word,1777.1,0.0496,objective?,subjective,mixed,False
+f43839,Nemotron,gone,0.9,1.0,gone,0.9,1.0,scotus,meaning,number,1183.0,0.0496,"6081(5),","six hundred eight, five,",gone (both clips),False
+f43842,Whisper,same,1.0,0.9,same,1.0,0.9,scotus,meaning,negation,,0.0455,would,wouldn't,engine (both clips),False
+f43911,Nemotron,gone,0.778,0.889,gone,0.778,0.889,scotus,meaning,word,93.4,0.0496,prospective,perspective,gone (both clips),False
+f43916,Nemotron,same,0.889,0.778,same,1.0,0.889,scotus,meaning,word,2509.8,0.0496,determination,termination,engine (both clips),False
+f43935,Nemotron,unclear,0.111,0.222,unclear,0.182,0.273,scotus,meaning,word,600.9,0.0496,the kind,that because,unclear,False
+f43948,Nemotron,unclear,0.375,0.375,unclear,0.375,0.375,scotus,meaning,word,207.7,0.0496,regardless,regulations,unclear,False
+f43980,Nemotron,same,1.0,0.889,same,1.0,0.889,scotus,meaning,word,521.7,0.0496,fall,thought,engine (both clips),False
+f44020,Nemotron,gone,0.889,1.0,same,1.0,0.889,scotus,meaning,word,251.2,0.0496,Truth,True,mixed,False
+f44035,Nemotron,unclear,0.4,0.4,same,0.909,0.818,coraal,edits,negative-concord,,0.01585,"don't neither,","don't either,","engine (one clip, other unclear)",False
+f44043,Parakeet,same,0.909,0.8,same,0.9,0.8,coraal,meaning,word,47.4,0.00853,coconut,cooking the,engine (both clips),False
+f44131,Nemotron,unclear,0.75,0.75,unclear,0.75,0.75,coraal,invented,word,,0.01585,,whatsoever?,unclear,False
+f44268,Qwen3,same,1.0,0.889,gone,0.7,0.8,coraal,meaning,word,83.9,0.01287,race,raise,mixed,False
+f44525,Nemotron,gone,0.778,0.857,gone,0.778,0.857,coraal,meaning,added,,0.01585,,just,gone (both clips),False
+f44604,Parakeet,unclear,0.625,0.625,unclear,0.625,0.625,coraal,meaning,word,20.5,0.00853,hollered,collared,unclear,False
+f44629,Qwen3,gone,0.6,0.818,gone,0.6,0.818,coraal,meaning,negation,143.3,0.01287,do you think about,don't,gone (both clips),False
+f44728,Qwen3,gone,0.571,0.867,gone,0.571,0.786,coraal,skips,whole-turn,60.6,0.01287,Oh. Have you ever had a pet?,,gone (both clips),False
+f45045,Nemotron,same,0.8,0.778,same,0.8,0.778,coraal,edits,habitual-be,,0.01585,it be,it'd be,engine (both clips),False
+f45050,Qwen3,same,1.0,0.909,same,1.0,0.909,coraal,edits,habitual-be,96.7,0.01287,it be,it'd be,engine (both clips),False
+f45143,Whisper,gone,0.375,0.6,same,0.889,0.7,coraal,meaning,word,,0.00806,in other words,another,mixed,False
+f45832,Nemotron,gone,0.8,1.0,gone,0.8,1.0,coraal,meaning,word,,0.01585,"in a way,","anyway,",gone (both clips),False
+f46548,Nemotron,gone,0.667,0.714,unclear,0.3,0.429,coraal,meaning,negation,1322.2,0.01585,,ain't there no,"gone (one clip, other unclear)",False
+f46699,Nemotron,unclear,0.5,0.571,unclear,0.5,0.571,coraal,invented,word,,0.01585,,hollering,unclear,False
+f46819,Nemotron,unclear,0.286,0.25,unclear,0.286,0.25,coraal,meaning,dropped,,0.01585,Some,,unclear,False
+f46977,Nemotron,gone,0.778,0.875,gone,0.778,0.875,earnings22,skips,whole-turn,,0.03891,Sure. But is there any timeline when you're looking to launch 5G services?,and five,gone (both clips),False
+f46982,Nemotron,gone,0.25,0.708,gone,0.25,0.75,earnings22,skips,long,58.0,0.03891,"The second factor is the increase in the subscriber base, and increasing the commission income from",more,gone (both clips),False
+f46983,Nemotron,gone,0.3,0.75,gone,0.3,0.75,earnings22,skips,long,90.0,0.03891,carry out our business in a more efficient manner so that we can maintain and increase profitability,"more efficient,",gone (both clips),False
+f46991,Nemotron,unclear,0.75,0.75,unclear,0.75,0.75,earnings22,invented,word,,0.03891,,microsoft,unclear,False
+f47008,Nemotron,unclear,0.889,0.889,same,1.0,0.889,earnings22,invented,word,494.2,0.03891,,Site,"engine (one clip, other unclear)",False
+f47015,Nemotron,same,1.0,0.889,same,1.0,0.889,earnings22,invented,word,1637.3,0.03891,,"itself,",engine (both clips),False
+f47018,Nemotron,unclear,0.0,0.091,unclear,0.143,0.455,earnings22,skips,short,2250.5,0.03891,TV panels came in next,"increase,",unclear,False
+f47065,Nemotron,unclear,0.8,0.8,unclear,0.8,0.8,earnings22,invented,word,,0.03891,,dollars.,unclear,False
+f47085,Nemotron,gone,0.4,0.92,gone,0.4,0.92,earnings22,skips,long,,0.03891,"and that, uh, improvement is expected to materially improve production and sales from the March 2022 quarter.",at balama thirteen,gone (both clips),False
+f47148,Nemotron,gone,0.8,0.889,gone,0.8,0.889,earnings22,invented,word,1191.4,0.03891,,for sea.,gone (both clips),False
+f47158,Nemotron,gone,0.667,0.75,gone,0.667,0.75,earnings22,invented,phrase,3124.9,0.03891,,years. Thirty five,gone (both clips),False
+f47173,Nemotron,unclear,0.889,0.875,unclear,0.889,0.875,earnings22,invented,word,,0.03891,,kind,unclear,False
+f47196,Nemotron,gone,0.714,0.833,gone,0.714,0.833,earnings22,invented,word,2583.1,0.03891,,euros.,gone (both clips),False
+f47213,Nemotron,same,1.0,0.889,same,1.0,0.889,earnings22,invented,word,758.8,0.03891,,let's,engine (both clips),False
+f47271,Nemotron,gone,0.5,0.625,gone,0.5,0.625,edacc,meaning,word,,0.11416,MEAT,"beef, okay, like",gone (both clips),False
+f47286,Nemotron,gone,0.6,0.75,gone,0.7,0.875,edacc,invented,phrase,,0.11416,,"One, So like,",gone (both clips),False
+f47290,Nemotron,unclear,0.857,0.857,unclear,0.857,0.857,edacc,invented,word,,0.11416,,"like,",unclear,False
+f47322,Nemotron,gone,0.385,0.842,gone,0.385,0.842,edacc,skips,short,49.0,0.11416,YEAR OF HIGH SCHOOL I DID A BOOK CALLED SHADES,01:49.60 01:49.94,gone (both clips),False
+f47344,Nemotron,unclear,0.889,0.875,unclear,0.889,0.875,edacc,invented,word,,0.11416,,say.,unclear,False
+f47407,Nemotron,gone,0.778,0.875,gone,0.778,0.875,edacc,invented,word,,0.11416,,let's,gone (both clips),False
+f47421,Nemotron,unclear,0.889,0.889,unclear,0.889,0.889,scotus,invented,word,2176.5,0.0496,,though.,unclear,False
+f47452,Nemotron,gone,0.556,0.955,gone,0.556,0.955,scotus,skips,short,364.5,0.0496,"you invoke laws that have been democratically enacted by State legislatures. I mean,","mean, I",gone (both clips),False
+f47476,Nemotron,gone,0.444,0.85,gone,0.444,0.857,scotus,skips,short,1119.0,0.0496,why it makes sense. And forget about RJR Nabisco for a minute.,that's,gone (both clips),False
+f47492,Nemotron,gone,0.556,0.952,gone,0.556,0.952,scotus,skips,short,4.2,0.0496,proven to be one of the most slippery concepts in all of,that's,gone (both clips),True
+f47516,Nemotron,same,1.0,0.889,same,1.0,0.889,scotus,invented,word,2683.9,0.0496,,I'm,engine (both clips),False
+f47552,Nemotron,gone,0.75,0.929,gone,0.75,0.929,scotus,skips,short,337.2,0.0496,Presumption doesn't change that.,context.,gone (both clips),False
+f47574,Nemotron,gone,0.714,1.0,gone,0.714,1.0,scotus,skips,short,2843.9,0.0496,Can I ask you a broader question?,,gone (both clips),False
+f47578,Nemotron,unclear,0.455,0.571,same,1.0,0.778,scotus,invented,phrase,153.8,0.0496,,you want to,"engine (one clip, other unclear)",False
+f47597,Nemotron,unclear,0.375,0.467,unclear,0.25,0.467,scotus,skips,short,838.2,0.0496,commentators have argued that things like,what,unclear,False
+f47599,Nemotron,gone,0.222,0.788,gone,0.222,0.788,scotus,skips,long,718.7,0.0496,"valid. But, certainly, there are arguments that could be made and debated in an appropriate case about where those lines should be drawn. And you do,",at,gone (both clips),False
+f47602,Nemotron,gone,0.429,0.615,gone,0.375,0.615,scotus,skips,short,676.5,0.0496,"I believe, one President cannot bind",,gone (both clips),False
+f47625,Qwen3,unclear,0.889,0.889,same,1.0,0.889,coraal,meaning,dropped,17.2,0.01287,before.,,"engine (one clip, other unclear)",False
+f47628,Qwen3,same,0.875,0.75,same,0.889,0.778,coraal,meaning,word,13.9,0.01287,"sausage,","sauce,",engine (both clips),True
+f47785,Granite,same,1.0,0.533,gone,0.625,1.0,edacc,skips,short,19.3,0.06452,OF COURSE I'M GOING TO UPDATE YOU,,mixed,False
+f47828,Nemotron,same,0.889,0.778,same,1.0,0.889,coraal,invented,word,,0.01585,,good.,engine (both clips),False
+f47904,Nemotron,gone,0.667,0.778,gone,0.667,0.778,edacc,meaning,word,,0.11416,SOMETHING,fan.,gone (both clips),False
+f48189,Parakeet,same,0.8,0.7,unclear,0.7,0.7,coraal,meaning,word,63.9,0.00853,dig,think,"engine (one clip, other unclear)",False
+f48237,Whisper,unclear,0.8,0.8,same,0.8,0.7,coraal,meaning,word,,0.00806,girl,guy,"engine (one clip, other unclear)",False
+f48303,Whisper,unclear,0.909,0.909,same,1.0,0.909,coraal,edits,zero-copula,,0.00806,she gonna,she's going,"engine (one clip, other unclear)",False
+f48350,Whisper,same,0.818,0.583,gone,0.455,0.75,coraal,meaning,word,,0.00806,store and buy,storm by,mixed,False
+f48512,Whisper,unclear,0.7,0.7,same,0.889,0.778,coraal,edits,third-person-s,,0.00806,"he say,","he said,","engine (one clip, other unclear)",False
+f48725,Whisper,gone,0.889,1.0,gone,0.889,1.0,coraal,meaning,word,,0.00806,tried.,try,gone (both clips),False
+f49086,Whisper,gone,0.727,0.818,gone,0.727,0.818,coraal,meaning,word,,0.00806,the day,a day,gone (both clips),False
+f49127,Whisper,gone,0.889,1.0,gone,0.889,1.0,coraal,meaning,dropped,,0.00806,just,,gone (both clips),False
+f49399,Whisper,gone,0.778,0.889,gone,0.889,1.0,coraal,meaning,word,,0.00806,sat,set,gone (both clips),False
+f49505,Whisper,gone,0.571,0.739,gone,0.571,0.783,coraal,skips,short,,0.00806,"oh, don't call me Ma in public. We try and guess my age. And we",,gone (both clips),False
+f49529,Whisper,gone,0.889,1.0,gone,0.889,1.0,coraal,meaning,word,,0.00806,back.,about,gone (both clips),False
+f49596,Whisper,gone,0.727,0.812,gone,0.556,0.875,coraal,skips,short,,0.00806,you do cause she was she's reading something,she's,gone (both clips),False
+f49752,Whisper,gone,0.6,0.727,gone,0.6,0.7,coraal,meaning,word,,0.00806,find something to,the kinds I,gone (both clips),False
+f49897,Whisper,gone,0.714,0.75,same,0.75,0.667,coraal,skips,whole-turn,,0.00806,"Nope, not surprised at that.",,mixed,False
+f50006,Parakeet,same,1.0,0.714,same,0.857,0.625,coraal,invented,phrase,0.0,0.00853,,No money didn't work. What?,engine (both clips),True
+f50030,Whisper,unclear,0.625,0.625,same,1.0,0.889,coraal,meaning,word,,0.00806,big,thing,"engine (one clip, other unclear)",False
+f50085,Whisper,same,1.0,0.9,same,1.0,0.9,coraal,edits,third-person-s,,0.00806,she tell,she tells,engine (both clips),False
+f50159,Whisper,same,0.9,0.8,same,1.0,0.8,coraal,meaning,word,,0.00806,bottom,a bob,engine (both clips),False
+f50218,Whisper,gone,0.889,1.0,gone,0.625,0.667,coraal,meaning,dropped,,0.00806,All,,gone (both clips),False
+f50255,Parakeet,unclear,0.875,0.875,unclear,0.5,0.571,coraal,invented,word,21.4,0.00853,,years.,unclear,False
+f50261,Whisper,gone,0.667,0.917,gone,0.667,0.917,coraal,meaning,word,,0.00806,You call that,"Oh, I left",gone (both clips),False
+f50269,Whisper,unclear,0.778,0.778,gone,0.889,1.0,coraal,meaning,word,,0.00806,"innings,","ends,","gone (one clip, other unclear)",False
+f50345,Parakeet,gone,0.75,0.875,gone,0.778,0.889,coraal,meaning,word,14.8,0.00853,boot.,boat.,gone (both clips),True
+f50358,Whisper,gone,0.889,1.0,unclear,0.8,0.8,coraal,meaning,word,,0.00806,fiend,theme,"gone (one clip, other unclear)",False
+f50396,Whisper,gone,0.889,1.0,gone,0.889,1.0,coraal,meaning,word,,0.00806,force,course,gone (both clips),False
+f50531,Whisper,gone,0.889,1.0,gone,0.889,1.0,coraal,meaning,word,,0.00806,mud.,mood,gone (both clips),False
+f50633,Whisper,same,0.889,0.778,gone,0.9,1.0,coraal,edits,was-levelling,,0.00806,you was,you were,mixed,False
+f50712,Whisper,gone,0.7,0.778,unclear,0.889,0.889,coraal,meaning,word,,0.00806,"intern,","In turn,","gone (one clip, other unclear)",False
+f50724,Whisper,same,0.75,0.625,same,0.875,0.75,coraal,meaning,word,,0.00806,ring,rang,engine (both clips),False
+f50957,Whisper,gone,0.8,1.0,gone,0.8,1.0,coraal,meaning,word,,0.00806,pedestal,panel stool,gone (both clips),False
+f51032,Whisper,gone,0.667,0.889,same,1.0,0.8,coraal,meaning,negation,,0.00806,You know,Ain't,mixed,False
+f51081,Whisper,gone,0.9,1.0,same,1.0,0.9,coraal,edits,third-person-s,,0.00806,"he say,","he said,",mixed,False
+f51084,Whisper,same,1.0,0.889,same,1.0,0.889,coraal,meaning,dropped,,0.00806,Every,,engine (both clips),False
+f51265,Whisper,gone,0.889,1.0,same,1.0,0.889,earnings22,meaning,word,,0.0115,debt,data,mixed,False
+f51274,Parakeet,unclear,0.556,0.571,unclear,0.9,0.889,earnings22,meaning,negation,34.8,0.02095,,"Yeah. No,",unclear,False
+f51456,Whisper,same,1.0,0.818,same,1.0,0.818,earnings22,meaning,word,,0.0115,"high of four months,","high-performance,",engine (both clips),False
+f51515,Whisper,untestable,0.0,0.0,untestable,0.0,0.0,earnings22,meaning,word,,0.0115,35 cents,$0.35,unclear,False
+f51546,Parakeet,same,1.0,0.889,unclear,0.889,0.875,earnings22,invented,word,235.9,0.02095,,Tim,"engine (one clip, other unclear)",False
+f51659,Parakeet,same,0.818,0.636,same,0.818,0.636,earnings22,meaning,word,108.5,0.02095,ask a,answer the,engine (both clips),False
+f51699,Parakeet,gone,0.778,0.875,same,0.9,0.778,earnings22,meaning,negation,34.8,0.02095,,don't,mixed,False
+f51731,Whisper,same,1.0,0.889,same,1.0,0.889,earnings22,meaning,word,,0.0115,eco,echo,engine (both clips),False
+f51748,Whisper,unclear,0.667,0.667,gone,0.889,1.0,earnings22,meaning,word,,0.0115,rod,rock,"gone (one clip, other unclear)",False
+f51773,Parakeet,same,1.0,0.8,unclear,0.778,0.778,earnings22,meaning,word,42.8,0.02095,"survey, uh, for",vis,"engine (one clip, other unclear)",False
+f51792,Whisper,same,1.0,0.889,same,1.0,0.889,earnings22,meaning,number,,0.0115,"230,","230,000,",engine (both clips),False
+f51801,Whisper,same,1.0,0.9,same,0.9,0.8,earnings22,meaning,word,,0.0115,low metal,non-metal,engine (both clips),False
+f51856,Whisper,gone,0.889,1.0,unclear,0.778,0.778,earnings22,meaning,word,,0.0115,tons,pounds,"gone (one clip, other unclear)",False
+f51929,Whisper,unclear,0.75,0.75,unclear,0.75,0.75,earnings22,meaning,number,,0.0115,950,915,unclear,False
+f52239,Whisper,gone,0.8,0.857,gone,0.8,0.857,earnings22,invented,phrase,,0.0115,,Guillermo. Ricardo Ramos,gone (both clips),False
+f52259,Whisper,same,1.0,0.818,same,1.0,0.818,earnings22,meaning,word,,0.0115,best and fast,best-in-class,engine (both clips),False
+f52319,Whisper,gone,0.8,0.889,same,0.9,0.8,edacc,meaning,word,,0.0591,CAUSES,other calls,mixed,False
+f52349,Whisper,same,1.0,0.727,gone,0.727,1.0,edacc,meaning,word,,0.0591,A HOBBY,I hope you,mixed,False
+f52356,Whisper,same,0.909,0.818,gone,0.818,0.9,edacc,meaning,word,,0.0591,CAIRNGORMS THAT,current grounds those,mixed,False
+f52360,Parakeet,same,0.9,0.778,same,0.889,0.778,edacc,meaning,word,22.9,0.06289,PICK,we took,engine (both clips),False
+f52386,Whisper,same,0.889,0.778,same,0.889,0.778,edacc,meaning,word,,0.0591,PAIR SOON,person,engine (both clips),False
+f52406,Whisper,gone,0.7,0.8,same,1.0,0.889,edacc,meaning,word,,0.0591,WORKING,walking,mixed,False
+f52438,Whisper,gone,0.833,1.0,gone,0.833,1.0,edacc,meaning,word,,0.0591,I'M GONNA,I want to,gone (both clips),False
+f52454,Whisper,same,1.0,0.818,same,1.0,0.818,edacc,meaning,negation,,0.0591,IF AND I,I don't,engine (both clips),False
+f52459,Whisper,gone,0.889,1.0,same,1.0,0.889,edacc,meaning,dropped,,0.0591,EVERY,,mixed,False
+f52463,Whisper,same,0.889,0.8,same,0.75,0.6,edacc,meaning,word,,0.0591,USED TO IT,history.,engine (both clips),False
+f52503,Whisper,gone,0.818,1.0,same,1.0,0.818,edacc,meaning,negation,,0.0591,THAT SOUNDS,that's not,mixed,False
+f52526,Whisper,gone,0.778,0.889,same,1.0,0.889,edacc,meaning,word,,0.0591,PICK,speak,mixed,False
+f52527,Whisper,unclear,0.889,0.889,same,1.0,0.889,edacc,meaning,word,,0.0591,SKILLS,kills,"engine (one clip, other unclear)",False
+f52606,Whisper,same,0.818,0.727,same,0.727,0.636,edacc,meaning,word,,0.0591,FREE CONCERT,pre-concert,engine (both clips),False
+f52613,Whisper,unclear,0.5,0.5,unclear,0.889,0.889,edacc,meaning,word,,0.0591,PREPARE,play,unclear,False
+f52614,Parakeet,unclear,0.778,0.778,unclear,0.889,0.889,edacc,meaning,word,81.0,0.06289,CHIN,"changes,",unclear,False
+f52636,Parakeet,gone,0.625,0.75,same,0.75,0.625,edacc,meaning,word,103.8,0.06289,FAIL,fill,mixed,False
+f52670,Parakeet,same,0.9,0.8,same,0.7,0.667,edacc,meaning,word,1.8,0.06289,đà,the like,engine (both clips),True
+f52685,Whisper,gone,0.889,1.0,gone,0.889,1.0,edacc,meaning,word,,0.0591,REALLY,pretty,gone (both clips),False
+f52695,Whisper,same,0.909,0.818,same,0.909,0.818,scotus,meaning,word,,0.0455,rear inboard,rear-end board,engine (both clips),False
+f52761,Whisper,gone,0.889,1.0,same,1.0,0.889,scotus,meaning,word,,0.0455,gray,grade,mixed,False
+f52794,Whisper,gone,0.889,1.0,gone,0.889,1.0,scotus,meaning,negation,,0.0455,don't,,gone (both clips),False
+f52860,Whisper,same,1.0,0.8,gone,0.8,1.0,scotus,meaning,word,,0.0455,commonality.,coming in.,mixed,False
+f52893,Whisper,same,0.9,0.727,gone,0.8,1.0,scotus,meaning,word,,0.0455,they are legitimate,illegitimate,mixed,False
+f52910,Whisper,gone,0.714,0.875,same,1.0,0.533,scotus,skips,short,,0.0455,"just what you were talking about. Look, if",,mixed,False
+f52926,Parakeet,same,1.0,0.9,same,1.0,0.9,scotus,meaning,word,205.4,0.02187,as-applied,as implied,engine (both clips),False
+f52933,Whisper,same,1.0,0.8,same,1.0,0.8,scotus,meaning,word,,0.0455,assisting,listening to,engine (both clips),False
+f52936,Whisper,unclear,0.9,0.9,unclear,0.9,0.9,scotus,meaning,word,,0.0455,cause.,the clause.,unclear,False
+f52941,Whisper,same,1.0,0.889,same,1.0,0.889,scotus,meaning,word,,0.0455,"""waters",orders,engine (both clips),False
+f52967,Whisper,gone,0.778,0.889,gone,0.778,0.889,scotus,meaning,word,,0.0455,errors,heirs,gone (both clips),False
+f52980,Whisper,gone,0.917,1.0,gone,0.917,1.0,scotus,meaning,word,,0.0455,half a billion dollar,half-a-billion-dollar facilities.,gone (both clips),False
+f53006,Whisper,gone,0.8,1.0,gone,0.8,1.0,scotus,meaning,word,,0.0455,here poured,he report,gone (both clips),False
+f53013,Whisper,gone,0.545,0.857,unclear,0.364,0.571,scotus,invented,phrase,,0.0455,,Let's get some,"gone (one clip, other unclear)",False
+f53019,Whisper,same,1.0,0.9,gone,0.9,1.0,scotus,meaning,negation,,0.0455,Don't,Do,mixed,False
+f53025,Whisper,gone,0.889,1.0,gone,0.889,1.0,scotus,meaning,word,,0.0455,"doubt,","out,",gone (both clips),False
+f53034,Whisper,gone,0.8,0.909,same,0.9,0.8,scotus,meaning,word,,0.0455,"a fence,",offense.,mixed,False
+f53037,Whisper,same,1.0,0.8,same,1.0,0.8,scotus,meaning,word,,0.0455,Sovereign,Statement of,engine (both clips),False
+f53111,Whisper,gone,0.889,1.0,gone,0.889,1.0,scotus,meaning,word,,0.0455,whole,"hold,",gone (both clips),False
+f53135,Whisper,same,1.0,0.889,gone,0.889,1.0,scotus,meaning,word,,0.0455,"form,","foot,",mixed,False
+f53156,Whisper,gone,0.8,1.0,same,1.0,0.8,scotus,meaning,word,,0.0455,"intrastate,",interest state,mixed,False
+f53223,Whisper,unclear,0.818,0.833,unclear,0.818,0.833,scotus,meaning,word,,0.0455,60(e)'s text,60 east tech,unclear,False

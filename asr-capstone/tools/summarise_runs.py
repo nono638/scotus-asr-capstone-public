@@ -56,10 +56,11 @@ from scotus_asr.model_sets import discover  # noqa: E402
 RULES = ["standard", "lowercase_nopunct", "verbatim"]
 
 
-def run_rows(runs_dir: Path) -> pd.DataFrame:
-    """Per-recording numbers for every engine, each from its most complete run."""
+def run_rows(runs_dir: Path, engines: list[str] | None = None) -> pd.DataFrame:
+    """Per-recording numbers for every engine (or the ones named), each from its most
+    complete run."""
     frames = []
-    for run in discover(runs_dir):
+    for run in discover(runs_dir, engines):
         results = run.run_dir / "results"
         table = pd.DataFrame(columns=["docket"])
         if (results / "scores.csv").exists():
@@ -193,6 +194,9 @@ def main() -> None:
                         help="the corpus's recordings.jsonl, to summarise part by part")
     parser.add_argument("--parts", nargs="+",
                         help="keep engines.csv and per-recording.csv to these parts (needs --index)")
+    parser.add_argument("--engines", nargs="+", metavar="NAME",
+                        help="only these engines, matched by the start of their name "
+                             "(e.g. qwen3 whisper parakeet); default every engine in the folder")
     parser.add_argument("--shared-only", action="store_true",
                         help="keep to the recordings every engine has done")
     args = parser.parse_args()
@@ -201,7 +205,7 @@ def main() -> None:
     if args.ctm and not args.config:
         parser.error("--ctm needs --config, to know which corpus to score against")
 
-    rows = run_rows(args.runs_dir)
+    rows = run_rows(args.runs_dir, args.engines)
     for pair in args.ctm:
         name, _, path = pair.partition("=")
         rows = pd.concat([rows, ctm_rows(name, Path(path), args.config)], ignore_index=True)

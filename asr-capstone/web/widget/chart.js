@@ -46,12 +46,14 @@ const Chart = (() => {
     const tip = el("div", { class: "chart-tip", hidden: "" });
     root.append(tip);
     return {
-      show(html, x, y) {
+      // above: y is the top of what is pointed at, and the box sits over it, so it
+      // never covers the lines below (13 Oct 2026, site-decisions.md).
+      show(html, x, y, above = false) {
         tip.innerHTML = html;
         tip.hidden = false;
         const w = root.clientWidth, tw = tip.offsetWidth;
         tip.style.left = Math.min(Math.max(0, x + 12), w - tw) + "px";
-        tip.style.top = (y + 12) + "px";
+        tip.style.top = (above ? y - tip.offsetHeight - 8 : y + 12) + "px";
       },
       hide() { tip.hidden = true; },
     };
@@ -211,5 +213,339 @@ const Chart = (() => {
     root.append(list);
   }
 
-  return { scatter, bars, plain };
+  // Small multiples of plain bars with their filters in one row above (17 Nov 2026,
+  // the compare page: Noah wanted one chart he could filter, "by dataset and/or
+  // model(s)", in place of tabs over a table). One cell per data set and engine;
+  // "Group by" swaps which of the two makes the panels. Every panel shares one
+  // scale, fixed per measure whatever is filtered, and items keep a fixed order,
+  // so nothing jumps; switching measure slides the bars to their new lengths.
+  //
+  //   Chart.facets(root, {
+  //     cells: [{dataset: "scotus", engine: "Qwen3", values: {wer: 4.3}, ...}],
+  //     datasets: [{key, name, href}], engines: ["Qwen3", ...],
+  //     colour: engine => "var(--qwen3)",
+  //     measures: [{key, label, fmt, note}],   // two or more add a "Show" switch
+  //     tip: (cell, measure) => ["a line", ...],   // plain text, under the value
+  //     missing: (cell, measure) => "held back" or null,   // said instead of a value
+  //   });
+  //
+  // Since 24 Nov 2026 (Noah: "I want the different visuals to be interactive so you can
+  // filter by dataset and/or models"; "I also am wondering if some of these should be
+  // different visualization and graph types") every chart of engines is one of these, and
+  // it can be drawn two ways: "dots" (a row per data set, every engine a lettered dot on
+  // one scale, so a gap between data sets and a gap between engines read off the same
+  // picture) or "bars" (the panels above). More options:
+  //     filters: Chart.filterBar(...)      one bar for the whole page, instead of its own chips
+  //     view: "dots" | "bars"              to begin with, when the chart has its own controls
+  //     engineFilter: false                the "engines" are another kind of series; always all shown
+  //     letter: e => "Q"                   the letter in an engine's dot (its initial by default)
+  //     ends: true                         dots: only the lowest and the highest of each row
+  //     names: {datasets: "Terms", engines: "Engines", dataset: "Term", engine: "Engine"}
+  //     cell.lead                          ringed as a dot, bold as a bar
+  function facets(root, o) {
+    root.classList.add("chart", "facets");
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    const name = Object.fromEntries(o.datasets.map(d => [d.key, d.name]));
+    const own = !o.filters;
+    const state = o.filters || { by: "dataset", view: o.view || "bars",
+                                 engines: new Set(o.engines), datasets: new Set(o.datasets.map(d => d.key)) };
+    // Word error rate can also be drawn as each row's gap to its best engine. Across data sets
+    // that comes first: the rates there are too far apart to show the gaps between engines.
+    const wer = o.measures.length === 1 && o.measures[0].key === "wer" ? o.measures[0] : null;
+    if (wer && !o.ends && o.engines.length > 1 && o.engineFilter !== false) {
+      const gap = { ...wer, label: "Behind the best", gap: true }, rate = { ...wer, label: "Error rate" };
+      o = { ...o, measures: o.filters ? [gap, rate] : [rate, gap] };
+    }
+    let measure = o.measures[0];
+    const names = { datasets: "Data sets", engines: "Engines", dataset: "Data set", engine: "Engine", ...(o.names || {}) };
+    const letter = o.letter || (e => e[0]);
+    const engineOn = e => o.engineFilter === false || state.engines.has(e);
+    const by = () => o.engineFilter === false ? "dataset" : state.by;
+    const widths = new Map();   // last drawn width per bar, so a redraw slides from there
+
+    const controls = el("div", { class: "facet-controls" });
+    const note = el("p", { class: "facet-note" });
+    const grid = el("div", { class: "facet-grid" });
+    root.append(controls, note, grid);
+    const tip = tipBox(root);
+
+    function group(label, ...kids) {
+      return el("div", { class: "facet-group", role: "group", "aria-label": label },
+        el("span", { class: "facet-label" }, label), ...kids);
+    }
+    function single(options, chosen, pick, chips = false) {   // one of several, like switchOf
+      const box = el("div", { class: chips ? "facet-chips facet-one" : "switch" });
+      options.forEach(([key, label]) => {
+        const b = el("button", { type: "button", class: chips ? "facet-chip" : "", "aria-pressed": String(key === chosen) }, label);
+        b.addEventListener("click", () => {
+          box.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+          pick(key);
+        });
+        box.append(b);
+      });
+      return box;
+    }
+    function toggles(options, set, swatch) {   // any of several; the last one stays on
+      const box = el("div", { class: "facet-chips" });
+      options.forEach(([key, label]) => {
+        const b = el("button", { type: "button", class: "facet-chip", "aria-pressed": "true" });
+        if (swatch) { const s = el("i", { "aria-hidden": "true" }); s.style.setProperty("--c", swatch(key)); b.append(s); }
+        b.append(label);
+        b.addEventListener("click", () => {
+          if (set.has(key) && set.size === 1) return;
+          set.has(key) ? set.delete(key) : set.add(key);
+          b.setAttribute("aria-pressed", String(set.has(key)));
+          draw();
+        });
+        box.append(b);
+      });
+      return box;
+    }
+
+    if (o.measures.length > 1) {
+      controls.append(group("Show", single(o.measures.map(m => [m.label, m.label]), measure.label, label => {
+        measure = o.measures.find(m => m.label === label);
+        draw();
+      }, true)));
+    }
+    if (own) {
+      if (o.datasets.length > 1) controls.append(
+        group("Draw as", single([["dots", "Dots"], ["bars", "Bars"]], state.view, v => { state.view = v; draw(); })),
+        group("Group by", single([["dataset", names.dataset], ["engine", names.engine]], "dataset", b => { state.by = b; draw(); })));
+      controls.append(group(names.engines, toggles(o.engines.map(e => [e, e]), state.engines, o.colour)));
+      if (o.datasets.length > 1) controls.append(group(names.datasets, toggles(o.datasets.map(d => [d.key, d.name]), state.datasets)));
+    } else {
+      state.on(() => draw());
+    }
+    controls.hidden = !controls.children.length;
+
+    // The tip over a bar or a dot: the value, whose it is, and the chart's own lines.
+    function tipFor(node, c, m, valueText) {
+      const show = e => {
+        const box = root.getBoundingClientRect(), r = node.getBoundingClientRect();
+        const at = [e && e.clientX ? e.clientX - box.left : r.left - box.left + 12, r.top - box.top];
+        const lines = (o.tip ? o.tip(c, m) : c.tip || []).map(t => `<span class="tip-line">${esc(t)}</span>`).join("");
+        tip.show(`<b class="tip-value">${esc(valueText)}</b><span class="tip-what">${esc(c.engine)}${o.engineFilter === false ? "," : " on"} ${esc(name[c.dataset])}</span>${lines}`, at[0], at[1], true);
+      };
+      node.addEventListener("mouseenter", show);
+      node.addEventListener("mousemove", show);
+      node.addEventListener("focus", () => show());
+      node.addEventListener("mouseleave", () => tip.hide());
+      node.addEventListener("blur", () => tip.hide());
+    }
+
+    // Dots: one thin line per panel, small see-through dots on it, so engines that score
+    // alike overlap instead of stacking (25 Nov 2026, Noah: "I don't like the rows within
+    // rows ... translucent and smaller circles", "the x axis makes things confusing and
+    // doesn't highlight difference"). No axis: the lowest and the highest are named with
+    // their values, the ones between are named where there is room, and the scale fits the
+    // data. "Behind the best" starts every row at its own lowest value.
+    let dotRows = [];
+    function layout() {
+      for (const { track, pts } of dotRows) {
+        const w = track.clientWidth;
+        if (!w) continue;
+        const lanes = { above: [], below: [] };
+        pts.forEach(p => {
+          if (!p.label) return;
+          const x = p.at / 100 * w, half = p.label.offsetWidth / 2 + 4;
+          const lane = ["above", "below"].find(k => lanes[k].every(([a, b]) => x + half < a || x - half > b));
+          p.label.classList.toggle("is-below", lane === "below");
+          p.label.style.visibility = lane ? "" : "hidden";
+          if (lane) lanes[lane].push([x - half, x + half]);
+        });
+      }
+    }
+    function drawDots(panels, m) {
+      grid.classList.add("dot-grid");
+      dotRows = [];
+      const seen = new Set(), pending = [], isEngine = by() === "dataset", gapped = m.gap && isEngine;
+      const has = c => c.values[m.key] !== null && c.values[m.key] !== undefined && !(o.missing && o.missing(c, m));
+      const low = cells => Math.min(...cells.map(c => c.values[m.key])), high = cells => Math.max(...cells.map(c => c.values[m.key]));
+      // The scale belongs to the measure, not to what is shown, so filtering never rescales it.
+      const groups = o.datasets.map(d => o.cells.filter(c => c.dataset === d.key && has(c))).filter(g => g.length);
+      const lo = gapped ? 0 : low(groups.flat()), hi = gapped ? Math.max(...groups.map(g => high(g) - low(g))) : high(groups.flat());
+      const place = v => hi > lo ? 100 * (v - lo) / (hi - lo) : 50;
+      const nameOf = c => isEngine ? c.engine : name[c.dataset];
+      for (const p of panels) {
+        let cells = p.cells.filter(has).sort((a, b) => a.values[m.key] - b.values[m.key]);
+        const gaps = p.cells.filter(c => !cells.includes(c));
+        if (o.ends && cells.length > 2) cells = [cells[0], cells[cells.length - 1]];
+        const base = cells.length ? cells[0].values[m.key] : 0;
+        const said = c => gapped && c !== cells[0] ? "+" + m.fmt(c.values[m.key] - base).replace("%", "") : m.fmt(c.values[m.key]);
+        const head = el("h3", { class: "facet-title" });
+        if (p.engine) { const s = el("i", { "aria-hidden": "true" }); s.style.setProperty("--c", o.colour(p.engine)); head.append(s); }
+        head.append(p.href ? el("a", { href: p.href }, p.title) : p.title);
+        const track = el("div", { class: "dot-track", role: "list" });
+        const range = el("span", { class: "dot-range", "aria-hidden": "true" });
+        track.append(range);
+        const pts = cells.map((c, i) => {
+          const v = c.values[m.key], at = place(gapped ? v - base : v);
+          const d = el("span", { class: "dot-pt" + (c.lead ? " lead" : ""), role: "listitem", tabindex: "0", "aria-label": `${c.engine}, ${name[c.dataset]}: ${m.fmt(v)}` });
+          d.style.setProperty("--c", o.colour(c.engine));
+          const id = `${c.dataset}|${c.engine}`;
+          d.style.left = (widths.has(id) ? widths.get(id) : at) + "%";
+          pending.push([d, at]);
+          widths.set(id, at);
+          tipFor(d, c, m, m.fmt(v));
+          track.append(d);
+          seen.add(isEngine ? c.engine : c.dataset);
+          const first = i === 0, last = i === cells.length - 1;
+          const text = el("span", { class: "dot-name" + (last ? " is-last" : first ? " is-first" : ""), "aria-hidden": "true" }, el("b", {}, nameOf(c)), " " + said(c));
+          text.style.setProperty("--c", o.colour(c.engine));
+          text.style.left = at + "%";
+          track.append(text);
+          return { at, node: d, label: first || last ? null : text };
+        });
+        range.hidden = cells.length < 2;
+        if (cells.length > 1) {
+          range.style.left = pts[0].at + "%";
+          range.style.width = (pts[pts.length - 1].at - pts[0].at) + "%";
+        }
+        // On a phone there is no room beside the dots, so the two ends are said beside the title.
+        const tell = c => `${nameOf(c)} ${said(c)}`;
+        const ends = !cells.length ? (gaps.length && o.missing && o.missing(gaps[0], m)) || "none of the chosen engines ran here"
+          : cells.length === 1 ? tell(cells[0]) : `${tell(cells[0])} to ${tell(cells[cells.length - 1])}`;
+        grid.append(el("div", { class: "facet-panel dot-row" }, head, track, el("span", { class: "dot-said" + (cells.length ? "" : " none") }, ends)));
+        dotRows.push({ track, pts });
+      }
+      if (isEngine) {
+        const legend = el("ul", { class: "dot-legend", "aria-label": "Key" });
+        o.engines.filter(e => seen.has(e)).forEach(e => { const i = el("i", { "aria-hidden": "true" }); i.style.setProperty("--c", o.colour(e)); legend.append(el("li", {}, i, e)); });
+        grid.append(legend);
+      }
+      grid.append(el("p", { class: "dot-scale" }, gapped
+        ? "Each row starts at its best engine. The further right, the more extra errors in every 100 words."
+        : `The dots run from ${m.fmt(lo)} to ${m.fmt(hi)}, not from zero, so that the differences show.`));
+      layout();
+      requestAnimationFrame(() => requestAnimationFrame(() => pending.forEach(([n, at]) => { n.style.left = at + "%"; })));
+    }
+    if (window.ResizeObserver) new ResizeObserver(() => layout()).observe(grid);
+
+    function draw() {
+      const m = measure;
+      tip.hide();
+      note.textContent = m.note || "";
+      note.hidden = !m.note;
+      // The scale belongs to the measure, not to what is shown, so filtering never rescales.
+      const all = o.cells.map(c => c.values[m.key]).filter(v => v !== null && v !== undefined);
+      const top = Math.max(...all, 1e-9) * (state.view === "dots" ? 1.03 : 1), ticks = niceTicks(0, top);
+      const step = ticks.length > 1 ? ticks[1] - ticks[0] : top;
+      const max = Math.ceil(top * 1.02 / step) * step;   // rounded up to a whole step, so the longest bar fits
+      const shownDatasets = o.datasets.filter(d => d.always || state.datasets.has(d.key));
+      const shownEngines = o.engines.filter(engineOn);
+      const panels = by() === "dataset"
+        ? shownDatasets.map(d => ({ key: d.key, title: d.name, href: d.href,
+            cells: shownEngines.map(e => o.cells.find(c => c.dataset === d.key && c.engine === e)).filter(Boolean) }))
+        : shownEngines.map(e => ({ key: e, title: e, engine: e,
+            cells: shownDatasets.map(d => o.cells.find(c => c.dataset === d.key && c.engine === e)).filter(Boolean) }));
+      grid.textContent = "";
+      grid.classList.remove("dot-grid");
+      dotRows = [];
+      const full = panels.filter(p => p.cells.length);
+      if (!full.length) { grid.append(el("p", { class: "facet-note" }, "None of the chosen engines ran on the chosen data sets. Switch one back on above.")); return; }
+      if (state.view === "dots") {
+        drawDots(full, m);
+        return;
+      }
+      const pending = [];
+      for (const p of full) {
+        const head = el("h3", { class: "facet-title" });
+        if (p.engine) { const s = el("i", { "aria-hidden": "true" }); s.style.setProperty("--c", o.colour(p.engine)); head.append(s); }
+        head.append(p.href ? el("a", { href: p.href }, p.title) : p.title);
+        const list = el("div", { class: "bar-list", role: "list" });
+        for (const c of p.cells) {
+          const v = c.values[m.key];
+          const gap = (o.missing && o.missing(c, m)) || (v === null || v === undefined ? "–" : null);
+          const label = by() === "dataset" ? c.engine : name[c.dataset];
+          const fill = el("div", { class: "bar-fill" });
+          fill.style.background = o.colour(c.engine);
+          const id = `${c.dataset}|${c.engine}`;
+          const target = gap ? 0 : 100 * v / max;
+          fill.style.width = (widths.has(id) ? widths.get(id) : target) + "%";
+          pending.push([fill, target]);
+          widths.set(id, target);
+          const nameBox = el("span", { class: "bar-label" });
+          if (by() === "dataset") { const s = el("i", { "aria-hidden": "true" }); s.style.setProperty("--c", o.colour(c.engine)); nameBox.append(s); }
+          nameBox.append(label);
+          const valueText = gap || m.fmt(v);
+          const track = el("div", { class: "bar-track" }, fill);
+          if (gap) track.append(el("span", { class: "bar-gap" }, gap));
+          const row = el("div", { class: "bar-row" + (gap ? " is-missing" : "") + (c.lead ? " lead" : ""), role: "listitem", tabindex: "0",
+            "aria-label": `${c.engine}, ${name[c.dataset]}: ${valueText}` },
+            nameBox, track, el("span", { class: "bar-value" }, gap ? "" : valueText));
+          tipFor(row, c, m, valueText);
+          list.append(row);
+        }
+        grid.append(el("div", { class: "facet-panel" }, head, list));
+      }
+      requestAnimationFrame(() => requestAnimationFrame(() => pending.forEach(([fill, w]) => { fill.style.width = w + "%"; })));
+    }
+    draw();
+    return { draw, state };
+  }
+
+  // One filter bar for every chart on a page: it stays at the top while you scroll, and each
+  // chart given it (facets' `filters`, or its own on()) redraws when it changes. The last
+  // engine or data set can't be switched off.
+  //
+  //   const filters = Chart.filterBar(root, {engines, datasets: [{key, name}], colour, view: "dots", note: "..."});
+  //   filters.on(() => redraw());   filters.engines.has("Qwen3")
+  function filterBar(root, o) {
+    const subs = [];
+    const f = { engines: new Set(o.engines), datasets: new Set(o.datasets.map(d => d.key)), by: "dataset",
+                view: o.view || "dots", on: fn => subs.push(fn) };
+    const said = el("span", { class: "filter-said", "aria-live": "polite" });
+    const box = el("div", { class: "facet-controls" });
+    const bar = el("details", { class: "filter-bar no-tags" }, el("summary", {}, el("b", {}, "Filter the charts"), said), box);
+    if (window.matchMedia("(min-width: 62rem)").matches) bar.open = true;
+    const group = (label, ...kids) => el("div", { class: "facet-group", role: "group", "aria-label": label }, el("span", { class: "facet-label" }, label), ...kids);
+    const pressed = [];
+    function fire() {
+      const part = (set, all, what) => set.size === all.length ? `all ${what}` : all.filter(a => set.has(a.key)).map(a => a.name).join(", ");
+      said.textContent = part(f.engines, o.engines.map(e => ({ key: e, name: e })), "engines") + " on " + part(f.datasets, o.datasets, "data sets");
+      reset.hidden = f.engines.size === o.engines.length && f.datasets.size === o.datasets.length;
+      pressed.forEach(fn => fn());
+      subs.forEach(fn => fn());
+    }
+    function chips(options, set, swatch) {
+      const out = el("div", { class: "facet-chips" });
+      options.forEach(([key, label]) => {
+        const b = el("button", { type: "button", class: "facet-chip" });
+        if (swatch) { const s = el("i", { "aria-hidden": "true" }); s.style.setProperty("--c", swatch(key)); b.append(s); }
+        b.append(label);
+        pressed.push(() => b.setAttribute("aria-pressed", String(set.has(key))));
+        b.addEventListener("click", () => {
+          if (set.has(key) && set.size === 1) return;
+          set.has(key) ? set.delete(key) : set.add(key);
+          fire();
+        });
+        out.append(b);
+      });
+      return out;
+    }
+    function one(options, get, set) {
+      const out = el("div", { class: "switch" });
+      options.forEach(([key, label]) => {
+        const b = el("button", { type: "button" }, label);
+        pressed.push(() => b.setAttribute("aria-pressed", String(get() === key)));
+        b.addEventListener("click", () => { set(key); fire(); });
+        out.append(b);
+      });
+      return out;
+    }
+    const reset = el("button", { type: "button", class: "filter-reset" }, "Show all");
+    reset.addEventListener("click", () => { o.engines.forEach(e => f.engines.add(e)); o.datasets.forEach(d => f.datasets.add(d.key)); fire(); });
+    box.append(group("Engines", chips(o.engines.map(e => [e, e]), f.engines, o.colour)),
+               group("Data sets", chips(o.datasets.map(d => [d.key, d.name]), f.datasets)));
+    if (o.views !== false) box.append(group("Draw as", one([["dots", "Dots"], ["bars", "Bars"]], () => f.view, v => { f.view = v; })),
+               group("Group by", one([["dataset", "Data set"], ["engine", "Engine"]], () => f.by, v => { f.by = v; })));
+    box.append(reset);
+    if (o.note) box.append(el("p", { class: "facet-note" }, o.note));
+    root.append(bar);
+    fire();
+    return f;
+  }
+
+  return { scatter, bars, plain, facets, filterBar };
 })();

@@ -8,6 +8,8 @@
 //     view: "short",                     // the one in use to begin with
 //     onPlayed: key => {},               // a view, or "word" for a clicked word
 //     onStatus: (text, cls) => {},       // a clip that will not load or play
+//     onState: playing => {},            // started or stopped (the front page's big button)
+//     onTime: t => {},                   // each frame while playing (its waveform)
 //   });
 //   card.append(p.controls());           // the buttons
 //   line.append(...p.words({t: "...", w: [[word, start, end, off], ...]}));
@@ -48,10 +50,14 @@ const Listen = (() => {
 
     // `label` is text or an element (the bench adds its keyboard keys to it).
     p.controls = (label = "Play") => {
-      const box = el("div", { class: "listen-controls", role: "group", "aria-label": typeof label === "string" ? label : "Play" });
+      const box = el("div", { class: "listen-controls" + (opts.clip ? "" : " text-only"), role: "group", "aria-label": typeof label === "string" ? label : "Play" });
       if (label) box.append(el("span", { class: "label" }, label));
       for (const v of opts.views) {
-        const b = el("button", { class: "btn", type: "button", "data-play": v.key, "aria-pressed": String(v.key === p.view) },
+        // With audio, a button is pressed only while it plays (it then stops it); the
+        // length in use is marked "chosen". Without audio the buttons choose how much
+        // text shows, so pressed means chosen.
+        const b = el("button", { class: "btn" + (v.key === p.view ? " chosen" : ""), type: "button", "data-play": v.key,
+                                 "aria-pressed": String(opts.clip ? false : v.key === p.view) },
           v.label, el("small", {}, v.note || ""));
         // The length that is playing stops when pressed again.
         b.addEventListener("click", () => {
@@ -88,7 +94,7 @@ const Listen = (() => {
       const v = opts.views.find(x => x.key === p.view);
       return v ? (s < v.from - 0.05 || s >= v.to) : false;
     };
-    p.fit = () => root.querySelectorAll(".word[data-s]").forEach(n => n.classList.toggle("outside", outside(Number(n.dataset.s))));
+    p.fit = () => root.querySelectorAll(".word[data-s], .proof-ring[data-s], .proof-gap[data-s]").forEach(n => n.classList.toggle("outside", outside(Number(n.dataset.s))));
 
     p.setNote = (key, text) => {
       const small = p.buttons[key] && p.buttons[key].querySelector("small");
@@ -100,7 +106,10 @@ const Listen = (() => {
       if (!v) return;
       p.view = key;
       root.dataset.view = key;
-      Object.entries(p.buttons).forEach(([k, b]) => b.setAttribute("aria-pressed", String(k === key)));
+      Object.entries(p.buttons).forEach(([k, b]) => {
+        b.classList.toggle("chosen", k === key);
+        if (!opts.clip) b.setAttribute("aria-pressed", String(k === key));
+      });
       p.fit();
       if (opts.clip) start(p, v.from, v.to);
       if (opts.onPlayed) opts.onPlayed(key);
@@ -141,6 +150,8 @@ const Listen = (() => {
   function clear(p) {
     p.timed.forEach(([n]) => n.classList.remove("now"));
     if (p.playing) p.playing.textContent = "";
+    Object.values(p.buttons).forEach(b => { b.classList.remove("is-playing"); if (p.opts.clip) b.setAttribute("aria-pressed", "false"); });
+    if (p.opts.onState) p.opts.onState(false);
   }
 
   function tick() {
@@ -151,6 +162,7 @@ const Listen = (() => {
     // A short grace after each word's end keeps the highlight from flickering
     // off in the small gaps between words.
     for (const [n, s, e] of active.timed) n.classList.toggle("now", t >= s && t < e + 0.12);
+    if (active.opts.onTime) active.opts.onTime(t);
     frame = requestAnimationFrame(tick);
   }
 
@@ -163,7 +175,12 @@ const Listen = (() => {
     if (active && active.stopAt !== null && audio.currentTime >= active.stopAt) { audio.pause(); active.stopAt = null; }
   });
   audio.addEventListener("play", () => {
-    if (active && active.playing) active.playing.textContent = "playing… press again to stop";
+    if (active && active.playing) active.playing.textContent = "Playing. Press the button again to stop.";
+    if (active) {
+      const b = active.buttons[active.view];
+      if (b) { b.classList.add("is-playing"); b.setAttribute("aria-pressed", "true"); }
+      if (active.opts.onState) active.opts.onState(true);
+    }
     if (!frame) frame = requestAnimationFrame(tick);
   });
   audio.addEventListener("pause", () => { if (active) clear(active); });

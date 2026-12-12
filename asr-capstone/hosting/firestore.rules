@@ -1,7 +1,7 @@
 rules_version = '2';
 
-// Firestore rules for the public site's accounts and ratings (hosting/SETUP.md).
-// Paste the whole file into the Firebase console: Firestore Database > Rules > Publish.
+// Firestore rules for the public site's accounts and evaluations (hosting/SETUP.md,
+// hosting/EVALUATION-DESIGN.md). Deployed from this file.
 //
 // NOT YET TESTED AGAINST A REAL FIRESTORE. They were written and read against the
 // data model below, and the pages' test mode copies the same checks, but nothing
@@ -11,18 +11,32 @@ rules_version = '2';
 // The data model (no email address is ever stored here; only Firebase
 // Authentication holds it):
 //
-//   config/public          {open_to_public: bool}            anyone may read
-//   config/access          {admins: [uid], allowlist: [uid]}  only admins may read
-//   users/{uid}            {displayName, background?, updated}
-//   ratings/{uid}__{case}  one person's answer about one case (validRating below)
-//   stats/counts           {n: {case: number of ratings}, last: case}
+//   config/public              {open_to_public: bool}                anyone may read
+//   config/access              {admins: [uid], allowlist: [uid]}     only admins may read
+//   config/robot               {uid}: the account that publishes the tallies daily; nobody may read
+//   users/{uid}                {displayName, court_reporter, transcriptionist?, created?, updated,
+//                               agreed?, agreed_at?}: the research agreement's version and when
+//   evaluations/{uid}__{spot}  one person's answers about one spot (validEvaluation)
+//   reveals/{spot}             who wrote each version, what the AI judges said
+//   tallies/{spot}             how many raters gave each answer (only spots with 4+ raters)
+//   stats/coverage             {n: {spot: number of raters}}, for choosing the next spot
+//   verified/{uid}             {verified, note, updated}: the hidden "verified by Noah" mark
+//   screening/{spot}           {order, data}: Noah's screening queue, with who wrote each
+//                              version and the judges' verdicts (tools/screen_spots.py export)
+//   screen_answers/{spot}      {interest, label, note, at, pick}: his answer on one spot
 //
-// The two config documents are made by hand in the console, which ignores these
-// rules; no page can write them.
+// The config documents are made by hand in the console, which ignores these
+// rules; no page can write them. reveals, tallies, stats/coverage and verified are
+// written only by an admin, from admin.html, and tallies and stats/coverage also by the
+// robot (tools/publish_tallies.py, 24 Nov 2026). No rater writes anything shared.
 //
-// The gate: ratings can only be saved by uids in config/access.allowlist until
-// config/public.open_to_public is true. Flip it only after CUNY's HRPP has said yes
-// (going-public.md, section 3).
+// The gate: evaluations can only be saved by uids in config/access.allowlist until
+// config/public.open_to_public is true. Flip it only after CUNY's HRPP has said yes.
+//
+// The 24 hours: an answer can be changed for 24 hours after it is first saved, then
+// it locks. A spot's reveal and tally can be read only by someone whose own answer
+// on that spot is more than 24 hours old. Both are checked here, from the answer's
+// `created` time, so no server code is needed (Spark has none).
 
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -32,12 +46,25 @@ service cloud.firestore {
     function verified() { return request.auth.token.email_verified == true; }
     function access() { return get(/databases/$(database)/documents/config/access).data; }
     function isAdmin() { return signedIn() && me() in access().admins; }
+    // The account that counts the answers once a day (24 Nov 2026). It may list the answers and
+    // write the counts, and nothing else.
+    function isRobot() {
+      return signedIn() && exists(/databases/$(database)/documents/config/robot)
+        && me() == get(/databases/$(database)/documents/config/robot).data.uid;
+    }
     function isOpen() {
       return get(/databases/$(database)/documents/config/public).data.open_to_public == true;
     }
-    // Who may save a rating: signed in, email checked, and either the gate is open
-    // or they are on the allowlist.
-    function mayRate() { return signedIn() && verified() && (isOpen() || me() in access().allowlist); }
+    // Who may save an evaluation: signed in, email checked, and either the gate is
+    // open or they are on the allowlist.
+    // Since 22 Nov 2026 also: their profile holds the research agreement ("I acknowledge that
+    // my responses are being collected for research purposes", version 1.0).
+    function hasAgreed() {
+      return get(/databases/$(database)/documents/users/$(me())).data.get('agreed', '') == '1.0';
+    }
+    function mayRate() {
+      return signedIn() && verified() && (isOpen() || me() in access().allowlist) && hasAgreed();
+    }
 
     // ---- config: read-only from the pages -------------------------------------
     match /config/public {
@@ -50,87 +77,155 @@ service cloud.firestore {
     }
 
     // ---- profiles: each person sees and changes only their own -----------------
+    // Two questions only: are you a court reporter? If not, a transcriptionist?
     function validProfile(d) {
-      return d.keys().hasOnly(['displayName', 'background', 'updated'])
-        && d.keys().hasAll(['displayName', 'updated'])
+      return d.keys().hasOnly(['displayName', 'court_reporter', 'transcriptionist', 'created', 'updated',
+                               'agreed', 'agreed_at'])
+        // The agreement: a known version, with its time; both or neither.
+        && (('agreed' in d) == ('agreed_at' in d))
+        && (!('agreed' in d) || (d.agreed == '1.0' && d.agreed_at is timestamp))
+        && d.keys().hasAll(['displayName', 'court_reporter', 'updated'])
         && d.displayName is string && d.displayName.size() >= 1 && d.displayName.size() <= 40
-        && (!('background' in d) || d.background in ['court_reporter', 'transcriber', 'linguist', 'other'])
+        && d.court_reporter is bool
+        && (d.court_reporter == true ? !('transcriptionist' in d) : d.transcriptionist is bool)
         && d.updated == request.time;
     }
+    // `created` (added 13 Nov 2026, for the admin dashboard): set once, at sign-up, to
+    // the server's time, and never changed. Accounts made before it have none, and
+    // can't be given one later, so no account shows a join date that isn't real.
     match /users/{uid} {
-      allow read: if signedIn() && me() == uid;
-      allow create, update: if signedIn() && me() == uid && validProfile(request.resource.data);
+      allow read: if signedIn() && (me() == uid || isAdmin());
+      allow create: if signedIn() && me() == uid && validProfile(request.resource.data)
+        && (!('created' in request.resource.data) || request.resource.data.created == request.time)
+        && (!('agreed_at' in request.resource.data) || request.resource.data.agreed_at == request.time);
+      allow update: if signedIn() && me() == uid && validProfile(request.resource.data)
+        && (('created' in resource.data)
+              ? request.resource.data.created == resource.data.created
+              : !('created' in request.resource.data))
+        // The agreement's time is the server's when it is given, and can't be changed or
+        // taken off afterwards (deleting the account removes it).
+        && (('agreed_at' in resource.data)
+              ? (request.resource.data.get('agreed_at', null) == resource.data.agreed_at
+                 || request.resource.data.get('agreed_at', null) == request.time)
+              : (!('agreed_at' in request.resource.data) || request.resource.data.agreed_at == request.time));
       allow delete: if signedIn() && me() == uid;
     }
 
-    // ---- ratings ---------------------------------------------------------------
-    // Every field is required and checked; nothing else may be added.
+    // ---- evaluations -------------------------------------------------------------
+    // Every field is checked and nothing else may be added. All are required except the
+    // three added on 22 Nov 2026 (difference, interest, comment) and ambiguous (23 Nov 2026),
+    // and hearing and fits, which guidelines 1.3 require (24 Nov 2026).
     function validLicence(d) {
       return (d.corpus == 'scotus' && d.licence == 'CC BY 4.0')
         || (d.corpus == 'edacc' && d.licence == 'CC BY-SA 4.0')
         || (d.corpus == 'coraal' && d.licence == 'CC BY-NC-SA 4.0');
     }
-    function validRating(d) {
-      return d.keys().hasOnly(['uid', 'case', 'corpus', 'licence', 'guidelines', 'came_from', 'features',
-                               'who_right', 'record_right', 'corrected', 'feedback', 'played', 'created', 'updated'])
-        && d.keys().hasAll(['uid', 'case', 'corpus', 'licence', 'guidelines', 'came_from', 'features',
-                            'who_right', 'record_right', 'corrected', 'feedback', 'played', 'created', 'updated'])
+    function versionIds() { return ['v1', 'v2', 'v3', 'v4', 'v5']; }
+    function validEvaluation(d) {
+      return d.keys().hasOnly(['uid', 'spot', 'corpus', 'licence', 'guidelines', 'came_from', 'order', 'answers',
+                               'best', 'punct', 'punct_note', 'typed', 'played', 'seconds', 'created', 'updated',
+                               'difference', 'interest', 'comment', 'ambiguous', 'hearing', 'fits'])
+        && d.keys().hasAll(['uid', 'spot', 'corpus', 'licence', 'guidelines', 'came_from', 'order', 'answers',
+                            'best', 'punct', 'punct_note', 'typed', 'played', 'seconds', 'created', 'updated'])
         && d.uid == me()
-        && d.case is string && d.case.matches('[a-z][0-9]{5,6}')
+        && d.spot is string && d.spot.matches('s[0-9a-f]{9}')
         && validLicence(d)
-        && d.guidelines == '0.2'
-        && d.came_from in ['queue', 'card', 'data', 'mine', 'link']
-        && d.features is list && d.features.size() <= 10
-        && d.features.hasOnly(['overlap', 'stumble', 'name', 'number', 'written', 'soundalike', 'small', 'oneside', 'none', 'cant_tell'])
-        && d.who_right in ['record', 'engine', 'both', 'neither', 'cant_tell']
-        && d.record_right in ['yes', 'no', 'unsure']
-        && d.corrected is string && d.corrected.size() <= 2000
-        && d.feedback is string && d.feedback.size() <= 2000
-        && d.played is list && d.played.size() <= 3 && d.played.hasOnly(['short', 'long', 'word'])
+        && d.guidelines in ['1.0', '1.1', '1.2', '1.3']
+        && d.came_from in ['targeted', 'ordinary', 'check', 'link', 'mine']
+        && d.order is list && d.order.size() >= 2 && d.order.size() <= 5 && d.order.hasOnly(versionIds())
+        && d.answers is map && d.answers.keys().hasOnly(versionIds())
+        && d.answers.values().hasOnly(['right', 'harmless', 'wrong', 'cant_hear'])
+        && (d.best == '' || d.best in versionIds())
+        && d.punct is bool
+        && d.punct_note is string && d.punct_note.size() <= 500
+        && d.typed is string && d.typed.size() <= 2000
+        && d.played is list && d.played.size() <= 2 && d.played.hasOnly(['short', 'long'])
+        && d.seconds is int && d.seconds >= 0 && d.seconds <= 86400
         && d.created is timestamp
-        && d.updated == request.time;
+        && d.updated == request.time
+        // Optional (22 Nov 2026): is the difference in the words or only in the writing, how
+        // interesting the clip is (0 = not answered), and a comment.
+        && (!('difference' in d) || d.difference in ['', 'words', 'writing'])
+        && (!('interest' in d) || (d.interest is int && d.interest >= 0 && d.interest <= 5))
+        && (!('comment' in d) || (d.comment is string && d.comment.size() <= 1000))
+        // Optional (23 Nov 2026, guidelines 1.2): the audio fits more than one version.
+        && (!('ambiguous' in d) || d.ambiguous is bool)
+        // Guidelines 1.3 (24 Nov 2026): how clearly every word can be heard, and whether the audio
+        // could fit more than one version, asked once for the clip. Both, and an answer for every
+        // version, unless the words can't be made out; cant_hear is no longer a version's answer.
+        && (!('hearing' in d) || d.hearing in ['clear', 'difficult', 'cant'])
+        && (!('fits' in d) || d.fits in ['', 'no', 'possibly', 'yes'])
+        && (d.guidelines != '1.3' || (
+          d.keys().hasAll(['hearing', 'fits'])
+          && d.answers.values().hasOnly(['right', 'harmless', 'wrong'])
+          && (d.hearing == 'cant' || (d.fits != '' && d.answers.size() == d.order.size()))));
     }
-    match /ratings/{rid} {
+    match /evaluations/{eid} {
       // The document's name starts with its owner's uid, so a person can ask for
-      // their own rating of a case before it exists.
-      allow get: if signedIn() && (rid.split('__')[0] == me() || isAdmin());
+      // their own answer on a spot before it exists.
+      allow get: if signedIn() && (eid.split('__')[0] == me() || isAdmin());
       // Lists must ask for where('uid', '==', <own uid>); the admin may list them all.
-      allow list: if signedIn() && (resource.data.uid == me() || isAdmin());
+      allow list: if signedIn() && (resource.data.uid == me() || isAdmin() || isRobot());
       allow create: if mayRate()
-        && rid == me() + '__' + request.resource.data.case
-        && validRating(request.resource.data)
+        && eid == me() + '__' + request.resource.data.spot
+        && validEvaluation(request.resource.data)
         && request.resource.data.created == request.time;
+      // Changes are allowed for 24 hours after the first save, then the answer locks.
       allow update: if mayRate()
         && resource.data.uid == me()
-        && validRating(request.resource.data)
-        && request.resource.data.case == resource.data.case
-        && request.resource.data.created == resource.data.created;
-      // Anyone may delete their own ratings, gate or no gate.
+        && validEvaluation(request.resource.data)
+        && request.resource.data.spot == resource.data.spot
+        && request.resource.data.created == resource.data.created
+        && resource.data.created > request.time - duration.value(24, 'h');
+      // Anyone may delete their own answers, gate or no gate, locked or not.
       allow delete: if signedIn() && resource.data.uid == me();
     }
 
-    // ---- how many people rated each case, for "fewest ratings first" -----------
-    // One number goes up by one when a person's first rating of that case is
-    // written in the same batch, or down by one when they delete it. `last` names
-    // the case being changed.
-    function ratingOf(c) { return /databases/$(database)/documents/ratings/$(me() + '__' + c); }
-    function oldCount(c) {
-      return resource == null ? 0 : (c in resource.data.n ? resource.data.n[c] : 0);
+    // ---- what is revealed 24 hours after answering -------------------------------
+    function myAnswer(spot) { return /databases/$(database)/documents/evaluations/$(me() + '__' + spot); }
+    function answeredLongAgo(spot) {
+      return signedIn() && exists(myAnswer(spot))
+        && get(myAnswer(spot)).data.created < request.time - duration.value(24, 'h');
     }
-    function countsWrite() {
-      let d = request.resource.data;
-      let c = d.last;
-      let changed = resource == null ? d.n.keys().toSet() : d.n.diff(resource.data.n).affectedKeys();
-      return d.keys().hasOnly(['n', 'last'])
-        && c is string && d.n is map
-        && changed == [c].toSet()
-        && ((d.n[c] == oldCount(c) + 1 && !exists(ratingOf(c)) && existsAfter(ratingOf(c)))
-            || (d.n[c] == oldCount(c) - 1 && exists(ratingOf(c)) && !existsAfter(ratingOf(c))));
+    match /reveals/{spot} {
+      allow get: if isAdmin() || answeredLongAgo(spot);
+      allow list: if isAdmin();
+      allow write: if isAdmin();
     }
-    match /stats/counts {
+    match /tallies/{spot} {
+      allow get: if isAdmin() || answeredLongAgo(spot);
+      allow list: if isAdmin();
+      allow write: if isAdmin();
+      allow create, update: if isRobot() && spot.matches('s[0-9a-f]{9}')
+        && request.resource.data.keys().hasOnly(['n', 'rows', 'punct'])
+        && request.resource.data.keys().hasAll(['n', 'rows', 'punct'])
+        && request.resource.data.n is int && request.resource.data.n >= 4
+        && request.resource.data.rows is map && request.resource.data.punct is int;
+    }
+
+    // ---- how many raters each spot has, for choosing the next one ---------------
+    // Written by the admin page ("Publish tallies") and daily by the robot, never by raters.
+    match /stats/coverage {
       allow read: if signedIn();
-      allow create, update: if signedIn() && countsWrite();
-      allow delete: if false;
+      allow write: if isAdmin();
+      allow create, update: if isRobot() && request.resource.data.keys().hasOnly(['n'])
+        && request.resource.data.n is map;
+    }
+
+    // ---- the hidden "verified by Noah" mark -------------------------------------
+    match /verified/{uid} {
+      allow read, write: if isAdmin();
+    }
+
+    // ---- Noah's screening of spots before raters see them (15 Nov 2026) --------
+    // findings/screening/README.md. The queue names the engines and holds the AI
+    // judges' verdicts, so, like the reveals, nobody but the admin may read it; the
+    // answers are his alone. Both are written only from admin.html.
+    match /screening/{spot} {
+      allow read, write: if isAdmin();
+    }
+    match /screen_answers/{spot} {
+      allow read, write: if isAdmin();
     }
 
     // Everything else is closed.

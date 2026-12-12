@@ -3,16 +3,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Data</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600;700&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
 <style>
 /*TOKENS*/
 /*SITECSS*/
+/* The tables need the whole window, not the 70rem reading width of the other pages;
+   the paragraphs keep their own narrower widths (.lede, .column, footer). */
+.wrap { max-width: 160rem; padding-left: max(16px, 2vw); padding-right: max(16px, 2vw); }
 .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 28px; border-bottom: 1px solid var(--rule); }
 .tabs button { font: inherit; font-size: 15px; border: 1px solid var(--rule); border-bottom: 0; background: var(--bg); color: var(--muted); border-radius: 6px 6px 0 0; padding: 8px 14px; cursor: pointer; margin-bottom: -1px; }
 .tabs button[aria-selected="true"] { background: var(--card); color: var(--ink); font-weight: 600; }
-.panel { background: var(--card); border: 1px solid var(--rule); border-top: 0; border-radius: 0 0 6px 6px; padding: 16px 18px 20px; }
-.panel[hidden] { display: none; }
+.tab-panel { background: var(--card); border: 1px solid var(--rule); border-top: 0; border-radius: 0 0 6px 6px; padding: 16px 18px 20px; }
+.tab-panel[hidden] { display: none; }
 .viewer-tools { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
 .viewer-tools input[type=search] { font: inherit; font-size: 15px; padding: 7px 10px; border: 1px solid var(--rule); border-radius: 4px; background: var(--bg); color: var(--ink); min-width: min(100%, 22rem); }
 .viewer-count { font-size: 14px; color: var(--muted); }
@@ -25,7 +28,7 @@
 .range input { width: 50%; }
 .col-list { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 10px; font-size: 13.5px; }
 .col-help { font-size: 13.5px; margin: 10px 0 0; display: grid; grid-template-columns: minmax(8rem, 13rem) 1fr; gap: 3px 14px; }
-.col-help dt { font-family: var(--font-transcript); }
+.col-help dt { font-family: var(--font-code); }
 .col-help dd { margin: 0; color: var(--muted); }
 .grid-wrap { overflow-x: auto; margin-top: 14px; border: 1px solid var(--rule); border-radius: 4px; }
 table.data { border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; min-width: 100%; }
@@ -50,6 +53,21 @@ table.data td.num { text-align: right; }
 table.data td.hear { padding-right: 0; }
 .hear button { font: inherit; font-size: 13px; white-space: nowrap; color: var(--accent); background: none; border: 1px solid var(--rule); border-radius: 4px; padding: 1px 7px; cursor: pointer; }
 .hear button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--card); }
+details.more { max-width: var(--measure); }
+/* What one row means (20 Nov 2026 redesign): a real row, each part tagged with its column. */
+.row-pic { margin: 26px 0 0; max-width: 46rem; }
+.row-pic[hidden] { display: none; }
+.rp-card { background: var(--card); border: 1px solid var(--rule); border-top: 4px solid var(--e-meaning); border-radius: 12px; padding: 14px 18px 16px; display: grid; gap: 10px; }
+.rp-part { margin: 0; font-size: 15px; display: grid; gap: 2px; align-content: start; }
+.rp-cols { display: flex; flex-wrap: wrap; gap: 4px; align-items: flex-start; }
+.rp-cols code { font-size: 12px; color: var(--muted); background: var(--bg); border: 1px solid var(--rule); border-radius: 4px; padding: 0 5px; }
+.rp-line { padding: 6px 0 2px; }
+.rp-ref { background: var(--bg); border-left: 3px solid var(--record); padding: 8px 10px; border-radius: 0 6px 6px 0; }
+.rp-who { font-size: 14px; font-weight: 700; display: block; }
+.rp-who .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--who); margin-right: 6px; }
+.rp-text { font-size: 18px; }
+.rp-text mark { background: var(--mark); color: var(--mark-ink); padding: 0 3px; border-radius: 3px; }
+.rp-tags { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 10px 16px; border-top: 1px solid var(--rule); padding-top: 10px; }
 </style>
 
 <!-- The data: one big table of every case the failure searches found, one of every
@@ -58,24 +76,59 @@ table.data td.hear { padding-right: 0; }
 <div class="wrap">
   <nav class="site-nav" id="nav" aria-label="Pages"></nav>
   <h1>The data</h1>
-  <p class="lede">Everything behind the site, in tables you can search, filter and download. Pick a table, type to search every column, and narrow it down column by column.</p>
+  <p class="lede">The tables behind the site, to search, filter and download.</p>
+  <p class="column">This project judges one thing: whether the words that were said were written down. It does not judge who was speaking, or how a word was written.</p>
+  <details class="more"><summary>More about what is judged</summary>
+    <p>Before two transcripts are compared, both are normalized so that the comparison is fair: lower case, no punctuation, no “uh” or “um”, numbers as figures. “Gonna” against “going to”, or “can’t” against “cannot”, is not counted as an error. “Can” against “can’t”, or “drive” against “dive”, is. <a href="normalizer.html">How errors are counted</a> has the rules and their limits.</p>
+    <p>Speaker labels are left out on purpose. Working out who is speaking (diarization) is a separate kind of evaluation that this project does not do. In practice it is partly solved by recording each speaker on their own channel, and by other methods not examined here.</p>
+  </details>
+
+  <figure class="row-pic" id="row-pic" aria-labelledby="row-pic-cap" hidden>
+    <div class="rp-card">
+      <p class="rp-part rp-where"><span class="rp-cols"><code>corpus</code> <code>recording</code> <code>start</code></span><span id="rp-where"></span></p>
+      <div class="rp-part rp-line rp-ref">
+        <span class="rp-cols"><code>record</code></span>
+        <span class="rp-who compare-ref-title">Reference transcript ([[“ground truth”|…according to a fallible human.]])</span>
+        <span class="rp-text compare-text" id="rp-record"></span>
+      </div>
+      <div class="rp-part rp-line">
+        <span class="rp-cols"><code>engine</code> <code>engine_wrote</code></span>
+        <span class="rp-who no-tags" id="rp-engine"></span>
+        <span class="rp-text compare-text" id="rp-wrote"></span>
+      </div>
+      <div class="rp-tags">
+        <p class="rp-part"><span class="rp-cols"><code>kind</code> <code>subkind</code></span><span id="rp-kind"></span></p>
+        <p class="rp-part"><span class="rp-cols"><code>others_right</code></span><span id="rp-others"></span></p>
+        <p class="rp-part"><span class="rp-cols"><code>sonnet_meaning</code> <code>sonnet_severity</code></span><span id="rp-judge"></span></p>
+      </div>
+    </div>
+    <figcaption id="row-pic-cap" class="hint">What one row of the first table means: where the spot is, what the human transcript has, what one engine wrote there, what kind of difference the search found, and what the AI judge made of it. The grey labels are the column names.</figcaption>
+  </figure>
 
   <div class="tabs" role="tablist">
     <button type="button" role="tab" id="tab-errors" aria-selected="true" aria-controls="panel-errors">Every error case</button>
     <button type="button" role="tab" id="tab-recordings" aria-selected="false" aria-controls="panel-recordings">Every recording and engine</button>
     <button type="button" role="tab" id="tab-other" aria-selected="false" aria-controls="panel-other">The other tables</button>
   </div>
-  <div class="panel" role="tabpanel" id="panel-errors" aria-labelledby="tab-errors">
-    <p class="column" style="margin-top: 0">One row per case the failure searches list: meaning changes, invented words, edits, skips and breakdowns, plus the spots where every engine differs from the reference. Not every case found is a row: about 80,000 restarts an engine tidied away (a speaker's false starts) are counted in the rates but not listed one by one, so the edits rows are CORAAL's rewritten grammar only. The AI judge's answers (Claude Sonnet, which read every listed case) are in the last columns. A second AI judge, Qwen 3.8, is still reading the cases, so its answers are left out until it finishes. <a href="data/errors.csv" download>Download the whole file (CSV)</a>.</p>
-    <p class="column">The most serious rows have a Play button with about 15 seconds of the recording around the error: those Sonnet called opposite or gave a severity of 3 or 4. Nobody has checked these by ear yet. Earnings-22 has no clips, because its audio has no stated licence. Supreme Court audio is public domain; EdAcc's is CC BY-SA 4.0 and CORAAL's CC BY-NC-SA 4.0. Who made them is under “Credits and licences” at the bottom of this page.</p>
+  <div class="tab-panel" role="tabpanel" id="panel-errors" aria-labelledby="tab-errors">
+    <p class="column" style="margin-top: 0">One row for each case the error searches list, with the AI judge's reading of it. <span id="errors-download"><a href="data/errors.csv" download>Download the whole file (CSV)</a></span>.</p>
+    <p class="column">Of the most serious rows, <span id="clip-share">most</span> have a Play button with about <span id="clip-length">17 seconds</span> of audio around the error.</p>
+    <details class="more"><summary>More about this table</summary>
+      <p>The rows are the cases the failure searches list: semantic errors (kind “meaning”), insertions in pauses where the voice detector hears no speech (“invented”), non-verbatim edits (“edits”), runs of deletions (“skips”) and breakdowns such as repetition loops. The spots where every engine differs from the reference are rows too.</p>
+      <p><span id="not-counted">Some</span> rows are listed but left out of the rates; the column not_counted says why.</p>
+      <p>Not every case found is a row. About <span id="restart-count">tens of thousands of</span> restart deletions (a speaker's false starts the engine left out) are counted in the rates but not listed one by one. So the edits rows are CORAAL's standardized grammar only.</p>
+      <p>The AI judge's answers are in the last columns. The judge is Claude Sonnet, judging from the text, not by ear; it read <span id="unjudged">every case but the breakdowns</span>. A second AI judge, Qwen 3.8, is still reading the cases, so its answers are left out until it finishes.</p>
+      <p>The most serious rows are the ones Sonnet called opposite or gave a severity of 3 or 4, on the three data sets with audio. Only some of the clips have been checked by ear. Earnings-22 has no clips, because its audio has no stated licence. Supreme Court audio is public domain; EdAcc's is CC BY-SA 4.0 and CORAAL's CC BY-NC-SA 4.0. Who made them is under <a href="#credits">Credits and licences</a>.</p>
+    </details>
     <div class="viewer" id="viewer-errors"></div>
   </div>
-  <div class="panel" role="tabpanel" id="panel-recordings" aria-labelledby="tab-recordings" hidden>
+  <div class="tab-panel" role="tabpanel" id="panel-recordings" aria-labelledby="tab-recordings" hidden>
     <p class="column" style="margin-top: 0">One row per recording and engine, every data set, from the engines' current runs. <a href="data/recordings.csv" download>Download the whole file (CSV)</a>.</p>
     <div class="viewer" id="viewer-recordings"></div>
   </div>
-  <div class="panel" role="tabpanel" id="panel-other" aria-labelledby="tab-other" hidden>
-    <p class="column" style="margin-top: 0">The smaller tables behind each finding, grouped by what they are about, each with the line its folder's notes give it. Pick one to open it below. Very long tables show their first 5,000 rows.</p>
+  <div class="tab-panel" role="tabpanel" id="panel-other" aria-labelledby="tab-other" hidden>
+    <p class="column" style="margin-top: 0">The smaller tables behind each finding, grouped by topic. Pick one to open it.</p>
+    <details class="more"><summary>More</summary><p>Each table comes with the line its folder's notes give it. Very long tables show their first 5,000 rows.</p></details>
     <div class="groups" id="groups"></div>
     <h3 id="other-title" style="margin-top: 24px"></h3>
     <p id="other-desc" class="hint"></p>
@@ -84,7 +137,10 @@ table.data td.hear { padding-right: 0; }
 
   <section id="credits">
     <h2>Credits and licences</h2>
-    <p class="column">The audio and the reference transcripts on this site were made by the people below. The speech engines' text was written by AI models run for this project, and the tables are this project's own work, made with a lot of help from AI (<a href="ai.html">how AI was used</a>).</p>
+    <p class="column">The audio and the reference transcripts were made by the people credited here. The speech engines' text was written by AI models run for this project.</p>
+    <details class="more"><summary>More</summary>
+      <p>The tables are this project's own work, made with a lot of help from AI (<a href="ai.html">how AI was used</a>).</p>
+    </details>
   </section>
 
   <footer><p id="built"></p></footer>
@@ -97,8 +153,27 @@ table.data td.hear { padding-right: 0; }
 <script>
 const D = /*DATA*/{};
 siteNav($("#nav"), D.pages, "data.html");
+if (D.restarts) $("#restart-count").textContent = D.restarts.toLocaleString("en-US");
+// The numbers in the sentences above, worked out by tools/build_data.py (page_data),
+// each with a hover box saying what was counted.
+Object.entries(D.facts || {}).forEach(([id, text]) => { const n = document.getElementById(id); if (n) rich(n, text); });
 $("#built").textContent = `Built ${D.built} by tools/build_data.py from the files in findings/ and the engines' current runs.`;
 Credits.list($("#credits"), D.credits);
+
+// The picture of what one row means, from a real row build_data.example_row() picks.
+const X = D.example;
+if (X) {
+  const SETS = { scotus: "Supreme Court", edacc: "EdAcc", coraal: "CORAAL", earnings22: "Earnings-22" };
+  const spot = (around, word) => [el("span", { class: "ctx" }, "… " + around.before + " "), el("mark", {}, word), el("span", { class: "ctx" }, " " + around.after + " …")];
+  $("#rp-where").textContent = `${SETS[X.corpus] || X.corpus}, recording ${X.recording}, ${clock(X.start)} in`;
+  $("#rp-record").append(...spot(X.recordAround, X.record));
+  $("#rp-engine").append(el("span", { class: "dot", style: `--who: var(--${X.engine.toLowerCase()}, var(--muted))` }), X.engine);
+  $("#rp-wrote").append(...spot(X.engineAround, X.engine_wrote));
+  $("#rp-kind").textContent = `${X.kind}, ${X.subkind}`;
+  $("#rp-others").textContent = X.others_right.split(" ").join(", ") + " wrote the human transcript's words";
+  $("#rp-judge").textContent = `Claude Sonnet's reading: ${X.sonnet_meaning}, severity ${X.sonnet_severity} of 4`;
+  $("#row-pic").hidden = false;
+}
 
 // What the columns of the two big tables mean.
 const HELP = {
@@ -106,31 +181,31 @@ const HELP = {
     case: "The case's id (f… a failure search case, b… a breakdown).",
     corpus: "The data set.", part: "Term, split, place or region of the data set.",
     recording: "The recording's id.", engine: "The speech engine that wrote the text.",
-    kind: "Which search found it: meaning, invented, edits, skips or breakdown.",
-    subkind: "What the rule saw: negation (a “not” lost or added), number, word, dialect_changed, restarts_dropped…",
+    kind: "Which search found it: meaning (semantic errors), invented (insertions in pauses where the voice detector hears no speech), edits (non-verbatim transcription), skips (runs of deletions) or breakdown (repetition loops and other stretches where the output falls apart).",
+    subkind: "What the rule saw: negation, number, word, added or dropped (meaning); the grammar feature standardized, such as zero-copula or habitual-be (edits); word or phrase (invented); short, long or whole-turn (skips); loop, blackout or artifact (breakdown).",
     start: "Seconds into the recording (the engine's own word times). Empty, shown as “unknown”, where the search lost its place: such a row has no clip and no link.", end: "Where the case ends, in seconds.",
     record: "What the reference (“true”) transcript has here.", engine_wrote: "What the engine wrote instead.",
     record_context: "The reference around it, the passage in [brackets].", engine_context: "The engine's text around it.",
     others_right: "Other engines that agree with the reference here.",
     found_by: "A failure search, a breakdown search, or every engine differing from the reference.",
-    sonnet_meaning: "Claude Sonnet's reading (an AI model, through Anthropic's API): same, reworded, changed, opposite or garbled. Sonnet has read every case. Preliminary: not checked by a person.",
+    sonnet_meaning: "Claude Sonnet's reading (an AI model, through Anthropic's API): same, reworded, changed, opposite or garbled. Sonnet has read every case but the breakdowns. Preliminary: not checked by a person.",
     sonnet_severity: "Sonnet's severity, 0 (nothing a reader would care about) to 4 (reverses or loses the point).",
     sonnet_reference_doubt: "Whether Sonnet thinks the reference itself may be wrong here.",
     sonnet_reason: "The first sentence of Sonnet's reason (the whole answer is in the project's judge files).",
     qwen_meaning: "Qwen 3.8 27B's reading (a local AI model), same choices as Sonnet's. Only in the table once Qwen has read every case.", qwen_severity: "Qwen's severity, 0 to 4.",
     sonnet_story_score: "On 300 test cases only: how good an example Sonnet thinks it is, 0 to 3.",
-    not_counted: "Why a case is shown here but left out of the rates: the same spot as a meaning case, a skip at a chunk seam, or gone after a repaired transcript. Empty for most.",
+    not_counted: "Why a case is shown here but left out of the rates: the same spot as a meaning case, a skip at a chunk seam, gone after a repaired transcript, or gone when Nemotron joined (a word change counts only when at least half the other engines heard the record's word, and with a fourth engine some no longer qualify). Empty for most.",
   },
   recordings: {
     corpus: "The data set.", part: "Term, split, place or region.", recording: "The recording's id.",
     engine: "The speech engine.", run: "The run folder the transcript comes from.", minutes: "Length of the recording.",
-    reference_words: "Words in the reference, as scored.",
-    error_rate: "Errors over reference words, in percent, on the benchmark rule (case, punctuation and fillers ignored).",
-    substituted: "Reference words written as another word.", dropped: "Reference words the engine left out.",
-    added: "Words the engine wrote that the reference does not have.",
-    found_meaning: "Cases the meaning-change search found, leaving out spots where every engine differs.", found_invented: "Cases the invented-words search found.",
-    found_edits: "Cases the edits search listed: dialect features rewritten, which only CORAAL's reference marks reliably, so it is 0 on the other data sets.", found_skips: "Cases the skips search found.",
-    found_breakdown: "Stretches where the engine broke down.", judged_opposite: "Cases Sonnet judged to say the opposite, leaving out spots where every engine differs.",
+    reference_words: "Words in the reference's normalized text, the text that is scored.",
+    error_rate: "Word error rate (WER): substitutions, deletions and insertions over reference words, in percent, scored on normalized text (the benchmark rule: case, punctuation and fillers ignored).",
+    substituted: "Substitutions: reference words written as another word.", dropped: "Deletions: reference words the engine left out.",
+    added: "Insertions: words the engine wrote that the reference does not have.",
+    found_meaning: "Cases the semantic-error search found, leaving out spots where every engine differs.", found_invented: "Cases the search for insertions in pauses (where the voice detector hears no speech) found.",
+    found_edits: "Cases the non-verbatim search listed: dialect features standardized, which only CORAAL's reference marks reliably, so it is 0 on the other data sets.", found_skips: "Cases the search for runs of deletions found.",
+    found_breakdown: "Stretches where the engine's output broke down (a repetition loop, a blackout or stray text).", judged_opposite: "Cases Sonnet judged to say the opposite, leaving out spots where every engine differs.",
   },
 };
 const LONG = new Set(["record", "engine_wrote", "record_context", "engine_context", "evidence", "sonnet_reason"]);
@@ -206,7 +281,11 @@ function viewer(root, rows, cols, opts = {}) {
   root.append(tools);
   if (opts.clip) {
     const total = rows.filter(r => opts.clip(r)).length;
+    // Ticked by default (Noah, 13 Nov): the rows with a clip to hear come first; untick
+    // to see the text-only rows too (Earnings-22, and rows whose clip isn't cut).
     const only = el("input", { type: "checkbox" });
+    only.checked = total > 0;
+    if (only.checked) filters.clip = r => opts.clip(r);
     only.addEventListener("change", () => { only.checked ? filters.clip = r => opts.clip(r) : delete filters.clip; update(); });
     if (total) tools.append(el("label", { class: "viewer-only" }, only, `Only rows with a clip (${total.toLocaleString()})`));
   }
@@ -345,6 +424,24 @@ function loadCsv(url) {
     .then(text => Papa.parse(text, { header: true, skipEmptyLines: true }));
 }
 
+// The error list is over the host's 16 MB a file, so build_data.py also writes it in parts,
+// named in errors-parts.json. Without that file the page reads errors.csv whole.
+function loadErrors() {
+  return fetch("data/errors-parts.json").then(r => r.ok ? r.json() : null).catch(() => null).then(parts => {
+    if (!parts) return loadCsv("data/errors.csv");
+    const links = $("#errors-download");
+    if (links) {
+      links.textContent = "Download the whole file (CSV, in " + parts.length + " parts): ";
+      parts.forEach((f, i) => {
+        if (i) links.append(", ");
+        links.append(el("a", { href: "data/" + f, download: "" }, "part " + (i + 1)));
+      });
+    }
+    return Promise.all(parts.map(f => loadCsv("data/" + f)))
+      .then(got => ({ data: got.flatMap(g => g.data), meta: got[0].meta }));
+  });
+}
+
 function hearAt(r) {
   const url = EXPLORERS[r.corpus];
   return url ? `${url}#${recordingHash(r.corpus, r.recording, Number(r.start))}` : "";
@@ -359,7 +456,7 @@ function open(which) {
   // A page without the clips file still works: it just has no Play buttons.
   const clips = which !== "errors" ? Promise.resolve(null)
     : fetch("data/row-clips.json").then(r => r.ok ? r.json() : null).catch(() => null);
-  Promise.all([loadCsv(`data/${which}.csv`), clips]).then(([p, c]) => viewer(root, p.data, p.meta.fields, {
+  Promise.all([which === "errors" ? loadErrors() : loadCsv(`data/${which}.csv`), clips]).then(([p, c]) => viewer(root, p.data, p.meta.fields, {
     help: HELP[which], name: `${which}-filtered.csv`,
     link: which === "errors" ? hearAt : null,
     unknown: which === "errors" ? new Set(["start", "end"]) : null,

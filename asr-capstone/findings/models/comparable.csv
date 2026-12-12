@@ -1,0 +1,8 @@
+engine,design,parameters_billions,maker_says_it_is_for,ran_on,speed_x_realtime,speed_from,supreme_court_error_rate,error_rate_from,verbatim_error_rate_ot2017
+Parakeet TDT 0.6B v3,Transducer,0.6,"""high-throughput speech-to-text transcription""",the laptop,47.0,OT2017 on the laptop (Sept 2026),5.47,"all four terms, 258 arguments",17.2
+Canary-1b-v2,Encoder-decoder,0.98,"""Comparable quality to models 3x larger, while being up to 10x faster""",the laptop,35.3,OT2017 on the laptop (Sept 2026),6.68,"OT2017 only, 61 arguments",16.1
+Whisper large-v3,Encoder-decoder,1.55,researchers; OpenAI warn against high-risk domains,the laptop,18.2,OT2017 on the laptop (Sept 2026),5.52,"all four terms, 258 arguments",14.0
+Granite Speech 4.1 2B,Audio encoder + text LLM,2.3,"""enterprise applications""; ""use cases on the edge""",the laptop,7.9,OT2017 on the laptop (Sept 2026),7.76,"OT2017 only, 61 arguments",17.1
+Voxtral Mini 3B,Audio encoder + text LLM,4.7,"""local and edge deployments""",the laptop,7.1,OT2017 on the laptop (Sept 2026),5.91,"OT2017 only, 61 arguments",14.2
+Qwen3-ASR 1.7B,Audio encoder + text LLM,2.0,not stated,the laptop,4.6,"OT2017 on the laptop (Sept 2026); about 7 on the other data sets",4.12,"all four terms, 258 arguments",15.0
+Nemotron 3.5 Transcribe,Audio encoder + text LLM,34,"""Highest accuracy, customization, and fine-tuning""",a rented 96 GB card,,"not run on the laptop; 200 to 450 on the rented card",5.14,"all four terms, 258 arguments",

@@ -1,0 +1,5 @@
+model,controls,under 0.5,with identical texts,"of those, under 0.5","middle score, identical texts"
+"RoBERTa, texts as a pair (the first run)",100,4,40,0,0.9847
+RoBERTa,100,2,40,0,0.9837
+DeBERTa,100,46,40,10,0.7102
+Flan-T5,100,26,40,9,0.8334

@@ -1,0 +1,889 @@
+{
+  "about": "What each speech-to-text engine's makers say about it: model cards, official release posts, technical reports. Checked 13 November 2026. Quotes are verbatim (markdown bold removed). null means the makers do not say. Numbers in 'benchmarks' are the makers' own unless 'reported_by' says otherwise. See README.md in this folder for the comparison and for conflicts with the repo's notes.",
+  "checked": "2026-11-13",
+  "engines": [
+    {
+      "id": "qwen3-asr-1.7b",
+      "name": "Qwen3-ASR 1.7B",
+      "maker": "Alibaba (Qwen team)",
+      "checkpoint_id": "Qwen/Qwen3-ASR-1.7B-hf",
+      "checkpoint_note": "The project loads the -hf copy: the same model repackaged for the transformers library, published 26 June 2026. The original release is Qwen/Qwen3-ASR-1.7B.",
+      "used_on": [
+        "Supreme Court",
+        "CORAAL",
+        "Earnings-22",
+        "EdAcc"
+      ],
+      "release_date": {
+        "value": "2026-01-29",
+        "quote": "2026.1.29: We have released the Qwen3-ASR series (0.6B/1.7B) and the Qwen3-ForcedAligner-0.6B model.",
+        "source": "https://github.com/QwenLM/Qwen3-ASR",
+        "also": "Technical report submitted to arXiv 29 Jan 2026 (https://arxiv.org/abs/2601.21337). The -hf checkpoint: '2026.6.26: Native Transformers support is now available!' (same GitHub page)."
+      },
+      "parameters": {
+        "total": "about 2B (name says 1.7B, which is the size of its text LLM)",
+        "text_side": "Qwen3-1.7B",
+        "audio_encoder": "300M (AuT encoder)",
+        "quote": "Qwen3-ASR-1.7B is built with Qwen3-1.7B, a projector, and an AuT encoder with 300M parameters and 1024 hidden size.",
+        "source": "https://arxiv.org/abs/2601.21337 (section 2.1)",
+        "note": "Qwen do not give a single total. Hugging Face's file count: 2.04B for the -hf checkpoint, 2.35B for the original; the makers do not explain the difference."
+      },
+      "architecture_plain": "Audio encoder feeding a text language model (Qwen call it a Large Audio-Language Model).",
+      "audio_encoder": "AuT, about 300M, itself first trained as an attention encoder-decoder speech recogniser; 12.5 audio tokens per second.",
+      "text_decoder": "Qwen3-1.7B, a pretrained text LLM, via a projector. Initialised from Qwen3-Omni.",
+      "training_data": {
+        "summary": "Encoder pretrained on about 40 million hours of pseudo-labelled speech (mostly Chinese and English); whole model then pretrained on 3 trillion tokens of audio, vision and text (as Qwen3-Omni); then fine-tuned on a smaller multilingual ASR set plus non-speech, streaming and context-biasing data; then reinforcement learning on about 50,000 utterances.",
+        "hours": "about 40 million (encoder pretraining only)",
+        "transcript_origin": "Pseudo-labels for the encoder stage; the labelling model is not named. Sources and transcript style of the fine-tuning set are not stated.",
+        "quotes": [
+          "We leverage approximately 40 million hours of pseudo-labeled ASR data, where the majority is in Chinese and English.",
+          "In the SFT stage, we perform style transfer on the ASR input/output format with a substantially smaller set of multilingual data that is disjoint from the pretraining corpus.",
+          "It turns out that RL plays an essential role in models' noise robustness, transcription stability and ability to analyze difficult cases."
+        ],
+        "source": "https://arxiv.org/abs/2601.21337 (section 2.2)"
+      },
+      "languages": {
+        "value": "30 languages and 22 Chinese dialects (52 in all)",
+        "quote": "support language identification and speech recognition for 30 languages and 22 Chinese dialects, so as to English accents from multiple countries and regions.",
+        "source": "https://huggingface.co/Qwen/Qwen3-ASR-1.7B"
+      },
+      "audio_length": {
+        "value": "up to 20 minutes per call (1,200 s)",
+        "quote": "Qwen3-ASR-1.7B and Qwen3-ASR-0.6B naturally support single speech no longer than 20 minutes and streaming/offline unified inference.",
+        "source": "https://arxiv.org/abs/2601.21337 (section 2.3, Table 1)"
+      },
+      "outputs": {
+        "punctuation_and_capitals": "Not stated as a feature; the report's example output is punctuated and cased ('Today we release models including Qwen3-ASR-1.7B.').",
+        "timestamps": "Not from the ASR model. A separate model, Qwen3-ForcedAligner-0.6B, 'supports timestamp prediction for arbitrary units within up to 5 minutes of speech in 11 languages.'",
+        "style": null,
+        "other": "Trained to ignore instructions: 'we train the model to be an ASR-only model that does not follow natural-language instructions in the prompt, in order to mitigate instruction injection and instruction-following failures.' Takes optional context text: 'the model learns to utilize the context tokens inside the system prompt as background knowledge'. Has a defined empty output for 'no speech detected'.",
+        "source": "https://arxiv.org/abs/2601.21337 (section 2.2); https://huggingface.co/Qwen/Qwen3-ASR-1.7B"
+      },
+      "licence": {
+        "value": "Apache 2.0",
+        "source": "https://arxiv.org/abs/2601.21337 (abstract)"
+      },
+      "intended_use": {
+        "quote": "two all-in-one ASR models with language identification (LID) ability for 52 languages and dialects",
+        "source": "https://arxiv.org/abs/2601.21337 (section 1)",
+        "note": "No separate intended-use statement on the card or in the report."
+      },
+      "design_aims": [
+        {
+          "quote": "Compared with traditional ASR, this paradigm can take advantage of the language modeling capabilities and world knowledge of large language models. The model first forms a high-level understanding of the audio signal and then generates transcription conditioned on this understanding, rather than relying solely on bottom-up acoustic pattern matching.",
+          "source": "https://arxiv.org/abs/2601.21337 (section 1)"
+        },
+        {
+          "quote": "Under this paradigm, issues that are relatively challenging for conventional ASR models—such as long-form transcription, robustness to noise, world-knowledge and named-entity recognition, as well as multilingual and dialectal coverage, can be addressed more naturally.",
+          "source": "https://arxiv.org/abs/2601.21337 (section 1)"
+        },
+        {
+          "quote": "We conduct comprehensive internal evaluation besides the open-sourced benchmarks as ASR models might differ little on open-sourced benchmark scores but exhibit significant quality differences in real-world scenarios.",
+          "source": "https://arxiv.org/abs/2601.21337 (abstract)"
+        }
+      ],
+      "benchmarks": [
+        {
+          "benchmark": "LibriSpeech test-clean / test-other, WER",
+          "value": "1.63 / 3.38",
+          "source": "https://huggingface.co/Qwen/Qwen3-ASR-1.7B"
+        },
+        {
+          "benchmark": "GigaSpeech, WER",
+          "value": "8.45",
+          "source": "https://huggingface.co/Qwen/Qwen3-ASR-1.7B"
+        },
+        {
+          "benchmark": "TED-LIUM, WER",
+          "value": "4.50",
+          "source": "https://huggingface.co/Qwen/Qwen3-ASR-1.7B"
+        },
+        {
+          "benchmark": "VoxPopuli (English), WER",
+          "value": "9.15",
+          "source": "https://huggingface.co/Qwen/Qwen3-ASR-1.7B"
+        },
+        {
+          "benchmark": "Dialog-Accented English (Qwen internal), WER",
+          "value": "16.07 (Whisper large-v3 21.30 in the same table)",
+          "source": "https://huggingface.co/Qwen/Qwen3-ASR-1.7B"
+        },
+        {
+          "benchmark": "Open ASR Leaderboard, 9-set mean WER",
+          "value": "4.94",
+          "reported_by": "NVIDIA, not Qwen (leaderboard figures of 21 October 2026)",
+          "source": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Transcribe-Technical-Report.pdf (Table 6)"
+        }
+      ],
+      "hallucination_fillers_limits": {
+        "hallucination": null,
+        "fillers_disfluencies": null,
+        "limits": null,
+        "note": "The card and report do not use the words hallucination, filler or disfluency. Internal test sets include a TongueTwister set and 'nonfluent and tongue-twister-like repetitive speech' (report section 4.1)."
+      }
+    },
+    {
+      "id": "whisper-large-v3",
+      "name": "Whisper large-v3",
+      "maker": "OpenAI",
+      "checkpoint_id": "openai/whisper-large-v3",
+      "checkpoint_note": "Run through faster-whisper (pipeline/config/default.yaml, model: large-v3), which uses a converted copy of these weights.",
+      "used_on": [
+        "Supreme Court",
+        "CORAAL",
+        "Earnings-22",
+        "EdAcc"
+      ],
+      "release_date": {
+        "value": "2023-11-06",
+        "quote": "We're pleased to announce the latest iteration of Whisper, called large-v3.",
+        "source": "https://github.com/openai/whisper/discussions/1762",
+        "also": "The Whisper paper (all sizes) was posted 6 Dec 2022: https://arxiv.org/abs/2212.04356"
+      },
+      "parameters": {
+        "total": "1,550M",
+        "text_side": null,
+        "audio_encoder": null,
+        "quote": "large-v3 | 1550 M",
+        "source": "https://huggingface.co/openai/whisper-large-v3 (Model details table)",
+        "note": "OpenAI do not split the count. The paper says 'The encoder and decoder have the same width and number of transformer blocks' (section 2.2)."
+      },
+      "architecture_plain": "Encoder-decoder (sequence-to-sequence): an audio encoder and its own text decoder, trained together on transcripts only.",
+      "audio_encoder": "Transformer encoder on 128-bin log-Mel spectrograms of 30-second windows.",
+      "text_decoder": "Transformer decoder trained with the encoder; OpenAI call it 'an audio-conditional language model'.",
+      "training_data": {
+        "summary": "1 million hours of weakly labelled audio (audio with transcripts found on the internet) plus 4 million hours labelled by Whisper large-v2, 2 epochs.",
+        "hours": "5 million (1M weakly labelled + 4M pseudo-labelled)",
+        "transcript_origin": "Mixed: human transcripts found on the web, with machine-made ones filtered out; plus 4M hours written by Whisper large-v2.",
+        "quotes": [
+          "The Whisper large-v3 model was trained on 1 million hours of weakly labeled audio and 4 million hours of pseudo-labeled audio collected using Whisper large-v2. The model was trained for 2.0 epochs over this mixture dataset.",
+          "we train Whisper models to predict the raw text of transcripts without any significant standardization, relying on the expressiveness of sequence-to-sequence models to learn to map between utterances and their transcribed form.",
+          "In order to avoid learning “transcript-ese”, we developed many heuristics to detect and remove machine-generated transcripts from the training dataset."
+        ],
+        "source": "https://huggingface.co/openai/whisper-large-v3; https://cdn.openai.com/papers/whisper.pdf (section 2.1)"
+      },
+      "languages": {
+        "value": "Multilingual; the card lists 99 language tags, and large-v3 adds a Cantonese token. OpenAI say it is strong in about 10.",
+        "quote": "They show strong ASR results in ~10 languages.",
+        "source": "https://huggingface.co/openai/whisper-large-v3 (Evaluated Use)"
+      },
+      "audio_length": {
+        "value": "30-second window; longer audio must be cut up and stitched",
+        "quote": "Whisper has a receptive field of 30-seconds. To transcribe audios longer than this, one of two long-form algorithms are required",
+        "source": "https://huggingface.co/openai/whisper-large-v3 (Chunked Long-Form)"
+      },
+      "outputs": {
+        "punctuation_and_capitals": "Not listed as a feature; it writes text in the style of its web transcripts ('the raw text of transcripts').",
+        "timestamps": "Sentence-level and word-level timestamps on request (return_timestamps).",
+        "style": null,
+        "other": "Also translates into English and identifies the language.",
+        "source": "https://huggingface.co/openai/whisper-large-v3"
+      },
+      "licence": {
+        "value": "MIT (OpenAI's GitHub); the Hugging Face card is tagged apache-2.0",
+        "quote": "Whisper's code and model weights are released under the MIT License.",
+        "source": "https://github.com/openai/whisper (License)"
+      },
+      "intended_use": {
+        "quote": "The primary intended users of these models are AI researchers studying robustness, generalization, capabilities, biases, and constraints of the current model. However, Whisper is also potentially quite useful as an ASR solution for developers, especially for English speech recognition.",
+        "source": "https://huggingface.co/openai/whisper-large-v3 (Evaluated Use)",
+        "also": "We recommend against use in high-risk domains like decision-making contexts, where flaws in accuracy can lead to pronounced flaws in outcomes."
+      },
+      "design_aims": [
+        {
+          "quote": "We study the capabilities of speech processing systems trained simply to predict large amounts of transcripts of audio on the internet.",
+          "source": "https://arxiv.org/abs/2212.04356 (abstract)"
+        },
+        {
+          "quote": "Following the trend of recent work leveraging web-scale text from the internet for training machine learning systems, we take a minimalist approach to data pre-processing.",
+          "source": "https://cdn.openai.com/papers/whisper.pdf (section 2.1)"
+        },
+        {
+          "quote": "Since our decoder is an audio-conditional language model, we also train it to condition on the history of text of the transcript in the hope that it will learn to use longer-range text context to resolve ambiguous audio.",
+          "source": "https://cdn.openai.com/papers/whisper.pdf (section 2.3)"
+        },
+        {
+          "quote": "Whisper is a general-purpose speech recognition model. It is trained on a large dataset of diverse audio and is also a multitasking model that can perform multilingual speech recognition, speech translation, and language identification.",
+          "source": "https://github.com/openai/whisper"
+        }
+      ],
+      "benchmarks": [
+        {
+          "benchmark": "Error reduction against large-v2 (Common Voice 15, FLEURS)",
+          "value": "10% to 20% fewer errors",
+          "quote": "showing 10% to 20% reduction of errors compared to Whisper large-v2",
+          "source": "https://huggingface.co/openai/whisper-large-v3"
+        },
+        {
+          "benchmark": "Open ASR Leaderboard, 9-set mean WER",
+          "value": "6.66",
+          "reported_by": "NVIDIA, not OpenAI",
+          "source": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Transcribe-Technical-Report.pdf (Table 6)"
+        },
+        {
+          "benchmark": "Open ASR long-form track: Earnings-21 / Earnings-22 / CORAAL / mean WER",
+          "value": "9.71 / 13.16 / 18.89 / 13.92",
+          "reported_by": "NVIDIA, not OpenAI",
+          "source": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Transcribe-Technical-Report.pdf (Table 7)"
+        }
+      ],
+      "hallucination_fillers_limits": {
+        "hallucination": {
+          "quote": "because the models are trained in a weakly supervised manner using large-scale noisy data, the predictions may include texts that are not actually spoken in the audio input (i.e. hallucination). We hypothesize that this happens because, given their general knowledge of language, the models combine trying to predict the next word in audio with trying to transcribe the audio itself.",
+          "source": "https://huggingface.co/openai/whisper-large-v3 (Performance and Limitations)"
+        },
+        "repetition": {
+          "quote": "the sequence-to-sequence architecture of the model makes it prone to generating repetitive texts, which can be mitigated to some degree by beam search and temperature scheduling but not perfectly.",
+          "source": "https://huggingface.co/openai/whisper-large-v3"
+        },
+        "fillers_disfluencies": null,
+        "limits": {
+          "quote": "The models also exhibit disparate performance on different accents and dialects of particular languages, which may include higher word error rate across speakers of different genders, races, ages, or other demographic criteria.",
+          "source": "https://huggingface.co/openai/whisper-large-v3"
+        },
+        "paper_failure_modes": {
+          "quote": "getting stuck in repeat loops, not transcribing the first or last few words of an audio segment, or complete hallucination where the model will output a transcript entirely unrelated to the actual audio.",
+          "source": "https://cdn.openai.com/papers/whisper.pdf (section 6)"
+        }
+      }
+    },
+    {
+      "id": "parakeet-tdt-0.6b-v3",
+      "name": "Parakeet TDT 0.6B v3",
+      "maker": "NVIDIA",
+      "checkpoint_id": "nvidia/parakeet-tdt-0.6b-v3",
+      "used_on": [
+        "Supreme Court",
+        "CORAAL",
+        "Earnings-22",
+        "EdAcc"
+      ],
+      "release_date": {
+        "value": "2025-08-14",
+        "quote": "Release Date: Huggingface 08/14/2025",
+        "source": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3",
+        "also": "Technical report posted 17 Sep 2025: https://arxiv.org/abs/2509.14128"
+      },
+      "parameters": {
+        "total": "600M",
+        "text_side": null,
+        "audio_encoder": null,
+        "quote": "This model has 600 million model parameters.",
+        "source": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3",
+        "note": "NVIDIA do not split the count. The repo's own count (engine-architectures.md) puts about 97% in the encoder and 12M in the prediction network."
+      },
+      "architecture_plain": "Transducer: a large audio encoder plus a very small next-token network; it steps through the audio and writes a token or moves on. TDT also predicts how long each token lasts so it can skip frames (our own count: about 12M of the 600M is the next-token network; NVIDIA do not split the count).",
+      "audio_encoder": "FastConformer, 24 layers",
+      "text_decoder": "TDT (token-and-duration transducer) decoder",
+      "training_data": {
+        "summary": "Granary pseudo-labels plus human-transcribed NeMo ASR Set 3.0, then a second stage on about 7,500 hours of human transcripts.",
+        "hours": "Card: 10,000 h human + 660,000 h pseudo-labelled. Report: 660,000 h (the ASR subset of Canary-1b-v2's data). Stage 2: about 7,500 h human.",
+        "transcript_origin": "Mostly pseudo-labels from the Granary pipeline, which used Whisper-large-v3 to write them; human transcripts for the 10,000 h and the 7,500 h fine-tune. 'Labeling Method by dataset: Hybrid: Synthetic, Human'.",
+        "quotes": [
+          "Stage 2 fine-tuning was performed for 5,000 steps on 4 A100 GPUs using approximately 7,500 hours of high-quality, human-transcribed data of NeMo ASR Set 3.0.",
+          "All transcriptions preserve punctuation and capitalization.",
+          "we identified Whisper-large-v3 as a strong candidate for pseudo-labeling due to its robust performance, multilingual capabilities, and open license."
+        ],
+        "source": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3 (Training); Granary paper https://arxiv.org/abs/2505.13404 (section 3.1)"
+      },
+      "languages": {
+        "value": "25 European languages, detected automatically",
+        "quote": "It extends the parakeet-tdt-0.6b-v2 model by expanding language support from English to 25 European languages. The model automatically detects the language of the audio and transcribes it without requiring additional prompting.",
+        "source": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3"
+      },
+      "audio_length": {
+        "value": "up to 24 minutes with full attention; up to 3 hours with local attention",
+        "quote": "Long audio transcription, supporting audio up to 24 minutes long with full attention (on A100 80GB) or up to 3 hours with local attention.",
+        "source": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3"
+      },
+      "outputs": {
+        "punctuation_and_capitals": "Yes: 'Automatic punctuation and capitalization'; 'Punctuations and Capitalizations included.'",
+        "timestamps": "Yes: 'Accurate word-level and segment-level timestamps'",
+        "style": null,
+        "other": "No prompt or context input.",
+        "source": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3"
+      },
+      "licence": {
+        "value": "CC BY 4.0",
+        "source": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3"
+      },
+      "intended_use": {
+        "quote": "This model serves developers, researchers, academics, and industries building applications that require speech-to-text capabilities, including but not limited to: conversational AI, voice assistants, transcription services, subtitle generation, and voice analytics platforms.",
+        "source": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3 (Use Case)"
+      },
+      "design_aims": [
+        {
+          "quote": "parakeet-tdt-0.6b-v3 is a 600-million-parameter multilingual automatic speech recognition (ASR) model designed for high-throughput speech-to-text transcription.",
+          "source": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3"
+        },
+        {
+          "quote": "We also release Parakeet-TDT-0.6B-v3, a successor to v2, offering multilingual ASR across the same 25 languages with just 600M parameters.",
+          "source": "https://arxiv.org/abs/2509.14128 (abstract)"
+        }
+      ],
+      "benchmarks": [
+        {
+          "benchmark": "Hugging Face Open ASR Leaderboard, average WER",
+          "value": "6.34% (AMI 11.31, Earnings-22 11.42, GigaSpeech 9.59, LS clean 1.93, LS other 3.59, SPGI 3.97, TED-LIUM 2.75, VoxPopuli 6.14)",
+          "source": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3"
+        },
+        {
+          "benchmark": "FLEURS / MLS / CoVoST average WER, multilingual",
+          "value": "11.97 / 7.83 / 11.98",
+          "source": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3"
+        },
+        {
+          "benchmark": "Open ASR long-form track: Earnings-21 / Earnings-22 / CORAAL / mean WER",
+          "value": "9.96 / 14.58 / 15.57 / 13.37",
+          "reported_by": "NVIDIA's Nemotron report",
+          "source": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Transcribe-Technical-Report.pdf (Table 7)"
+        }
+      ],
+      "hallucination_fillers_limits": {
+        "hallucination": {
+          "quote": "To enhance model robustness against hallucinations, particularly those potentially inherited from Whisper-based pseudo-labeling, we incorporated 36,000 hours of non-speech audio into our training dataset.",
+          "source": "https://arxiv.org/abs/2509.14128 (section 3.2)",
+          "note": "Section 3.2 is written about the shared training set; the report says Parakeet was trained on 'the ASR subset of the Canary-1B-v2 training set'. The Parakeet card itself does not mention hallucination.",
+          "label_note": "From the joint Canary/Parakeet report, about Canary-1B-v2's training set (Parakeet was trained on its speech-recognition subset; whether that includes the non-speech audio is not stated)"
+        },
+        "fillers_disfluencies": null,
+        "limits": {
+          "quote": "If a word is not trained in the language model and not presented in vocabulary, the word is not likely to be recognized. Not recommended for word-for-word/incomplete sentences as accuracy varies based on the context of input text",
+          "source": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3 (Explainability: Potential Known Risks)"
+        }
+      }
+    },
+    {
+      "id": "nemotron-3.5-transcribe",
+      "name": "Nemotron 3.5 Transcribe",
+      "maker": "NVIDIA",
+      "checkpoint_id": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+      "checkpoint_note": "Full-precision (BF16) weights, run on a rented RTX PRO 6000 (runpod-nemotron-estimate.md), with NVIDIA's verbatim prompt; an Earnings-22 second pass used the clean prompt.",
+      "used_on": [
+        "Supreme Court",
+        "CORAAL",
+        "Earnings-22",
+        "EdAcc"
+      ],
+      "release_date": {
+        "value": "2026-10-28",
+        "quote": "Hugging Face 10/28/2026 via NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+        "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B (Release Date)"
+      },
+      "parameters": {
+        "total": "34B, of which about 4.3B are used for any one token (mixture of experts)",
+        "text_side": "Nemotron 3.5 Lightning 30B-A3B: 31.6B total, 3.5B active",
+        "audio_encoder": "ASR encoder 0.6B plus a frozen speaker-diarisation model 0.1B (the card says 'approximately 800M-parameter joint audio encoder')",
+        "quote": "34B (4.3B active), including the audio encoder",
+        "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B (Model Summary); report Table 1",
+        "note": "Report Table 1 also lists a 1.3B multi-token-prediction module and a 50M CTC timestamp adapter."
+      },
+      "architecture_plain": "Audio encoder feeding a large text language model (a 'Speech-Augmented Language Model'). The language model is a mixture of experts: 128 small expert networks, of which 6 are picked for each token, plus one shared expert that every token uses.",
+      "audio_encoder": "Parallel Expert Encoder: a 32-layer Transformer ASR encoder (0.6B, first trained as a TDT transducer on Granary-v2) plus the frozen Nemotron-3-Diarization (Sortformer) speaker model; audio processed in independent 30-second chunks.",
+      "text_decoder": "Nemotron 3.5 Lightning 30B-A3B, a hybrid Mamba-2 / Transformer mixture-of-experts LLM, 52 layers.",
+      "training_data": {
+        "summary": "About 1.72 million hours of distinct audio (6.5 million counting repeats) in 40+ languages, 36% English. Four groups make up over 95% of examples: Granary-v2 pseudo-labelled data (31.2%), Granary-v2 human-label-improvement data (25.7%), internal multilingual speech data (25.1%) and Granary-v2 speech translation (13.7%). Then a short reinforcement-learning stage with reward 1 − WER.",
+        "hours": "1,718,453 unique; 6,527,883 including repeats",
+        "transcript_origin": "Mixed: 'The mixture includes human-labeled and pseudo-labeled transcriptions and translations'. The model that wrote Granary-v2's pseudo-labels is not named in the card or report. The same audio is trained against several target styles: verbatim, written form, and written form with disfluencies removed.",
+        "quotes": [
+          "Depending on the available labels, these include verbatim transcription with punctuation and capitalization, written-form transcription (e.g., numbers written as digits), written-form transcription with disfluencies removed, code-switched transcription, five variants of Contextual ASR, spoken question answering, and audio captioning.",
+          "The content comprises public and third-party speech corpora (read speech, conversations, meetings, broadcasts, and earnings calls), web-derived speech, sound, and music, pseudo-labeled transcripts and translations, constructed multi-speaker mixtures, and synthetic data such as synthetic PII text and speech."
+        ],
+        "named_sources_overlapping_this_project": "Card lists Fisher, Switchboard, SPGISpeech (earnings calls), AMI, Wall Street Journal among training sources. Earnings-22, CORAAL and EdAcc are not listed as training data; CORAAL and Earnings-22 are NVIDIA's long-form test sets.",
+        "source": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Transcribe-Technical-Report.pdf (section 3.1, Figures 5-6); https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B (Training Dataset)"
+      },
+      "languages": {
+        "value": "40 for transcription",
+        "quote": "Languages | 40; see the language support matrix",
+        "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B"
+      },
+      "audio_length": {
+        "value": "up to 1 hour per call (65,536-token context)",
+        "quote": "The model is trained with recordings up to 1 hour long, and its maximum context size in training was 65536 tokens. It is not guaranteed to generalize beyond these limits.",
+        "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B (Inputs)",
+        "note": "NVIDIA's own long-form benchmark splits recordings into 55-minute chunks with 5 s overlap."
+      },
+      "outputs": {
+        "punctuation_and_capitals": "Chosen by the prompt.",
+        "timestamps": "Word timestamps from a CTC alignment head applied after decoding; speaker tags and diarisation on request.",
+        "style": "Chosen by the prompt. Verbatim: 'Audio transcription. Language: as spoken. Wording: verbatim, including fillers and repetitions. Formatting: punctuation and capitalization. Output: transcript only.' Clean: 'omit fillers and accidental repetitions; keep the remaining spoken wording unchanged'.",
+        "other": "Offline only: 'This is an offline model. Internal audio chunking does not make it a real-time streaming ASR service.'",
+        "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B (Prompt Guide, Outputs)"
+      },
+      "licence": {
+        "value": "OpenMDW-1.1",
+        "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B"
+      },
+      "intended_use": {
+        "quote": "Intended users are developers and researchers building speech interfaces, transcription and translation tools, meeting and media processing, customer-service analytics, and audio-understanding applications.",
+        "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B (Use Case)",
+        "also": "Nemotron 3.5 Transcribe should therefore be treated as a specialized model for transcription rather than as a general-purpose assistant. (report section 1)"
+      },
+      "design_aims": [
+        {
+          "quote": "There is no single correct transcript of a recording: what counts as correct depends on who reads it and for what purpose, e.g., numbers in spoken or written form, verbatim or cleaned-up wording, or the script of code-switched speech. Conventional speech recognition systems fix one convention at training time, whereas speech-augmented language models (SALMs), which combine a speech encoder with a large language model (LLM), can be steered with natural language instructions.",
+          "source": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Transcribe-Technical-Report.pdf (abstract)"
+        },
+        {
+          "quote": "By intelligent transcription, we mean state-of-the-art accuracy on established ASR benchmarks, combined with output that follows natural language instructions about its form, vocabulary, and speakers, including for long, multi-speaker, and multilingual recordings.",
+          "source": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Transcribe-Technical-Report.pdf (section 1)"
+        },
+        {
+          "quote": "Best For | Highest accuracy, customization, and fine-tuning",
+          "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B (Model Summary)"
+        }
+      ],
+      "benchmarks": [
+        {
+          "benchmark": "Open ASR Leaderboard, English, 9-set mean WER",
+          "value": "4.71 (best open-weight; next Qwen3-ASR-1.7B 4.94)",
+          "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B (Results at a Glance)"
+        },
+        {
+          "benchmark": "Open ASR long-form track: Earnings-21 / Earnings-22 / CORAAL / mean WER",
+          "value": "7.57 / 11.99 / 13.39 / 10.98",
+          "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B (Open ASR Long-Form Leaderboard)"
+        },
+        {
+          "benchmark": "HALAS (Earnings-22 test segments; NVIDIA's automatic count, not the human hallucination labels)",
+          "value": "WER 31.50; segments where the model inserted words 40.00%",
+          "source": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Transcribe-Technical-Report.pdf (Table 8)"
+        },
+        {
+          "benchmark": "Multilingual Open ASR Leaderboard, 7-language mean WER",
+          "value": "4.62",
+          "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B"
+        }
+      ],
+      "hallucination_fillers_limits": {
+        "hallucination": {
+          "quote": "Errors include substitutions, deletions, repetitions, hallucinated speech, incorrect language choice, and speaker attribution errors. Targeted testing is recommended for long recordings, overlapping speakers, noise, names, code-switching, and misleading context.",
+          "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B (Explainability)"
+        },
+        "known_risks": {
+          "quote": "The model may misrepresent a recording and generate a plausible transcript or answer.",
+          "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B (Explainability)"
+        },
+        "loops": {
+          "quote": "On this track, generation loops affect 7 of the 451 recordings; without the loop guardrail, the mean WER would be 12.87% (Appendix E).",
+          "source": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Transcribe-Technical-Report.pdf (section 4.3)"
+        },
+        "output_robustness": {
+          "quote": "The model can produce spurious transcripts for non-speech audio, return empty outputs or refusals for valid transcription requests, and enter generation loops.",
+          "source": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Transcribe-Technical-Report.pdf (Limitations)"
+        },
+        "fillers_disfluencies": {
+          "quote": "since the model is an LLM, the wording of the instruction can affect the output in subtle ways, such as the treatment of filler words, numbers, or the choice of script.",
+          "source": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Transcribe-Technical-Report.pdf (Appendix A)"
+        }
+      }
+    },
+    {
+      "id": "canary-1b-v2",
+      "name": "Canary-1b-v2",
+      "maker": "NVIDIA",
+      "checkpoint_id": "nvidia/canary-1b-v2",
+      "used_on": [
+        "EdAcc",
+        "Supreme Court (2017 term)"
+      ],
+      "release_date": {
+        "value": "2025-08-14",
+        "quote": "Huggingface 08/14/2025",
+        "source": "https://huggingface.co/nvidia/canary-1b-v2 (Release Date)"
+      },
+      "parameters": {
+        "total": "978M",
+        "text_side": null,
+        "audio_encoder": null,
+        "quote": "The architecture includes 32 encoder layers and 8 decoder layers, totaling 978 million parameters.",
+        "source": "https://huggingface.co/nvidia/canary-1b-v2",
+        "note": "NVIDIA do not split the count; the repo's own count gives the decoder 151M."
+      },
+      "architecture_plain": "Encoder-decoder, like Whisper, but lopsided: a 32-layer encoder and a small 8-layer text decoder (Whisper's two halves are the same size).",
+      "audio_encoder": "FastConformer, 32 layers",
+      "text_decoder": "Transformer, 8 layers, steered by task tokens (source and target language, punctuation)",
+      "training_data": {
+        "summary": "1.7M hours in all, of which 660,000 h speech recognition; Granary pseudo-labels plus 227,000 h of human-labelled NeMo ASR Set 3.0 (13% of the data); 36,000 h of non-speech audio with empty targets.",
+        "hours": "1.7M total (ASR 660,000; X→En 360,000; En→X 690,000; non-speech 36,000)",
+        "transcript_origin": "Mostly Granary pseudo-labels (written by Whisper-large-v3 in the Granary pipeline), plus human-labelled sets. 'Labeling Method by dataset: Hybrid: Synthetic, Human'.",
+        "quotes": [
+          "All transcripts include punctuation and capitalization.",
+          "because much of the data was pseudo-labeled, we also needed to mitigate potential issues that could arise from the limited amount of human-labeled data. To address this challenge, we augmented Granary with 227,000 hours of high-quality human-labeled data from NeMo ASR Set 3.0"
+        ],
+        "source": "https://huggingface.co/nvidia/canary-1b-v2 (Training Dataset); https://arxiv.org/abs/2509.14128 (section 3.1)"
+      },
+      "languages": {
+        "value": "25 European languages for transcription; translation to and from English",
+        "quote": "Canary-1b-v2 is a powerful 1-billion parameter model built for high-quality speech transcription and translation across 25 European languages.",
+        "source": "https://huggingface.co/nvidia/canary-1b-v2"
+      },
+      "audio_length": {
+        "value": "Audio over 40 seconds is cut into chunks automatically",
+        "quote": "Canary-1b-v2 achieves strong performance on long-form transcription by using dynamic chunking with 1-second overlap between chunks, allowing for efficient parallel processing. This dynamic chunking feature is automatically enabled when calling .transcribe() on a single audio file, or when using batch_size=1 with multiple audio files that are longer than 40 seconds.",
+        "source": "https://huggingface.co/nvidia/canary-1b-v2 (Long-form Inference)"
+      },
+      "outputs": {
+        "punctuation_and_capitals": "Yes: 'Automatic punctuation and capitalization'",
+        "timestamps": "Card: 'Accurate word-level and segment-level timestamps'. Report: they come from a separate aligner: 'Canary-1B-v2 uses the NeMo Forced Aligner (NFA) with an auxiliary CTC model'.",
+        "style": null,
+        "source": "https://huggingface.co/nvidia/canary-1b-v2; https://arxiv.org/abs/2509.14128"
+      },
+      "licence": {
+        "value": "CC BY 4.0",
+        "source": "https://huggingface.co/nvidia/canary-1b-v2"
+      },
+      "intended_use": {
+        "quote": "This model is intended for developers, researchers, academics, and industries building conversational based applications.",
+        "source": "https://huggingface.co/nvidia/canary-1b-v2 (Explainability: Intended Users)"
+      },
+      "design_aims": [
+        {
+          "quote": "Comparable quality to models 3× larger, while being up to 10× faster",
+          "source": "https://huggingface.co/nvidia/canary-1b-v2 (Key Features)"
+        },
+        {
+          "quote": "This report introduces Canary-1B-v2, a fast, robust multilingual model for Automatic Speech Recognition (ASR) and Speech-to-Text Translation (AST).",
+          "source": "https://arxiv.org/abs/2509.14128 (abstract)"
+        },
+        {
+          "quote": "Evaluations show Canary-1B-v2 outperforms Whisper-large-v3 on English ASR while being 10x faster",
+          "source": "https://arxiv.org/abs/2509.14128 (abstract)"
+        }
+      ],
+      "benchmarks": [
+        {
+          "benchmark": "Hugging Face Open ASR Leaderboard, mean WER",
+          "value": "7.15 (RTFx 749; AMI 16.01, Earnings-22 11.79)",
+          "source": "https://huggingface.co/nvidia/canary-1b-v2"
+        },
+        {
+          "benchmark": "Long-form WER: Earnings-22 / This American Life",
+          "value": "13.78% / 9.87%",
+          "source": "https://huggingface.co/nvidia/canary-1b-v2"
+        },
+        {
+          "benchmark": "Hallucination on 48 h of MUSAN noise (characters per minute, lower is better)",
+          "value": "134.7",
+          "source": "https://huggingface.co/nvidia/canary-1b-v2 (Hallucination Robustness)"
+        }
+      ],
+      "hallucination_fillers_limits": {
+        "hallucination": {
+          "quote": "with non-speech audio added to reduce hallucinations for ASR and AST.",
+          "source": "https://arxiv.org/abs/2509.14128 (abstract)"
+        },
+        "fillers_disfluencies": null,
+        "limits": {
+          "quote": "If a word is not trained in the language model and not presented in vocabulary, the word is not likely to be recognized. Not recommended for word-for-word/incomplete sentences as accuracy varies based on the context of input text",
+          "source": "https://huggingface.co/nvidia/canary-1b-v2 (Explainability: Potential Known Risks)"
+        }
+      }
+    },
+    {
+      "id": "granite-speech-4.1-2b",
+      "name": "Granite Speech 4.1 2B",
+      "maker": "IBM",
+      "checkpoint_id": "ibm-granite/granite-speech-4.1-2b",
+      "used_on": [
+        "EdAcc",
+        "Supreme Court (2017 term)"
+      ],
+      "release_date": {
+        "value": "2026-04-29",
+        "quote": "Release Date: April 29, 2026",
+        "source": "https://huggingface.co/ibm-granite/granite-speech-4.1-2b",
+        "also": "IBM Research blog, 29 April 2026: https://research.ibm.com/blog/granite-4-1-ai-foundation-models"
+      },
+      "parameters": {
+        "total": "about 2B (IBM give no exact total; Hugging Face's file count is 2.31B)",
+        "text_side": "granite-4.0-1b-base, 1.6B",
+        "audio_encoder": null,
+        "quote": "Compared to its predecessor granite-4.0-1b-speech, this model has the same parameter count (the new naming convention reflects actual instead of base LLM size)",
+        "source": "https://huggingface.co/ibm-granite/granite-speech-4.1-2b; base LLM size from https://huggingface.co/ibm-granite/granite-4.0-1b-base"
+      },
+      "architecture_plain": "Audio encoder feeding a text language model, with small LoRA add-on layers trained on top of the LLM.",
+      "audio_encoder": "16 Conformer blocks trained with CTC, two output heads (characters and BPE), 4-second attention blocks; a 2-layer window q-former projector brings the audio down to 10 embeddings per second.",
+      "text_decoder": "An intermediate checkpoint of granite-4.0-1b-base (128k context), fine-tuned with LoRA adapters.",
+      "training_data": {
+        "summary": "174,000 hours of public corpora plus synthetic data for Japanese, keyword-biased ASR and translation. English ASR sources include MLS (48,000 h across 5 languages), LibriHeavy (46,000 h), Granary VoxPopuli (24,000 h), YODAS (10,000 h), Fisher (2,000 h), LibriSpeech (1,000 h), Switchboard (260 h), Earnings-22 (105 h), AMI (100 h), CallHome (18 h), Voicemail (80 h).",
+        "hours": "174,000",
+        "transcript_origin": "Not stated directly. Most sources are human-transcribed corpora; the 24,000 h Granary VoxPopuli set is Whisper-large-v3 pseudo-labels (see Granary paper); Japanese includes TTS-made audio (Fineweb-2 with Kokoro-82M).",
+        "quotes": [
+          "The model was trained on 174,000 hours of audio from public corpora for ASR and AST as well as synthetic datasets tailored to support Japanese ASR, keyword-biased ASR and speech translation.",
+          "Granite Speech 4.1 2B was trained by modality aligning an intermediate checkpoint of granite-4.0-1b-base to speech on publicly available open source corpora containing audio inputs and text targets."
+        ],
+        "source": "https://huggingface.co/ibm-granite/granite-speech-4.1-2b (Training Data)"
+      },
+      "languages": {
+        "value": "English, French, German, Spanish, Portuguese, Japanese",
+        "quote": "English, French, German, Spanish, Portuguese, Japanese",
+        "source": "https://huggingface.co/ibm-granite/granite-speech-4.1-2b (Supported Languages)"
+      },
+      "audio_length": {
+        "value": null,
+        "note": "Not stated for this model. (The sibling Plus card says that model works well up to 9 minutes.)"
+      },
+      "outputs": {
+        "punctuation_and_capitals": "Only when asked: 'Punctuation and truecasing for ASR and AST in all languages (including German noun capitalization) with a simple prompt change'. Default prompt gives raw transcripts.",
+        "timestamps": "None (the Plus variant adds them).",
+        "style": null,
+        "other": "Keyword biasing through the prompt: 'transcribe the speech to text. Keywords: <kw1>, <kw2>, ...'",
+        "source": "https://huggingface.co/ibm-granite/granite-speech-4.1-2b"
+      },
+      "licence": {
+        "value": "Apache 2.0",
+        "source": "https://huggingface.co/ibm-granite/granite-speech-4.1-2b"
+      },
+      "intended_use": {
+        "quote": "The model is intended to be used in enterprise applications that involve processing of speech inputs.",
+        "source": "https://huggingface.co/ibm-granite/granite-speech-4.1-2b (Intended Use)"
+      },
+      "design_aims": [
+        {
+          "quote": "Granite Speech 4.1 2B is a compact and efficient speech-language model, specifically designed for multilingual automatic speech recognition (ASR) and bidirectional automatic speech translation (AST) for English, French, German, Spanish, Portuguese and Japanese.",
+          "source": "https://huggingface.co/ibm-granite/granite-speech-4.1-2b"
+        },
+        {
+          "quote": "The new models introduce multilingual speech recognition and translation models tuned for use cases on the edge, offering different tradeoffs between throughput, latency, and transcription richness.",
+          "source": "https://research.ibm.com/blog/granite-4-1-ai-foundation-models"
+        },
+        {
+          "quote": "The model's design improves safety by limiting how audio inputs can influence the system.",
+          "source": "https://huggingface.co/ibm-granite/granite-speech-4.1-2b"
+        }
+      ],
+      "benchmarks": [
+        {
+          "benchmark": "Open ASR Leaderboard, average WER",
+          "value": "5.33%",
+          "quote": "Granite Speech 4.1 2B achieves a 5.33% word-error rate (WER), placing it among the top models on the OpenASR Leaderboard.",
+          "source": "https://research.ibm.com/blog/granite-4-1-ai-foundation-models"
+        },
+        {
+          "benchmark": "Open ASR Leaderboard test sets (older version): AMI / Earnings-22",
+          "value": "8.09 / 8.37",
+          "source": "https://huggingface.co/ibm-granite/granite-speech-4.1-2b-plus (comparison table)"
+        },
+        {
+          "benchmark": "Earnings-22 punctuation error rate / capitalisation F1",
+          "value": "22.87 / 95.19",
+          "source": "https://huggingface.co/ibm-granite/granite-speech-4.1-2b"
+        }
+      ],
+      "hallucination_fillers_limits": {
+        "hallucination": {
+          "quote": "Additionally, whether smaller models may exhibit increased susceptibility to hallucination in generation scenarios due to their reduced sizes, which could limit their ability to generate coherent and contextually accurate responses, remains uncertain.",
+          "source": "https://huggingface.co/ibm-granite/granite-speech-4.1-2b (Ethical Considerations and Limitations)"
+        },
+        "fillers_disfluencies": null,
+        "limits": {
+          "quote": "the model may in some cases produce inaccurate, biased, offensive or unwanted responses to user prompts.",
+          "source": "https://huggingface.co/ibm-granite/granite-speech-4.1-2b"
+        },
+        "training_overlap": "Earnings-22 (105 h) is in the training data and Earnings-22 is one of this project's test sets."
+      }
+    },
+    {
+      "id": "voxtral-mini-3b-2507",
+      "name": "Voxtral Mini 3B (2507)",
+      "maker": "Mistral AI",
+      "checkpoint_id": "mistralai/Voxtral-Mini-3B-2507",
+      "used_on": [
+        "Supreme Court (2017 term only)"
+      ],
+      "release_date": {
+        "value": "2025-07-15",
+        "quote": "Voxtral July 15, 2025",
+        "source": "https://mistral.ai/news/voxtral",
+        "also": "Paper posted 17 Jul 2025: https://arxiv.org/abs/2507.13264"
+      },
+      "parameters": {
+        "total": "4.7B",
+        "text_side": "3.6B language decoder (Ministral 3B) plus 400M text embeddings",
+        "audio_encoder": "640M (based on Whisper large-v3), plus a 25M adapter",
+        "quote": "Mini 640M 25M 400M 3.6B 4.7B",
+        "source": "https://arxiv.org/abs/2507.13264 (Table 1: audio encoder, audio adapter, text embeddings, language decoder, total)"
+      },
+      "architecture_plain": "Audio encoder feeding a text language model; built as an audio chat model with a dedicated transcription mode.",
+      "audio_encoder": "Whisper large-v3's encoder, applied to independent 30-second chunks; adapter downsamples 4x (12.5 Hz).",
+      "text_decoder": "Ministral 3B",
+      "training_data": {
+        "summary": "Hours and sources not stated. Pretraining pairs audio segments with their transcripts; where none exist, an unnamed ASR model writes them.",
+        "hours": null,
+        "transcript_origin": "Existing transcripts where available, otherwise pseudo-labels from an unnamed ASR model.",
+        "quotes": [
+          "If transcripts are unavailable, we pseudo-label the audio with an ASR model.",
+          "Speech recognition is a distinctive use case characterized by an unambiguous task, rendering the text prompt redundant. To address this, we introduce a dedicated \"transcribe mode,\" signaled via a new special token."
+        ],
+        "source": "https://arxiv.org/abs/2507.13264 (sections 3.1, 3.2)"
+      },
+      "languages": {
+        "value": "8 named: English, Spanish, French, Portuguese, Hindi, German, Dutch, Italian",
+        "quote": "Automatic language detection and state-of-the-art performance in the world’s most widely used languages (English, Spanish, French, Portuguese, Hindi, German, Dutch, Italian)",
+        "source": "https://huggingface.co/mistralai/Voxtral-Mini-3B-2507"
+      },
+      "audio_length": {
+        "value": "up to 30 minutes for transcription (40 for understanding)",
+        "quote": "With a 32k token context length, Voxtral handles audios up to 30 minutes for transcription, or 40 minutes for understanding",
+        "source": "https://huggingface.co/mistralai/Voxtral-Mini-3B-2507"
+      },
+      "outputs": {
+        "punctuation_and_capitals": null,
+        "timestamps": null,
+        "style": null,
+        "other": "'System prompts are not yet supported'; recommended temperature 0.0 for transcription.",
+        "source": "https://huggingface.co/mistralai/Voxtral-Mini-3B-2507"
+      },
+      "licence": {
+        "value": "Apache 2.0",
+        "source": "https://huggingface.co/mistralai/Voxtral-Mini-3B-2507"
+      },
+      "intended_use": {
+        "quote": "These state‑of‑the‑art speech understanding models are available in two sizes—a 24B variant for production-scale applications and a 3B variant for local and edge deployments.",
+        "source": "https://mistral.ai/news/voxtral"
+      },
+      "design_aims": [
+        {
+          "quote": "Voxtral Mini is an enhancement of Ministral 3B, incorporating state-of-the-art audio input capabilities while retaining best-in-class text performance. It excels at speech transcription, translation and audio understanding.",
+          "source": "https://huggingface.co/mistralai/Voxtral-Mini-3B-2507"
+        },
+        {
+          "quote": "Open, affordable, and production-ready speech understanding for everyone.",
+          "source": "https://mistral.ai/news/voxtral"
+        },
+        {
+          "quote": "Voxtral Mini is built on top of Ministral 3B, an edge-focused model that delivers competitive performance with a small memory footprint.",
+          "source": "https://arxiv.org/abs/2507.13264 (section 2.3)"
+        }
+      ],
+      "benchmarks": [
+        {
+          "benchmark": "English long-form WER: Earnings-21 10-min / Earnings-22 10-min",
+          "value": "9.62 / 11.84 (Whisper large-v3 9.88 / 13.07 in the same table)",
+          "source": "https://arxiv.org/abs/2507.13264 (English results table)"
+        },
+        {
+          "benchmark": "English short-form WER: LibriSpeech clean / other / GigaSpeech / VoxPopuli / Switchboard",
+          "value": "1.86 / 4.04 / 10.68 / 6.85 / 11.32",
+          "source": "https://arxiv.org/abs/2507.13264"
+        },
+        {
+          "benchmark": "Claim against Whisper",
+          "value": null,
+          "quote": "Voxtral comprehensively outperforms Whisper large-v3, the current leading open-source Speech Transcription model.",
+          "source": "https://mistral.ai/news/voxtral"
+        }
+      ],
+      "hallucination_fillers_limits": {
+        "hallucination": {
+          "quote": "Qualitative inspection—including informal “vibe checks”—shows that the Voxtral Mini Online DPO variant delivers crisper grounding, fewer hallucinations, and generally more helpful responses, so we are releasing it as the public Voxtral Mini checkpoint.",
+          "source": "https://arxiv.org/abs/2507.13264 (section 5.4)",
+          "note": "About chat responses, not transcription."
+        },
+        "fillers_disfluencies": null,
+        "limits": null
+      },
+      "scope": "2017 term only"
+    },
+    {
+      "id": "granite-speech-4.1-2b-plus",
+      "name": "Granite Speech 4.1 2B Plus",
+      "maker": "IBM",
+      "checkpoint_id": "ibm-granite/granite-speech-4.1-2b-plus",
+      "checkpoint_note": "The project used the original April 2026 weights (v2604). IBM replaced them on 19 October 2026 (v2610).",
+      "used_on": [
+        "Supreme Court (2017 term only)"
+      ],
+      "release_date": {
+        "value": "2026-04-28 (updated 2026-10-19)",
+        "quote": "April 28, 2026. Updated October 19, 2026.",
+        "source": "https://huggingface.co/ibm-granite/granite-speech-4.1-2b-plus (Release Date)"
+      },
+      "parameters": {
+        "total": "about 2B (Hugging Face's file count is 2.11B)",
+        "text_side": "granite-4.0-1b-base, 1.6B",
+        "audio_encoder": null,
+        "quote": "The model shares the same architecture as the Granite-Speech-4.1-2B model.",
+        "source": "https://huggingface.co/ibm-granite/granite-speech-4.1-2b-plus"
+      },
+      "architecture_plain": "Same as Granite Speech 4.1 2B: audio encoder feeding a text language model.",
+      "audio_encoder": "Same as Granite Speech 4.1 2B",
+      "text_decoder": "Same as Granite Speech 4.1 2B",
+      "training_data": {
+        "summary": "Same datasets as the base model, augmented with speaker turns and word-timestamp tags; timestamps made with the Montreal Forced Aligner and checked against IBM's CTC encoder.",
+        "hours": "as Granite Speech 4.1 2B (174,000)",
+        "transcript_origin": "As the base model; timing targets from forced alignment.",
+        "quotes": [
+          "The model was trained on corpora similar to the Granite-Speech-4.1-2B model which were augmented with speaker turns and word-level timestamp tags.",
+          "The model was trained on audio samples up to 10 minutes for ASR and SAA, and up to 5 minutes for timestamps."
+        ],
+        "source": "https://huggingface.co/ibm-granite/granite-speech-4.1-2b-plus"
+      },
+      "languages": {
+        "value": "English, French, German, Spanish, Portuguese",
+        "quote": "English, French, German, Spanish, Portuguese",
+        "source": "https://huggingface.co/ibm-granite/granite-speech-4.1-2b-plus (Supported Languages)"
+      },
+      "audio_length": {
+        "value": "works well up to 9 minutes for transcription, 3.5 minutes with timestamps",
+        "quote": "Our evaluations showed that this model works well with audio segments up to 9 minutes long for ASR and SAA, and up to 3.5 minutes for timestamps.",
+        "source": "https://huggingface.co/ibm-granite/granite-speech-4.1-2b-plus"
+      },
+      "outputs": {
+        "punctuation_and_capitals": "No: 'Unlike the base model, the plus model doesn't provide punctuation and capitalization.'",
+        "timestamps": "Yes, word-level, written into the text as [T:N] tags in centiseconds (modulo 10 s).",
+        "style": null,
+        "other": "Speaker labels ('[Speaker N]:') on request; can take the previous transcript as prefix_text.",
+        "source": "https://huggingface.co/ibm-granite/granite-speech-4.1-2b-plus"
+      },
+      "licence": {
+        "value": "Apache 2.0",
+        "source": "https://huggingface.co/ibm-granite/granite-speech-4.1-2b-plus"
+      },
+      "intended_use": {
+        "quote": "The model is intended to be used in enterprise applications that involve processing of speech input especially when a rich transcript adding speaker turns and time stamps is desired.",
+        "source": "https://huggingface.co/ibm-granite/granite-speech-4.1-2b-plus (Intended Use)"
+      },
+      "design_aims": [
+        {
+          "quote": "The plus model adds two new community-requested rich transcription features that can be activated with a simple prompt change: speaker-attributed ASR (speaker labels and word transcripts) and word-level timing information.",
+          "source": "https://huggingface.co/ibm-granite/granite-speech-4.1-2b-plus"
+        },
+        {
+          "quote": "Granite-Speech-4.1-2B for applications where accuracy is the primary concern with support for punctuated, capitalized transcripts, AST and keyword-biased recognition, and includes Japanese.",
+          "source": "https://huggingface.co/ibm-granite/granite-speech-4.1-2b-plus",
+          "note": "IBM pointing users to the base model when accuracy matters most."
+        }
+      ],
+      "benchmarks": [
+        {
+          "benchmark": "Open ASR Leaderboard (older test sets), average WER, v2604 (the version used here)",
+          "value": "5.71 (AMI 8.63, Earnings-22 8.68)",
+          "source": "https://huggingface.co/ibm-granite/granite-speech-4.1-2b-plus"
+        },
+        {
+          "benchmark": "Open ASR Leaderboard (updated test sets), average WER",
+          "value": "v2604 6.01; v2610 6.10",
+          "source": "https://huggingface.co/ibm-granite/granite-speech-4.1-2b-plus"
+        }
+      ],
+      "hallucination_fillers_limits": {
+        "hallucination": {
+          "quote": "Additionally, whether smaller models may exhibit increased susceptibility to hallucination in generation scenarios due to their reduced sizes, which could limit their ability to generate coherent and contextually accurate responses, remains uncertain.",
+          "source": "https://huggingface.co/ibm-granite/granite-speech-4.1-2b-plus"
+        },
+        "repetition": {
+          "quote": "repetition_penalty=2.0 prevents the model from getting stuck in a repetition loop, which happens mostly on long audio and in the SAA and timestamp modes.",
+          "source": "https://huggingface.co/ibm-granite/granite-speech-4.1-2b-plus"
+        },
+        "fillers_disfluencies": null,
+        "limits": {
+          "quote": "If an unfamiliar or malformed prompt is received, the model simply ignores it and performs transcription, which is the default fallback mode.",
+          "source": "https://huggingface.co/ibm-granite/granite-speech-4.1-2b-plus"
+        }
+      },
+      "scope": "2017 term only"
+    }
+  ]
+}

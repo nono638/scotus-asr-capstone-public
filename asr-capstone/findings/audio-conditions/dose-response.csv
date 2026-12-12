@@ -1,0 +1,94 @@
+score,corpus,from,to,seconds,ref_tokens,wer
+overlap probability (pyannote),coraal,0.0,0.01,343535,3763715,9.18
+overlap probability (pyannote),coraal,0.01,0.03,100758,1142064,14.18
+overlap probability (pyannote),coraal,0.03,0.1,73224,828844,18.31
+overlap probability (pyannote),coraal,0.1,0.2,28798,343225,23.4
+overlap probability (pyannote),coraal,0.2,0.3,13345,171638,27.48
+overlap probability (pyannote),coraal,0.3,0.5,12866,181348,30.9
+overlap probability (pyannote),coraal,0.5,0.7,4856,78152,37.19
+overlap probability (pyannote),coraal,0.7,0.9,1685,30743,44.58
+overlap probability (pyannote),coraal,0.9,1.0,196,4272,51.03
+overlap probability (pyannote),earnings22,0.0,0.01,343736,3093272,10.17
+overlap probability (pyannote),earnings22,0.01,0.03,54367,511535,14.11
+overlap probability (pyannote),earnings22,0.03,0.1,24666,235266,15.7
+overlap probability (pyannote),earnings22,0.1,0.2,5771,56643,18.03
+overlap probability (pyannote),earnings22,0.2,0.3,1650,16895,18.63
+overlap probability (pyannote),earnings22,0.3,0.5,1023,10552,23.2
+overlap probability (pyannote),earnings22,0.5,0.7,243,2798,37.88
+overlap probability (pyannote),edacc,0.0,0.01,89899,804142,8.47
+overlap probability (pyannote),edacc,0.01,0.03,16639,166132,13.04
+overlap probability (pyannote),edacc,0.03,0.1,10028,102130,17.31
+overlap probability (pyannote),edacc,0.1,0.2,4144,46572,22.17
+overlap probability (pyannote),edacc,0.2,0.3,2454,30162,27.31
+overlap probability (pyannote),edacc,0.3,0.5,3046,41027,30.55
+overlap probability (pyannote),edacc,0.5,0.7,1331,19707,37.98
+overlap probability (pyannote),edacc,0.7,0.9,513,8808,45.41
+overlap probability (pyannote),scotus,0.0,0.01,1025429,11708227,3.31
+overlap probability (pyannote),scotus,0.01,0.03,37169,474477,9.55
+overlap probability (pyannote),scotus,0.03,0.1,22210,318763,14.92
+overlap probability (pyannote),scotus,0.1,0.2,10270,166648,21.57
+overlap probability (pyannote),scotus,0.2,0.3,6183,108328,26.54
+overlap probability (pyannote),scotus,0.3,0.5,8231,159323,31.18
+overlap probability (pyannote),scotus,0.5,0.7,4301,92065,36.74
+overlap probability (pyannote),scotus,0.7,0.9,2072,48167,41.43
+overlap probability (pyannote),scotus,0.9,1.0,522,12569,43.46
+"SNR in dB (Brouhaha, where speech; capped at 30)",coraal,-100.0,0.0,3734,32727,28.95
+"SNR in dB (Brouhaha, where speech; capped at 30)",coraal,0.0,5.0,14578,156232,23.1
+"SNR in dB (Brouhaha, where speech; capped at 30)",coraal,5.0,10.0,35722,427632,19.91
+"SNR in dB (Brouhaha, where speech; capped at 30)",coraal,10.0,15.0,60450,768950,16.51
+"SNR in dB (Brouhaha, where speech; capped at 30)",coraal,15.0,20.0,77112,1023120,13.74
+"SNR in dB (Brouhaha, where speech; capped at 30)",coraal,20.0,25.0,78543,1056246,11.43
+"SNR in dB (Brouhaha, where speech; capped at 30)",coraal,25.0,29.99,79219,1083983,9.73
+"SNR in dB (Brouhaha, where speech; capped at 30)",coraal,29.99,100.0,93012,1287502,7.63
+"SNR in dB (Brouhaha, where speech; capped at 30)",earnings22,-100.0,0.0,230,2024,30.98
+"SNR in dB (Brouhaha, where speech; capped at 30)",earnings22,0.0,5.0,783,6868,29.82
+"SNR in dB (Brouhaha, where speech; capped at 30)",earnings22,5.0,10.0,2639,24413,23.34
+"SNR in dB (Brouhaha, where speech; capped at 30)",earnings22,10.0,15.0,6528,60774,17.76
+"SNR in dB (Brouhaha, where speech; capped at 30)",earnings22,15.0,20.0,13710,129194,13.99
+"SNR in dB (Brouhaha, where speech; capped at 30)",earnings22,20.0,25.0,26156,250377,12.09
+"SNR in dB (Brouhaha, where speech; capped at 30)",earnings22,25.0,29.99,58459,574552,11.31
+"SNR in dB (Brouhaha, where speech; capped at 30)",earnings22,29.99,100.0,265074,2690073,10.33
+"SNR in dB (Brouhaha, where speech; capped at 30)",edacc,-100.0,0.0,411,4391,38.85
+"SNR in dB (Brouhaha, where speech; capped at 30)",edacc,0.0,5.0,1396,16058,32.31
+"SNR in dB (Brouhaha, where speech; capped at 30)",edacc,5.0,10.0,2562,31541,28.25
+"SNR in dB (Brouhaha, where speech; capped at 30)",edacc,10.0,15.0,3433,40629,24.67
+"SNR in dB (Brouhaha, where speech; capped at 30)",edacc,15.0,20.0,4156,48610,19.5
+"SNR in dB (Brouhaha, where speech; capped at 30)",edacc,20.0,25.0,4925,56663,15.93
+"SNR in dB (Brouhaha, where speech; capped at 30)",edacc,25.0,29.99,10261,117175,12.8
+"SNR in dB (Brouhaha, where speech; capped at 30)",edacc,29.99,100.0,74601,809623,8.85
+"SNR in dB (Brouhaha, where speech; capped at 30)",scotus,0.0,5.0,1188,17668,32.61
+"SNR in dB (Brouhaha, where speech; capped at 30)",scotus,5.0,10.0,5013,80866,29.01
+"SNR in dB (Brouhaha, where speech; capped at 30)",scotus,10.0,15.0,15532,219382,20.94
+"SNR in dB (Brouhaha, where speech; capped at 30)",scotus,15.0,20.0,54496,668454,11.32
+"SNR in dB (Brouhaha, where speech; capped at 30)",scotus,20.0,25.0,191793,2275830,5.94
+"SNR in dB (Brouhaha, where speech; capped at 30)",scotus,25.0,29.99,381188,4621740,4.01
+"SNR in dB (Brouhaha, where speech; capped at 30)",scotus,29.99,100.0,390082,4862841,3.07
+"SNR in dB, clean and other-flagged seconds only (no overlap, no speaker change)",coraal,-100.0,0.0,2653,23332,24.99
+"SNR in dB, clean and other-flagged seconds only (no overlap, no speaker change)",coraal,0.0,5.0,10517,111079,19.01
+"SNR in dB, clean and other-flagged seconds only (no overlap, no speaker change)",coraal,5.0,10.0,26724,317017,15.82
+"SNR in dB, clean and other-flagged seconds only (no overlap, no speaker change)",coraal,10.0,15.0,48392,616928,13.72
+"SNR in dB, clean and other-flagged seconds only (no overlap, no speaker change)",coraal,15.0,20.0,66588,890142,12.01
+"SNR in dB, clean and other-flagged seconds only (no overlap, no speaker change)",coraal,20.0,25.0,71262,966177,10.5
+"SNR in dB, clean and other-flagged seconds only (no overlap, no speaker change)",coraal,25.0,29.99,74556,1025135,9.28
+"SNR in dB, clean and other-flagged seconds only (no overlap, no speaker change)",coraal,29.99,100.0,90444,1254305,7.41
+"SNR in dB, clean and other-flagged seconds only (no overlap, no speaker change)",earnings22,0.0,5.0,704,6133,28.94
+"SNR in dB, clean and other-flagged seconds only (no overlap, no speaker change)",earnings22,5.0,10.0,2454,22810,22.51
+"SNR in dB, clean and other-flagged seconds only (no overlap, no speaker change)",earnings22,10.0,15.0,6237,58334,17.16
+"SNR in dB, clean and other-flagged seconds only (no overlap, no speaker change)",earnings22,15.0,20.0,13201,124846,13.71
+"SNR in dB, clean and other-flagged seconds only (no overlap, no speaker change)",earnings22,20.0,25.0,25420,244326,11.89
+"SNR in dB, clean and other-flagged seconds only (no overlap, no speaker change)",earnings22,25.0,29.99,57190,563534,11.17
+"SNR in dB, clean and other-flagged seconds only (no overlap, no speaker change)",earnings22,29.99,100.0,261002,2654227,10.27
+"SNR in dB, clean and other-flagged seconds only (no overlap, no speaker change)",edacc,0.0,5.0,638,6813,24.92
+"SNR in dB, clean and other-flagged seconds only (no overlap, no speaker change)",edacc,5.0,10.0,1349,15713,20.49
+"SNR in dB, clean and other-flagged seconds only (no overlap, no speaker change)",edacc,10.0,15.0,2131,24457,18.12
+"SNR in dB, clean and other-flagged seconds only (no overlap, no speaker change)",edacc,15.0,20.0,2972,34887,15.81
+"SNR in dB, clean and other-flagged seconds only (no overlap, no speaker change)",edacc,20.0,25.0,3827,44182,12.84
+"SNR in dB, clean and other-flagged seconds only (no overlap, no speaker change)",edacc,25.0,29.99,8672,100276,11.14
+"SNR in dB, clean and other-flagged seconds only (no overlap, no speaker change)",edacc,29.99,100.0,69095,756073,8.21
+"SNR in dB, clean and other-flagged seconds only (no overlap, no speaker change)",scotus,0.0,5.0,593,6974,21.91
+"SNR in dB, clean and other-flagged seconds only (no overlap, no speaker change)",scotus,5.0,10.0,2774,35487,18.1
+"SNR in dB, clean and other-flagged seconds only (no overlap, no speaker change)",scotus,10.0,15.0,10758,133573,13.52
+"SNR in dB, clean and other-flagged seconds only (no overlap, no speaker change)",scotus,15.0,20.0,46313,543643,7.82
+"SNR in dB, clean and other-flagged seconds only (no overlap, no speaker change)",scotus,20.0,25.0,178658,2097151,4.75
+"SNR in dB, clean and other-flagged seconds only (no overlap, no speaker change)",scotus,25.0,29.99,366274,4423179,3.47
+"SNR in dB, clean and other-flagged seconds only (no overlap, no speaker change)",scotus,29.99,100.0,382834,4760194,2.83

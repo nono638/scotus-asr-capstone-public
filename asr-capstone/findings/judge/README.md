@@ -542,6 +542,96 @@ did not hurt the answers (`future-work-llm-judge.md`). The full request log is
 113 MB; its gzipped copy (23 MB) is committed, with the user's say-so, because remaking
 it would take days of GPU time.
 
+**Every case, finished 9 November, 18:12.** Started again on 4 November for the rest of
+full-v1 (`tools/run_qwen_judge.ps1`, log `D:/scotus-corpus/experiments/judge/qwen-full-v1.log`),
+including the cases whose questions changed in the 7 November rebuild (their old answers
+are in `answers-qwen3.8-27b-full-v1-superseded.csv`, as for Sonnet). Qwen has now answered
+37,351 of full-v1's 37,354 cases, all valid, none twice; the other 3 are marked "gone after
+the repair" and are skipped by design. Against Sonnet on all 37,351: same label 69.9%, same
+"matters / doesn't" call 89.6% (matters = changed, opposite or garbled), and Qwen says
+opposite on 1,422 of Sonnet's 1,903 opposites (74.7%). Qwen's labels: changed 20,092, same
+8,236, reworded 4,703, garbled 2,728, opposite 1,592. The request log is now 198 MB; the
+committed gzipped copy is still the 3 November one (a fresh one would be 40 MB).
+
+### Nemotron joins the line-up (10 November)
+
+Nemotron 3.5 Transcribe became the fourth main engine (`tools/lineup.py`; its results in
+`../nemotron/README.md`, the side study first in `../with-nemotron/`). The five searches
+were run again with it, and `tools/update_cases.py --gone-reason "gone when Nemotron
+joined"` brought full-v1 up to date, keeping every id: 37,354 cases before, 44,021 now.
+
+- **6,667 new cases**: 5,773 Nemotron's, the rest other engines' cases found for the first
+  time (mostly negations and numbers where Nemotron is the one other engine that heard the
+  record's word).
+- **5,571 marked "gone when Nemotron joined"**: a word change counts only when at least
+  half the *other* engines heard the record's word, and with three others that takes two,
+  not one of two. They stay in the list, out of the counts.
+- **Answers carried over.** `tools/carry_answers.py` copied Sonnet's 5,771 answers on the
+  side study's cases (nemotron-v1) to their new ids, and Qwen's 112 so far; 2 side cases
+  matched twice and were asked again. Old cases keep their answers, although their prompt's
+  "the other N engines" sentence would now count four engines: the label is about the
+  engine's own words against the record, and asking all 37,000 again would cost about $110.
+- **896 cases asked fresh** (`msgbatch_01ADNtifEfma9dXttguhH2Eo`, 12:34-12:38, none
+  invalid, about $2.56). Every live case now has a Sonnet answer.
+- Qwen started again on full-v1 the same day (`tools/run_qwen_judge.ps1`), about 7,000
+  cases to read, roughly 33 hours; `SHOW_QWEN` stays off until it finishes.
+
+### Numbers read whole and Granite's loops re-read (17 November)
+
+The searches were run again after two changes to the transcripts: numbers are now read
+whole ("twenty five" against "25" is no longer a word change), and Granite's broken EdAcc
+minutes were read again in 30-second pieces and spliced in (`findings/integrity/README.md`).
+
+    python tools/update_cases.py --gone-reason "gone when numbers were read whole or Granite's loops were re-read"
+    python tools/reask_changed.py --prints D:/scotus-corpus/experiments/judge/prints-after-numbers-granite-2026-11-17.csv
+    python tools/reask_changed.py --compare D:/scotus-corpus/experiments/judge/prints-after-w1-guarded-2026-11-17.csv \
+        D:/scotus-corpus/experiments/judge/prints-after-numbers-granite-2026-11-17.csv --body --move
+
+- 53,295 cases before, 55,089 now: **1,077 gone**, 1,794 new, 641 with fields updated.
+- **204 cases' prompts changed in the body of the minute.** Their answers moved to the
+  `-superseded` files (204 Sonnet, 69 Qwen). 439 more changed only at the edges and keep
+  their answers.
+- **1,998 asked fresh** (`msgbatch_01VVHhVtaeDgRofhb2Ubkt9J`, 22:05-22:13, none invalid,
+  estimated $5.71 at batch prices):
+
+      python tools/judge_failures.py --prompt 0.4 --model claude-sonnet-5-5 --think --batch \
+          --sample full-v1 --ask meaning --sizes minute
+
+  Every live case has a Sonnet answer again. Qwen reaches the new and changed ones in its
+  own queue.
+
+### Weight: how much rides on what was said (prompt 0.7, 18 November)
+
+Noah, on a front-page card about whether to listen to a band: if every example is about
+something trivial, lay readers "can wrongly assume that people speak casually when it's
+unimportant and well and formally when the stakes are high". Severity and story measure
+what the error does to the sentence; nothing measured what the sentence is about. Prompt
+0.7 adds one request, `weight` (not 0.3's yes/no `stakes`, which asks whether the error
+matters): set the error aside, and score 0-3 how much rides on what the speaker is saying
+at the spot, judged on the subject and never on how casually or in what dialect it is said.
+0 no content; 1 everyday talk (tastes, small talk); 2 a factual claim about a real person
+or event or the speaker's own life; 3 real consequences (law, money, health, safety, a
+crime or accusation, a promise or a decision someone acts on).
+
+Asked of every case that could become a card (`tools/stakes_cases.py` writes
+`stakes-v1.csv`: the cases passing a section's filters plus the hand-read shortlists', 3,282):
+13 directly as a test, then `msgbatch_01FJyw3Z1W9FvVsdwbxE1Xzp` (3,225, 00:22-00:25 on
+18 Nov, none invalid, estimated $9.22 at batch prices). The 44 without an answer are
+hand-read cases whose error a repair has since taken away.
+
+| Data set | 0 | 1 everyday | 2 a real claim | 3 consequential |
+|---|---|---|---|---|
+| CORAAL | 9 | 920 | 765 | 62 |
+| EdAcc | 4 | 304 | 38 | 3 |
+| Supreme Court | 3 | 25 | 43 | 598 |
+| Earnings-22 | 1 | 38 | 75 | 350 |
+
+These are the spots where an engine failed, not a random draw, so the shares describe the
+errors found, not the talk. The test answers discriminated within a setting: a Justice's
+"these are not hostile questions" scored 1, the band card 1, a CORAAL speaker's account of
+not wanting a child with someone 2, an undocumented worker who "can't go to the police"
+(four engines wrote "gotta go to the police") 3.
+
 ### Which combination of questions finds the interesting cases? (28 October)
 
 The user's idea: not one killer prompt, but several narrow questions whose answers a small
@@ -572,6 +662,16 @@ dull, record is wrong, not an error, can't tell. No judge answers on the page. L
 the page's database (collection `combo-labels-v1`, keyed b001-b300, each with its full-v1
 case id) and to the browser. Earnings-22 is text only: its audio has no stated licence.
 
+### Since 23 November: the rebuild does the case list and the re-asking
+
+`tools/rebuild.py` runs `update_cases.py` and `reask_changed.py` as two of its steps, after the
+searches. It keeps each judge's fingerprints from the end of the last rebuild
+(`D:/scotus-corpus/experiments/rebuild/prints-last-<judge>.csv`), so the "before" set is always
+the one the answers were given against (on 22 November it had to be pieced together by hand).
+It moves the Qwen judge's superseded answers only while that judge is not running, and it never
+sends a Sonnet batch: it prints the estimate for the cases without an answer. The dated sections
+above are the record of the runs done by hand.
+
 ## Speed and memory
 
 The median time per request was 2.7-3.1 s for the short ones (about 600-1,000 tokens in)
@@ -598,3 +698,9 @@ now stops if that happens.
 - Haiku and Sonnet at other effort levels (only "medium" with thinking has been tried).
 - Whether to raise `MAX_TOKENS` for negations only, and add possessive "they" to the edits
   search. Either change means running those searches again.
+
+## Qwen asked again about 41 set-aside cases (11 Dec 2026)
+
+`qwen-reask-11dec.csv`: the 41 full-v1 cases whose Qwen answers the 11 Dec rebuild set aside because
+their questions had changed. Asked again with the usual settings and `--subset qwen-reask-11dec`; all
+41 answers valid. Qwen still has 8,387 full-v1 cases it has never read.

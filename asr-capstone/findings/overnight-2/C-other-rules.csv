@@ -1,0 +1,321 @@
+corpus,engine,rule,what_the_rule_does,written_in_reference,written_by_engine,hidden_scored_same_written_differently,charged_stretches,charged_errors,created_errors_written_the_same,charged_errors_same_under_openai_whole_text,charged_errors_same_under_ncra,reference_words,hidden_as_points_of_wer,charged_as_points_of_wer,upper_bound_points_of_wer
+scotus,Qwen3,"""subsection"" in a citation",,355,376,14,33,48,0,0,0,3272196,0.0,0.001,0.002
+scotus,Qwen3,British spelling -> American,,121,56,93,4,5,0,0,0,3272196,0.003,0.0,0.003
+scotus,Qwen3,Roman numerals,,872,249,506,128,171,0,0,0,3272196,0.015,0.005,0.021
+scotus,Qwen3,"a scored token with no letter or digit ("".."" left from ""uh…"")",,13,0,0,13,13,0,0,0,3272196,0.0,0.0,0.0
+scotus,Qwen3,"alternates list (ok, alright, versus, etc.)",,4306,3908,572,711,1286,0,0,0,3272196,0.017,0.039,0.057
+scotus,Qwen3,"back-channel: no sound (uh-uh, mm-mm, huh-uh)",,2,0,0,2,2,0,1,0,3272196,0.0,0.0,0.0
+scotus,Qwen3,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",,219,1,0,218,245,0,137,0,3272196,0.0,0.007,0.007
+scotus,Qwen3,brackets and parentheses,,5021,18,3501,332,549,0,14,20,3272196,0.107,0.017,0.124
+scotus,Qwen3,curly apostrophe in a contraction,,1,0,0,1,1,0,0,0,3272196,0.0,0.0,0.0
+scotus,Qwen3,"filler OpenAI drops (uh, um, hmm, mm, mmm)",,27,429,0,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Qwen3,"filler nobody drops (er, ah, eh, huh, uhh, umm)",,76,86,0,59,84,0,0,0,3272196,0.0,0.003,0.003
+scotus,Qwen3,"hum only the project drops (hm, hmmm)",,0,0,0,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Qwen3,hyphens and compounds,,10209,4415,6655,653,1085,0,16,0,3272196,0.203,0.033,0.237
+scotus,Qwen3,initialisms with full stops (U.S.),,1185,572,688,55,124,0,6,0,3272196,0.021,0.004,0.025
+scotus,Qwen3,long stretch (not sorted),,0,0,0,0,3971,0,0,0,3272196,0.0,0.121,0.121
+scotus,Qwen3,"numbers, money, dates",,42939,53475,7388,1527,3340,80,438,466,3272196,0.226,0.102,0.328
+scotus,Qwen3,oh -> 0,,772,767,1,282,597,0,0,0,3272196,0.0,0.018,0.018
+scotus,Qwen3,other,,0,0,241,74480,101853,0,0,133,3272196,0.007,3.113,3.12
+scotus,Qwen3,"same letters, spaced or joined differently (cash flow, cashflow)",,0,0,1449,249,546,1,1,1,3272196,0.044,0.017,0.061
+scotus,Qwen3,"title or abbreviation expanded (mr, dr, st, gen, rep)",,5534,4786,310,681,1715,0,0,0,3272196,0.009,0.052,0.062
+scotus,Whisper,"""subsection"" in a citation",,355,345,9,20,48,0,0,0,3272196,0.0,0.001,0.002
+scotus,Whisper,British spelling -> American,,121,51,93,6,8,0,0,0,3272196,0.003,0.0,0.003
+scotus,Whisper,Roman numerals,,872,608,159,138,169,1,1,1,3272196,0.005,0.005,0.01
+scotus,Whisper,"a scored token with no letter or digit ("".."" left from ""uh…"")",,13,520,0,533,533,0,0,0,3272196,0.0,0.016,0.016
+scotus,Whisper,"alternates list (ok, alright, versus, etc.)",,4306,3678,673,816,1511,0,0,0,3272196,0.021,0.046,0.067
+scotus,Whisper,"back-channel: no sound (uh-uh, mm-mm, huh-uh)",,2,0,0,2,2,0,1,0,3272196,0.0,0.0,0.0
+scotus,Whisper,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",,219,3,1,216,258,0,130,0,3272196,0.0,0.008,0.008
+scotus,Whisper,brackets and parentheses,,5021,0,3380,415,707,0,27,37,3272196,0.103,0.022,0.125
+scotus,Whisper,curly apostrophe in a contraction,,1,0,0,1,1,0,0,0,3272196,0.0,0.0,0.0
+scotus,Whisper,"filler OpenAI drops (uh, um, hmm, mm, mmm)",,27,769,0,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Whisper,"filler nobody drops (er, ah, eh, huh, uhh, umm)",,76,49,1,45,67,0,0,0,3272196,0.0,0.002,0.002
+scotus,Whisper,"hum only the project drops (hm, hmmm)",,0,1,0,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Whisper,hyphens and compounds,,10209,9049,4107,963,1702,0,16,0,3272196,0.126,0.052,0.178
+scotus,Whisper,initialisms with full stops (U.S.),,1185,1002,224,73,171,0,0,0,3272196,0.007,0.005,0.012
+scotus,Whisper,long stretch (not sorted),,0,0,0,0,5335,0,0,0,3272196,0.0,0.163,0.163
+scotus,Whisper,"numbers, money, dates",,42939,46009,2858,1551,3368,7,30,52,3272196,0.087,0.103,0.19
+scotus,Whisper,oh -> 0,,772,637,5,250,551,0,0,0,3272196,0.0,0.017,0.017
+scotus,Whisper,other,,0,0,127,90367,134417,0,0,24,3272196,0.004,4.108,4.112
+scotus,Whisper,"same letters, spaced or joined differently (cash flow, cashflow)",,0,0,996,155,309,3,1,3,3272196,0.03,0.009,0.04
+scotus,Whisper,"title or abbreviation expanded (mr, dr, st, gen, rep)",,5534,6336,5,1873,3658,0,0,0,3272196,0.0,0.112,0.112
+scotus,Parakeet,"""subsection"" in a citation",,355,342,15,45,60,0,0,0,3272196,0.0,0.002,0.002
+scotus,Parakeet,British spelling -> American,,121,114,112,29,49,0,0,0,3272196,0.003,0.001,0.005
+scotus,Parakeet,Roman numerals,,872,946,17,94,144,1,1,1,3272196,0.001,0.004,0.005
+scotus,Parakeet,"a scored token with no letter or digit ("".."" left from ""uh…"")",,13,0,0,13,13,0,0,0,3272196,0.0,0.0,0.0
+scotus,Parakeet,"alternates list (ok, alright, versus, etc.)",,4306,3634,468,862,1883,0,0,0,3272196,0.014,0.058,0.072
+scotus,Parakeet,"back-channel: no sound (uh-uh, mm-mm, huh-uh)",,2,1,0,3,6,0,1,0,3272196,0.0,0.0,0.0
+scotus,Parakeet,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",,219,17,1,221,272,0,134,0,3272196,0.0,0.008,0.008
+scotus,Parakeet,brackets and parentheses,,5021,0,3443,347,595,0,20,25,3272196,0.105,0.018,0.123
+scotus,Parakeet,curly apostrophe in a contraction,,1,0,0,1,1,0,0,0,3272196,0.0,0.0,0.0
+scotus,Parakeet,"filler OpenAI drops (uh, um, hmm, mm, mmm)",,27,32638,0,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Parakeet,"filler nobody drops (er, ah, eh, huh, uhh, umm)",,76,48,0,52,79,0,0,0,3272196,0.0,0.002,0.002
+scotus,Parakeet,"hum only the project drops (hm, hmmm)",,0,13,0,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Parakeet,hyphens and compounds,,10209,6768,5255,1186,1952,0,16,0,3272196,0.161,0.06,0.22
+scotus,Parakeet,initialisms with full stops (U.S.),,1185,877,390,75,187,0,0,0,3272196,0.012,0.006,0.018
+scotus,Parakeet,long stretch (not sorted),,0,0,0,0,8686,0,0,0,3272196,0.0,0.265,0.265
+scotus,Parakeet,"numbers, money, dates",,42939,47237,3959,1719,3768,29,170,174,3272196,0.121,0.115,0.236
+scotus,Parakeet,oh -> 0,,772,632,1,289,713,0,0,0,3272196,0.0,0.022,0.022
+scotus,Parakeet,other,,0,0,74,93084,132126,0,0,17,3272196,0.002,4.038,4.04
+scotus,Parakeet,"same letters, spaced or joined differently (cash flow, cashflow)",,0,0,1180,298,602,1,1,1,3272196,0.036,0.018,0.054
+scotus,Parakeet,"title or abbreviation expanded (mr, dr, st, gen, rep)",,5534,5661,19,1284,3836,0,0,0,3272196,0.001,0.117,0.118
+scotus,Nemotron,"""subsection"" in a citation",,355,381,0,54,69,0,0,0,3272196,0.0,0.002,0.002
+scotus,Nemotron,British spelling -> American,,121,46,88,5,11,0,0,0,3272196,0.003,0.0,0.003
+scotus,Nemotron,Roman numerals,,872,128,553,186,236,0,0,0,3272196,0.017,0.007,0.024
+scotus,Nemotron,"a scored token with no letter or digit ("".."" left from ""uh…"")",,13,0,0,13,13,0,0,0,3272196,0.0,0.0,0.0
+scotus,Nemotron,"alternates list (ok, alright, versus, etc.)",,4306,3723,507,847,1729,0,0,0,3272196,0.015,0.053,0.068
+scotus,Nemotron,"back-channel: no sound (uh-uh, mm-mm, huh-uh)",,2,0,0,2,3,0,1,0,3272196,0.0,0.0,0.0
+scotus,Nemotron,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",,219,3,0,215,245,0,131,0,3272196,0.0,0.007,0.007
+scotus,Nemotron,brackets and parentheses,,5021,54,3503,332,552,0,25,34,3272196,0.107,0.017,0.124
+scotus,Nemotron,curly apostrophe in a contraction,,1,0,0,1,1,0,0,0,3272196,0.0,0.0,0.0
+scotus,Nemotron,"filler OpenAI drops (uh, um, hmm, mm, mmm)",,27,29570,0,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Nemotron,"filler nobody drops (er, ah, eh, huh, uhh, umm)",,76,66,0,56,92,0,0,0,3272196,0.0,0.003,0.003
+scotus,Nemotron,"hum only the project drops (hm, hmmm)",,0,37,0,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Nemotron,hyphens and compounds,,10209,2295,8021,542,942,0,16,0,3272196,0.245,0.029,0.274
+scotus,Nemotron,initialisms with full stops (U.S.),,1185,342,732,136,290,0,0,0,3272196,0.022,0.009,0.031
+scotus,Nemotron,long stretch (not sorted),,0,0,0,0,17933,0,0,0,3272196,0.0,0.548,0.548
+scotus,Nemotron,"numbers, money, dates",,42939,72307,15537,1951,5025,48,384,313,3272196,0.475,0.154,0.628
+scotus,Nemotron,oh -> 0,,772,1130,0,340,777,0,0,0,3272196,0.0,0.024,0.024
+scotus,Nemotron,other,,0,0,86,77191,107008,0,0,96,3272196,0.003,3.27,3.273
+scotus,Nemotron,"same letters, spaced or joined differently (cash flow, cashflow)",,0,0,1534,277,567,1,1,1,3272196,0.047,0.017,0.064
+scotus,Nemotron,"title or abbreviation expanded (mr, dr, st, gen, rep)",,5534,4663,415,749,1989,0,0,0,3272196,0.013,0.061,0.073
+coraal,Qwen3,"""subsection"" in a citation",,11,11,1,6,11,0,0,0,1636245,0.0,0.001,0.001
+coraal,Qwen3,British spelling -> American,,87,20,67,6,18,0,0,0,1636245,0.004,0.001,0.005
+coraal,Qwen3,Roman numerals,,10,12,0,5,8,0,0,0,1636245,0.0,0.0,0.0
+coraal,Qwen3,"a scored token with no letter or digit ("".."" left from ""uh…"")",,11,0,0,11,11,0,0,0,1636245,0.0,0.001,0.001
+coraal,Qwen3,"alternates list (ok, alright, versus, etc.)",,7105,5152,399,1705,3285,0,0,0,1636245,0.024,0.201,0.225
+coraal,Qwen3,"back-channel: no sound (uh-uh, mm-mm, huh-uh)",,548,19,0,63,135,0,28,0,1636245,0.0,0.008,0.008
+coraal,Qwen3,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",,16917,1942,1686,13988,20846,0,684,0,1636245,0.103,1.274,1.377
+coraal,Qwen3,brackets and parentheses,,11,0,0,11,23,0,0,0,1636245,0.0,0.001,0.001
+coraal,Qwen3,curly apostrophe in a contraction,,0,0,0,3,9,0,0,0,1636245,0.0,0.001,0.001
+coraal,Qwen3,"filler OpenAI drops (uh, um, hmm, mm, mmm)",,37645,12797,0,3,4,0,0,2,1636245,0.0,0.0,0.0
+coraal,Qwen3,"filler nobody drops (er, ah, eh, huh, uhh, umm)",,1120,1922,0,1017,1957,0,0,21,1636245,0.0,0.12,0.12
+coraal,Qwen3,"hum only the project drops (hm, hmmm)",,1472,4,0,0,0,0,0,0,1636245,0.0,0.0,0.0
+coraal,Qwen3,hyphens and compounds,,909,787,924,264,558,0,16,0,1636245,0.056,0.034,0.091
+coraal,Qwen3,initialisms with full stops (U.S.),,41,386,394,19,33,0,0,0,1636245,0.024,0.002,0.026
+coraal,Qwen3,long stretch (not sorted),,0,0,0,0,13636,0,0,0,1636245,0.0,0.833,0.833
+coraal,Qwen3,"numbers, money, dates",,24273,22855,2523,1613,4261,59,154,124,1636245,0.154,0.26,0.415
+coraal,Qwen3,oh -> 0,,6560,4627,11,2763,6039,2,2,2,1636245,0.001,0.369,0.37
+coraal,Qwen3,other,,0,0,70,86985,125054,0,0,9,1636245,0.004,7.643,7.647
+coraal,Qwen3,"same letters, spaced or joined differently (cash flow, cashflow)",,0,0,1771,204,412,1,1,1,1636245,0.108,0.025,0.133
+coraal,Qwen3,"title or abbreviation expanded (mr, dr, st, gen, rep)",,209,106,66,110,191,0,0,0,1636245,0.004,0.012,0.016
+coraal,Whisper,"""subsection"" in a citation",,11,6,1,4,5,0,0,0,1636245,0.0,0.0,0.0
+coraal,Whisper,British spelling -> American,,87,24,65,9,27,0,0,0,1636245,0.004,0.002,0.006
+coraal,Whisper,Roman numerals,,10,27,0,5,11,0,0,0,1636245,0.0,0.001,0.001
+coraal,Whisper,"a scored token with no letter or digit ("".."" left from ""uh…"")",,11,484,0,495,495,0,0,0,1636245,0.0,0.03,0.03
+coraal,Whisper,"alternates list (ok, alright, versus, etc.)",,7105,4388,396,2063,4363,0,0,0,1636245,0.024,0.267,0.291
+coraal,Whisper,"back-channel: no sound (uh-uh, mm-mm, huh-uh)",,548,120,0,63,141,0,30,0,1636245,0.0,0.009,0.009
+coraal,Whisper,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",,16917,1259,697,14154,22951,0,23,0,1636245,0.043,1.403,1.445
+coraal,Whisper,brackets and parentheses,,11,0,0,10,21,0,0,0,1636245,0.0,0.001,0.001
+coraal,Whisper,curly apostrophe in a contraction,,0,0,0,3,9,0,0,0,1636245,0.0,0.001,0.001
+coraal,Whisper,"filler OpenAI drops (uh, um, hmm, mm, mmm)",,37645,6791,0,41,69,0,0,22,1636245,0.0,0.004,0.004
+coraal,Whisper,"filler nobody drops (er, ah, eh, huh, uhh, umm)",,1120,328,0,761,1684,0,0,22,1636245,0.0,0.103,0.103
+coraal,Whisper,"hum only the project drops (hm, hmmm)",,1472,4,0,0,0,0,0,0,1636245,0.0,0.0,0.0
+coraal,Whisper,hyphens and compounds,,909,2199,1622,429,962,0,19,0,1636245,0.099,0.059,0.158
+coraal,Whisper,initialisms with full stops (U.S.),,41,742,707,32,69,0,0,0,1636245,0.043,0.004,0.047
+coraal,Whisper,long stretch (not sorted),,0,0,0,0,30403,0,0,0,1636245,0.0,1.858,1.858
+coraal,Whisper,"numbers, money, dates",,24273,20734,5309,2060,5649,21,138,164,1636245,0.324,0.345,0.67
+coraal,Whisper,oh -> 0,,6560,4074,8,2944,7100,2,2,2,1636245,0.0,0.434,0.434
+coraal,Whisper,other,,0,0,89,96319,150344,0,0,11,1636245,0.005,9.188,9.194
+coraal,Whisper,"same letters, spaced or joined differently (cash flow, cashflow)",,0,0,1425,189,373,6,1,6,1636245,0.087,0.023,0.11
+coraal,Whisper,"title or abbreviation expanded (mr, dr, st, gen, rep)",,209,163,48,115,255,0,0,0,1636245,0.003,0.016,0.019
+coraal,Parakeet,"""subsection"" in a citation",,11,14,1,8,13,0,0,0,1636245,0.0,0.001,0.001
+coraal,Parakeet,British spelling -> American,,87,36,70,19,55,0,0,0,1636245,0.004,0.003,0.008
+coraal,Parakeet,Roman numerals,,10,28,0,10,16,0,0,0,1636245,0.0,0.001,0.001
+coraal,Parakeet,"a scored token with no letter or digit ("".."" left from ""uh…"")",,11,0,0,11,11,0,0,0,1636245,0.0,0.001,0.001
+coraal,Parakeet,"alternates list (ok, alright, versus, etc.)",,7105,5547,275,1727,3493,0,0,0,1636245,0.017,0.213,0.23
+coraal,Parakeet,"back-channel: no sound (uh-uh, mm-mm, huh-uh)",,548,138,0,52,117,0,26,0,1636245,0.0,0.007,0.007
+coraal,Parakeet,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",,16917,3845,2512,12539,19319,0,188,0,1636245,0.154,1.181,1.334
+coraal,Parakeet,brackets and parentheses,,11,0,0,11,19,0,0,0,1636245,0.0,0.001,0.001
+coraal,Parakeet,curly apostrophe in a contraction,,0,0,0,3,8,0,0,0,1636245,0.0,0.0,0.0
+coraal,Parakeet,"filler OpenAI drops (uh, um, hmm, mm, mmm)",,37645,34862,0,3,6,0,0,1,1636245,0.0,0.0,0.0
+coraal,Parakeet,"filler nobody drops (er, ah, eh, huh, uhh, umm)",,1120,543,1,801,1684,0,0,26,1636245,0.0,0.103,0.103
+coraal,Parakeet,"hum only the project drops (hm, hmmm)",,1472,9,0,0,0,0,0,0,1636245,0.0,0.0,0.0
+coraal,Parakeet,hyphens and compounds,,909,1025,1045,319,669,0,12,0,1636245,0.064,0.041,0.105
+coraal,Parakeet,initialisms with full stops (U.S.),,41,19,37,13,32,0,0,0,1636245,0.002,0.002,0.004
+coraal,Parakeet,long stretch (not sorted),,0,0,0,0,9992,0,0,0,1636245,0.0,0.611,0.611
+coraal,Parakeet,"numbers, money, dates",,24273,22238,3472,1986,5306,53,162,122,1636245,0.212,0.324,0.536
+coraal,Parakeet,oh -> 0,,6560,5006,15,2793,6293,0,0,0,1636245,0.001,0.385,0.386
+coraal,Parakeet,other,,0,0,85,89404,130720,0,0,9,1636245,0.005,7.989,7.994
+coraal,Parakeet,"same letters, spaced or joined differently (cash flow, cashflow)",,0,0,1410,225,459,0,0,0,1636245,0.086,0.028,0.114
+coraal,Parakeet,"title or abbreviation expanded (mr, dr, st, gen, rep)",,209,192,46,120,212,0,0,0,1636245,0.003,0.013,0.016
+coraal,Nemotron,"""subsection"" in a citation",,11,10,1,5,6,0,0,0,1636245,0.0,0.0,0.0
+coraal,Nemotron,British spelling -> American,,87,21,67,11,24,0,0,0,1636245,0.004,0.001,0.006
+coraal,Nemotron,Roman numerals,,10,17,0,5,5,0,0,0,1636245,0.0,0.0,0.0
+coraal,Nemotron,"a scored token with no letter or digit ("".."" left from ""uh…"")",,11,0,0,11,11,0,0,0,1636245,0.0,0.001,0.001
+coraal,Nemotron,"alternates list (ok, alright, versus, etc.)",,7105,7059,407,2282,3993,0,0,0,1636245,0.025,0.244,0.269
+coraal,Nemotron,"back-channel: no sound (uh-uh, mm-mm, huh-uh)",,548,125,0,60,111,0,26,0,1636245,0.0,0.007,0.007
+coraal,Nemotron,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",,16917,2511,893,14098,20615,0,580,1,1636245,0.055,1.26,1.314
+coraal,Nemotron,brackets and parentheses,,11,1,0,11,17,0,0,0,1636245,0.0,0.001,0.001
+coraal,Nemotron,curly apostrophe in a contraction,,0,0,0,3,9,0,0,0,1636245,0.0,0.001,0.001
+coraal,Nemotron,"filler OpenAI drops (uh, um, hmm, mm, mmm)",,37645,34717,0,3,4,0,0,1,1636245,0.0,0.0,0.0
+coraal,Nemotron,"filler nobody drops (er, ah, eh, huh, uhh, umm)",,1120,1867,0,1088,1975,0,1,28,1636245,0.0,0.121,0.121
+coraal,Nemotron,"hum only the project drops (hm, hmmm)",,1472,17809,0,0,0,0,0,0,1636245,0.0,0.0,0.0
+coraal,Nemotron,hyphens and compounds,,909,158,666,228,487,0,17,0,1636245,0.041,0.03,0.07
+coraal,Nemotron,initialisms with full stops (U.S.),,41,5,37,9,15,0,0,0,1636245,0.002,0.001,0.003
+coraal,Nemotron,long stretch (not sorted),,0,0,0,0,8592,0,0,0,1636245,0.0,0.525,0.525
+coraal,Nemotron,"numbers, money, dates",,24273,25175,3811,2875,7170,108,222,211,1636245,0.233,0.438,0.671
+coraal,Nemotron,oh -> 0,,6560,6305,30,3056,6070,0,0,0,1636245,0.002,0.371,0.373
+coraal,Nemotron,other,,0,0,13,83836,118042,0,0,9,1636245,0.001,7.214,7.215
+coraal,Nemotron,"same letters, spaced or joined differently (cash flow, cashflow)",,0,0,1376,225,452,0,0,0,1636245,0.084,0.028,0.112
+coraal,Nemotron,"title or abbreviation expanded (mr, dr, st, gen, rep)",,209,164,58,111,203,0,0,0,1636245,0.004,0.012,0.016
+edacc,Qwen3,"""subsection"" in a citation",,1,1,1,1,2,0,0,0,305000,0.0,0.001,0.001
+edacc,Qwen3,British spelling -> American,,19,106,104,6,10,0,0,0,305000,0.034,0.003,0.037
+edacc,Qwen3,Roman numerals,,6,2,0,4,5,0,0,0,305000,0.0,0.002,0.002
+edacc,Qwen3,"a scored token with no letter or digit ("".."" left from ""uh…"")",,0,0,0,0,0,0,0,0,305000,0.0,0.0,0.0
+edacc,Qwen3,"alternates list (ok, alright, versus, etc.)",,1506,1281,35,355,629,0,0,0,305000,0.011,0.206,0.218
+edacc,Qwen3,"back-channel: no sound (uh-uh, mm-mm, huh-uh)",,0,1,0,0,0,0,0,0,305000,0.0,0.0,0.0
+edacc,Qwen3,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",,4,69,0,61,79,0,44,0,305000,0.0,0.026,0.026
+edacc,Qwen3,brackets and parentheses,,0,0,0,0,0,0,0,0,305000,0.0,0.0,0.0
+edacc,Qwen3,curly apostrophe in a contraction,,0,0,0,0,0,0,0,0,305000,0.0,0.0,0.0
+edacc,Qwen3,"filler OpenAI drops (uh, um, hmm, mm, mmm)",,12362,3785,0,0,0,0,0,0,305000,0.0,0.0,0.0
+edacc,Qwen3,"filler nobody drops (er, ah, eh, huh, uhh, umm)",,385,594,0,509,825,0,6,1,305000,0.0,0.27,0.27
+edacc,Qwen3,"hum only the project drops (hm, hmmm)",,42,0,0,0,0,0,0,0,305000,0.0,0.0,0.0
+edacc,Qwen3,hyphens and compounds,,0,137,115,12,29,0,0,0,305000,0.038,0.01,0.047
+edacc,Qwen3,initialisms with full stops (U.S.),,0,31,30,1,1,0,0,0,305000,0.01,0.0,0.01
+edacc,Qwen3,long stretch (not sorted),,0,0,0,0,1061,0,0,0,305000,0.0,0.348,0.348
+edacc,Qwen3,"numbers, money, dates",,4258,3878,463,291,765,16,20,13,305000,0.152,0.251,0.403
+edacc,Qwen3,oh -> 0,,1365,1077,3,604,1153,4,4,4,305000,0.001,0.378,0.379
+edacc,Qwen3,other,,0,0,214,15336,22355,0,0,1,305000,0.07,7.33,7.4
+edacc,Qwen3,"same letters, spaced or joined differently (cash flow, cashflow)",,0,0,203,28,56,0,0,0,305000,0.067,0.018,0.085
+edacc,Qwen3,"title or abbreviation expanded (mr, dr, st, gen, rep)",,26,18,12,4,11,0,0,0,305000,0.004,0.004,0.008
+edacc,Whisper,"""subsection"" in a citation",,1,0,0,1,2,0,0,0,305000,0.0,0.001,0.001
+edacc,Whisper,British spelling -> American,,19,53,55,4,18,0,0,0,305000,0.018,0.006,0.024
+edacc,Whisper,Roman numerals,,6,4,0,2,2,0,0,0,305000,0.0,0.001,0.001
+edacc,Whisper,"a scored token with no letter or digit ("".."" left from ""uh…"")",,0,26,0,26,26,0,0,0,305000,0.0,0.009,0.009
+edacc,Whisper,"alternates list (ok, alright, versus, etc.)",,1506,1120,45,407,794,0,0,0,305000,0.015,0.26,0.275
+edacc,Whisper,"back-channel: no sound (uh-uh, mm-mm, huh-uh)",,0,0,0,0,0,0,0,0,305000,0.0,0.0,0.0
+edacc,Whisper,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",,4,13,0,6,7,0,5,0,305000,0.0,0.002,0.002
+edacc,Whisper,brackets and parentheses,,0,0,0,0,0,0,0,0,305000,0.0,0.0,0.0
+edacc,Whisper,curly apostrophe in a contraction,,0,0,0,0,0,0,0,0,305000,0.0,0.0,0.0
+edacc,Whisper,"filler OpenAI drops (uh, um, hmm, mm, mmm)",,12362,4394,0,1,1,0,0,1,305000,0.0,0.0,0.0
+edacc,Whisper,"filler nobody drops (er, ah, eh, huh, uhh, umm)",,385,97,0,317,605,0,9,2,305000,0.0,0.198,0.198
+edacc,Whisper,"hum only the project drops (hm, hmmm)",,42,0,0,0,0,0,0,0,305000,0.0,0.0,0.0
+edacc,Whisper,hyphens and compounds,,0,293,251,29,54,0,0,0,305000,0.082,0.018,0.1
+edacc,Whisper,initialisms with full stops (U.S.),,0,45,43,2,12,0,0,0,305000,0.014,0.004,0.018
+edacc,Whisper,long stretch (not sorted),,0,0,0,0,2471,0,0,0,305000,0.0,0.81,0.81
+edacc,Whisper,"numbers, money, dates",,4258,3639,848,323,868,0,3,4,305000,0.278,0.285,0.563
+edacc,Whisper,oh -> 0,,1365,900,4,649,1472,0,0,2,305000,0.001,0.483,0.484
+edacc,Whisper,other,,0,0,198,17208,26649,0,0,0,305000,0.065,8.737,8.802
+edacc,Whisper,"same letters, spaced or joined differently (cash flow, cashflow)",,0,0,162,25,50,0,0,0,305000,0.053,0.016,0.07
+edacc,Whisper,"title or abbreviation expanded (mr, dr, st, gen, rep)",,26,30,11,6,16,0,0,0,305000,0.004,0.005,0.009
+edacc,Parakeet,"""subsection"" in a citation",,1,2,1,2,3,0,0,0,305000,0.0,0.001,0.001
+edacc,Parakeet,British spelling -> American,,19,40,41,2,4,0,0,0,305000,0.013,0.001,0.015
+edacc,Parakeet,Roman numerals,,6,4,0,2,3,0,0,0,305000,0.0,0.001,0.001
+edacc,Parakeet,"a scored token with no letter or digit ("".."" left from ""uh…"")",,0,0,0,0,0,0,0,0,305000,0.0,0.0,0.0
+edacc,Parakeet,"alternates list (ok, alright, versus, etc.)",,1506,1236,36,426,790,0,0,0,305000,0.012,0.259,0.271
+edacc,Parakeet,"back-channel: no sound (uh-uh, mm-mm, huh-uh)",,0,2,0,0,0,0,0,0,305000,0.0,0.0,0.0
+edacc,Parakeet,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",,4,84,1,52,75,0,36,0,305000,0.0,0.025,0.025
+edacc,Parakeet,brackets and parentheses,,0,0,0,0,0,0,0,0,305000,0.0,0.0,0.0
+edacc,Parakeet,curly apostrophe in a contraction,,0,0,0,0,0,0,0,0,305000,0.0,0.0,0.0
+edacc,Parakeet,"filler OpenAI drops (uh, um, hmm, mm, mmm)",,12362,10358,0,0,0,0,0,0,305000,0.0,0.0,0.0
+edacc,Parakeet,"filler nobody drops (er, ah, eh, huh, uhh, umm)",,385,124,0,304,586,0,19,2,305000,0.0,0.192,0.192
+edacc,Parakeet,"hum only the project drops (hm, hmmm)",,42,1,0,0,0,0,0,0,305000,0.0,0.0,0.0
+edacc,Parakeet,hyphens and compounds,,0,207,174,18,37,0,0,0,305000,0.057,0.012,0.069
+edacc,Parakeet,initialisms with full stops (U.S.),,0,31,29,1,2,0,0,0,305000,0.01,0.001,0.01
+edacc,Parakeet,long stretch (not sorted),,0,0,0,0,1339,0,0,0,305000,0.0,0.439,0.439
+edacc,Parakeet,"numbers, money, dates",,4258,3774,859,372,947,14,18,10,305000,0.282,0.31,0.592
+edacc,Parakeet,oh -> 0,,1365,1033,3,661,1412,0,0,0,305000,0.001,0.463,0.464
+edacc,Parakeet,other,,0,0,184,17534,26080,0,0,0,305000,0.06,8.551,8.611
+edacc,Parakeet,"same letters, spaced or joined differently (cash flow, cashflow)",,0,0,188,36,72,0,0,0,305000,0.062,0.024,0.085
+edacc,Parakeet,"title or abbreviation expanded (mr, dr, st, gen, rep)",,26,26,7,7,17,0,0,0,305000,0.002,0.006,0.008
+edacc,Nemotron,"""subsection"" in a citation",,1,2,1,2,5,0,0,0,305000,0.0,0.002,0.002
+edacc,Nemotron,British spelling -> American,,19,90,82,11,25,0,0,0,305000,0.027,0.008,0.035
+edacc,Nemotron,Roman numerals,,6,5,0,5,7,0,0,0,305000,0.0,0.002,0.002
+edacc,Nemotron,"a scored token with no letter or digit ("".."" left from ""uh…"")",,0,0,0,0,0,0,0,0,305000,0.0,0.0,0.0
+edacc,Nemotron,"alternates list (ok, alright, versus, etc.)",,1506,1716,93,565,928,0,0,0,305000,0.03,0.304,0.335
+edacc,Nemotron,"back-channel: no sound (uh-uh, mm-mm, huh-uh)",,0,0,0,0,0,0,0,0,305000,0.0,0.0,0.0
+edacc,Nemotron,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",,4,120,0,85,126,0,53,0,305000,0.0,0.041,0.041
+edacc,Nemotron,brackets and parentheses,,0,0,0,0,0,0,0,0,305000,0.0,0.0,0.0
+edacc,Nemotron,curly apostrophe in a contraction,,0,0,0,0,0,0,0,0,305000,0.0,0.0,0.0
+edacc,Nemotron,"filler OpenAI drops (uh, um, hmm, mm, mmm)",,12362,10182,0,0,0,0,0,0,305000,0.0,0.0,0.0
+edacc,Nemotron,"filler nobody drops (er, ah, eh, huh, uhh, umm)",,385,602,0,492,772,0,4,0,305000,0.0,0.253,0.253
+edacc,Nemotron,"hum only the project drops (hm, hmmm)",,42,1864,0,0,0,0,0,0,305000,0.0,0.0,0.0
+edacc,Nemotron,hyphens and compounds,,0,43,31,5,12,0,0,0,305000,0.01,0.004,0.014
+edacc,Nemotron,initialisms with full stops (U.S.),,0,1,0,1,3,0,0,0,305000,0.0,0.001,0.001
+edacc,Nemotron,long stretch (not sorted),,0,0,0,0,1867,0,0,0,305000,0.0,0.612,0.612
+edacc,Nemotron,"numbers, money, dates",,4258,4512,366,541,1424,36,38,19,305000,0.12,0.467,0.587
+edacc,Nemotron,oh -> 0,,1365,1436,16,755,1472,0,0,0,305000,0.005,0.483,0.488
+edacc,Nemotron,other,,0,0,116,17429,25061,0,0,1,305000,0.038,8.217,8.255
+edacc,Nemotron,"same letters, spaced or joined differently (cash flow, cashflow)",,0,0,293,34,69,0,0,0,305000,0.096,0.023,0.119
+edacc,Nemotron,"title or abbreviation expanded (mr, dr, st, gen, rep)",,26,27,2,7,11,0,0,0,305000,0.001,0.004,0.004
+earnings22,Qwen3,"""subsection"" in a citation",,18,20,4,16,25,0,0,0,981945,0.0,0.003,0.003
+earnings22,Qwen3,British spelling -> American,,39,562,522,43,81,0,0,0,981945,0.053,0.008,0.061
+earnings22,Qwen3,Roman numerals,,19,12,1,16,26,0,0,0,981945,0.0,0.003,0.003
+earnings22,Qwen3,"a scored token with no letter or digit ("".."" left from ""uh…"")",,2273,0,0,2250,2273,0,0,0,981945,0.0,0.231,0.231
+earnings22,Qwen3,"alternates list (ok, alright, versus, etc.)",,1557,1780,79,192,445,2,0,2,981945,0.008,0.045,0.053
+earnings22,Qwen3,"back-channel: no sound (uh-uh, mm-mm, huh-uh)",,3,0,0,2,2,0,2,0,981945,0.0,0.0,0.0
+earnings22,Qwen3,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",,51,1,0,51,72,0,34,0,981945,0.0,0.007,0.007
+earnings22,Qwen3,brackets and parentheses,,0,16,0,5,5,0,0,0,981945,0.0,0.001,0.001
+earnings22,Qwen3,curly apostrophe in a contraction,,0,0,0,0,0,0,0,0,981945,0.0,0.0,0.0
+earnings22,Qwen3,"filler OpenAI drops (uh, um, hmm, mm, mmm)",,41443,289,0,281,437,0,0,197,981945,0.0,0.045,0.045
+earnings22,Qwen3,"filler nobody drops (er, ah, eh, huh, uhh, umm)",,656,47,0,652,946,0,0,5,981945,0.0,0.096,0.096
+earnings22,Qwen3,"hum only the project drops (hm, hmmm)",,4,0,0,0,0,0,0,0,981945,0.0,0.0,0.0
+earnings22,Qwen3,hyphens and compounds,,3467,3751,3085,904,1710,0,3,0,981945,0.314,0.174,0.488
+earnings22,Qwen3,initialisms with full stops (U.S.),,258,377,356,46,86,0,0,0,981945,0.036,0.009,0.045
+earnings22,Qwen3,long stretch (not sorted),,0,0,0,0,16187,0,0,0,981945,0.0,1.648,1.648
+earnings22,Qwen3,"numbers, money, dates",,36615,40546,4653,3300,7314,115,787,697,981945,0.474,0.745,1.219
+earnings22,Qwen3,oh -> 0,,128,83,1,87,190,0,0,0,981945,0.0,0.019,0.019
+earnings22,Qwen3,other,,0,0,472,49353,70517,0,0,11,981945,0.048,7.181,7.229
+earnings22,Qwen3,"same letters, spaced or joined differently (cash flow, cashflow)",,0,0,849,162,323,8,2,8,981945,0.086,0.033,0.119
+earnings22,Qwen3,"title or abbreviation expanded (mr, dr, st, gen, rep)",,406,417,12,68,159,0,0,0,981945,0.001,0.016,0.017
+earnings22,Whisper,"""subsection"" in a citation",,18,3,9,9,17,0,0,0,981945,0.001,0.002,0.003
+earnings22,Whisper,British spelling -> American,,39,306,284,22,35,0,0,0,981945,0.029,0.004,0.032
+earnings22,Whisper,Roman numerals,,19,28,1,19,33,0,0,0,981945,0.0,0.003,0.003
+earnings22,Whisper,"a scored token with no letter or digit ("".."" left from ""uh…"")",,2273,25,0,2242,2298,0,0,0,981945,0.0,0.234,0.234
+earnings22,Whisper,"alternates list (ok, alright, versus, etc.)",,1557,1469,74,235,522,2,0,2,981945,0.008,0.053,0.061
+earnings22,Whisper,"back-channel: no sound (uh-uh, mm-mm, huh-uh)",,3,0,0,2,2,0,2,0,981945,0.0,0.0,0.0
+earnings22,Whisper,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",,51,0,0,49,74,0,34,0,981945,0.0,0.008,0.008
+earnings22,Whisper,brackets and parentheses,,0,0,0,0,0,0,0,0,981945,0.0,0.0,0.0
+earnings22,Whisper,curly apostrophe in a contraction,,0,0,0,0,0,0,0,0,981945,0.0,0.0,0.0
+earnings22,Whisper,"filler OpenAI drops (uh, um, hmm, mm, mmm)",,41443,1730,0,272,592,0,0,125,981945,0.0,0.06,0.06
+earnings22,Whisper,"filler nobody drops (er, ah, eh, huh, uhh, umm)",,656,4,0,619,991,0,0,5,981945,0.0,0.101,0.101
+earnings22,Whisper,"hum only the project drops (hm, hmmm)",,4,1,0,0,0,0,0,0,981945,0.0,0.0,0.0
+earnings22,Whisper,hyphens and compounds,,3467,6540,3686,1617,3219,0,3,0,981945,0.375,0.328,0.703
+earnings22,Whisper,initialisms with full stops (U.S.),,258,741,578,70,144,0,0,0,981945,0.059,0.015,0.074
+earnings22,Whisper,long stretch (not sorted),,0,0,0,0,10311,0,0,0,981945,0.0,1.05,1.05
+earnings22,Whisper,"numbers, money, dates",,36615,36248,3408,3749,8376,56,227,132,981945,0.347,0.853,1.2
+earnings22,Whisper,oh -> 0,,128,69,1,85,195,0,0,0,981945,0.0,0.02,0.02
+earnings22,Whisper,other,,0,0,274,57035,85293,0,0,7,981945,0.028,8.686,8.714
+earnings22,Whisper,"same letters, spaced or joined differently (cash flow, cashflow)",,0,0,775,173,343,6,4,8,981945,0.079,0.035,0.114
+earnings22,Whisper,"title or abbreviation expanded (mr, dr, st, gen, rep)",,406,390,14,58,133,0,0,0,981945,0.001,0.014,0.015
+earnings22,Parakeet,"""subsection"" in a citation",,18,19,6,19,28,0,0,0,981945,0.001,0.003,0.003
+earnings22,Parakeet,British spelling -> American,,39,316,274,41,77,0,0,0,981945,0.028,0.008,0.036
+earnings22,Parakeet,Roman numerals,,19,50,0,57,123,0,0,0,981945,0.0,0.013,0.013
+earnings22,Parakeet,"a scored token with no letter or digit ("".."" left from ""uh…"")",,2273,0,0,2257,2273,0,0,0,981945,0.0,0.231,0.231
+earnings22,Parakeet,"alternates list (ok, alright, versus, etc.)",,1557,1759,103,325,674,0,0,0,981945,0.01,0.069,0.079
+earnings22,Parakeet,"back-channel: no sound (uh-uh, mm-mm, huh-uh)",,3,0,0,3,4,0,2,0,981945,0.0,0.0,0.0
+earnings22,Parakeet,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",,51,17,0,53,89,0,30,0,981945,0.0,0.009,0.009
+earnings22,Parakeet,brackets and parentheses,,0,0,0,0,0,0,0,0,981945,0.0,0.0,0.0
+earnings22,Parakeet,curly apostrophe in a contraction,,0,0,0,0,0,0,0,0,981945,0.0,0.0,0.0
+earnings22,Parakeet,"filler OpenAI drops (uh, um, hmm, mm, mmm)",,41443,48355,0,281,446,0,0,190,981945,0.0,0.045,0.045
+earnings22,Parakeet,"filler nobody drops (er, ah, eh, huh, uhh, umm)",,656,29,0,626,974,0,0,4,981945,0.0,0.099,0.099
+earnings22,Parakeet,"hum only the project drops (hm, hmmm)",,4,5,0,0,0,0,0,0,981945,0.0,0.0,0.0
+earnings22,Parakeet,hyphens and compounds,,3467,2599,2793,1019,1815,0,3,0,981945,0.284,0.185,0.469
+earnings22,Parakeet,initialisms with full stops (U.S.),,258,144,216,53,108,0,0,0,981945,0.022,0.011,0.033
+earnings22,Parakeet,long stretch (not sorted),,0,0,0,0,10920,0,0,0,981945,0.0,1.112,1.112
+earnings22,Parakeet,"numbers, money, dates",,36615,41556,5646,3757,8569,58,895,817,981945,0.575,0.873,1.448
+earnings22,Parakeet,oh -> 0,,128,134,1,111,222,0,0,0,981945,0.0,0.023,0.023
+earnings22,Parakeet,other,,0,0,151,54895,79450,0,0,10,981945,0.015,8.091,8.106
+earnings22,Parakeet,"same letters, spaced or joined differently (cash flow, cashflow)",,0,0,1242,244,476,18,0,18,981945,0.126,0.048,0.175
+earnings22,Parakeet,"title or abbreviation expanded (mr, dr, st, gen, rep)",,406,419,2,70,162,0,0,0,981945,0.0,0.016,0.017
+earnings22,Nemotron,"""subsection"" in a citation",,18,19,6,19,31,0,0,0,981945,0.001,0.003,0.004
+earnings22,Nemotron,British spelling -> American,,39,112,97,19,36,0,0,0,981945,0.01,0.004,0.014
+earnings22,Nemotron,Roman numerals,,19,3,1,20,38,0,0,0,981945,0.0,0.004,0.004
+earnings22,Nemotron,"a scored token with no letter or digit ("".."" left from ""uh…"")",,2273,2,0,2248,2271,0,0,0,981945,0.0,0.231,0.231
+earnings22,Nemotron,"alternates list (ok, alright, versus, etc.)",,1557,1670,96,254,562,2,0,2,981945,0.01,0.057,0.067
+earnings22,Nemotron,"back-channel: no sound (uh-uh, mm-mm, huh-uh)",,3,0,0,3,4,0,2,0,981945,0.0,0.0,0.0
+earnings22,Nemotron,"back-channel: yes sound (uh-huh, mm-hmm, mhm)",,51,2,0,48,69,0,31,0,981945,0.0,0.007,0.007
+earnings22,Nemotron,brackets and parentheses,,0,0,0,0,0,0,0,0,981945,0.0,0.0,0.0
+earnings22,Nemotron,curly apostrophe in a contraction,,0,0,0,0,0,0,0,0,981945,0.0,0.0,0.0
+earnings22,Nemotron,"filler OpenAI drops (uh, um, hmm, mm, mmm)",,41443,43567,0,280,431,0,0,191,981945,0.0,0.044,0.044
+earnings22,Nemotron,"filler nobody drops (er, ah, eh, huh, uhh, umm)",,656,48,0,612,936,0,0,5,981945,0.0,0.095,0.095
+earnings22,Nemotron,"hum only the project drops (hm, hmmm)",,4,27,0,0,0,0,0,0,981945,0.0,0.0,0.0
+earnings22,Nemotron,hyphens and compounds,,3467,2091,3012,701,1330,0,3,0,981945,0.307,0.135,0.442
+earnings22,Nemotron,initialisms with full stops (U.S.),,258,123,297,56,146,0,0,0,981945,0.03,0.015,0.045
+earnings22,Nemotron,long stretch (not sorted),,0,0,0,0,10848,0,0,0,981945,0.0,1.105,1.105
+earnings22,Nemotron,"numbers, money, dates",,36615,64043,18065,3540,7977,50,975,911,981945,1.84,0.812,2.652
+earnings22,Nemotron,oh -> 0,,128,104,0,93,215,0,0,0,981945,0.0,0.022,0.022
+earnings22,Nemotron,other,,0,0,295,49828,72273,0,0,13,981945,0.03,7.36,7.39
+earnings22,Nemotron,"same letters, spaced or joined differently (cash flow, cashflow)",,0,0,1330,249,521,14,1,14,981945,0.135,0.053,0.189
+earnings22,Nemotron,"title or abbreviation expanded (mr, dr, st, gen, rep)",,406,345,57,63,126,0,0,0,981945,0.006,0.013,0.019

@@ -1,0 +1,7 @@
+corpus,level,recordings_with,ref_tokens_with,raw_wer_with,raw_wer_without,adj_wer_with,adj_wer_without,rate_ratio,ratio_lo,ratio_hi,p,raw_ratio,adj_with_lo,adj_with_hi,adj_without_lo,adj_without_hi,boot_reps,speakers
+edacc,African,13,219447,13.98,11.27,13.57,11.63,1.167,0.966,1.409,0.11,1.24,12.24,15.35,9.29,13.6,300,12
+edacc,Arabic and Hebrew,5,58894,9.34,11.27,8.92,11.63,0.767,0.617,0.954,0.0174,0.829,8.12,10.42,9.29,13.6,300,3
+edacc,East and Southeast Asian,15,147252,16.36,11.27,16.48,11.63,1.417,1.132,1.774,0.00235,1.452,14.29,18.66,9.29,13.6,300,24
+edacc,Romance,20,263211,11.71,11.27,11.83,11.63,1.017,0.842,1.228,0.864,1.039,11.01,12.93,9.29,13.6,300,27
+edacc,Slavic and Baltic,10,134305,10.93,11.27,10.84,11.63,0.932,0.765,1.135,0.483,0.97,9.63,11.95,9.29,13.6,300,15
+edacc,South Asian,12,131786,11.07,11.27,11.16,11.63,0.96,0.744,1.238,0.751,0.982,8.81,13.02,9.29,13.6,300,13

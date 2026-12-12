@@ -1,0 +1,17 @@
+corpus,measure,order,best,worst_over_best
+scotus,word_error_rate,Qwen3 < Nemotron < Parakeet < Whisper,Qwen3,1.34
+scotus,changed_per_100,Qwen3 < Whisper < Nemotron < Parakeet,Qwen3,1.431
+scotus,changed_per_hour,Qwen3 < Whisper < Nemotron < Parakeet,Qwen3,1.431
+scotus,serious_per_hour,Qwen3 < Whisper < Nemotron < Parakeet,Qwen3,1.47
+coraal,word_error_rate,Nemotron < Qwen3 < Parakeet < Whisper,Nemotron,1.341
+coraal,changed_per_100,Qwen3 < Nemotron < Parakeet < Whisper,Qwen3,1.266
+coraal,changed_per_hour,Qwen3 < Nemotron < Parakeet < Whisper,Qwen3,1.266
+coraal,serious_per_hour,Qwen3 < Nemotron < Parakeet < Whisper,Qwen3,1.244
+edacc,word_error_rate,Qwen3 < Parakeet < Nemotron < Whisper,Qwen3,1.22
+edacc,changed_per_100,Qwen3 < Nemotron < Whisper < Parakeet,Qwen3,1.304
+edacc,changed_per_hour,Qwen3 < Nemotron < Whisper < Parakeet,Qwen3,1.304
+edacc,serious_per_hour,Qwen3 < Whisper < Parakeet < Nemotron,Qwen3,1.278
+earnings22,word_error_rate,Nemotron < Qwen3 < Parakeet < Whisper,Nemotron,1.136
+earnings22,changed_per_100,Qwen3 < Whisper < Nemotron < Parakeet,Qwen3,1.197
+earnings22,changed_per_hour,Qwen3 < Whisper < Nemotron < Parakeet,Qwen3,1.197
+earnings22,serious_per_hour,Qwen3 < Nemotron < Whisper < Parakeet,Qwen3,1.224

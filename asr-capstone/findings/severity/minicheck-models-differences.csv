@@ -1,0 +1,7 @@
+task,first,second,difference in auc,low,high
+levels 3 and 4 from level 2,Flan-T5,RoBERTa,0.0477,-0.0408,0.1449
+levels 3 and 4 from level 2,Flan-T5,DeBERTa,0.0685,-0.0066,0.1447
+levels 3 and 4 from level 2,Flan-T5,distance,0.1102,0.0094,0.223
+levels 3 and 4 from level 2,Flan-T5,contradiction,0.0554,-0.0302,0.1449
+levels 3 and 4 from level 2,RoBERTa,distance,0.0625,-0.0209,0.1506
+levels 3 and 4 from level 2,DeBERTa,distance,0.0417,-0.0314,0.1265

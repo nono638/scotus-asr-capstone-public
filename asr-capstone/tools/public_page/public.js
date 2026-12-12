@@ -1,6 +1,6 @@
 // What every page of the public site adds to the pages it shares with the private
 // build (tools/build_public.py puts it on all of them): the account link in the bar
-// across the top, a "Rate this" link on each failure card, the licence line in the
+// across the top, a "Rate this" link on each failure card whose spot is on the rating page, the licence line in the
 // footer, and in test mode a banner saying so, with its switches.
 //
 // Loaded after cards.js and before the page's own script, so the cards the page
@@ -8,7 +8,7 @@
 // whole-recording pages.
 
 // The contributor line from going-public.md, on the sign-up and rating pages.
-window.CONTRIBUTOR_LINE = "What you submit here (ratings, labels, corrected transcripts) may be published for research, without your name or email. You agree it is shared under the licence of the recording it is about: CC BY-NC-SA 4.0 for CORAAL, CC BY-SA 4.0 for EdAcc and Earnings-22, and CC BY 4.0 for the Supreme Court.";
+window.CONTRIBUTOR_LINE = "What you submit here (ratings, labels, corrected transcripts) may be published for research, without your name or email. You agree it is shared under CC BY-NC-SA 4.0 for CORAAL and CC BY-SA 4.0 for EdAcc and Earnings-22 (the licences of their transcripts), and under CC BY 4.0 for the Supreme Court, whose material has no licence of its own.";
 
 (() => {
   const ROOT = window.SITE_ROOT || "";
@@ -19,14 +19,14 @@ window.CONTRIBUTOR_LINE = "What you submit here (ratings, labels, corrected tran
     return n;
   };
 
-  // "Rate this" on every card that has a case in the rating queue.
+  // "Rate this" on every card whose case is part of a spot on the rating page.
   if (typeof Cards !== "undefined" && !Cards.wrapped) {
     const draw = Cards.failure;
     Cards.failure = (grid, c) => {
       const card = draw(grid, c);
-      if (c.rateCase) {
+      if (c.rateSpot) {
         const foot = card.querySelector(".card-heard") || card;
-        foot.append(" ", make("a", { href: `${ROOT}rate.html#case=${c.rateCase}&from=card`, class: "rate-link" }, "Rate this"));
+        foot.append(" ", make("a", { href: `${ROOT}rate.html#spot=${c.rateSpot}&from=link`, class: "rate-link" }, "Rate this"));
       }
       return card;
     };
@@ -35,7 +35,7 @@ window.CONTRIBUTOR_LINE = "What you submit here (ratings, labels, corrected tran
 
   const licenceLine = () => make("p", { class: "licence-line" },
     "Text and charts © Noah Collin, ", make("a", { href: "https://creativecommons.org/licenses/by/4.0/" }, "CC BY 4.0"),
-    ", except where noted; the code is under the MIT licence. Audio and transcripts keep their own licences: Supreme Court (public domain), EdAcc and Earnings-22 text (CC BY-SA 4.0), CORAAL (CC BY-NC-SA 4.0, non-commercial). ",
+    ", except where noted; the code is under the MIT licence. Audio and transcripts keep their own licences: Supreme Court (audio public domain; transcripts posted free, no licence stated), EdAcc and Earnings-22 text (CC BY-SA 4.0), CORAAL (CC BY-NC-SA 4.0, non-commercial). ",
     make("a", { href: ROOT + "licences.html" }, "Credits and licences"), " · ",
     make("a", { href: ROOT + "privacy.html" }, "Privacy"), " · ",
     make("a", { href: ROOT + "terms.html" }, "Contributor terms"), " · ",
@@ -92,7 +92,9 @@ window.CONTRIBUTOR_LINE = "What you submit here (ratings, labels, corrected tran
         " A pretend backend in this browser: no Firebase, nothing leaves this computer. ",
         tick("allowlist", "I'm on the allowlist", !!(s.user && s.config.allowlist.includes(s.user.uid)), true), " ",
         tick("admin", "I'm the admin", !!(s.user && s.config.admins.includes(s.user.uid)), true), " ",
-        tick("open_to_public", "Open to the public", s.config.open_to_public, false), " ");
+        tick("open_to_public", "Open to the public", s.config.open_to_public, false), " ",
+        tick("agreed", "I've ticked the research agreement", !!s.agreed, true), " ",
+        tick("later", "Pretend 25 hours have passed", s.skewHours > 0, false), " ");
       if (mail) box.append(make("span", { class: "test-mail" }, `Last pretend email: ${mail.kind === "verify" ? "check your address" : "reset your password"}, to ${mail.to}. `));
       if (s.user && !s.user.verified) {
         const b = make("button", { type: "button", class: "btn", "data-test": "verify" }, "Click the link in the pretend email");

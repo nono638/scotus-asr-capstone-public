@@ -68,30 +68,34 @@ Then a paragraph each for R5 to R7, and the cautions in R8.
 
 ---
 
-## R1. Every engine is 2 to 4.5 times worse scored as a record
+## R1. Every engine is 2.2 to 4.6 times worse scored as a record (updated 13 Nov 2026)
 
 `findings/final-seven-model-results.csv` (OT2017, 61 arguments).
 
 | Engine | Params | Leaderboard rule | Benchmark rule | Verbatim rule | Times worse | Speed (x real time) |
 |---|---|---|---|---|---|---|
-| Qwen3-ASR | 1.7B | 4.67% | **4.44%** | 15.55% | 3.5 | about 10 (see note) |
-| Whisper large-v3 | 1.55B | 6.10% | 5.71% | **14.00%** | 2.5 | 18.2 |
-| Voxtral Mini 3B | 4.7B | 6.53% | 6.12% | 15.71% | 2.6 | 7.1 |
-| Granite 4.1 2B Plus | 2.3B | 6.80% | 6.42% | 29.05% | 4.5 | 1.6 |
+| Qwen3-ASR | 1.7B | 4.46% | **4.24%** | 14.98% | 3.5 | about 10 (see note) |
+| Whisper large-v3 | 1.55B | 6.10% | 5.71% | **14.01%** | 2.5 | 18.2 |
+| Voxtral Mini 3B | 4.7B | 6.24% | 5.91% | 14.18% | 2.4 | 7.1 |
+| Granite 4.1 2B Plus | 2.3B | 6.65% | 6.27% | 28.92% | 4.6 | 1.6 |
 | Canary-1b-v2 | 0.98B | 7.13% | 6.68% | 16.12% | 2.4 | 35.3 |
-| Parakeet TDT | 0.6B | 7.38% | 6.94% | 18.18% | 2.6 | 47.0 |
-| Granite 4.1 2B | 2.3B | 8.31% | 7.84% | 17.21% | 2.2 | 7.9 |
+| Parakeet TDT | 0.6B | 6.21% | 5.77% | 17.18% | 3.0 | 47.0 |
+| Granite 4.1 2B | 2.3B | 8.23% | 7.76% | 17.14% | 2.2 | 7.9 |
 
-**Parakeet after the full-stop fix** (`findings/harmonise/run-20260924-064733-reread/per-case.csv`):
-6.21% leaderboard, **5.77%** benchmark, 17.18% verbatim, 3.0 times worse. That moves it
-from sixth to third on the benchmark rule, just behind Whisper's 5.71%, and from sixth
+(Table updated 13 Nov 2026 from `findings/final-seven-model-results.csv`, the 7 November
+rebuild; it matches the draft's Table 3.)
+
+**Parakeet's row is now after the full-stop fix** (`findings/harmonise/run-20260924-064733-reread/per-case.csv`).
+Before the fix it read 7.38% leaderboard, 6.94% benchmark, 18.18% verbatim. The fix moved
+it from sixth to third on the benchmark rule, just behind Whisper's 5.71%, and from sixth
 to fifth verbatim. Speed including the re-read: 42.7x.
 
 "Times worse" = verbatim / benchmark. Per argument the median ratio gives the same
-picture (Qwen3 3.55, Whisper 2.46; `findings/harmonise/per-case.csv`).
+picture (Qwen3 3.57, Whisper 2.46; `findings/harmonise/per-case.csv`).
 
-Spread across the 61 arguments, benchmark rule: Qwen3 3.2% to 6.6% (median 4.5%),
-Whisper 4.1% to 7.8% (median 5.7%). Verbatim: Qwen3 11.7% to 19.9%, Whisper 10.3% to 18.9%.
+Spread across the 61 arguments, benchmark rule: Qwen3 2.8% to 6.2% (median 4.3%),
+Whisper 4.1% to 7.8% (median 5.7%). Verbatim: Qwen3 11.5% to 18.9%, Whisper 10.3% to 18.8%.
+(Both paragraphs updated 13 Nov 2026.)
 
 Cautions:
 - **Speed.** The table's 4.6x for Qwen3 was measured while the card was quietly using
@@ -110,20 +114,23 @@ Cautions:
 
 | | OT2010 (77) | OT2017 (61) | OT2021 (62) | OT2025 (58) | All four (258) |
 |---|---|---|---|---|---|
-| Qwen3 better than Whisper, benchmark rule | 62 | 60 | 62 | 58 | 242 (94%) |
-| Whisper better than Qwen3, verbatim rule | 74 | 58 | 55 | 47 | 234 (91%) |
-| Both at once, the same argument | 59 | 57 | 55 | 47 | 218 (84%) |
+| Qwen3 better than Whisper, benchmark rule | 69 | 60 | 62 | 58 | 249 (97%) |
+| Whisper better than Qwen3, verbatim rule | 64 | 52 | 46 | 37 | 199 (77%) |
+| Both at once, the same argument | 56 | 51 | 46 | 37 | 190 (74%) |
 | Qwen3 best of all seven, benchmark rule | (three engines) | 60 of 61 | (three) | (three) | |
 
 So the flip is not an artefact of averaging: in most single arguments, in every term,
 the rule you score by decides which engine wins. Since 2020 Qwen3 wins every argument
-on the benchmark rule, while Whisper's verbatim lead is narrower (81-89% of arguments,
-against 95-96% in 2010 and 2017).
+on the benchmark rule (62 of 62, 58 of 58), while Whisper's verbatim lead is narrower
+(74% and 64% of arguments in 2021 and 2025, against 83% and 85% in 2010 and 2017).
+Most of the flip is punctuation and capitals: on the lowercase, no-punctuation rule Qwen3
+is ahead in 238 of the 258.
 
-Among the six engines that punctuate, the benchmark and verbatim rankings still go
-together (Spearman rank correlation +0.89 over the six, from
-`findings/final-seven-model-results.csv`). An earlier claim that they
-were unrelated came from this project's own scoring faults and should not appear.
+Among the six engines that punctuate, the benchmark and verbatim rankings are only loosely
+related (Spearman rank correlation +0.43 over the six, p = 0.40, from
+`findings/final-seven-model-results.csv`); with six engines nothing can be claimed either
+way. The +0.89 written here before the 7 November rebuild no longer holds.
+(Table and both paragraphs updated 13 Nov 2026 from `findings/flip/by-term.csv`.)
 
 ## R3. The pattern holds in all four terms
 
@@ -132,10 +139,10 @@ Parakeet from the `-reread` runs. The same per-argument means are in `findings/f
 
 | Engine | Rule | OT2010 | OT2017 | OT2021 | OT2025 |
 |---|---|---|---|---|---|
-| Qwen3 | benchmark | 5.79% | 4.44% | 3.95% | 4.14% |
+| Qwen3 | benchmark | 5.58% | 4.23% | 3.72% | 3.91% |
 | Whisper | benchmark | 6.31% | 5.71% | 5.51% | 5.81% |
 | Parakeet | benchmark | 6.54% | 5.77% | 4.95% | 5.36% |
-| Qwen3 | verbatim | 17.01% | 15.55% | 15.21% | 15.47% |
+| Qwen3 | verbatim | 16.39% | 14.98% | 14.59% | 14.81% |
 | Whisper | verbatim | 15.18% | 14.00% | 14.12% | 14.50% |
 | Parakeet | verbatim | 17.55% | 17.18% | 16.43% | 16.56% |
 
@@ -143,7 +150,8 @@ Qwen3 is first on the benchmark rule and Whisper first verbatim in every term, a
 every engine is 2.4 to 3.9 times worse as a record. Parakeet is last verbatim in every
 term. On the benchmark rule it is second in OT2021 and OT2025 and a close third in
 OT2010 and OT2017 (before the full-stop fix it was last everywhere: 7.84%, 6.94%,
-5.85%, 6.31%). 2010 is the hardest term for all three.
+5.85%, 6.31%). 2010 is the hardest term for all three. (Qwen3's rows updated 13 Nov 2026
+from `findings/flip/per-argument.csv`; the other rows and these sentences still hold.)
 
 Cautions: three engines outside OT2017. Why 2010 is harder is not yet looked at
 (recording equipment, more crosstalk, the reporting firm's conventions).
@@ -178,11 +186,12 @@ Odds ratios, Supreme Court (`odds-ratios-scotus.csv`), all 95% intervals:
 | Worst engine (Granite) | best (Qwen3) | 2.6 (2.5-2.7) |
 | Number | ordinary content word | 1.7 (1.5-2.0) |
 | Each extra word per second of speaking rate | | 1.34 (1.31-1.37) |
-| Spoken by a justice | by counsel | 1.2 (1.1-1.2) |
+| Spoken by a justice | by counsel | 1.1 (1.1-1.2) (updated 13 Nov 2026) |
 
 Plain rates beside them, the share of words missed (`error-rates-scotus.csv`): the first
-word after a speaker change 29.1%, a word near a dash 26.5%, a legal term 27.2%, a name
-16.7%, and a word far from any speaker change 3.0%.
+word after a speaker change 29.0%, a word near a dash 26.3%, a legal term 26.9%, a name
+16.4%, and a word far from any speaker change 2.8% (updated 13 Nov 2026, from the
+7 November re-fit).
 
 **It holds in all four terms** (`findings/error-model/three-engines-by-term/`: three
 engines, fitted term by term, Parakeet after its full-stop fix). The conditions
@@ -193,7 +202,8 @@ speaker change 5.6; Whisper against Qwen3 1.6, Parakeet against Qwen3 1.5.
 OT2010's conditions explain least (0.16), the same term that is hardest for every
 engine. Before Parakeet's fix these read 21 to 39 times, legal 10.4, dash 5.7, name
 5.2, speaker change 5.0, Parakeet 1.9: the stall's misses were random, so they
-diluted the conditions and inflated the engine.
+diluted the conditions and inflated the engine. This three-engine fit is from 23 October,
+before the 6-7 November chunk repairs, and has not been re-fitted (noted 13 Nov 2026).
 
 Cautions (from `findings/error-model/README.md`, worth carrying into the paper):
 association, not cause; where speakers overlap the reporter wrote both voices, so some of
@@ -261,33 +271,43 @@ capitals, so the verbatim rule reads about 96% and means nothing there). The tes
 
 | Engine | Error rate | Speed |
 |---|---|---|
-| Qwen3 | **11.7%** (4.4% on the Supreme Court) | 6.9x |
-| Parakeet | 13.4% | 32.9x (first pass; the re-read adds about a tenth) |
-| Whisper | 14.5% | 20.4x |
-| Canary | 16.5% | 20.4x |
+| Qwen3 | **11.4%** (4.1% on the Supreme Court) | 6.9x |
+| Parakeet | 13.3% | 32.9x (first pass; the re-read adds about a tenth) |
+| Nemotron | 13.5% | - (rented card) |
+| Whisper | 13.9% | 20.4x |
+| Canary | 16.2% | 20.4x |
 | Commercial engine shipped with EdAcc (`company.ctm`, not named) | 17.5% | - |
-| Granite | 18.5% | 4.9x |
+| Granite | 18.1% | 4.9x |
 
-Qwen3 beat the commercial engine in all 40 conversations, on this rule too. All 76
-conversations, without the commercial engine, which has only the test split: Qwen3 11.2%,
-Parakeet 12.8%, Whisper 13.9%, Canary 15.7%, Granite 17.9%. The same order as on the
-Supreme Court at the top, with error rates two to three times higher.
+Qwen3 beat the commercial engine in all 40 conversations, on this rule too (checked 13 Nov). All 76
+conversations, without the commercial engine, which has only the test split: Qwen3 10.9%,
+Parakeet 12.6%, Nemotron 12.9%, Whisper 13.3%, Canary 15.4%, Granite 17.3%. The same order
+as on the Supreme Court at the top, with error rates two to three times higher.
+(Updated 13 Nov 2026 from `findings/recordings.csv`: the "hm" rule, Nemotron added, and
+Canary's and Granite's re-decoded `-joined` runs.)
 
 **The other two data sets, on the same rules** (`findings/{coraal,earnings22}/benchmark.csv`,
 pooled over every recording):
 
 | | Earnings-22, benchmark | Earnings-22, verbatim | CORAAL, benchmark | CORAAL, verbatim |
 |---|---|---|---|---|
-| Qwen3 | **11.34%** | 25.67% | 13.55% | 28.84% |
-| Parakeet | 11.79% | 28.15% | 13.55% | **26.66%** |
-| Whisper | 12.42% | **25.62%** | 17.05% | 33.79% |
+| Qwen3 | **10.84%** | **25.35%** | 12.75% | 27.94% |
+| Parakeet | 11.49% | 28.23% | 13.07% | **26.53%** |
+| Whisper | 12.31% | 25.57% | 16.35% | 34.26% |
+| Nemotron | **10.84%** | 31.72% | **12.19%** | 30.18% |
 
-Qwen3 and Parakeet tie on CORAAL's benchmark rule (13.553 and 13.546), and Whisper and
-Qwen3 tie on Earnings-22's verbatim rule. So Whisper's verbatim lead belongs to the
-Supreme Court: don't claim it for every kind of speech. Qwen3's verbatim figures are
-provisional here too. The older tables, without the October fixes, read higher:
-Earnings-22 12.05, 12.56 and 14.13, so Whisper's benchmark gap to Qwen3 is about half what
-they showed.
+(Updated 18 Nov 2026, after the re-runs with numbers read whole and Nemotron spliced; the
+benchmark tables had been left at 13 Nov until then, and the site's CORAAL chart showed 12.4%
+for Nemotron under a headline of 12.2%.)
+On CORAAL's benchmark rule Nemotron is lowest, 0.56 points ahead of Qwen3 (95% range 0.26
+to 0.85), but only because of the "hm" rule: without it the two tied when last measured
+(13 Nov). On Earnings-22 Qwen3 and Nemotron tie (10.84% each, 0.00 points, 95% range -0.82
+to 0.61), with Parakeet within chance of them. Qwen3 is just ahead of Whisper on
+Earnings-22's verbatim rule (25.35 against 25.57). So Whisper's verbatim lead belongs to
+the Supreme Court: don't claim it for every kind of speech. Qwen3's verbatim figures are
+no longer provisional (its stripped chunks were decoded again on 6-7 November). The older
+tables, without the October fixes, read higher: Earnings-22 12.05, 12.56 and 14.13, so
+Whisper's benchmark gap to Qwen3 (1.4 points) is about two-thirds of what they showed (2.1).
 
 ## R8. What the hand reading found, and what is not ready to claim
 

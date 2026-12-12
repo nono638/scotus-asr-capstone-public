@@ -1,0 +1,57 @@
+contrast,engine,clustered_by,a,b,diff_points,lo,hi,relative_pct,clusters_a,clusters_b
+PRV minus ROC,Qwen3,recording,18.82,6.84,11.98,9.92,13.88,175.2,32,19
+PRV minus ROC,Qwen3,speaker,18.82,6.84,11.98,9.49,14.56,175.2,16,14
+PRV minus ROC,Nemotron,recording,17.45,6.41,11.04,8.87,13.29,172.1,32,19
+PRV minus ROC,Nemotron,speaker,17.45,6.41,11.04,8.38,13.46,172.1,16,14
+PRV minus ROC,Parakeet,recording,18.95,7.07,11.87,9.58,14.09,167.9,32,19
+PRV minus ROC,Parakeet,speaker,18.95,7.07,11.87,8.99,14.72,167.9,16,14
+PRV minus ROC,Whisper,recording,23.33,9.64,13.69,11.21,16.19,141.9,32,19
+PRV minus ROC,Whisper,speaker,23.33,9.64,13.69,10.69,16.48,141.9,16,14
+DCA+DCB minus ROC,Qwen3,recording,11.92,6.84,5.08,3.85,6.39,74.3,137,19
+DCA+DCB minus ROC,Qwen3,speaker,11.92,6.84,5.08,3.86,6.36,74.3,116,14
+DCA+DCB minus ROC,Nemotron,recording,11.31,6.41,4.9,3.64,6.31,76.4,137,19
+DCA+DCB minus ROC,Nemotron,speaker,11.31,6.41,4.9,3.62,6.28,76.4,116,14
+DCA+DCB minus ROC,Parakeet,recording,12.11,7.07,5.03,3.72,6.44,71.2,137,19
+DCA+DCB minus ROC,Parakeet,speaker,12.11,7.07,5.03,3.67,6.43,71.2,116,14
+DCA+DCB minus ROC,Whisper,recording,15.23,9.64,5.58,3.65,7.51,57.9,137,19
+DCA+DCB minus ROC,Whisper,speaker,15.23,9.64,5.58,3.63,7.47,57.9,116,14
+DCB minus ROC,Qwen3,recording,9.77,6.84,2.93,1.51,4.27,42.9,63,19
+DCB minus ROC,Qwen3,speaker,9.77,6.84,2.93,1.57,4.37,42.9,48,14
+DCB minus ROC,Nemotron,recording,9.41,6.41,3.0,1.57,4.41,46.7,63,19
+DCB minus ROC,Nemotron,speaker,9.41,6.41,3.0,1.63,4.42,46.7,48,14
+DCB minus ROC,Parakeet,recording,10.16,7.07,3.08,1.67,4.58,43.6,63,19
+DCB minus ROC,Parakeet,speaker,10.16,7.07,3.08,1.63,4.57,43.6,48,14
+DCB minus ROC,Whisper,recording,13.19,9.64,3.54,1.21,5.91,36.8,63,19
+DCB minus ROC,Whisper,speaker,13.19,9.64,3.54,1.46,5.64,36.8,48,14
+tape minus digital,Qwen3,recording,16.38,10.03,6.35,5.13,7.53,63.3,146,125
+tape minus digital,Qwen3,speaker,16.38,10.03,6.35,5.15,7.61,63.3,124,97
+tape minus digital,Nemotron,recording,15.38,9.75,5.63,4.3,7.1,57.8,146,125
+tape minus digital,Nemotron,speaker,15.38,9.75,5.63,4.22,7.08,57.8,124,97
+tape minus digital,Parakeet,recording,16.59,10.41,6.17,4.9,7.46,59.3,146,125
+tape minus digital,Parakeet,speaker,16.59,10.41,6.17,4.86,7.52,59.3,124,97
+tape minus digital,Whisper,recording,19.81,13.73,6.08,4.53,7.49,44.3,146,125
+tape minus digital,Whisper,speaker,19.81,13.73,6.08,4.63,7.52,44.3,124,97
+men minus women,Qwen3,recording,13.75,11.75,2.01,0.69,3.37,17.1,140,131
+men minus women,Qwen3,speaker,13.75,11.75,2.01,0.5,3.45,17.1,111,110
+men minus women,Nemotron,recording,13.03,11.29,1.74,0.27,3.2,15.4,140,131
+men minus women,Nemotron,speaker,13.03,11.29,1.74,0.19,3.29,15.4,111,110
+men minus women,Parakeet,recording,13.99,12.11,1.88,0.42,3.37,15.5,140,131
+men minus women,Parakeet,speaker,13.99,12.11,1.88,0.31,3.39,15.5,111,110
+men minus women,Whisper,recording,17.64,15.01,2.63,1.04,4.22,17.5,140,131
+men minus women,Whisper,speaker,17.64,15.01,2.63,0.91,4.28,17.5,111,110
+"men minus women, digital parts only",Qwen3,recording,11.2,9.0,2.2,0.58,3.72,24.4,64,61
+"men minus women, digital parts only",Qwen3,speaker,11.2,9.0,2.2,0.65,3.73,24.4,46,51
+"men minus women, digital parts only",Nemotron,recording,10.69,8.92,1.77,0.13,3.38,19.9,64,61
+"men minus women, digital parts only",Nemotron,speaker,10.69,8.92,1.77,0.03,3.41,19.9,46,51
+"men minus women, digital parts only",Parakeet,recording,11.62,9.34,2.27,0.69,3.86,24.3,64,61
+"men minus women, digital parts only",Parakeet,speaker,11.62,9.34,2.27,0.69,3.88,24.3,46,51
+"men minus women, digital parts only",Whisper,recording,15.56,12.1,3.46,1.41,5.58,28.6,64,61
+"men minus women, digital parts only",Whisper,speaker,15.56,12.1,3.46,1.25,5.59,28.6,46,51
+"men minus women, tape parts only",Qwen3,recording,16.71,16.0,0.71,-0.94,2.37,4.4,76,70
+"men minus women, tape parts only",Qwen3,speaker,16.71,16.0,0.71,-1.07,2.46,4.4,65,59
+"men minus women, tape parts only",Nemotron,recording,15.73,14.97,0.76,-1.19,3.05,5.1,76,70
+"men minus women, tape parts only",Nemotron,speaker,15.73,14.97,0.76,-1.31,3.18,5.1,65,59
+"men minus women, tape parts only",Parakeet,recording,16.74,16.41,0.33,-1.62,2.2,2.0,76,70
+"men minus women, tape parts only",Parakeet,speaker,16.74,16.41,0.33,-1.73,2.51,2.0,65,59
+"men minus women, tape parts only",Whisper,recording,20.05,19.52,0.53,-1.18,2.23,2.7,76,70
+"men minus women, tape parts only",Whisper,speaker,20.05,19.52,0.53,-1.29,2.4,2.7,65,59

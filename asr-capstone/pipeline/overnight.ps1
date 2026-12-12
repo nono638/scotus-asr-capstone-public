@@ -100,10 +100,10 @@ $tried = @{}
 
 while ($true) {
     $row = Import-Csv $queueFile |
-        Where-Object { $_.status -eq "todo" -and -not $tried.ContainsKey("$($_.run) $($_.terms)") } |
+        Where-Object { $_.status -eq "todo" -and -not $tried.ContainsKey("$($_.config) $($_.run) $($_.terms)") } |
         Select-Object -First 1
     if (-not $row) { break }
-    $tried["$($row.run) $($row.terms)"] = $true
+    $tried["$($row.config) $($row.run) $($row.terms)"] = $true
 
     if ((Test-Path $queueStop) -and -not $DryRun) {
         Write-Host "Stopped on request before $($row.run) $($row.terms)."

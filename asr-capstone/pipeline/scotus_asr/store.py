@@ -171,6 +171,8 @@ class RunStore:
         path.parent.mkdir(parents=True, exist_ok=True)
         columns = list(fieldnames) if fieldnames else list(row)
         is_new = not path.exists() or path.stat().st_size == 0
+        if not is_new and fieldnames:
+            self._match_header(path, columns)
 
         with open(path, "a", newline="", encoding="utf-8") as stream:
             writer = csv.DictWriter(stream, fieldnames=columns, extrasaction="ignore")
@@ -180,6 +182,26 @@ class RunStore:
             if flush:
                 stream.flush()
                 os.fsync(stream.fileno())
+
+    @staticmethod
+    def _match_header(path: Path, columns: list[str]) -> None:
+        """Rewrite an older table under today's columns before appending to it.
+
+        A table written before a column was added (a new way of comparing adds
+        `wer_<name>` to cases.csv) would otherwise get rows whose values sit under
+        the wrong headings. Old rows keep their values and leave new columns blank.
+        """
+        with open(path, newline="", encoding="utf-8") as stream:
+            reader = csv.DictReader(stream)
+            if reader.fieldnames == columns:
+                return
+            rows = list(reader)
+        tmp = path.with_suffix(path.suffix + ".tmp")
+        with open(tmp, "w", newline="", encoding="utf-8") as stream:
+            writer = csv.DictWriter(stream, fieldnames=columns, extrasaction="ignore")
+            writer.writeheader()
+            writer.writerows(rows)
+        os.replace(tmp, path)
 
     def append_csv_rows(
         self,

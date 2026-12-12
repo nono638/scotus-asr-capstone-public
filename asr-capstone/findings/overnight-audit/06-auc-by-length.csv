@@ -1,0 +1,55 @@
+sample,score,reference words,n,serious judged,share of error sentences (weighted),serious share (weighted),left out wholly (weighted share),auc_weighted,auc_unweighted
+"first draw (3,008)",word error rate of the sentence (wrong words / reference words),1 to 3,750,11,0.2753,0.0024,0.5818,0.298,0.3055
+"first draw (3,008)",word error rate of the sentence (wrong words / reference words),4 to 7,569,36,0.189,0.0168,0.0734,0.6953,0.558
+"first draw (3,008)",word error rate of the sentence (wrong words / reference words),8 to 15,678,55,0.2191,0.042,0.001,0.7702,0.6568
+"first draw (3,008)",word error rate of the sentence (wrong words / reference words),16 to 30,590,47,0.1892,0.0251,0.0031,0.7979,0.6349
+"first draw (3,008)",word error rate of the sentence (wrong words / reference words),31 or more,421,26,0.1274,0.0171,0.0,0.8734,0.8159
+"first draw (3,008)",word error rate of the sentence (wrong words / reference words),pairs within the same bin only,3008,175,,,,0.7497,0.619
+"first draw (3,008)",count of wrong words,1 to 3,750,11,0.2753,0.0024,0.5818,0.6473,0.6118
+"first draw (3,008)",count of wrong words,4 to 7,569,36,0.189,0.0168,0.0734,0.7237,0.581
+"first draw (3,008)",count of wrong words,8 to 15,678,55,0.2191,0.042,0.001,0.7565,0.6626
+"first draw (3,008)",count of wrong words,16 to 30,590,47,0.1892,0.0251,0.0031,0.8188,0.6575
+"first draw (3,008)",count of wrong words,31 or more,421,26,0.1274,0.0171,0.0,0.875,0.7967
+"first draw (3,008)",count of wrong words,pairs within the same bin only,3008,175,,,,0.7688,0.6551
+"first draw (3,008)",length of the sentence (reference words),1 to 3,750,11,0.2753,0.0024,0.5818,0.773,0.7646
+"first draw (3,008)",length of the sentence (reference words),4 to 7,569,36,0.189,0.0168,0.0734,0.5846,0.5705
+"first draw (3,008)",length of the sentence (reference words),8 to 15,678,55,0.2191,0.042,0.001,0.4007,0.4984
+"first draw (3,008)",length of the sentence (reference words),16 to 30,590,47,0.1892,0.0251,0.0031,0.548,0.5645
+"first draw (3,008)",length of the sentence (reference words),31 or more,421,26,0.1274,0.0171,0.0,0.4465,0.3935
+"first draw (3,008)",length of the sentence (reference words),pairs within the same bin only,3008,175,,,,0.4834,0.5411
+"second draw (12,885)",word error rate of the sentence (wrong words / reference words),1 to 3,3115,34,0.2613,0.0049,0.6019,0.4598,0.4505
+"second draw (12,885)",word error rate of the sentence (wrong words / reference words),4 to 7,2390,134,0.1852,0.0243,0.0868,0.6846,0.56
+"second draw (12,885)",word error rate of the sentence (wrong words / reference words),8 to 15,2942,265,0.231,0.0263,0.0099,0.8038,0.6813
+"second draw (12,885)",word error rate of the sentence (wrong words / reference words),16 to 30,2630,216,0.1924,0.0264,0.0021,0.8106,0.6914
+"second draw (12,885)",word error rate of the sentence (wrong words / reference words),31 or more,1808,109,0.1301,0.0144,0.0017,0.7625,0.6985
+"second draw (12,885)",word error rate of the sentence (wrong words / reference words),pairs within the same bin only,12885,758,,,,0.7459,0.6526
+"second draw (12,885)",count of wrong words,1 to 3,3115,34,0.2613,0.0049,0.6019,0.5628,0.5325
+"second draw (12,885)",count of wrong words,4 to 7,2390,134,0.1852,0.0243,0.0868,0.6953,0.5769
+"second draw (12,885)",count of wrong words,8 to 15,2942,265,0.231,0.0263,0.0099,0.783,0.6698
+"second draw (12,885)",count of wrong words,16 to 30,2630,216,0.1924,0.0264,0.0021,0.7933,0.6763
+"second draw (12,885)",count of wrong words,31 or more,1808,109,0.1301,0.0144,0.0017,0.77,0.6885
+"second draw (12,885)",count of wrong words,pairs within the same bin only,12885,758,,,,0.7458,0.6503
+"second draw (12,885)",length of the sentence (reference words),1 to 3,3115,34,0.2613,0.0049,0.6019,0.5785,0.5785
+"second draw (12,885)",length of the sentence (reference words),4 to 7,2390,134,0.1852,0.0243,0.0868,0.5588,0.554
+"second draw (12,885)",length of the sentence (reference words),8 to 15,2942,265,0.231,0.0263,0.0099,0.4154,0.4618
+"second draw (12,885)",length of the sentence (reference words),16 to 30,2630,216,0.1924,0.0264,0.0021,0.3856,0.4426
+"second draw (12,885)",length of the sentence (reference words),31 or more,1808,109,0.1301,0.0144,0.0017,0.5453,0.4538
+"second draw (12,885)",length of the sentence (reference words),pairs within the same bin only,12885,758,,,,0.4623,0.4775
+"both draws (15,893)",word error rate of the sentence (wrong words / reference words),1 to 3,3865,45,0.2639,0.0044,0.598,0.4429,0.4139
+"both draws (15,893)",word error rate of the sentence (wrong words / reference words),4 to 7,2959,170,0.186,0.0229,0.0842,0.6878,0.5594
+"both draws (15,893)",word error rate of the sentence (wrong words / reference words),8 to 15,3620,320,0.2288,0.0291,0.0083,0.7962,0.6774
+"both draws (15,893)",word error rate of the sentence (wrong words / reference words),16 to 30,3220,263,0.1917,0.0262,0.0023,0.8085,0.6818
+"both draws (15,893)",word error rate of the sentence (wrong words / reference words),31 or more,2229,135,0.1296,0.0149,0.0014,0.7879,0.7203
+"both draws (15,893)",word error rate of the sentence (wrong words / reference words),pairs within the same bin only,15893,933,,,,0.7475,0.6464
+"both draws (15,893)",count of wrong words,1 to 3,3865,45,0.2639,0.0044,0.598,0.571,0.5519
+"both draws (15,893)",count of wrong words,4 to 7,2959,170,0.186,0.0229,0.0842,0.7003,0.5775
+"both draws (15,893)",count of wrong words,8 to 15,3620,320,0.2288,0.0291,0.0083,0.7759,0.6683
+"both draws (15,893)",count of wrong words,16 to 30,3220,263,0.1917,0.0262,0.0023,0.7987,0.6732
+"both draws (15,893)",count of wrong words,31 or more,2229,135,0.1296,0.0149,0.0014,0.7938,0.709
+"both draws (15,893)",count of wrong words,pairs within the same bin only,15893,933,,,,0.7505,0.651
+"both draws (15,893)",length of the sentence (reference words),1 to 3,3865,45,0.2639,0.0044,0.598,0.5971,0.6238
+"both draws (15,893)",length of the sentence (reference words),4 to 7,2959,170,0.186,0.0229,0.0842,0.561,0.5577
+"both draws (15,893)",length of the sentence (reference words),8 to 15,3620,320,0.2288,0.0291,0.0083,0.411,0.4679
+"both draws (15,893)",length of the sentence (reference words),16 to 30,3220,263,0.1917,0.0262,0.0023,0.4147,0.4642
+"both draws (15,893)",length of the sentence (reference words),31 or more,2229,135,0.1296,0.0149,0.0014,0.5249,0.4423
+"both draws (15,893)",length of the sentence (reference words),pairs within the same bin only,15893,933,,,,0.4656,0.4893

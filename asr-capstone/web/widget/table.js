@@ -69,7 +69,17 @@ const Table = (() => {
       }
     }
     draw();
-    root.append(el("div", { class: "table-wrap" }, table));
+    const wrap = el("div", { class: "table-wrap" }, table);
+    root.append(wrap);
+    // A table wider than its box scrolls sideways; let the keyboard reach it then (WCAG 2.1.1).
+    const name = opts.caption || (root.closest("div, section")?.querySelector("h2, h3")?.textContent || "Table");
+    const fit = () => {
+      if (wrap.scrollWidth > wrap.clientWidth + 1) {
+        wrap.setAttribute("tabindex", "0"); wrap.setAttribute("role", "region"); wrap.setAttribute("aria-label", `${name} (scrolls sideways)`);
+      } else { wrap.removeAttribute("tabindex"); wrap.removeAttribute("role"); wrap.removeAttribute("aria-label"); }
+    };
+    requestAnimationFrame(fit);
+    addEventListener("resize", fit);
     return { redraw: draw, table };
   }
 

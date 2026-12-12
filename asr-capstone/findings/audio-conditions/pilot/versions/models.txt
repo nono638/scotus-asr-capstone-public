@@ -1,0 +1,60 @@
+# Model files used by the "events" and "quality" families (tools/audio_conditions/events.py, quality.py).
+# All kept under D:\audio-labels-env\models\ (not in git). Checked 9 Dec 2026.
+
+## events: PANNs Cnn14_DecisionLevelMax (code: panns_inference 0.1.1, MIT; weights: CC BY 4.0)
+D:\audio-labels-env\models\panns\Cnn14_DecisionLevelMax_mAP=0.385.pth
+  source:  https://zenodo.org/records/3987831/files/Cnn14_DecisionLevelMax_mAP=0.385.pth?download=1
+           (the URL in panns_inference is https://zenodo.org/record/3987831/files/Cnn14_DecisionLevelMax_mAP%3D0.385.pth?download=1)
+  size:    327428481 bytes
+  md5:     70539c43c18b6a289b3199c503a82c5a  (matches Zenodo's own checksum for the file)
+  sha256:  dd3b4043a87d4ec13df8082c0fcfee3fb5084151808e47e060987a95eabdd142
+  note:    Zenodo sent about 3 kB a second that night, so the bytes were fetched from a Hugging Face copy
+           (https://huggingface.co/spaces/pauldarvin/wav_SED/resolve/main/panns_data/Cnn14_DecisionLevelMax.pth)
+           and accepted only because the size and md5 match Zenodo's record exactly.
+D:\audio-labels-env\models\panns\class_labels_indices.csv   (AudioSet's 527 classes)
+  source:  http://storage.googleapis.com/us_audioset/youtube_corpus/v1/csv/class_labels_indices.csv
+  sha256:  cdd1049833c4b86127c2773ac0d14a2754b6a6d0d1798002ed5c66e699708429
+
+## quality: DNSMOS P.835 and P.808 (Microsoft DNS Challenge; run through torchmetrics 1.9.0)
+# torchmetrics downloads these on first use. quality.py points it at D:\audio-labels-env\models\dnsmos
+# instead of its default ~/.torchmetrics/DNSMOS. The ONNX files carry no licence of their own (the
+# DNS-Challenge repository is MIT for its code).
+D:\audio-labels-env\models\dnsmos\DNSMOS\sig_bak_ovr.onnx
+  source:  https://raw.githubusercontent.com/microsoft/DNS-Challenge/master/DNSMOS/DNSMOS/sig_bak_ovr.onnx
+  sha256:  269fbebdb513aa23cddfbb593542ecc540284a91849ac50516870e1ac78f6edd
+D:\audio-labels-env\models\dnsmos\DNSMOS\model_v8.onnx
+  source:  https://raw.githubusercontent.com/microsoft/DNS-Challenge/master/DNSMOS/DNSMOS/model_v8.onnx
+  sha256:  9246480c58567bc6affd4200938e77eef49468c8bc7ed3776d109c07456f6e91
+D:\audio-labels-env\models\dnsmos\pDNSMOS\sig_bak_ovr.onnx   (personalised variant; downloaded, not used)
+  source:  https://raw.githubusercontent.com/microsoft/DNS-Challenge/master/DNSMOS/pDNSMOS/sig_bak_ovr.onnx
+  sha256:  9e3a197449ca2177f0997afec3bd6b890117ce2f17b89d6eea7fa0d47272c81c
+
+## quality: TorchAudio SQUIM_OBJECTIVE (torchaudio 2.8.0; weights CC BY 4.0)
+# quality.py sets torch.hub's folder to D:\audio-labels-env\models\torch-hub.
+D:\audio-labels-env\models\torch-hub\torchaudio\models\squim_objective_dns2020.pth
+  source:  https://download.pytorch.org/torchaudio/models/squim_objective_dns2020.pth
+  sha256:  2c54586fea83fb5eb5394d710038ee89f55cab7011a5bf730bebed4c8777e828
+# SQUIM_SUBJECTIVE is not used: its weights are non-commercial and it needs a clean reference.
+
+## voice: penn FCNF0++ pitch model (code: penn 1.0.0, MIT). Added 9 Dec 2026 from the voice family's report.
+D:\audio-labels-env\cache\hf\hub\models--maxrmorrison--fcnf0-plus-plus\snapshots\74911e26f43ad38790a42592e77f9d8be0a5dd1c\fcnf0++.pt
+  source:  Hugging Face maxrmorrison/fcnf0-plus-plus, snapshot 74911e26f43ad38790a42592e77f9d8be0a5dd1c
+  size:    107245425 bytes
+  sha256:  28d89add04722461f831249a338b74516a96dedd3301ed794c18953d51d1b960
+  note:    run with decoder="argmax": penn's default Viterbi decoder (torbi) has no RTX 5090 code and
+           silently returns NaN pitch on this card.
+
+## language: SpeechBrain VoxLingua107 ECAPA language ID (speechbrain 1.1.2, Apache-2.0)
+# Copied (LocalStrategy.COPY) from Hugging Face speechbrain/lang-id-voxlingua107-ecapa into
+# D:\audio-labels-env\models\speechbrain-lidclassifier.ckpt         sha256 a50d9024ff58d317031c9787d4c6c614d454a87a8ef32f9d36338cd3ff57adbc
+embedding_model.ckpt    sha256 ab750d5c06d713477045fa798fab5d33e959dbc0dfe4de510a9a47844c79a19a
+label_encoder.ckpt      sha256 9f566d83c4f19168be4a0bf86c0c7dac7d3264a95105bcbf33a7c32b83ccc17f
+hyperparams.yaml        sha256 88fec9791a8416a152fb10834327e18d38e5bf7a351e9b714e08cdc4af05de6f
+
+## speakers: pyannote speaker-diarization-community-1 (gated; pyannote.audio 4.2.0)
+# Snapshot revision 3533c8cf8e369892e6b79ff1bf80f7b0286a54ee in
+# D:\audio-labels-env\models\pyannote\speaker-diarization-community-1, loaded with HF_HUB_OFFLINE=1.
+# See diarize.txt.
+
+## noise: Brouhaha checkpoint models/best from brouhaha-vad commit 9132cbe62ac78f90abdbc21bcf6ec6cfe9bb4891
+# git blob 32bc3378e5e592c410d09d4667a786a2663d1da6. See brouhaha.txt.

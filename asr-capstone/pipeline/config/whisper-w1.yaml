@@ -1,0 +1,16 @@
+# Whisper large-v3 with its window jumps fixed (14 Nov 2026). Layered on corpus.yaml:
+#
+#   python -m scotus_asr.cli run --config config/corpus.yaml --config config/whisper-w1.yaml
+#       [--config config/corpora/<data set>.yaml] --run-id run-<data set>-whisper-w1
+#
+# Everything else - beam 5, no conditioning on previous text, VAD off, the fallback
+# temperatures and thresholds - is as in the runs before, so the only change is this:
+# with word timestamps on, faster-whisper starts each 30 s window at the aligned end of
+# the last word and can step past speech. Off, it starts at the model's own timestamp;
+# the word times then come from the shared forced aligner (asr/aligner.py), segment by
+# segment. Why and the smoke test: faster_whisper_engine.word_times_from_aligner and
+# findings/failures/skips/smoke-test-2026-11-14.md.
+asr:
+  word_timestamps: false
+  engine_options:
+    word_times: aligner

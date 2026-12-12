@@ -1,59 +1,95 @@
   <h1>Rate clips</h1>
-  <p class="lede">Listen to a short clip, look at the highlighted words, and say what you hear. Your answers check the AI judge that sorted these errors.</p>
-  <p class="column">Each clip is a place where a speech engine and the record (the reference transcript) disagree. Play the shorter clip first, and the longer one only if you are unsure. Tick every question that is true of the highlighted words, then say who got it right. What the AI judge said stays hidden until you have saved your answer.</p>
+  <p class="lede">Listen to a few seconds of speech and say, for each version of what was said, whether it is right.</p>
+  <p class="column">Each clip is a spot where transcripts disagree: the reference transcript and one or more speech engines. Versions that say the same words are shown once, and you aren't told who wrote which. Mark every version, star the one closest to what you hear if one is, and save. Nothing is shown about who wrote what until 24 hours later, on <a href="account.html#dashboard">your account page</a>.</p>
   <p class="notice" id="who-note" hidden></p>
   <p class="notice gate" id="gate" hidden></p>
+  <section class="notice agree" id="agree" hidden>
+    <h2>Before you start</h2>
+    <label class="inline"><input type="checkbox" id="agree-tick"> I acknowledge that my responses are being collected for research purposes.</label>
+    <p class="hint">You can stop at any time. To have your saved answers destroyed, use "Delete my account and answers" on <a href="account.html">your account page</a>, or email <span id="agree-contact"><a href="privacy.html#contact-us">the address on the privacy page</a></span>.</p>
+    <button type="button" class="primary" id="agree-go">Start rating</button>
+    <p class="say" id="agree-say" role="status"></p>
+  </section>
 
   <div class="rate-tools">
-    <span class="terms" role="group" aria-label="Which clips" id="modes"></span>
-    <label>Data set <select id="corpus">
-      <option value="all">All three with audio</option>
-      <option value="scotus">Supreme Court</option>
-      <option value="edacc">EdAcc</option>
-      <option value="coraal">CORAAL</option>
-    </select></label>
     <button type="button" class="btn" id="skip">Skip to the next clip</button>
     <span class="hint" id="queue-note" style="margin: 0"></span>
   </div>
 
-  <section class="rate-case" id="case" aria-live="polite"></section>
+  <section class="rate-case" id="spot" aria-live="polite"></section>
 
-  <form class="questions" id="questions" autocomplete="off">
-    <fieldset id="q-features">
-      <legend>What is true of the highlighted words?</legend>
-      <p class="hint">Tick every one that is true. If none is, tick "None of these".</p>
-      <div class="choices" id="features"></div>
+  <form class="questions" id="questions" autocomplete="off" hidden>
+    <p class="hint" id="instructions">Judge the words against what you hear. Capitals and punctuation are hidden on purpose, hesitations ("uh", "um", "hm") are left out, and numbers are written as figures. The underlined words are where the versions differ.</p>
+    <fieldset>
+      <legend>How clearly can you hear each and every word?</legend>
+      <div class="version-choices" id="hearing" role="radiogroup" aria-label="How clearly can you hear each and every word">
+        <label class="pill"><input type="radio" name="hearing" value="clear"><span>Clearly</span></label>
+        <label class="pill"><input type="radio" name="hearing" value="difficult"><span>With some difficulty</span></label>
+        <label class="pill"><input type="radio" name="hearing" value="cant"><span>I can't make them out</span></label>
+      </div>
+      <p class="hint" id="cant-note" hidden>You can save without judging the versions. If you are sure about any of them, mark those and leave the rest.</p>
+    </fieldset>
+    <div class="versions" id="versions"></div>
+    <fieldset>
+      <legend>Could the audio fit more than one version?</legend>
+      <div class="version-choices" id="fits" role="radiogroup" aria-label="Could the audio fit more than one version">
+        <label class="pill"><input type="radio" name="fits" value="no"><span>No</span></label>
+        <label class="pill"><input type="radio" name="fits" value="possibly"><span>Possibly</span></label>
+        <label class="pill"><input type="radio" name="fits" value="yes"><span>Yes, I can't tell which was said</span></label>
+      </div>
     </fieldset>
     <fieldset>
-      <legend>Who got it right?</legend>
-      <div class="choices" id="who"></div>
+      <legend>Punctuation <small>(optional)</small></legend>
+      <label class="inline"><input type="checkbox" id="punct"> The meaning here depends on punctuation (a question or a statement, where a sentence ends, a cut-off).</label>
+      <label class="note-label">Note <input type="text" id="punct-note" maxlength="500" aria-label="Note about punctuation"></label>
     </fieldset>
     <fieldset>
-      <legend>Is the record right here?</legend>
-      <div class="choices" id="record"></div>
+      <legend>None of them is right? <small>(optional)</small></legend>
+      <p class="hint" id="typed-hint">Type what you hear.</p>
+      <textarea id="typed" maxlength="2000" aria-label="What you hear"></textarea>
     </fieldset>
     <fieldset>
-      <legend>If the record is wrong: what was said? <small>(optional)</small></legend>
-      <p class="hint" id="correct-hint">Type the highlighted words as you hear them. Leave out anything bleeped, and don't fill in names or places.</p>
-      <textarea id="corrected" maxlength="2000" aria-label="Corrected transcript"></textarea>
+      <legend>Is the difference real? <small>(optional)</small></legend>
+      <div class="version-choices" id="difference" role="radiogroup" aria-label="Is the difference real">
+        <label class="pill"><input type="radio" name="difference" value="words"><span>A real difference in words</span></label>
+        <label class="pill"><input type="radio" name="difference" value="writing"><span>Only how the words are written</span></label>
+      </div>
     </fieldset>
     <fieldset>
-      <legend>Anything else? <small>(optional)</small></legend>
-      <p class="hint">A problem with the clip, a question that didn't fit, or anything you noticed.</p>
-      <textarea id="feedback" maxlength="2000" aria-label="Feedback"></textarea>
+      <legend>How interesting is this clip? <small>(optional)</small></legend>
+      <p class="hint">Would it be worth another person's time to listen to?</p>
+      <div class="version-choices" id="interest" role="radiogroup" aria-label="How interesting is this clip">
+        <label class="pill"><input type="radio" name="interest" value="1"><span>1 Dull</span></label>
+        <label class="pill"><input type="radio" name="interest" value="2"><span>2 Minor</span></label>
+        <label class="pill"><input type="radio" name="interest" value="3"><span>3 Some</span></label>
+        <label class="pill"><input type="radio" name="interest" value="4"><span>4 Interesting</span></label>
+        <label class="pill"><input type="radio" name="interest" value="5"><span>5 Must share</span></label>
+      </div>
+      <label class="note-label">Comment <textarea id="comment" maxlength="1000" aria-label="Comment on this clip"></textarea></label>
     </fieldset>
     <div class="row-buttons" id="save-row">
-      <button type="submit" class="primary" id="save-next">Save and go to the next clip</button>
+      <button type="submit" class="primary" id="save-next">Save and next</button>
       <button type="button" class="btn" id="save">Save</button>
       <a id="signin-to-save" hidden></a>
     </div>
+    <p class="hint" id="reveal-note">Saved answers are revealed on your account page 24 hours after you give them. You can change an answer until then; after that it locks.</p>
     <p class="say" id="say" role="status"></p>
   </form>
-  <div class="judge-said" id="judge" hidden></div>
+
+  <section class="column guide" id="guide">
+    <h2>What to judge</h2>
+    <p>Judge only the words that were said. Ignore how they are written, and ignore who is speaking.</p>
+    <details class="more"><summary>More about this</summary>
+      <p>Every version has been normalized, so that the comparison is fair: lower case, no punctuation, no “uh” or “um”, numbers as figures. Versions that come to the same words are shown once.</p>
+      <p>So don’t dwell on how a word is written. “Gonna” against “going to”, or “can’t” against “cannot”, is not a difference worth marking. “Can” against “can’t”, or “drive” against “dive”, is.</p>
+      <p>If the only difference you can find is in the writing, mark the versions as you hear them and choose “Only how the words are written” below the versions. That tells us our normalizing missed something.</p>
+      <p>Speaker labels are left out on purpose. Working out who is speaking (diarization) is a separate kind of evaluation that this project does not do. In practice it is partly solved by recording each speaker on their own channel, and by other methods not examined here.</p>
+    </details>
+  </section>
 
   <section class="column">
-    <h2>Your ratings</h2>
-    <p class="hint">Open one to listen again or change your answer.</p>
+    <h2>Your answers</h2>
+    <p class="hint">Open one to listen again, or to change it in its first 24 hours.</p>
     <ul class="mine" id="mine"></ul>
   </section>
 

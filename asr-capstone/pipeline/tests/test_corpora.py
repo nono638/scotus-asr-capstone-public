@@ -24,7 +24,7 @@ from scotus_asr.corpora.formats import (
     IGNORE, read_ctm, read_stm, stm_to_transcript, write_ctm, write_stm,
 )
 from scotus_asr.corpora.registry import build_corpus
-from scotus_asr.scoring.metrics import drop_ignored, score_case
+from scotus_asr.scoring.metrics import drop_ignored, drop_set_aside, score_case
 from scotus_asr.transcripts.model import Transcript, Turn
 
 STM = f""";; a comment line
@@ -221,7 +221,19 @@ class TestCoraal:
         assert coraal_clean("(pause 0.52)") == ""
         assert coraal_clean("on Seventh and /RD-ADDRESS-3/ all the kids") is None
         assert coraal_clean("I can appreciate that /unintelligible/") is None
-        assert coraal_clean("Christopher /Folumbus/ I mean Columbus.") is None
+        assert coraal_clean("Christopher /Folumbus/ I mean Columbus.") == "Christopher Folumbus I mean Columbus."
+        assert coraal_clean("/It's cause/ you live on the other side of the river.") ==             "It's cause you live on the other side of the river."
+        assert coraal_clean("in Cali [/unintelligible/.]") is None
+        assert coraal_clean("/?/ was for this sample, bruh.") is None
+        assert coraal_clean("They not thinking [/??/]") is None
+        assert coraal_clean("/Somebody- Yeah/.") == "Somebody Yeah ."
+        assert coraal_clean("Me and /RD-NAME-2/ gonna be like you") is None
+        # A tag whose other slash is missing or on another row.
+        assert coraal_clean("Can't really put a name on it, but you know, /RD-NAME-3.") is None
+        assert coraal_clean("and then /unintelligible") is None
+        assert coraal_clean("we went ??/ down there") is None
+        assert coraal_clean("It's so-/") == "It's so"
+        assert coraal_clean("/You going?/") == "You going?"
         assert coraal_clean("Or is he [retired? No?]") == "Or is he retired? No?"
         assert coraal_clean("Well we're all different. <laugh>") == "Well we're all different."
         assert coraal_clean("what up dog (atypical pronunciation)") == "what up dog"
@@ -352,3 +364,76 @@ class TestEarnings22:
         write_index(corpus.index, corpus._build_index())
         transcript = corpus.reference(corpus.recordings()[0])
         assert transcript.full_text() == "Good morning."
+
+
+def _transcript(turns, ignore):
+    return Transcript(docket="REC-1", ignore=list(ignore),
+                      turns=[Turn(speaker="A", text=text, start=a, end=b) for text, a, b in turns])
+
+
+def _words(*timed):
+    return [Word(text, a, b) for text, a, b in timed]
+
+
+class TestSetAsideLines:
+    """drop_set_aside: the words decide which engine words belong to a set-aside line."""
+
+    def test_a_set_aside_line_written_early_is_dropped_whole(self):
+        # The DCB_se2_ag4_f_01_1 pattern: the engine wrote the set-aside line, but its
+        # word times put the first half before the line began.
+        t = _transcript([("i pay taxes here", 0.0, 3.0), ("well you know", 8.0, 9.0)], [(5.0, 7.0)])
+        words = _words(("i", 0, .5), ("pay", .5, 1), ("taxes", 1, 2), ("here", 2, 3),
+                       ("because", 3.5, 3.8), ("you", 3.8, 4.0), ("live", 4.0, 4.4),
+                       ("other", 5.5, 6.0), ("side", 6.0, 6.5),
+                       ("well", 8.0, 8.3), ("you", 8.3, 8.6), ("know", 8.6, 9.0))
+        assert [w.text for w in drop_ignored(words, t.ignore)] == [
+            "i", "pay", "taxes", "here", "because", "you", "live", "well", "you", "know"]
+        assert [w.text for w in drop_set_aside(t, words)] == [
+            "i", "pay", "taxes", "here", "well", "you", "know"]
+
+    def test_the_other_speakers_words_inside_the_line_are_kept(self):
+        # A set-aside "yeah" from the interviewer overlaps the speaker's words.
+        t = _transcript([("the cat sat on the mat", 0.0, 6.0)], [(2.0, 4.0)])
+        words = _words(("the", .2, .6), ("cat", .8, 1.2), ("sat", 2.2, 2.6), ("on", 2.8, 3.0),
+                       ("yeah", 3.2, 3.5), ("the", 4.5, 4.8), ("mat", 5.0, 5.5))
+        assert [w.text for w in drop_ignored(words, t.ignore)] == ["the", "cat", "the", "mat"]
+        assert [w.text for w in drop_set_aside(t, words)] == ["the", "cat", "sat", "on", "the", "mat"]
+
+    def test_unmatched_words_far_from_the_line_still_count(self):
+        t = _transcript([("a b c", 0.0, 1.0), ("d e f", 200.0, 201.0)], [(100.0, 101.0)])
+        words = _words(("a", 0, .3), ("b", .3, .6), ("c", .6, 1), ("zebra", 150.0, 150.5),
+                       ("d", 200, 200.3), ("e", 200.3, 200.6), ("f", 200.6, 201))
+        assert "zebra" in [w.text for w in drop_set_aside(t, words)]
+
+    def test_a_filler_between_dropped_words_goes_with_them(self):
+        t = _transcript([("i pay taxes here", 0.0, 3.0), ("well you know", 8.0, 9.0)], [(5.0, 7.0)])
+        words = _words(("i", 0, .5), ("pay", .5, 1), ("taxes", 1, 2), ("here", 2, 3),
+                       ("because", 3.5, 3.8), ("um", 3.8, 4.0), ("live", 4.0, 4.4),
+                       ("well", 8.0, 8.3), ("you", 8.3, 8.6), ("know", 8.6, 9.0))
+        assert [w.text for w in drop_set_aside(t, words)] == [
+            "i", "pay", "taxes", "here", "well", "you", "know"]
+
+    def test_no_set_aside_lines_keeps_everything(self):
+        t = _transcript([("a b", 0.0, 1.0)], [])
+        words = _words(("a", 0, .5), ("x", .5, .7), ("b", .7, 1))
+        assert drop_set_aside(t, words) == words
+
+    def test_many_lines_are_numbered_apart(self):
+        # More than 26 lines, so the placeholder's letters run to two places.
+        turns = [(f"word{n} said", n * 10.0, n * 10.0 + 2) for n in range(40)]
+        ignore = [(n * 10.0 + 4, n * 10.0 + 6) for n in range(40)]
+        t = _transcript(turns, ignore)
+        words = []
+        for n in range(40):
+            words += _words((f"word{n}", n * 10.0, n * 10.0 + 1), ("said", n * 10.0 + 1, n * 10.0 + 2),
+                            ("extra", n * 10.0 + 3.0, n * 10.0 + 3.5))
+        kept = drop_set_aside(t, words)
+        assert [w.text for w in kept] == [w for n in range(40) for w in (f"word{n}", "said")]
+
+    def test_a_chance_match_inside_a_long_passage_does_not_count(self):
+        # A read-aloud passage set aside from 10 to 60 s; its "the" could line up with
+        # the "the" said at 100 s. That match is chance: the passage goes, the real "the" stays.
+        t = _transcript([("the end", 0.0, 2.0), ("the start", 100.0, 102.0)], [(10.0, 60.0)])
+        words = _words(("the", 0, .5), ("end", .5, 1), ("read", 30, 30.5), ("the", 31, 31.2),
+                       ("passage", 31.2, 32), ("aloud", 32, 33), ("the", 100, 100.5), ("start", 100.5, 101))
+        assert [w.text for w in drop_set_aside(t, words)] == ["the", "end", "the", "start"]

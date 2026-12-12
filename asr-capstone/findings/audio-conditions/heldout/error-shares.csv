@@ -1,0 +1,31 @@
+corpus,split,seconds,share_of_words_pct,share_of_errors_pct,wer,errors_beyond_clean_rate_pct_of_all_errors
+scotus,four kinds (add up to 100),clean,93.17,72.34,4.22,0.0
+scotus,four kinds (add up to 100),speaker change,4.45,14.38,17.58,10.93
+scotus,four kinds (add up to 100),overlap,1.57,11.46,39.81,10.24
+scotus,four kinds (add up to 100),other flagged,0.81,1.82,12.26,1.2
+scotus,each condition alone (they overlap),overlap,1.57,11.46,39.81,10.24
+scotus,each condition alone (they overlap),speaker change,5.42,21.41,21.47,17.2
+scotus,each condition alone (they overlap),low or very low SNR,1.02,6.26,33.47,5.47
+scotus,each condition alone (they overlap),poor quality,0.41,0.57,7.53,0.25
+scotus,each condition alone (they overlap),music,0.08,0.11,7.2,0.04
+scotus,each condition alone (they overlap),laughter,0.01,0.02,23.1,0.02
+scotus,each condition alone (they overlap),not English,0.0,0.0,14.29,0.0
+scotus,each condition alone (they overlap),reverberant speaker,0.0,0.0,,0.0
+scotus,each condition alone (they overlap),fast speech,9.75,10.8,6.02,3.23
+scotus,each condition alone (they overlap),slow speech,5.91,4.74,4.36,0.15
+scotus,each condition alone (they overlap),narrowband,0.0,0.0,,0.0
+all,four kinds (add up to 100),clean,93.17,72.34,4.22,0.0
+all,four kinds (add up to 100),speaker change,4.45,14.38,17.58,10.93
+all,four kinds (add up to 100),overlap,1.57,11.46,39.81,10.24
+all,four kinds (add up to 100),other flagged,0.81,1.82,12.26,1.2
+all,each condition alone (they overlap),overlap,1.57,11.46,39.81,10.24
+all,each condition alone (they overlap),speaker change,5.42,21.41,21.47,17.2
+all,each condition alone (they overlap),low or very low SNR,1.02,6.26,33.47,5.47
+all,each condition alone (they overlap),poor quality,0.41,0.57,7.53,0.25
+all,each condition alone (they overlap),music,0.08,0.11,7.2,0.04
+all,each condition alone (they overlap),laughter,0.01,0.02,23.1,0.02
+all,each condition alone (they overlap),not English,0.0,0.0,14.29,0.0
+all,each condition alone (they overlap),reverberant speaker,0.0,0.0,,0.0
+all,each condition alone (they overlap),fast speech,9.75,10.8,6.02,3.23
+all,each condition alone (they overlap),slow speech,5.91,4.74,4.36,0.15
+all,each condition alone (they overlap),narrowband,0.0,0.0,,0.0

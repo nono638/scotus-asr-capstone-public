@@ -189,9 +189,10 @@ alone.
 
 | Engine (config) | Speed, x real time | Peak memory | Minutes per recent argument (~85 min) |
 |---|---|---|---|
-| Parakeet (`parakeet.yaml`) | 44-50 (the first of a run is slower, warming up); 29-40 on OT2025, about 36; 33-40 on OT2020, about 37; 31-41 on OT2013, about 36; 30-37 on OT2023, about 33; 29-40 on OT2015, about 33.5 (2.63 GB); 34.5-49.8 on OT2019, about 44; 29.7-38.3 on OT2022, about 33 (2.62 GB; the first run with the per-frame cap); 25.7-37.9 on the 53-argument `-capped` re-run, about 33 (2.63 GB) | 2.6 GB | 2 |
+| Parakeet (`parakeet.yaml`) | OT2018 at 45 W 9.2-31, median about 14 (2.56 GB reserved); 44-50 (the first of a run is slower, warming up); 29-40 on OT2025, about 36; 33-40 on OT2020, about 37; 31-41 on OT2013, about 36; 30-37 on OT2023, about 33; 29-40 on OT2015, about 33.5 (2.63 GB); 34.5-49.8 on OT2019, about 44; 29.7-38.3 on OT2022, about 33 (2.62 GB; the first run with the per-frame cap); 25.7-37.9 on the 53-argument `-capped` re-run, about 33 (2.63 GB); 15.6-26.4 on OT2016 with both re-reads, median 22.2, card held to 45 W (2.68 GB reserved, 4.03 used) | 2.6 GB | 2 |
 | Whisper large-v3 (`corpus.yaml`) | 20-25 (about 22 on OT2021, about 20 on OT2025, about 21 on OT2020; 17.6-22.4 on OT2013, about 19.6; 17.7-20.5 on OT2023, about 19.5; 16.0-21.6 on OT2015, about 18.6, with the failure searches on the processor; 19.3-25.3 on OT2019, about 22.0; 18.3-21.9 on OT2022, about 19.8) | about 4 GB on the card; `used_gb` reads 5.3-6.3 (CTranslate2: `torch_reserved_gb` reads 0, use `used_gb`) | 4 |
-| Qwen3 (`qwen3.yaml`) | about 9 on OT2021 (7.4-11), about 7.7 on OT2025 (5.8-8.6), about 8.2 on OT2020 (7.4-8.9), about 7.5 on OT2013 (6.0-8.7; down to 4.2 while another program shared the card); about 7.0 on OT2023 (6.3-7.4 alone, card held to 70-104 W; 5.2 beside a Whisper job); about 8.9 on OT2015 (6.4-10.9; 14.15 reserved, 15.48 used); about 8.4 on OT2019 (6.1-9.7; 13.96 reserved, 15.29 used); about 7.3 on OT2022 (5.5-8.4; 14.76 reserved, 16.08 used) | 14.4 GB (13.8 reserved, 15.2 used on OT2025 and OT2013; 14.1 reserved, 15.4 used on OT2023) | 9-11 |
+| Whisper W1 (`corpus.yaml` + `whisper-w1.yaml`, aligner word times) | OT2018 at 45 W 7.8-10.2, median about 9.3 (2.93-3.05 GB reserved), at 106-110 W 9.5-17 (new ones median about 10.5, 2.86 GB reserved); EdAcc test 13.9-29.1, median 22.0; CORAAL 15-21 alone (old run 17-23 on the same interviews), 7.8-15 while the processor is at 100% with other work (aligner pass and audio loading need it) - 14-15 Nov; CORAAL all 271 median 15.0; Earnings-22 11.7-24.5, median 18.2; Supreme Court (OT2010/2017/2021/2025) 13.7-18.0, about 15.5; EdAcc dev median 21.7 - 15-16 Nov; OT2016 at 45 W 8.7-12.6, median 11.6, then 5.2-8.8 on the last three as the card's power limit fell to 35 W (24-25 Nov) | 2.7 GB reserved (2.79 most), `used_gb` up to 9.1 (another program on the card too). Every recording gets the sanity flag "words start before the word before them" at segment seams (0.5 s aligner pad): expected | - |
+| Qwen3 (`qwen3.yaml`) | about 3.8-4.2 on OT2018 (101-110 W, Windows on "Best power efficiency", one processor thread the limit); about 9 on OT2021 (7.4-11), about 7.7 on OT2025 (5.8-8.6), about 8.2 on OT2020 (7.4-8.9), about 7.5 on OT2013 (6.0-8.7; down to 4.2 while another program shared the card); about 7.0 on OT2023 (6.3-7.4 alone, card held to 70-104 W; 5.2 beside a Whisper job); about 8.9 on OT2015 (6.4-10.9; 14.15 reserved, 15.48 used); about 8.4 on OT2019 (6.1-9.7; 13.96 reserved, 15.29 used); about 7.3 on OT2022 (5.5-8.4; 14.76 reserved, 16.08 used) | 14.4 GB (13.8 reserved, 15.2 used on OT2025 and OT2013; 14.1 reserved, 15.4 used on OT2023) | 9-11 |
 | Canary (`canary.yaml`) | 35 (timed while paging) | 4.1 GB | 3 |
 | Voxtral (`voxtral.yaml`) | 7 | - | 12 |
 | Granite (`granite.yaml`) | 8; 2.2-13 on EdAcc, median about 6.5 (chunks that loop are decoded up to six times) | 9.1 GB reserved, 10.5 used (EdAcc) | 11 |
@@ -201,6 +202,12 @@ On EdAcc (15-30 minute calls, 19 Oct) speeds spread wider and short calls run fa
 Parakeet 20-92x, Whisper 20-46x (median 28), Qwen3 3-16x (median 9), Canary 15-45x
 (median 27). A single slow recording is usually a chunk decoded again after looping -
 `run.log` says so.
+
+On weak USB-C power the card is held at 35 W, drops to its P5 state and its memory clock to
+810 MHz, and Qwen3 slows to about real time: OT2016 at 35 W ran 0.77-1.03x over 19 recordings
+(median 0.92; the five on the morning of 26 Nov were 0.77-0.87, the afternoon and evening 0.87-1.03),
+14.12 GB reserved, 15.45 used at most (25-26 Nov) - a 60-minute argument takes 61-76 minutes. That is the charger, not a fault: log it and keep
+going. The 330 W brick restores the speeds above.
 
 On CORAAL (19 Oct): Parakeet 31-57x (median 39; 26-68x, median 49, on the ATL, DCA, DTA,
 LES and VLD parts with the re-read, 23-24 Oct, peak 2.6 GB reserved), Whisper 17-35x (median 21;

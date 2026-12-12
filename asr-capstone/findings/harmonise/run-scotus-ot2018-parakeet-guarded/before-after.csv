@@ -1,0 +1,2 @@
+model,term,cases,leaderboard,standard_before,standard_after,standard_change,lowercase_nopunct_before,lowercase_nopunct_after,lowercase_nopunct_change,verbatim_before,verbatim_after,verbatim_change
+parakeet-tdt-0.6b-v3,OT2018,71,5.954,5.961,5.519,-0.442,8.373,7.873,-0.5,17.449,17.16,-0.289

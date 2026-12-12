@@ -1,0 +1,64 @@
+level from,corpus,engine,weights,word error rate,word error rate lo,word error rate hi,weighted error rate,weighted lo,weighted hi,"share of word error rate left, %",share lo,share hi
+the model,scotus,Qwen3,"caption-style (0, 0.25, 0.5, 1, 1)",4.116,3.997,4.243,0.682,0.653,0.715,16.574,16.235,16.96
+the model,scotus,Qwen3,"LASER-style (0, 0.5, 1, 1, 1)",4.116,3.997,4.243,1.271,1.22,1.331,30.889,30.312,31.541
+the model,scotus,Qwen3,"serious only (0, 0, 0, 1, 1)",4.116,3.997,4.243,0.093,0.086,0.101,2.259,2.122,2.423
+the model,scotus,Whisper,"caption-style (0, 0.25, 0.5, 1, 1)",5.516,5.398,5.644,0.847,0.819,0.877,15.35,15.049,15.671
+the model,scotus,Whisper,"LASER-style (0, 0.5, 1, 1, 1)",5.516,5.398,5.644,1.571,1.522,1.625,28.484,27.973,28.998
+the model,scotus,Whisper,"serious only (0, 0, 0, 1, 1)",5.516,5.398,5.644,0.122,0.114,0.132,2.216,2.078,2.376
+the model,scotus,Parakeet,"caption-style (0, 0.25, 0.5, 1, 1)",5.473,5.349,5.612,1.033,0.999,1.069,18.869,18.604,19.129
+the model,scotus,Parakeet,"LASER-style (0, 0.5, 1, 1, 1)",5.473,5.349,5.612,1.906,1.847,1.97,34.836,34.398,35.27
+the model,scotus,Parakeet,"serious only (0, 0, 0, 1, 1)",5.473,5.349,5.612,0.159,0.15,0.168,2.901,2.785,3.02
+the model,scotus,Nemotron,"caption-style (0, 0.25, 0.5, 1, 1)",5.144,4.913,5.41,1.192,1.078,1.329,23.178,21.842,24.621
+the model,scotus,Nemotron,"LASER-style (0, 0.5, 1, 1, 1)",5.144,4.913,5.41,2.035,1.856,2.246,39.564,37.633,41.661
+the model,scotus,Nemotron,"serious only (0, 0, 0, 1, 1)",5.144,4.913,5.41,0.349,0.297,0.412,6.791,5.976,7.679
+the model,coraal,Whisper,"caption-style (0, 0.25, 0.5, 1, 1)",16.329,15.494,17.162,3.318,3.066,3.579,20.321,19.584,21.087
+the model,coraal,Whisper,"LASER-style (0, 0.5, 1, 1, 1)",16.329,15.494,17.162,5.658,5.248,6.081,34.649,33.581,35.752
+the model,coraal,Whisper,"serious only (0, 0, 0, 1, 1)",16.329,15.494,17.162,0.979,0.876,1.084,5.993,5.573,6.432
+the model,coraal,Qwen3,"caption-style (0, 0.25, 0.5, 1, 1)",12.75,12.052,13.438,2.452,2.248,2.651,19.234,18.554,19.913
+the model,coraal,Qwen3,"LASER-style (0, 0.5, 1, 1, 1)",12.75,12.052,13.438,4.203,3.874,4.528,32.966,31.961,33.948
+the model,coraal,Qwen3,"serious only (0, 0, 0, 1, 1)",12.75,12.052,13.438,0.702,0.625,0.779,5.503,5.122,5.874
+the model,coraal,Parakeet,"caption-style (0, 0.25, 0.5, 1, 1)",13.054,12.325,13.773,2.771,2.536,3.013,21.23,20.47,21.995
+the model,coraal,Parakeet,"LASER-style (0, 0.5, 1, 1, 1)",13.054,12.325,13.773,4.732,4.353,5.12,36.246,35.132,37.33
+the model,coraal,Parakeet,"serious only (0, 0, 0, 1, 1)",13.054,12.325,13.773,0.811,0.718,0.905,6.214,5.787,6.638
+the model,coraal,Nemotron,"caption-style (0, 0.25, 0.5, 1, 1)",12.175,11.422,12.933,2.605,2.359,2.865,21.398,20.485,22.373
+the model,coraal,Nemotron,"LASER-style (0, 0.5, 1, 1, 1)",12.175,11.422,12.933,4.428,4.03,4.85,36.369,35.0,37.802
+the model,coraal,Nemotron,"serious only (0, 0, 0, 1, 1)",12.175,11.422,12.933,0.782,0.688,0.884,6.426,5.94,6.941
+the model,edacc,Whisper,"caption-style (0, 0.25, 0.5, 1, 1)",13.238,12.208,14.318,3.269,2.86,3.727,24.696,23.228,26.225
+the model,edacc,Whisper,"LASER-style (0, 0.5, 1, 1, 1)",13.238,12.208,14.318,5.86,5.158,6.647,44.264,41.952,46.732
+the model,edacc,Whisper,"serious only (0, 0, 0, 1, 1)",13.238,12.208,14.318,0.679,0.558,0.818,5.129,4.468,5.835
+the model,edacc,Qwen3,"caption-style (0, 0.25, 0.5, 1, 1)",10.85,10.1,11.655,2.534,2.258,2.853,23.353,22.1,24.67
+the model,edacc,Qwen3,"LASER-style (0, 0.5, 1, 1, 1)",10.85,10.1,11.655,4.619,4.135,5.184,42.574,40.572,44.762
+the model,edacc,Qwen3,"serious only (0, 0, 0, 1, 1)",10.85,10.1,11.655,0.448,0.373,0.536,4.133,3.616,4.713
+the model,edacc,Parakeet,"caption-style (0, 0.25, 0.5, 1, 1)",12.578,11.687,13.499,3.246,2.881,3.659,25.805,24.409,27.291
+the model,edacc,Parakeet,"LASER-style (0, 0.5, 1, 1, 1)",12.578,11.687,13.499,5.883,5.252,6.599,46.769,44.52,49.092
+the model,edacc,Parakeet,"serious only (0, 0, 0, 1, 1)",12.578,11.687,13.499,0.609,0.506,0.728,4.84,4.243,5.526
+the model,edacc,Nemotron,"caption-style (0, 0.25, 0.5, 1, 1)",12.789,11.823,13.797,3.449,3.025,3.896,26.969,25.512,28.484
+the model,edacc,Nemotron,"LASER-style (0, 0.5, 1, 1, 1)",12.789,11.823,13.797,6.228,5.514,6.995,48.699,46.415,50.953
+the model,edacc,Nemotron,"serious only (0, 0, 0, 1, 1)",12.789,11.823,13.797,0.67,0.536,0.825,5.238,4.439,6.1
+the model,earnings22,Whisper,"caption-style (0, 0.25, 0.5, 1, 1)",12.23,11.241,13.338,3.378,2.862,3.958,27.621,25.339,29.937
+the model,earnings22,Whisper,"LASER-style (0, 0.5, 1, 1, 1)",12.23,11.241,13.338,5.509,4.705,6.397,45.047,41.793,48.235
+the model,earnings22,Whisper,"serious only (0, 0, 0, 1, 1)",12.23,11.241,13.338,1.247,1.005,1.537,10.195,8.86,11.668
+the model,earnings22,Qwen3,"caption-style (0, 0.25, 0.5, 1, 1)",10.776,9.454,12.362,3.129,2.547,3.815,29.033,26.839,31.129
+the model,earnings22,Qwen3,"LASER-style (0, 0.5, 1, 1, 1)",10.776,9.454,12.362,5.171,4.249,6.298,47.985,44.637,51.093
+the model,earnings22,Qwen3,"serious only (0, 0, 0, 1, 1)",10.776,9.454,12.362,1.086,0.849,1.354,10.08,8.787,11.348
+the model,earnings22,Parakeet,"caption-style (0, 0.25, 0.5, 1, 1)",11.422,10.352,12.627,3.531,2.986,4.163,30.912,28.728,33.153
+the model,earnings22,Parakeet,"LASER-style (0, 0.5, 1, 1, 1)",11.422,10.352,12.627,5.76,4.923,6.708,50.424,47.481,53.412
+the model,earnings22,Parakeet,"serious only (0, 0, 0, 1, 1)",11.422,10.352,12.627,1.302,1.043,1.615,11.401,9.99,12.883
+the model,earnings22,Nemotron,"caption-style (0, 0.25, 0.5, 1, 1)",10.77,9.711,11.927,3.308,2.76,3.916,30.712,28.377,33.023
+the model,earnings22,Nemotron,"LASER-style (0, 0.5, 1, 1, 1)",10.77,9.711,11.927,5.397,4.543,6.33,50.115,46.757,53.37
+the model,earnings22,Nemotron,"serious only (0, 0, 0, 1, 1)",10.77,9.711,11.927,1.218,0.974,1.506,11.309,9.925,12.737
+"Sonnet, the judged sample",scotus,the four engines together,"caption-style (0, 0.25, 0.5, 1, 1)",5.062,,,0.901,0.732,1.086,17.797,14.456,21.453
+"Sonnet, the judged sample",scotus,the four engines together,"LASER-style (0, 0.5, 1, 1, 1)",5.062,,,1.59,1.368,1.811,31.419,27.017,35.781
+"Sonnet, the judged sample",scotus,the four engines together,"serious only (0, 0, 0, 1, 1)",5.062,,,0.211,0.05,0.404,4.175,0.991,7.989
+"Sonnet, the judged sample",coraal,the four engines together,"caption-style (0, 0.25, 0.5, 1, 1)",13.577,,,2.695,2.291,3.077,19.85,16.872,22.664
+"Sonnet, the judged sample",coraal,the four engines together,"LASER-style (0, 0.5, 1, 1, 1)",13.577,,,4.783,4.163,5.354,35.232,30.663,39.435
+"Sonnet, the judged sample",coraal,the four engines together,"serious only (0, 0, 0, 1, 1)",13.577,,,0.607,0.311,0.954,4.469,2.291,7.03
+"Sonnet, the judged sample",edacc,the four engines together,"caption-style (0, 0.25, 0.5, 1, 1)",12.364,,,3.056,2.651,3.509,24.717,21.445,28.379
+"Sonnet, the judged sample",edacc,the four engines together,"LASER-style (0, 0.5, 1, 1, 1)",12.364,,,5.512,4.924,6.123,44.579,39.829,49.526
+"Sonnet, the judged sample",edacc,the four engines together,"serious only (0, 0, 0, 1, 1)",12.364,,,0.6,0.253,1.072,4.855,2.045,8.673
+"Sonnet, the judged sample",earnings22,the four engines together,"caption-style (0, 0.25, 0.5, 1, 1)",11.3,,,2.984,2.481,3.562,26.407,21.96,31.521
+"Sonnet, the judged sample",earnings22,the four engines together,"LASER-style (0, 0.5, 1, 1, 1)",11.3,,,5.064,4.35,5.846,44.819,38.493,51.737
+"Sonnet, the judged sample",earnings22,the four engines together,"serious only (0, 0, 0, 1, 1)",11.3,,,0.904,0.52,1.423,7.996,4.598,12.591
+"Sonnet, the judged sample",all four,the four engines together,"caption-style (0, 0.25, 0.5, 1, 1)",8.659,,,1.809,1.637,1.988,20.889,18.91,22.954
+"Sonnet, the judged sample",all four,the four engines together,"LASER-style (0, 0.5, 1, 1, 1)",8.659,,,3.173,2.941,3.412,36.649,33.965,39.404
+"Sonnet, the judged sample",all four,the four engines together,"serious only (0, 0, 0, 1, 1)",8.659,,,0.444,0.301,0.612,5.129,3.472,7.063

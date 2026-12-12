@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rate the 100 sentences</title>
+<meta name="claude:search" content="A private rating sheet for one hundred transcript sentences. Each shows an official transcript beside a machine transcript with the differing words highlighted; the rater picks a severity level from 0 to 4 and can add notes. Works on a phone; every choice is saved at once.">
+<style>
+  /* The online twin of tools/rate_100_page.html: same look, same controls.
+     Only loading and saving differ: sentences are built into the page by
+     tools/rate_100_online.py, and answers go to the page's own database. */
+  :root { color-scheme: light; --ink: #1c1c1c; --soft: #5d5d5d; --line: #d4d4d4; --paper: #fafaf8; --card: #ffffff;
+          --mark: #fff1b8; --pick: #1f5fa8; --bad: #a32020; --good: #1f7a3d; }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+         font: 17px/1.5 "Segoe UI", system-ui, sans-serif; overflow-x: clip; }
+  main { max-width: 1100px; margin: 0 auto; padding: 18px 16px 60px; }
+  header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
+  h1 { font-size: 21px; margin: 0; }
+  #where { color: var(--soft); }
+  #status { margin-left: auto; font-size: 15px; color: var(--good); min-height: 1.5em; }
+  #status.bad { color: var(--bad); font-weight: 600; }
+
+  #strip { display: grid; grid-template-columns: repeat(50, 1fr); gap: 3px; margin: 12px 0 6px; }
+  @media (max-width: 760px) { #strip { grid-template-columns: repeat(20, 1fr); gap: 4px; } }
+  #strip button { aspect-ratio: 1; min-width: 0; padding: 0; border: 1px solid var(--line); border-radius: 3px;
+                  background: var(--card); cursor: pointer; font-size: 0; }
+  #strip button.laptop { background: #dfe6ee; border-color: #b9c6d6; }
+  #strip button.rated { background: #9db9d9; border-color: #7fa3cb; }
+  #strip button.here { outline: 2px solid var(--ink); outline-offset: 1px; }
+  #legend { margin: 0 0 14px; font-size: 13px; color: var(--soft); }
+  #legend i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; vertical-align: -1px;
+              margin: 0 4px 0 10px; border: 1px solid var(--line); }
+
+  .texts { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 14px; }
+  @media (max-width: 760px) { .texts { grid-template-columns: minmax(0,1fr); } }
+  .text { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px 16px; }
+  .text h2 { font-size: 14px; font-weight: 600; color: var(--soft); margin: 0 0 6px; }
+  .text p { margin: 0; font-size: 20px; line-height: 1.6; overflow-wrap: anywhere; }
+  @media (max-width: 760px) { .text p { font-size: 18px; } }
+  .text .around { color: var(--soft); }
+  mark { background: var(--mark); color: var(--ink); padding: 2px 3px; border-radius: 3px; }
+  mark .differs { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px;
+                  text-underline-offset: 3px; }
+  mark.nothing { font-style: italic; color: var(--soft); }
+  #note, #laptop-note { margin: 12px 0 0; padding: 10px 14px; font-size: 15px; background: #eef3f8;
+          border-left: 4px solid #9db9d9; border-radius: 4px; }
+
+  h3 { font-size: 16px; margin: 22px 0 8px; }
+  h3 small { font-weight: 400; color: var(--soft); }
+  #levels { display: grid; gap: 6px; }
+  #levels button { display: grid; grid-template-columns: 34px minmax(0,1fr); gap: 10px; align-items: baseline;
+                   width: 100%; min-height: 44px; text-align: left; padding: 9px 12px; cursor: pointer; font: inherit;
+                   background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; }
+  #levels button:hover { border-color: var(--pick); }
+  #levels button.picked { background: var(--pick); border-color: var(--pick); color: #fff; }
+  #levels .n { font-size: 22px; font-weight: 700; text-align: center; }
+  #levels .example { display: block; font-size: 14px; color: var(--soft); }
+  #levels button.picked .example { color: #dbe7f5; }
+  .waiting #levels button, .waiting .extras { opacity: .45; }
+  #left-out { margin: 8px 0 0; font-size: 14px; color: var(--soft); }
+
+  .extras { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; }
+  .choice button { min-height: 44px; padding: 6px 16px; margin-left: 6px; cursor: pointer; font: inherit;
+                   background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
+  .choice button.picked { background: var(--pick); border-color: var(--pick); color: #fff; }
+  .extras label { display: flex; gap: 8px; align-items: center; min-height: 44px; }
+  .extras input[type=checkbox] { width: 22px; height: 22px; }
+  #notes { width: 100%; margin-top: 10px; padding: 8px 10px; font: inherit; font-size: 16px;
+           border: 1px solid var(--line); border-radius: 6px; }
+
+  nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  nav button { min-height: 44px; padding: 9px 20px; cursor: pointer; font: inherit; background: var(--card); color: var(--ink);
+               border: 1px solid var(--line); border-radius: 6px; }
+  nav #next { background: var(--ink); color: #fff; border-color: var(--ink); }
+  nav button:disabled { opacity: .4; cursor: default; }
+  #keys { margin-top: 14px; font-size: 14px; color: var(--soft); }
+  @media (hover: none) { #keys { display: none; } }
+  kbd { padding: 1px 6px; border: 1px solid var(--line); border-radius: 4px; background: var(--card);
+        font: 13px Consolas, monospace; }
+  #done { display: none; margin: 16px 0 0; padding: 12px 16px; border-radius: 8px;
+          background: #e7f4ea; border: 1px solid #a9d3b4; }
+  details { margin-top: 30px; font-size: 14px; color: var(--soft); }
+  details button { min-height: 40px; padding: 6px 14px; margin-top: 8px; font: inherit; cursor: pointer;
+                   background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
+  #copy-box { display: block; width: 100%; height: 120px; margin-top: 8px; font: 12px Consolas, monospace; }
+</style>
+</head>
+<body class="waiting">
+<main>
+  <header>
+    <h1>Rate the 100 sentences</h1>
+    <span id="where"></span>
+    <span id="status" role="status">Connecting…</span>
+  </header>
+  <div id="strip" aria-label="All 100 sentences. A filled box is rated. Tap one to go to it."></div>
+  <p id="legend"><i style="background:#9db9d9"></i>rated here<i style="background:#dfe6ee"></i>rated on the laptop<i></i>not rated</p>
+
+  <div class="texts">
+    <section class="text"><h2>Official transcript</h2><p id="reference"></p></section>
+    <section class="text"><h2>What the engine wrote</h2><p id="engine"></p></section>
+  </div>
+  <p id="note" hidden></p>
+  <p id="laptop-note" hidden>You rated this one on the laptop already. Pick a level only if you want to change it:
+    a level picked here replaces the laptop's answer for this sentence.</p>
+
+  <h3>How much does the highlighted part matter? <small>Rate only the highlighted part.</small></h3>
+  <div id="levels"></div>
+  <p id="left-out"></p>
+
+  <h3>Optional</h3>
+  <div class="extras">
+    <span class="choice" id="notice">Would a reader notice the error?
+      <button type="button" data-value="y">Yes</button><button type="button" data-value="n">No</button></span>
+    <label><input type="checkbox" id="record-wrong"> The official transcript looks like the wrong one</label>
+  </div>
+  <input id="notes" type="text" maxlength="1000" placeholder="Notes (optional)" aria-label="Notes">
+
+  <nav>
+    <button type="button" id="back">Back</button>
+    <button type="button" id="next">Next</button>
+    <button type="button" id="unrated">Next unrated</button>
+  </nav>
+  <p id="keys">Keys: <kbd>0</kbd> to <kbd>4</kbd> rate, <kbd>Y</kbd> / <kbd>N</kbd> would a reader notice,
+    <kbd>R</kbd> the official transcript looks wrong, <kbd>Enter</kbd> or <kbd>&rarr;</kbd> next,
+    <kbd>&larr;</kbd> back. Every choice is saved at once.</p>
+  <p id="done">All 100 have a level. Nothing more to do here: tell Claude you are finished.</p>
+
+  <details>
+    <summary>A copy of the answers given on this page</summary>
+    <p>Every choice is already saved online. This is a spare copy, in case it is ever needed:
+      it holds only the answers given here, not the laptop's.</p>
+    <button type="button" id="copy">Copy my answers</button>
+    <textarea id="copy-box" readonly hidden aria-label="The answers as text"></textarea>
+  </details>
+</main>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+"use strict";
+{
+const DATA = JSON.parse(document.getElementById("data").textContent);
+const FIELDS = ["severity_0_to_4", "reader_would_notice_y_n", "record_looks_wrong_y", "notes"];
+const rows = DATA.rows.map(r => ({...r, severity_0_to_4: "", reader_would_notice_y_n: "", record_looks_wrong_y: "", notes: ""}));
+const aaeNote = "For this data set the judge was also told: " + DATA.aae_note;
+let at = 0, store = null, ready = false;
+const writing = {};  // one write at a time per sentence
+const $ = id => document.getElementById(id);
+const hasLevel = r => r.severity_0_to_4 !== "";
+const isRated = r => hasLevel(r) || r.laptop;
+
+// The words of one bracketed stretch that have no partner in the other, by the longest run
+// of words the two share in order. Capitals and punctuation are ignored in the comparison.
+function plain(word) { return word.toLowerCase().replace(/[^a-z0-9']/g, ""); }
+function differing(a, b) {
+  const x = a.map(plain), y = b.map(plain);
+  const t = Array.from({length: x.length + 1}, () => new Array(y.length + 1).fill(0));
+  for (let i = x.length - 1; i >= 0; i--)
+    for (let j = y.length - 1; j >= 0; j--)
+      t[i][j] = x[i] && x[i] === y[j] ? t[i + 1][j + 1] + 1 : Math.max(t[i + 1][j], t[i][j + 1]);
+  const da = new Set(x.keys()), dbs = new Set(y.keys());
+  for (let i = 0, j = 0; i < x.length && j < y.length;) {
+    if (x[i] && x[i] === y[j]) { da.delete(i); dbs.delete(j); i++; j++; }
+    else if (t[i + 1][j] >= t[i][j + 1]) i++; else j++;
+  }
+  for (const [set, words] of [[da, x], [dbs, y]]) for (const i of [...set]) if (!words[i]) set.delete(i);
+  return [da, dbs];
+}
+
+function parts(text) {
+  const open = text.indexOf("["), close = text.lastIndexOf("]");
+  return {before: text.slice(0, open), inside: text.slice(open + 1, close), after: text.slice(close + 1)};
+}
+function span(text, cls) { const s = document.createElement("span"); s.textContent = text; if (cls) s.className = cls; return s; }
+function showText(target, part, marked) {
+  target.replaceChildren(span(part.before, "around"));
+  const mark = document.createElement("mark");
+  const words = part.inside.split(/\s+/).filter(Boolean);
+  if (!words.length) { mark.textContent = "(nothing)"; mark.className = "nothing"; }
+  words.forEach((word, i) => { mark.append(span(word, marked.has(i) ? "differs" : ""), i < words.length - 1 ? " " : ""); });
+  target.append(mark, span(part.after, "around"));
+}
+
+function show() {
+  const row = rows[at];
+  const ref = parts(row.reference_in_context), eng = parts(row.engine_in_context);
+  const [dr, de] = differing(ref.inside.split(/\s+/).filter(Boolean), eng.inside.split(/\s+/).filter(Boolean));
+  showText($("reference"), ref, dr);
+  showText($("engine"), eng, de);
+  $("note").hidden = row.data_set !== "CORAAL";
+  $("note").textContent = aaeNote;
+  $("laptop-note").hidden = !(row.laptop && !hasLevel(row));
+  const rated = rows.filter(isRated).length;
+  $("where").textContent = `Sentence ${at + 1} of ${rows.length} · ${row.data_set} · ${rated} rated`;
+  document.querySelectorAll("#levels button").forEach(b => b.classList.toggle("picked", b.dataset.value === row.severity_0_to_4));
+  document.querySelectorAll("#notice button").forEach(b => b.classList.toggle("picked", b.dataset.value === row.reader_would_notice_y_n));
+  $("record-wrong").checked = row.record_looks_wrong_y === "y";
+  if (document.activeElement !== $("notes")) $("notes").value = row.notes;
+  $("back").disabled = at === 0;
+  $("next").disabled = at === rows.length - 1;
+  $("unrated").disabled = rated === rows.length;
+  $("done").style.display = rated === rows.length ? "block" : "none";
+  [...$("strip").children].forEach((b, i) => {
+    b.classList.toggle("rated", hasLevel(rows[i]));
+    b.classList.toggle("laptop", rows[i].laptop && !hasLevel(rows[i]));
+    b.classList.toggle("here", i === at);
+  });
+}
+
+function say(text, bad) { $("status").textContent = text; $("status").classList.toggle("bad", !!bad); }
+
+// Change one sentence's answers and save them. If the save fails, the page goes back to
+// what it had, so the screen never shows a rating that was not saved.
+function save(index, changes) {
+  if (!ready) { say("Not connected yet, so nothing can be saved. Wait a moment.", true); return; }
+  const row = rows[index], before = {...row};
+  Object.assign(row, changes);
+  show();
+  say("Saving…");
+  const body = {number: row.number};
+  for (const f of FIELDS) body[f] = row[f];
+  body.saved_at = new Date().toISOString();
+  const id = String(row.number);
+  writing[id] = (writing[id] || Promise.resolve())
+    .then(() => store.collection("ratings").doc(id).set(body))
+    .then(() => say(`Saved sentence ${index + 1}`))
+    .catch(problem => {
+      for (const f of FIELDS) row[f] = before[f];
+      show();
+      say(`NOT SAVED: ${(problem && (problem.message || problem.code)) || problem}. Try that choice again.`, true);
+    });
+}
+
+function saveNotes() { const v = $("notes").value.trim(); if (ready && v !== rows[at].notes) save(at, {notes: v}); }
+function go(index) {
+  saveNotes();
+  at = Math.max(0, Math.min(rows.length - 1, index));
+  show();
+  window.scrollTo(0, 0);
+}
+function nextUnrated() {
+  for (let step = 1; step <= rows.length; step++) {
+    const i = (at + step) % rows.length;
+    if (!isRated(rows[i])) return go(i);
+  }
+}
+function rate(level) { if (rows[at].severity_0_to_4 !== level) save(at, {severity_0_to_4: level}); }
+function notice(value) { save(at, {reader_would_notice_y_n: rows[at].reader_would_notice_y_n === value ? "" : value}); }
+function recordWrong(on) { save(at, {record_looks_wrong_y: on ? "y" : ""}); }
+
+// The judge's guide, line by line: "  3  a wrong fact: ... . "example" -> "example""
+for (const line of DATA.guide.split("\n")) {
+  const level = line.match(/^\s+(\d)\s+(.*)$/);
+  if (level) {
+    const cut = level[2].indexOf('. "');
+    const button = document.createElement("button");
+    button.type = "button"; button.dataset.value = level[1];
+    const words = document.createElement("span");
+    words.append(cut < 0 ? level[2] : level[2].slice(0, cut), span(cut < 0 ? "" : level[2].slice(cut + 2).replaceAll("->", "→"), "example"));
+    button.append(span(level[1], "n"), words);
+    button.onclick = () => rate(level[1]);
+    $("levels").append(button);
+  } else if (!line.startsWith("Severity")) $("left-out").textContent = line;
+}
+rows.forEach((row, i) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.title = `Sentence ${i + 1}`; b.textContent = i + 1; b.onclick = () => go(i);
+  $("strip").append(b);
+});
+const first = rows.findIndex(r => !isRated(r));
+at = first < 0 ? 0 : first;
+show();
+
+document.querySelectorAll("#notice button").forEach(b => b.onclick = () => notice(b.dataset.value));
+$("record-wrong").onchange = e => recordWrong(e.target.checked);
+$("notes").onblur = saveNotes;
+$("back").onclick = () => go(at - 1);
+$("next").onclick = () => go(at + 1);
+$("unrated").onclick = nextUnrated;
+$("copy").onclick = async () => {
+  const given = rows.filter(r => FIELDS.some(f => r[f] !== "")).map(r => {
+    const o = {number: r.number}; for (const f of FIELDS) o[f] = r[f]; return o; });
+  const text = JSON.stringify(given, null, 1);
+  $("copy-box").value = text; $("copy-box").hidden = false;
+  try { await navigator.clipboard.writeText(text); say(`Copied ${given.length} answers`); }
+  catch { $("copy-box").select(); say("Select the text in the box below and copy it."); }
+};
+// A clicked button gives up the keyboard, so Enter and Space go to the page, not back to the button.
+document.addEventListener("click", e => { const b = e.target.closest("button"); if (b) b.blur(); });
+document.addEventListener("keydown", e => {
+  if (e.ctrlKey || e.altKey || e.metaKey) return;
+  if (e.target === $("notes")) { if (e.key === "Enter") $("notes").blur(); return; }
+  if (e.target === $("copy-box")) return;
+  const key = e.key.toLowerCase();
+  if ("01234".includes(key) && key.length === 1) rate(key);
+  else if (key === "y" || key === "n") notice(key);
+  else if (key === "r") recordWrong(rows[at].record_looks_wrong_y !== "y");
+  else if (key === "enter" || key === "arrowright") { e.preventDefault(); go(at + 1); }
+  else if (key === "arrowleft") go(at - 1);
+});
+
+// The saved answers: read once they arrive, and again whenever another device saves one.
+const slow = setTimeout(() => say("Cannot reach the saved answers yet. Check the connection; nothing is lost.", true), 10000);
+const allowed = {severity_0_to_4: /^[0-4]?$/, reader_would_notice_y_n: /^[yn]?$/, record_looks_wrong_y: /^y?$/};
+const connect = window.claude && window.claude.use ? window.claude.use("db") : Promise.resolve(null);
+connect.then(db => {
+  if (!db) { clearTimeout(slow); say("This page can save only on claude.ai, signed in as its owner.", true); return; }
+  store = db;
+  db.collection("ratings").onSnapshot(snap => {
+    for (const d of snap.docs) {
+      const row = rows.find(r => String(r.number) === d.id), v = d.data() || {};
+      if (!row) continue;
+      for (const f of FIELDS) {
+        const value = typeof v[f] === "string" ? v[f] : "";
+        if (f === "notes" || allowed[f].test(value)) row[f] = value;
+      }
+    }
+    if (!snap.metadata.fromCache) clearTimeout(slow);
+    if (!ready) { ready = true; document.body.classList.remove("waiting"); say("Ready: every choice is saved at once");
+                  const next = rows.findIndex(r => !isRated(r)); if (next >= 0) at = next; }
+    show();
+  }, problem => { clearTimeout(slow); ready = false; document.body.classList.add("waiting");
+                  say(`The saved answers cannot be reached (${problem.code}). Reload the page later.`, true); });
+}).catch(() => { clearTimeout(slow); say("This page can save only on claude.ai, signed in as its owner.", true); });
+}
+</script>
+</body>
+</html>

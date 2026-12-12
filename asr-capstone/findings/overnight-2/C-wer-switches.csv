@@ -1,0 +1,65 @@
+corpus,engine,rule,rule_label,recordings,reference_words,errors,wer_pooled,wer_mean_of_recordings,rank_in_data_set,points_against_benchmark
+coraal,Whisper,benchmark,"Benchmark rule (OpenAI's normalizer, then the project's rules)",271,1636245,267189,16.329,17.052,4,0.0
+coraal,Whisper,no_contractions,"Benchmark rule, contractions not expanded",271,1569038,272599,17.374,18.075,4,1.045
+coraal,Whisper,fillers_kept,"Benchmark rule, fillers kept",271,1675970,298939,17.837,18.707,4,1.508
+coraal,Whisper,no_hm,"Benchmark rule, ""hm"" rule off",271,1638251,269016,16.421,17.151,4,0.092
+coraal,Qwen3,benchmark,"Benchmark rule (OpenAI's normalizer, then the project's rules)",271,1636245,208619,12.75,13.349,2,0.0
+coraal,Qwen3,no_contractions,"Benchmark rule, contractions not expanded",271,1569038,215368,13.726,14.311,2,0.976
+coraal,Qwen3,fillers_kept,"Benchmark rule, fillers kept",271,1675970,236411,14.106,14.749,3,1.356
+coraal,Qwen3,no_hm,"Benchmark rule, ""hm"" rule off",271,1638251,210497,12.849,13.458,2,0.099
+coraal,Parakeet,benchmark,"Benchmark rule (OpenAI's normalizer, then the project's rules)",271,1636245,213598,13.054,13.59,3,0.0
+coraal,Parakeet,no_contractions,"Benchmark rule, contractions not expanded",271,1569038,218028,13.896,14.405,3,0.842
+coraal,Parakeet,fillers_kept,"Benchmark rule, fillers kept",271,1675970,224440,13.392,13.94,2,0.338
+coraal,Parakeet,no_hm,"Benchmark rule, ""hm"" rule off",271,1638251,215362,13.146,13.69,3,0.092
+coraal,Nemotron,benchmark,"Benchmark rule (OpenAI's normalizer, then the project's rules)",271,1636245,198991,12.161,12.677,1,0.0
+coraal,Nemotron,no_contractions,"Benchmark rule, contractions not expanded",271,1569038,201080,12.815,13.371,1,0.654
+coraal,Nemotron,fillers_kept,"Benchmark rule, fillers kept",271,1675970,218035,13.009,13.476,1,0.848
+coraal,Nemotron,no_hm,"Benchmark rule, ""hm"" rule off",271,1638251,209127,12.765,13.22,1,0.604
+edacc,Whisper,benchmark,"Benchmark rule (OpenAI's normalizer, then the project's rules)",76,305000,40376,13.238,13.124,4,0.0
+edacc,Whisper,no_contractions,"Benchmark rule, contractions not expanded",76,291314,40613,13.941,13.773,4,0.703
+edacc,Whisper,fillers_kept,"Benchmark rule, fillers kept",76,317413,48262,15.205,15.233,4,1.967
+edacc,Whisper,no_hm,"Benchmark rule, ""hm"" rule off",76,305043,40414,13.249,13.137,3,0.011
+edacc,Qwen3,benchmark,"Benchmark rule (OpenAI's normalizer, then the project's rules)",76,305000,33092,10.85,10.794,1,0.0
+edacc,Qwen3,no_contractions,"Benchmark rule, contractions not expanded",76,291314,33849,11.619,11.495,1,0.769
+edacc,Qwen3,fillers_kept,"Benchmark rule, fillers kept",76,317413,41478,13.068,13.11,1,2.218
+edacc,Qwen3,no_hm,"Benchmark rule, ""hm"" rule off",76,305043,33129,10.86,10.807,1,0.01
+edacc,Parakeet,benchmark,"Benchmark rule (OpenAI's normalizer, then the project's rules)",76,305000,38364,12.578,12.583,2,0.0
+edacc,Parakeet,no_contractions,"Benchmark rule, contractions not expanded",76,291314,38782,13.313,13.255,2,0.735
+edacc,Parakeet,fillers_kept,"Benchmark rule, fillers kept",76,317413,43432,13.683,13.714,2,1.105
+edacc,Parakeet,no_hm,"Benchmark rule, ""hm"" rule off",76,305043,38402,12.589,12.595,2,0.011
+edacc,Nemotron,benchmark,"Benchmark rule (OpenAI's normalizer, then the project's rules)",76,305000,38826,12.73,12.512,3,0.0
+edacc,Nemotron,no_contractions,"Benchmark rule, contractions not expanded",76,291314,39427,13.534,13.256,3,0.804
+edacc,Nemotron,fillers_kept,"Benchmark rule, fillers kept",76,317413,44648,14.066,13.864,3,1.336
+edacc,Nemotron,no_hm,"Benchmark rule, ""hm"" rule off",76,305043,40542,13.291,13.061,4,0.561
+earnings22,Whisper,benchmark,"Benchmark rule (OpenAI's normalizer, then the project's rules)",125,981945,120090,12.23,12.723,4,0.0
+earnings22,Whisper,no_contractions,"Benchmark rule, contractions not expanded",125,966155,121051,12.529,12.996,4,0.299
+earnings22,Whisper,fillers_kept,"Benchmark rule, fillers kept",125,1023397,158201,15.458,15.711,4,3.228
+earnings22,Whisper,no_hm,"Benchmark rule, ""hm"" rule off",125,981949,120095,12.23,12.724,4,0.0
+earnings22,Qwen3,benchmark,"Benchmark rule (OpenAI's normalizer, then the project's rules)",125,981945,105813,10.776,11.66,2,0.0
+earnings22,Qwen3,no_contractions,"Benchmark rule, contractions not expanded",125,966155,107734,11.151,11.987,2,0.375
+earnings22,Qwen3,fillers_kept,"Benchmark rule, fillers kept",125,1023397,144625,14.132,14.781,3,3.356
+earnings22,Qwen3,no_hm,"Benchmark rule, ""hm"" rule off",125,981949,105817,10.776,11.661,2,0.0
+earnings22,Parakeet,benchmark,"Benchmark rule (OpenAI's normalizer, then the project's rules)",125,981945,112155,11.422,12.284,3,0.0
+earnings22,Parakeet,no_contractions,"Benchmark rule, contractions not expanded",125,966155,113312,11.728,12.555,3,0.306
+earnings22,Parakeet,fillers_kept,"Benchmark rule, fillers kept",125,1023397,131245,12.824,13.593,2,1.402
+earnings22,Parakeet,no_hm,"Benchmark rule, ""hm"" rule off",125,981949,112163,11.422,12.285,3,0.0
+earnings22,Nemotron,benchmark,"Benchmark rule (OpenAI's normalizer, then the project's rules)",125,981945,102943,10.484,11.11,1,0.0
+earnings22,Nemotron,no_contractions,"Benchmark rule, contractions not expanded",125,966155,104641,10.831,11.419,1,0.347
+earnings22,Nemotron,fillers_kept,"Benchmark rule, fillers kept",125,1023397,120581,11.782,12.338,1,1.298
+earnings22,Nemotron,no_hm,"Benchmark rule, ""hm"" rule off",125,981949,102968,10.486,11.112,1,0.002
+scotus,Qwen3,benchmark,"Benchmark rule (OpenAI's normalizer, then the project's rules)",258,3272196,134691,4.116,4.204,1,0.0
+scotus,Qwen3,no_contractions,"Benchmark rule, contractions not expanded",258,3177952,137931,4.34,4.446,1,0.224
+scotus,Qwen3,fillers_kept,"Benchmark rule, fillers kept",258,3272224,135094,4.129,4.216,1,0.013
+scotus,Qwen3,no_hm,"Benchmark rule, ""hm"" rule off",258,3272196,134691,4.116,4.204,1,0.0
+scotus,Whisper,benchmark,"Benchmark rule (OpenAI's normalizer, then the project's rules)",258,3272196,180491,5.516,5.534,4,0.0
+scotus,Whisper,no_contractions,"Benchmark rule, contractions not expanded",258,3177952,178565,5.619,5.665,3,0.103
+scotus,Whisper,fillers_kept,"Benchmark rule, fillers kept",258,3272224,181233,5.539,5.555,2,0.023
+scotus,Whisper,no_hm,"Benchmark rule, ""hm"" rule off",258,3272196,180492,5.516,5.534,4,0.0
+scotus,Parakeet,benchmark,"Benchmark rule (OpenAI's normalizer, then the project's rules)",258,3272196,179072,5.473,5.536,3,0.0
+scotus,Parakeet,no_contractions,"Benchmark rule, contractions not expanded",258,3177952,215765,6.789,6.873,4,1.316
+scotus,Parakeet,fillers_kept,"Benchmark rule, fillers kept",258,3272224,208835,6.382,6.461,4,0.909
+scotus,Parakeet,no_hm,"Benchmark rule, ""hm"" rule off",258,3272196,179046,5.472,5.536,3,-0.001
+scotus,Nemotron,benchmark,"Benchmark rule (OpenAI's normalizer, then the project's rules)",258,3272196,159405,4.871,4.94,2,0.0
+scotus,Nemotron,no_contractions,"Benchmark rule, contractions not expanded",258,3177952,161985,5.097,5.183,2,0.226
+scotus,Nemotron,fillers_kept,"Benchmark rule, fillers kept",258,3272224,187891,5.742,5.797,3,0.871
+scotus,Nemotron,no_hm,"Benchmark rule, ""hm"" rule off",258,3272196,159427,4.872,4.941,2,0.001

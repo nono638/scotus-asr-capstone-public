@@ -28,18 +28,20 @@ its own a browser could not jump inside a clip. _routes.json sends the audio, an
 only the audio, through _worker.js (tools/public_page/_worker.js), which answers
 with just the part asked for (hosting/cloudflare-readiness.md).
 
-The rating queue (public/rate/cases.json) is every case with a clip on the data page
-(Sonnet: opposite, or severity 3-4), every card's case, and a fixed random sample of
-other judged cases whose recording has its audio on a whole-recording page. The
-judge's labels go to a separate file (rate/judge.json), which the rating page reads
-only after a person has answered.
+The rating page's spots (public/rate/spots.json) come from findings/spots/spots.json,
+made by tools/build_spots.py, with each spot's audio file added. Who wrote each
+version and what the AI judges said (findings/spots/transcript-sources.json) never goes into
+public/: it is uploaded to Firestore from the admin page, where the database rules
+show it to a rater only 24 hours after they answered. A card or a data-page row gets
+a "Rate this" link when its case is part of a spot on the rating page.
 
     python tools/build_site.py && python tools/build_explorer.py   # first, as usual
+    python tools/build_spots.py                                    # the rating page's spots
     python tools/build_public.py                                   # then this
     python tools/check_public.py                                   # and check it
 
 Fill in hosting/firebase-config.js first for a real deploy; without it the pages
-run in test mode on localhost. No GPU, no corpora: it reads only site/ and explorer/.
+run in test mode on localhost. No GPU, no corpora: it reads only site/, explorer/ and findings/spots/.
 """
 
 from __future__ import annotations
@@ -49,7 +51,6 @@ import hashlib
 import html
 import json
 import math
-import random
 import re
 import shutil
 import sys
@@ -65,15 +66,21 @@ WIDGETS = CAPSTONE / "web" / "widget"
 SITE_PAGE = CAPSTONE / "tools" / "site_page"
 PUBLIC_PAGE = CAPSTONE / "tools" / "public_page"
 CONFIG = CAPSTONE / "hosting" / "firebase-config.js"
+SPOTS = CAPSTONE / "findings" / "spots"
 
-CORPORA = ["scotus", "edacc", "coraal", "earnings22"]
+import catalog  # noqa: E402
+CORPORA = catalog.CORPORA
 #: Data sets whose audio may be played (Earnings-22's has no stated licence).
-WITH_AUDIO = ["scotus", "edacc", "coraal"]
+WITH_AUDIO = catalog.WITH_AUDIO
 SITE_PAGES = ["index.html", "scotus.html", "edacc.html", "coraal.html", "earnings22.html",
-              "compare.html", "data.html", "ai.html"]
-#: Other judged cases with audio added to the queue, for "Random" and "Fewest ratings first".
-EXTRA_CASES = 1500
-SEED = 2026
+              "compare.html", "smoothing.html", "normalizer.html", "severity.html", "audio.html", "findings.html", "models.html", "data.html", "ai.html",
+              "about.html", "basics.html", "explore.html", "how.html"]
+#: Pages build_site.py writes and the local preview shows (with their menu link), but that are
+#: NOT published: this build leaves the page out and takes every link to it out of the menu and
+#: the Findings list, and tools/check_public.py fails if a trace is left. The audio page waited
+#: here until Noah had read and approved it (site-decisions.md, 11 Dec 2026). To publish a
+#: page, move its name from this list into SITE_PAGES, and add it to check_public.ALL_PAGES.
+PREVIEW_ONLY = []   # the audio page was here until Noah approved it (11 Dec 2026, "publish the audio page")
 #: Cloudflare Pages: 20,000 files and 25 MiB a file; its dashboard upload takes 1,000 files.
 MAX_FILES, MAX_FILE_MB, DASHBOARD_FILES = 20000, 25, 1000
 
@@ -96,11 +103,24 @@ DESCRIPTIONS = {
     "coraal.html": "CORAAL interviews in African American Language: the speech-recognition errors that matter most, with clips to hear.",
     "earnings22.html": "Earnings-22 company calls: the speech-recognition errors that matter most, side by side with the transcript.",
     "compare.html": "The four data sets side by side: how often each speech engine is wrong, and in what way.",
+    "smoothing.html": "Does a speech engine with a large language model write what was said, or what people usually say? Counts, an AI judge's labels and example pairs.",
+    "normalizer.html": "Where the standard way of scoring speech recognition, OpenAI's text normalizer, counts the "
+                       "same words written two ways as an error: the problems, how often, and examples to hear.",
+    "severity.html": "How serious speech engines' errors are: an AI judge's ratings of a random sample of error sentences, "
+                     "from 0 to 4, by engine and data set, with ranges, and where the human transcript itself may be wrong.",
+    "audio.html": "Where in the audio speech engines make their errors: overlapping speech and speaker changes are a small share "
+                  "of the words and a large share of the errors, and background noise matters less than it first appears.",
+    "findings.html": "The study's main results in one sentence each, worked out from the data, with the rows behind every number and the fact-checks.",
+    "basics.html": "What a transcript is, what verbatim and tidied mean, how speech recognition is scored, and what the score misses.",
+    "explore.html": "Listen to speech-recognition errors in four collections of real speech, read whole recordings, or search every error.",
+    "how.html": "How this study of speech recognition was done: the engines, the scoring rule, the human transcripts, the data and where AI was used.",
+    "models.html": "The speech-recognition engines in this study as their makers describe them: design, size, training, intended use and release date.",
     "data.html": "Search every error the study found, download the tables, and see how they were made.",
     "ai.html": "How AI tools were used in this project, and how their work was checked.",
-    "rate.html": "Listen to a short clip and say who got it right: the official transcript or the speech engine.",
+    "about.html": "About this capstone on speech recognition: how far the work has got, and the tool that is planned.",
+    "rate.html": "Listen to a few seconds of speech and judge each version of what was said: the official record's and the speech engines', shown without saying whose is whose.",
     "account.html": "Make an account to save ratings, change your display name, or delete your account and ratings.",
-    "admin.html": "The site admin's page for exporting ratings.",
+    "admin.html": "The site admin's page: screen spots, export the answers, upload the reveals, publish the tallies.",
     "privacy.html": "What this site keeps about you, why, and how to have it deleted.",
     "terms.html": "What happens to the ratings and corrections you submit, and the licence they are shared under.",
     "licences.html": "Who made the recordings and transcripts on this site, and the licence each one is under.",
@@ -145,26 +165,8 @@ def as_document(text: str) -> str:
             '<meta name="viewport" content="width=device-width, initial-scale=1">\n' + text)
 
 
-def clock(seconds: float) -> str:
-    s = max(0, int(seconds))
-    h, m, x = s // 3600, s % 3600 // 60, s % 60
-    return f"{h}:{m:02d}:{x:02d}" if h else f"{m}:{x:02d}"
-
-
-def recording_link(corpus: str, recording: str, start: float, root: str = "") -> str:
-    """A moment on a whole-recording page, written as site.js's recordingHash does."""
-    rid = str(recording).replace("-", "-h").replace("_", "-u")
-    return f"{root}recordings/{corpus}/#r-{corpus}-{max(0, math.floor(start - 5))}-{rid}"
-
-
-def split_context(text: str, fallback: str) -> list[str]:
-    """'before [the words] after' -> [before, words, after]."""
-    m = re.match(r"^(.*?)\[(.*?)\](.*)$", text or "")
-    return [m.group(1).strip(), m.group(2).strip(), m.group(3).strip()] if m else ["", fallback, ""]
-
-
 # ---------------------------------------------------------------------------
-# The rating queue
+# The rating page's spots
 # ---------------------------------------------------------------------------
 
 def card_cases(pages: dict[str, dict], errors: pd.DataFrame) -> dict[tuple, str]:
@@ -193,70 +195,40 @@ def clips_in(value) -> set[str]:
 
 
 def all_cards(d: dict) -> list[dict]:
-    return list(d.get("opposite", [])) + [c for k in d.get("failures", []) for c in k["cards"]]
+    one = [d["card"]] if d.get("card") else []   # a card's own page (card-<id>.html)
+    return one + list(d.get("opposite", [])) + [c for k in d.get("failures", []) for c in k["cards"]]
+
+
+def card_description(d: dict) -> str:
+    """A card page's description, which link previews show under its title: the caption."""
+    if d.get("card"):
+        return d["card"].get("explanation") or d["card"]["title"]
+    return f"A card that is no longer shown on the {d['dataset']['name']} page of this site."
 
 
 def card_key(c: dict) -> tuple:
     return (c["corpus"], str(c["recording"]), c["engine"], c["kind"], round(float(c["start"]), 2))
 
 
-def rating_queue(pages: dict[str, dict], errors: pd.DataFrame, catalogs: dict) -> tuple[dict, dict, dict]:
-    """(cases.json, judge.json, {card key: case id}) for the rating page."""
-    rows = json.loads((SITE / "data" / "row-clips.json").read_text(encoding="utf-8"))
-    by_case = {r.case: r for r in errors.itertuples()}
+def rating_spots(catalogs: dict) -> tuple[dict, dict]:
+    """(rate/spots.json, {case id: spot id}) for the rating page and its links.
+
+    Each spot gets the path of its recording's audio on this site; the recording's
+    name stays out of what the page shows. Only spots on the page are linked to."""
+    spots = json.loads((SPOTS / "spots.json").read_text(encoding="utf-8"))
     audio_of = {(c, r["id"]): r["audio"] for c, cat in catalogs.items() for r in cat if r.get("audio")}
-    titles = {(c, r["id"]): r["title"] for c, cat in catalogs.items() for r in cat}
-    cards = card_cases(pages, errors)
-    card_of = {}
-    for d in pages.values():
-        for c in all_cards(d):
-            if c.get("clip") and card_key(c) in cards:
-                card_of[cards[card_key(c)]] = c
-
-    def serious(r) -> bool:
-        return r.sonnet_meaning == "opposite" or r.sonnet_severity in ("3", "4")
-
-    picked = [cid for cid in rows["rows"] if cid in by_case] + [cid for cid in card_of if cid not in rows["rows"]]
-    have = set(picked)
-    others = [r.case for r in errors.itertuples()
-              if r.case not in have and r.corpus in WITH_AUDIO and r.start != "" and r.sonnet_meaning != ""
-              and (r.corpus, r.recording) in audio_of]
-    picked += random.Random(SEED).sample(others, min(EXTRA_CASES, len(others)))
-
-    cases, judge = [], {}
-    for cid in picked:
-        r = by_case[cid]
-        if r.corpus not in WITH_AUDIO:
-            continue
-        start, end = float(r.start), float(r.end or r.start)
-        if cid in card_of:
-            c = card_of[cid]
-            clip, views, view = c["clip"], c["views"], c["view"]
-        elif cid in rows["rows"]:
-            f, a, b = rows["rows"][cid]
-            clip, view = rows["files"][f], "short"
-            views = [{"key": "short", "label": f"{round(b - a)} seconds", "from": a, "to": b}]
-        else:
-            clip, view = f"recordings/{r.corpus}/{audio_of[(r.corpus, r.recording)]}", "short"
-            short, long = [max(0.0, start - 4), end + 4], [max(0.0, start - 12), end + 12]
-            views = [{"key": "short", "label": f"{round(short[1] - short[0])} seconds", "from": round(short[0], 2), "to": round(short[1], 2)},
-                     {"key": "long", "label": f"{round(long[1] - long[0])} seconds", "from": round(long[0], 2), "to": round(long[1], 2)}]
-        title = titles.get((r.corpus, r.recording), f"Recording {r.recording}")
-        cases.append({
-            "id": cid, "c": r.corpus, "where": f"{title}, {clock(start)} into the recording", "eng": r.engine,
-            "rec": split_context(r.record_context, r.record), "hyp": split_context(r.engine_context, r.engine_wrote),
-            "clip": clip, "views": views, "view": view,
-            "whole": recording_link(r.corpus, r.recording, start) if (r.corpus, r.recording) in titles else "",
-            "serious": serious(r),
-        })
-        judge[cid] = {"meaning": r.sonnet_meaning, "severity": r.sonnet_severity, "reason": r.sonnet_reason,
-                      "kind": r.kind, "subkind": r.subkind}
-    rng = random.Random(SEED + 1)
-    order = [c["id"] for c in cases]
-    rng.shuffle(order)
-    is_serious = {c["id"]: c.pop("serious") for c in cases}
-    return ({"cases": cases, "serious": [i for i in order if is_serious[i]], "all": order},
-            judge, cards)
+    out = []
+    for s in spots["spots"]:
+        key = (s["c"], s["rec"])
+        if s["c"] not in WITH_AUDIO or key not in audio_of:
+            raise SystemExit(f"build_public: spot {s['id']} has no audio that may be played here")
+        out.append({"id": s["id"], "c": s["c"], "clip": f"recordings/{s['c']}/{audio_of[key]}",
+                    "views": s["views"], "rows": s["rows"]})
+    on_page = {s["id"] for s in out}
+    table = pd.read_csv(SPOTS / "spots.csv", dtype=str, keep_default_na=False, usecols=["id", "cases"])
+    spot_of = {case: sid for sid, cases in zip(table.id, table.cases) if sid in on_page for case in cases.split()}
+    return ({"spots": out, "targeted": spots["targeted"], "ordinary": spots["ordinary"], "checks": spots["checks"]},
+            spot_of)
 
 
 # ---------------------------------------------------------------------------
@@ -264,41 +236,39 @@ def rating_queue(pages: dict[str, dict], errors: pd.DataFrame, catalogs: dict) -
 # ---------------------------------------------------------------------------
 
 def public_site_js() -> str:
-    """tools/site_page/site.js with the whole-recording pages as relative links and two
-    more pages in the bar."""
-    js = (SITE_PAGE / "site.js").read_text(encoding="utf-8")
-    js = patch(js, "const EXPLORERS = /*EXPLORERS*/{};",
-               "const EXPLORERS = " + json.dumps({c: f"recordings/{c}/" for c in CORPORA}) + ";", "site.js")
-    return patch(js, '{ file: "ai.html", name: "How AI was used" }]',
-                 '{ file: "ai.html", name: "How AI was used" }, { file: "rate.html", name: "Rate clips" }, { file: "account.html", name: "Sign in" }]',
-                 "site.js")
+    """The menu and tools/site_page/site.js, with the whole-recording pages as relative links."""
+    js = (WIDGETS / "menu.js").read_text(encoding="utf-8") + "\n" + (SITE_PAGE / "site.js").read_text(encoding="utf-8")
+    return patch(js, "const EXPLORERS = /*EXPLORERS*/{};",
+                 "const EXPLORERS = " + json.dumps({c: f"recordings/{c}/" for c in CORPORA}) + ";", "site.js")
 
 
-def site_page(name: str, text: str, cards: dict, pool: set) -> str:
+def site_page(name: str, text: str, cards: dict, spot_of: dict) -> str:
     """One of build_site.py's pages, made public."""
     text = as_document(text)
     text = replace_json(text, "const EXPLORERS = ", {c: f"recordings/{c}/" for c in CORPORA})
-    text = patch(text, '{ file: "ai.html", name: "How AI was used" }]',
-                 '{ file: "ai.html", name: "How AI was used" }, { file: "rate.html", name: "Rate clips" }, { file: "account.html", name: "Sign in" }]',
-                 name)
-    # Each card's case, for its "Rate this" link (public.js draws the link).
+    # Each card's spot, for its "Rate this" link (public.js draws the link).
     d, _, _ = json_after(text, "const D = ")
     for c in all_cards(d):
         cid = cards.get(card_key(c))
-        if cid in pool:
-            c["rateCase"] = cid
+        if cid in spot_of:
+            c["rateSpot"] = spot_of[cid]
     text = replace_json(text, "const D = ", d)
     text = patch(text, "</style>", '</style>\n<link rel="stylesheet" href="css/public.css">', name)
     scripts = '<script src="config.js"></script>\n<script src="js/backend.js"></script>\n<script src="js/public.js"></script>\n'
     if name == "data.html":
-        scripts += "<script>const RATE_POOL = new Set(" + json.dumps(sorted(pool)) + ");</script>\n"
+        scripts += "<script>const RATE_SPOT = " + json.dumps(dict(sorted(spot_of.items()))) + ";</script>\n"
         text = patch(text, 'link: which === "errors" ? hearAt : null,',
-                     'link: which === "errors" ? hearAt : null,\n    rate: which === "errors" ? (r => RATE_POOL.has(r.case) ? `rate.html#case=${r.case}&from=data` : "") : null,',
+                     'link: which === "errors" ? hearAt : null,\n    rate: which === "errors" ? (r => RATE_SPOT[r.case] ? `rate.html#spot=${RATE_SPOT[r.case]}&from=link` : "") : null,',
                      name)
         text = patch(text, '"Open") : ""));',
                      '"Open") : ""));\n        if (opts.rate && opts.rate(r)) tr.lastChild.append(" ", el("a", { href: opts.rate(r), class: "rate-link" }, "Rate this"));',
                      name)
     return patch(text, "<script>\nconst D = ", scripts + "<script>\nconst D = ", name)
+
+
+def plain_text(text: str) -> str:
+    """A sentence without its statistics' hover boxes ([[shown|detail]])."""
+    return re.sub(r"\[\[([^|\]]*)\|[^\]]*\]\]", r"\1", text)
 
 
 def public_meta(meta: dict) -> dict:
@@ -315,11 +285,6 @@ def explorer_page(corpus: str, text: str) -> str:
     # The laptop-only mode plays files from tools/explore_local.py; never on the public site.
     text = patch(text, 'const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname) && !location.search.includes("web");',
                  "const LOCAL = false;", where)
-    text = patch(text, 'const out = (href, text) => el("a", { href, target: "_blank", rel: "noopener" }, text);',
-                 'const out = (href, text) => el("a", href.startsWith("http") ? { href, target: "_blank", rel: "noopener" } : { href }, text);', where)
-    text = patch(text, 'out(`${META.siteUrl}#go-${file.replace(".html", "")}`, META.names[c])', "out(`../../${file}`, META.names[c])", where)
-    text = patch(text, 'out(`${META.siteUrl}#go-compare`, "Big picture"), out(`${META.siteUrl}#go-data`, "Search the data"),\n    out(`${META.siteUrl}#go-ai`, "How AI was used"));',
-                 'out("../../compare.html", "Big picture"), out("../../data.html", "Search the data"),\n    out("../../ai.html", "How AI was used"), out("../../rate.html", "Rate clips"), out("../../account.html", "Sign in"));', where)
     text = patch(text, 'el("a", { href: `${META.siteUrl}#go-ai`, target: "_blank", rel: "noopener" }, "How AI was used")',
                  'el("a", { href: "../../ai.html" }, "How AI was used")', where)
     text = patch(text, 'Full audio is here for as many recordings as the page can hold; the local copy on the 5090 laptop (tools/explore_local.py) plays every one.',
@@ -344,7 +309,15 @@ def head_extras(text: str, description: str, root: str, noindex: bool = False) -
     title = re.search(r"<title>[^<]*</title>\n?", text)
     if not title:
         raise SystemExit("build_public: a page has no <title>")
+    # The title and description again for link previews in messages and posts
+    # (Open Graph; 18 Nov 2026, when cards became shareable).
+    name = html.unescape(title.group(0).strip()[len("<title>"):-len("</title>")])
     extra = (f'<meta name="description" content="{html.escape(description, quote=True)}">\n'
+             f'<meta property="og:title" content="{html.escape(name, quote=True)}">\n'
+             f'<meta property="og:description" content="{html.escape(description, quote=True)}">\n'
+             '<meta property="og:type" content="website">\n'
+             '<meta property="og:site_name" content="Writing Down Speech Is Harder Than It Sounds">\n'
+             '<meta name="twitter:card" content="summary">\n'
              f'<link rel="icon" href="{root}favicon.svg" type="image/svg+xml">\n')
     if noindex:
         extra += '<meta name="robots" content="noindex">\n'
@@ -451,6 +424,9 @@ def headers_file(csp: str) -> str:
         "/recordings/:corpus/audio/*",
         "  Cache-Control: public, max-age=86400",
         "",
+        "/recordings/:corpus/audio-public/*",
+        "  Cache-Control: public, max-age=86400",
+        "",
     ])
 
 
@@ -458,7 +434,7 @@ def routes_file() -> str:
     """public/_routes.json: send only the audio through _worker.js. Everything else is
     served by Pages directly, free and without counting against the worker's daily
     allowance."""
-    include = ["/clips/*"] + [f"/recordings/{c}/audio/*" for c in WITH_AUDIO]
+    include = ["/clips/*"] + [f"/recordings/{c}/{sub}/*" for c in WITH_AUDIO for sub in ("audio", "audio-public")]
     return json.dumps({"version": 1, "include": include, "exclude": []}, indent=2) + "\n"
 
 
@@ -475,6 +451,23 @@ FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
 
 # ---------------------------------------------------------------------------
 
+def without_preview_only(text: str, where: str) -> str:
+    """A page or script with every link to a preview-only page taken out: its entry in the
+    menu (["label", "page"]) and its statement in the Findings list ({..., "file": "page"}).
+    Stops the build if the page is still named after that, so a new kind of link cannot slip
+    through to the public site."""
+    for name in PREVIEW_ONLY:
+        if name not in text:
+            continue
+        q = re.escape(name)
+        text = re.sub(r',\s*\[\s*"[^"\]]*"\s*,\s*"' + q + r'"\s*\]', "", text)
+        text = re.sub(r',\s*\{[^{}]*"file"\s*:\s*"' + q + r'"\s*\}', "", text)
+        if name in text:
+            raise SystemExit(f"build_public: {where} still names {name}, which is preview-only (PREVIEW_ONLY). "
+                             "Take the link out, or teach without_preview_only() about it.")
+    return text
+
+
 class Writer:
     """Writes public/, copying a file only when it changed, and removes what is no
     longer part of the site."""
@@ -485,6 +478,8 @@ class Writer:
     def text(self, rel: str, text: str) -> None:
         path = self.root / rel
         path.parent.mkdir(parents=True, exist_ok=True)
+        if path.suffix in (".html", ".js"):
+            text = without_preview_only(text, rel)
         if not path.exists() or path.read_text(encoding="utf-8") != text:
             path.write_text(text, encoding="utf-8", newline="\n")
         self.kept.add(path)
@@ -510,6 +505,35 @@ class Writer:
         return gone
 
 
+#: Noah's screening queue and its levelled clips (tools/screen_spots.py export; 15 Nov 2026).
+SCREEN_QUEUE = CAPSTONE / "findings" / "screening" / "queue.csv"
+SCREEN_CLIPS = Path("D:/scotus-corpus/experiments/screening-clips")
+
+
+def screening_clips(w: "Writer") -> None:
+    """The admin page's screener plays clips/screen/<spot>-<short|long>.mp3. Only the audio
+    goes here: the queue itself (who wrote what, the judges' verdicts) is uploaded to
+    Firestore from the admin page. The clips are cut on the 5090 laptop; elsewhere the
+    screener has no audio, which is said, not fatal."""
+    if not SCREEN_QUEUE.exists():
+        return
+    # The ids the screener asks for: screen_spots.items() follows a rebuilt spot to its new
+    # id and leaves out spots the rebuild removed, so do the same here (22 Nov 2026).
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import screen_spots
+    spots = sorted({it["spot"] for it in screen_spots.items()})
+    missing = 0
+    for spot in spots:
+        for kind in ("short", "long"):
+            src = SCREEN_CLIPS / f"{spot}-{kind}.mp3"
+            if src.is_file():
+                w.copy(f"clips/screen/{src.name}", src)
+            else:
+                missing += 1
+    if missing:
+        print(f"Note: {missing} screening clips missing (run tools/screen_spots.py export on the 5090 laptop)")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--out", type=Path, default=OUT, help="where to write (default public/)")
@@ -517,15 +541,21 @@ def main() -> int:
     out = args.out.resolve()
     w = Writer(out)
 
-    texts = {name: (SITE / name).read_text(encoding="utf-8") for name in SITE_PAGES}
+    card_files = sorted(p.name for p in SITE.glob("card-*.html"))   # one page per card (build_site.card_pages)
+    finding_files = sorted(p.name for p in SITE.glob("finding-*.html"))   # one page per finding (tools/finding_pages.py)
+    texts = {name: (SITE / name).read_text(encoding="utf-8") for name in SITE_PAGES + finding_files + card_files}
     pages = {name: json_after(t, "const D = ")[0] for name, t in texts.items()}
     errors = pd.read_csv(SITE / "data" / "errors.csv", dtype=str, keep_default_na=False)
-    catalogs = {c: json.loads((EXPLORER / c / "catalog.json").read_text(encoding="utf-8")) for c in CORPORA}
+    # The public site's catalog lists every publishable recording's audio
+    # (build_explorer.PUBLIC_MAX_AUDIO_MB); catalog.json is the artifacts' smaller set.
+    def catalog_file(c: str) -> Path:
+        public = EXPLORER / c / "catalog-public.json"
+        return public if public.exists() else EXPLORER / c / "catalog.json"
+    catalogs = {c: json.loads(catalog_file(c).read_text(encoding="utf-8")) for c in CORPORA}
 
-    queue, judge, cards = rating_queue(pages, errors, catalogs)
-    pool = {c["id"] for c in queue["cases"]}
-    w.text("rate/cases.json", json.dumps(queue, ensure_ascii=False, separators=(",", ":")))
-    w.text("rate/judge.json", json.dumps(judge, ensure_ascii=False, separators=(",", ":")))
+    spots, spot_of = rating_spots(catalogs)
+    cards = card_cases(pages, errors)
+    w.text("rate/spots.json", json.dumps(spots, ensure_ascii=False, separators=(",", ":")))
 
     # Every page goes out through finish(): a description, the icon, and its inline
     # scripts moved to files (for the Content-Security-Policy).
@@ -540,16 +570,18 @@ def main() -> int:
     # The site's pages, and every clip and data file they use.
     used = set()
     for name, text in texts.items():
-        finish(name, site_page(name, text, cards, pool), DESCRIPTIONS[name])
+        finish(name, site_page(name, text, cards, spot_of),
+               DESCRIPTIONS[name] if name in DESCRIPTIONS
+               else plain_text(pages[name]["page"]["short"]) if name in finding_files else card_description(pages[name]))
         used |= clips_in(pages[name])
     rows = json.loads((SITE / "data" / "row-clips.json").read_text(encoding="utf-8"))
     used |= set(rows["files"])
-    used |= {c["clip"] for c in queue["cases"] if c["clip"].startswith("clips/")}
     for rel in sorted(used):
         w.copy(rel, SITE / rel)
     for p in sorted((SITE / "data").iterdir()):
         if p.is_file():
             w.copy(f"data/{p.name}", p)
+    screening_clips(w)
 
     # The whole-recording pages, without the laptop's own file list or screenshots.
     for c in CORPORA:
@@ -558,12 +590,14 @@ def main() -> int:
         name = (meta.get("names") or {}).get(c) or c
         finish(f"recordings/{c}/index.html", explorer_page(c, (src / "index.html").read_text(encoding="utf-8")),
                RECORDING_DESCRIPTION.format(name=name))
-        w.copy(f"recordings/{c}/catalog.json", src / "catalog.json")
+        w.copy(f"recordings/{c}/catalog.json", catalog_file(c))
         w.text(f"recordings/{c}/meta.json", json.dumps(public_meta(meta)))
-        for sub in ("rec", "audio"):
+        for sub in ("rec", "audio", "audio-public"):
             if c == "earnings22" and sub == "audio":
                 continue
             for p in sorted((src / sub).glob("*")) if (src / sub).exists() else []:
+                if p.name.endswith(".part.ogg"):   # still being encoded (build_explorer.encode)
+                    continue
                 w.copy(f"recordings/{c}/{sub}/{p.name}", p)
 
     # The public site's own pages and what they load.
@@ -592,14 +626,18 @@ def main() -> int:
     w.text("_redirects", "# Made by tools/build_public.py. Browsers ask for /favicon.ico on their own.\n/favicon.ico /favicon.svg 301\n")
 
     gone = w.prune()
+    # Who wrote what must never reach the public site: it would undo the blind.
+    leaked = [q for q in out.rglob("*") if q.name in ("transcript-sources.json", "reveals.json", "screening.json", "details.json")]
+    if leaked:
+        raise SystemExit(f"build_public: {leaked[0]} must not be in the public site")
     files = [p for p in out.rglob("*") if p.is_file()]
     size = sum(p.stat().st_size for p in files)
     biggest = max(files, key=lambda p: p.stat().st_size)
     print(f"{out}: {len(files)} files, {size / 1e9:.2f} GB; largest {biggest.relative_to(out)} "
           f"({biggest.stat().st_size / 2**20:.1f} MiB); {gone} old files removed")
-    print(f"rating queue: {len(queue['cases'])} clips, {len(queue['serious'])} of them likely serious; "
-          f"{sum(1 for d in pages.values() for c in all_cards(d))} cards, "
-          f"{sum(1 for c in cards.values() if c in pool)} with a Rate link")
+    print(f"rating page: {len(spots['spots'])} spots ({len(spots['targeted'])} targeted, {len(spots['ordinary'])} ordinary, "
+          f"{len(spots['checks'])} checks); {sum(1 for n, d in pages.items() if n in SITE_PAGES for c in all_cards(d))} cards, "
+          f"{sum(1 for c in cards.values() if c in spot_of)} with a Rate link")
     config = CONFIG.read_text(encoding="utf-8")
     configured = re.search(r'apiKey:\s*"[^"]+"', config)
     print("Firebase config: " + ("filled in" if configured else "EMPTY - the pages run in test mode on localhost only"))

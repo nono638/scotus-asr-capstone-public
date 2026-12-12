@@ -2,8 +2,26 @@
 
 Step by step, for Noah. Pages and audio go on **Cloudflare Pages**; accounts and
 ratings go in **Firebase** (Authentication and Firestore, the free Spark plan). Why these
-two: `going-public.md`, section 4. Nothing here needs Node, the Firebase command line or
-anything else installed: every step is in a web browser, apart from two Python commands.
+two: `going-public.md`, section 4. Every step can be done in a web browser, apart from two
+Python commands.
+
+**Or let Claude Code do most of it (since 10 November 2026).** Node.js 26.13.0 LTS is now
+installed system-wide on the 5090 laptop (with winget), only so that the Firebase MCP server
+can run; Claude Code itself is the native `claude.exe` and doesn't need Node. Two MCP servers
+are registered for this project at local scope:
+
+- `firebase` (`cmd /c npx -y firebase-tools@latest mcp`): once you have signed in
+  (`npx -y firebase-tools login` in your own PowerShell window, or the sign-in link Claude
+  shows), it can make the project, register the web app and fetch its config (step 6),
+  set up Firestore and email/password sign-in, and deploy `firestore.rules` (steps 3-5).
+  Its tools don't list some console switches, such as the password policy and the
+  authorized domains list (not yet tried); expect to do those by hand.
+- `cloudflare` (remote, `https://mcp.cloudflare.com/mcp`, signed in through `/mcp`): its
+  sign-in asks only to *read* your account, so it can check the Pages project but the
+  upload (step 10) is still the dashboard's drag and drop.
+
+Making the accounts and signing in are always yours to do. The steps below still describe
+the browser way, which is also how to check what was done.
 
 Total time: **about 2-3 hours**, plus up to a day for a new domain's DNS. Steps marked
 *(optional)* can wait. What the site needs from Cloudflare, and why (headers, the audio
@@ -58,8 +76,11 @@ the link in the confirmation email. Nothing leaves the laptop. (Plain
 `python -m http.server` works too, but it can't jump inside an audio file, so clips play
 from the start; `--serve` can.)
 
-`build_public.py` only reads `site/` and `explorer/`. If the site has changed, run
-`tools/build_site.py` and `tools/build_explorer.py` first, as usual. It prints the file
+`build_public.py` only reads `site/` and `explorer/`. If the data or the pages have changed,
+run `tools/rebuild.py` instead of the tools one by one (23 Nov 2026): it runs every step from
+the line-ups to `build_public.py` and both checks, in order, starting where something changed,
+and `--deploy` publishes when they pass. `check_public.py` fails when the site's numbers came
+from older transcripts, scoring or judgements than the current ones. `build_public.py` prints the file
 count (today 640 files, 0.88 GB, largest 14.5 MiB) and a "Before going live" line for each
 placeholder still empty.
 
@@ -82,7 +103,7 @@ itself, so clips jump without the worker.
 
 ## 3. Turn on email and password sign-in
 
-1. **Build > Authentication > Get started.**
+1. **Security > Authentication > Get started.** (The console renamed its menus in 2026: there is no "Build" menu any more.)
 2. **Sign-in method > Email/Password > Enable** (the first switch only, not "Email link").
    Save.
 3. **Templates** shows the emails Firebase sends (address confirmation, password reset).
@@ -95,7 +116,7 @@ confirmed.
 
 ## 4. Make the Firestore database
 
-1. **Build > Firestore Database > Create database.**
+1. **Databases & Storage > Firestore > Create database.** If it asks for an edition, choose **Standard**; leave the database ID as `(default)`.
 2. Location: **nam5 (United States)**. It can't be changed later.
 3. Start in **production mode** (everything closed). Step 5 opens what is needed.
 
@@ -103,6 +124,12 @@ confirmed.
 
 1. **Firestore Database > Rules.**
 2. Replace everything there with the whole of `hosting/firestore.rules`, and **Publish**.
+
+Or from this folder, signed in to the Firebase CLI as the project's account (done on the 5090
+laptop on 15 Nov 2026; `firebase.json` and `.firebaserc` here name the rules file and the
+project): `npx firebase-tools deploy --only firestore`. Then run `tools/check_rules.py`.
+(`--only firestore:rules` reported success on 15 Nov but published nothing; plain
+`firestore` worked, and with only `rules` in `firebase.json` it touches nothing else.)
 
 What the rules allow: each person reads and changes only their own profile and ratings;
 nobody can read anyone's email (it is never stored in Firestore at all); only uids in
@@ -121,10 +148,15 @@ part.
 1. **Project settings** (the gear) **> General > Your apps > Add app > Web** (`</>`).
 2. Nickname: anything. Do **not** tick Firebase Hosting (the pages go on Cloudflare).
 3. It shows `const firebaseConfig = { apiKey: ..., authDomain: ..., ... }`. Copy those six
-   values into `hosting/firebase-config.js`, between the quotes.
+   values into `hosting/firebase-config.js`, between the quotes. Copy the text, don't
+   retype it from a screenshot: one wrong capital makes the key invalid.
+   Leave "Use npm" as it is; the site loads Firebase from Google's CDN itself.
 4. In the same file, put the contact address for deletion requests in `contactEmail`
    (step 12 has a free way to make one), or leave it empty for now.
-5. Leave `askBackground: false` until CUNY's HRPP has answered.
+
+Done on 10 November 2026: project `asrproject2026-faef4`, owned by the project's own
+Google account, asrproject2026@gmail.com, which is also `contactEmail`. The key was
+checked against Google's sign-in service.
 
 This config is not a secret: every visitor's browser receives it, and the rules decide
 what it can do. It is fine to commit. Then rebuild: `tools/build_public.py`. **Rebuild
@@ -134,7 +166,8 @@ names the `authDomain` from this file, so sign-in on phones and Safari works.
 ## 7. Allow localhost, make your own account and find your uid
 
 1. **Authentication > Settings > Authorized domains > Add domain: `localhost`.** Firebase
-   projects made after 28 April 2025 no longer have it by default. Without it the account
+   projects made after 28 April 2025 were reported not to have it by default; but
+   `asrproject2026-faef4` (made 10 November 2026) had it already, so check before adding. Without it the account
    is made but the confirmation email is refused, because its link back to the site is on
    a domain Firebase doesn't know. (Google advises removing `localhost` again once the
    site is live; you can, at the cost of testing on the laptop.)
@@ -157,6 +190,11 @@ In **Firestore Database > Data**:
 3. **Add document** in `config`, id **`access`**, two fields, both type **array**:
    - `admins`: one **string** item, your uid.
    - `allowlist`: one **string** item, your uid.
+
+Check the spelling of both document ids and every field name: a misspelled `access`
+(it happened, 10 November 2026: "aceess") fails silently, and every save and the admin
+page are refused as if you were a stranger. The console can't rename a document; add a
+new one with the right id and delete the wrong one.
 
 The console ignores the rules, so you can always edit these by hand; no page can. To let
 a tester rate before the gate opens, add their uid to `allowlist` (they make an account
@@ -209,8 +247,9 @@ unlimited. Details in `cloudflare-readiness.md`, section 3.
 Limits checked on 8 November 2026: the dashboard upload takes **up to 1,000 files**, 25 MiB
 each, as a folder or a zip, and it accepts `_worker.js`. The site is 640 files, so it fits.
 `build_public.py` warns if it ever passes 1,000. Past that, the route is Cloudflare's
-`wrangler` command (up to 20,000 files), which needs Node.js, and Node is **not** installed
-on either laptop; say if you want it set up then.
+`wrangler` command (up to 20,000 files), which needs Node.js. Node is installed on the 5090
+laptop (since 10 November 2026, for the Firebase MCP server), so `npx wrangler` would run
+there; it is not on the steno laptop.
 
 To update the site later: rebuild, then in the project **Create new deployment** and drag
 the folder in again. Each upload is a full copy, and you can roll back to an earlier one.
@@ -251,6 +290,10 @@ the folder in again. Each upload is a full copy, and you can roll back to an ear
   `contactEmail` (step 6) and rebuild.
 
 ## 13. Later: opening it to everyone
+
+**22 Nov 2026: `open_to_public` is already true.** Noah opened saving for friends asked
+personally, before HRPP's answer (site-decisions.md). The steps below still apply to a
+wider launch.
 
 Only after CUNY's HRPP has said yes (going-public.md, section 3; the draft email is in
 `midterm/drafts/email-hrpp-ratings.md`):

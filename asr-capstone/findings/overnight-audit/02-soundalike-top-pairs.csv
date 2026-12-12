@@ -1,0 +1,177 @@
+data set,side charged,record wrote,other word,wrong picks,of the side's
+Supreme Court,Nemotron,adviser,advisor,12,112
+Supreme Court,Nemotron,too,to,6,112
+Supreme Court,Nemotron,counsel,council,5,112
+Supreme Court,Nemotron,rein,reign,5,112
+Supreme Court,Nemotron,to,too,5,112
+Supreme Court,Nemotron,but,butt,5,112
+Supreme Court,Nemotron,discrete,discreet,4,112
+Supreme Court,Nemotron,principle,principal,3,112
+Supreme Court,Parakeet,counsel,council,130,349
+Supreme Court,Parakeet,but,butt,18,349
+Supreme Court,Parakeet,adviser,advisor,15,349
+Supreme Court,Parakeet,bare,bear,8,349
+Supreme Court,Parakeet,cite,site,8,349
+Supreme Court,Parakeet,tolled,told,8,349
+Supreme Court,Parakeet,too,to,8,349
+Supreme Court,Parakeet,brake,break,6,349
+Supreme Court,Qwen3,rescission,recision,22,145
+Supreme Court,Qwen3,adviser,advisor,14,145
+Supreme Court,Qwen3,counsel,council,10,145
+Supreme Court,Qwen3,principal,principle,6,145
+Supreme Court,Qwen3,tolled,told,5,145
+Supreme Court,Qwen3,their,there,5,145
+Supreme Court,Qwen3,block,bloc,5,145
+Supreme Court,Qwen3,advisers,advisors,4,145
+Supreme Court,Whisper,counsel,council,23,149
+Supreme Court,Whisper,adviser,advisor,13,149
+Supreme Court,Whisper,tolled,told,11,149
+Supreme Court,Whisper,discrete,discreet,8,149
+Supreme Court,Whisper,too,to,7,149
+Supreme Court,Whisper,advisers,advisors,6,149
+Supreme Court,Whisper,cite,site,6,149
+Supreme Court,Whisper,rein,reign,5,149
+Supreme Court,record,block,bloc,5,79
+Supreme Court,record,to,too,5,79
+Supreme Court,record,adviser,advisor,4,79
+Supreme Court,record,too,to,4,79
+Supreme Court,record,but,butt,3,79
+Supreme Court,record,combatting,combating,3,79
+Supreme Court,record,advisers,advisors,3,79
+Supreme Court,record,flier,flyer,3,79
+CORAAL,Nemotron,til,till,14,85
+CORAAL,Nemotron,too,to,12,85
+CORAAL,Nemotron,dyke,dike,9,85
+CORAAL,Nemotron,to,too,7,85
+CORAAL,Nemotron,no,know,6,85
+CORAAL,Nemotron,moe,mo,5,85
+CORAAL,Nemotron,write,right,3,85
+CORAAL,Nemotron,know,no,3,85
+CORAAL,Parakeet,til,till,12,125
+CORAAL,Parakeet,to,too,12,125
+CORAAL,Parakeet,too,to,9,125
+CORAAL,Parakeet,know,no,7,125
+CORAAL,Parakeet,fare,fair,4,125
+CORAAL,Parakeet,moe,mo,4,125
+CORAAL,Parakeet,right,write,4,125
+CORAAL,Parakeet,no,know,3,125
+CORAAL,Qwen3,til,till,12,82
+CORAAL,Qwen3,too,to,8,82
+CORAAL,Qwen3,know,no,6,82
+CORAAL,Qwen3,no,know,6,82
+CORAAL,Qwen3,to,too,5,82
+CORAAL,Qwen3,moe,mo,4,82
+CORAAL,Qwen3,bussed,bust,4,82
+CORAAL,Qwen3,tacks,tax,3,82
+CORAAL,Whisper,too,to,11,62
+CORAAL,Whisper,til,till,6,62
+CORAAL,Whisper,to,too,4,62
+CORAAL,Whisper,no,know,3,62
+CORAAL,Whisper,their,there,2,62
+CORAAL,Whisper,moe,mo,2,62
+CORAAL,Whisper,mama,momma,2,62
+CORAAL,Whisper,bussed,bust,2,62
+CORAAL,record,dyke,dike,17,137
+CORAAL,record,too,to,13,137
+CORAAL,record,til,till,11,137
+CORAAL,record,no,know,8,137
+CORAAL,record,to,too,8,137
+CORAAL,record,breaks,brakes,6,137
+CORAAL,record,know,no,5,137
+CORAAL,record,passed,past,5,137
+EdAcc,Canary,skye,sky,11,32
+EdAcc,Canary,blonde,blond,3,32
+EdAcc,Canary,their,there,3,32
+EdAcc,Canary,brake,break,3,32
+EdAcc,Canary,hazzard,hazard,1,32
+EdAcc,Canary,idle,idol,1,32
+EdAcc,Canary,breaking,braking,1,32
+EdAcc,Canary,cash,cache,1,32
+EdAcc,Granite,skye,sky,11,29
+EdAcc,Granite,too,to,3,29
+EdAcc,Granite,brake,break,3,29
+EdAcc,Granite,peace,piece,2,29
+EdAcc,Granite,their,there,2,29
+EdAcc,Granite,ki,key,1,29
+EdAcc,Granite,johnny,johnnie,1,29
+EdAcc,Granite,hazzard,hazard,1,29
+EdAcc,Nemotron,too,to,3,18
+EdAcc,Nemotron,their,there,3,18
+EdAcc,Nemotron,whiskey,whisky,2,18
+EdAcc,Nemotron,there,their,2,18
+EdAcc,Nemotron,know,no,1,18
+EdAcc,Nemotron,ki,key,1,18
+EdAcc,Nemotron,hog,hogg,1,18
+EdAcc,Nemotron,cash,cache,1,18
+EdAcc,Parakeet,skye,sky,17,50
+EdAcc,Parakeet,brake,break,3,50
+EdAcc,Parakeet,flower,flour,3,50
+EdAcc,Parakeet,ferries,fairies,2,50
+EdAcc,Parakeet,knight,night,2,50
+EdAcc,Parakeet,whiskey,whisky,2,50
+EdAcc,Parakeet,kitt,kit,2,50
+EdAcc,Parakeet,their,there,2,50
+EdAcc,Qwen3,skye,sky,13,35
+EdAcc,Qwen3,their,there,4,35
+EdAcc,Qwen3,too,to,4,35
+EdAcc,Qwen3,whiskey,whisky,2,35
+EdAcc,Qwen3,brake,break,2,35
+EdAcc,Qwen3,kitt,kit,2,35
+EdAcc,Qwen3,sent,cent,1,35
+EdAcc,Qwen3,sean,shaun,1,35
+EdAcc,Whisper,skye,sky,17,48
+EdAcc,Whisper,too,to,4,48
+EdAcc,Whisper,brake,break,3,48
+EdAcc,Whisper,their,there,3,48
+EdAcc,Whisper,whiskey,whisky,2,48
+EdAcc,Whisper,buy,by,2,48
+EdAcc,Whisper,breaking,braking,1,48
+EdAcc,Whisper,geez,jeez,1,48
+EdAcc,record,their,there,3,28
+EdAcc,record,too,to,3,28
+EdAcc,record,whiskey,whisky,2,28
+EdAcc,record,to,too,2,28
+EdAcc,record,breaking,braking,1,28
+EdAcc,record,by,buy,1,28
+EdAcc,record,geez,jeez,1,28
+EdAcc,record,combat,kombat,1,28
+Earnings-22,Nemotron,principle,principal,3,31
+Earnings-22,Nemotron,lite,light,3,31
+Earnings-22,Nemotron,gail,gale,2,31
+Earnings-22,Nemotron,kroner,kronor,2,31
+Earnings-22,Nemotron,buy,by,2,31
+Earnings-22,Nemotron,mill,mil,2,31
+Earnings-22,Nemotron,sell,cell,2,31
+Earnings-22,Nemotron,depo,depot,1,31
+Earnings-22,Parakeet,break,brake,6,69
+Earnings-22,Parakeet,adds,ads,4,69
+Earnings-22,Parakeet,cost,kost,3,69
+Earnings-22,Parakeet,principle,principal,3,69
+Earnings-22,Parakeet,sell,cell,3,69
+Earnings-22,Parakeet,lite,light,3,69
+Earnings-22,Parakeet,loads,lodes,2,69
+Earnings-22,Parakeet,city,citi,2,69
+Earnings-22,Qwen3,lite,light,3,39
+Earnings-22,Qwen3,adds,ads,2,39
+Earnings-22,Qwen3,city,citi,2,39
+Earnings-22,Qwen3,cargoes,cargos,2,39
+Earnings-22,Qwen3,cargos,cargoes,2,39
+Earnings-22,Qwen3,passed,past,2,39
+Earnings-22,Qwen3,mill,mil,2,39
+Earnings-22,Qwen3,loads,lodes,2,39
+Earnings-22,Whisper,ore,or,5,42
+Earnings-22,Whisper,break,brake,3,42
+Earnings-22,Whisper,adds,ads,3,42
+Earnings-22,Whisper,com,comm,3,42
+Earnings-22,Whisper,coarse,course,2,42
+Earnings-22,Whisper,load,lode,2,42
+Earnings-22,Whisper,cargos,cargoes,2,42
+Earnings-22,Whisper,sell,cell,2,42
+Earnings-22,record,principle,principal,7,74
+Earnings-22,record,cargos,cargoes,5,74
+Earnings-22,record,defer,differ,5,74
+Earnings-22,record,principal,principle,4,74
+Earnings-22,record,or,ore,3,74
+Earnings-22,record,lead,led,3,74
+Earnings-22,record,city,citi,2,74
+Earnings-22,record,loads,lodes,2,74

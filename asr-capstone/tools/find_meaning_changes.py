@@ -77,7 +77,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import crowd  # noqa: E402
 import lineup  # noqa: E402
 
-OUT = crowd.CAPSTONE / "findings" / "failures" / "meaning"
+OUT = lineup.FINDINGS / "failures" / "meaning"
 
 #: Edits longer than this on either side are left alone: a long run of
 #: differences is a garbled or overlapped stretch, not one word changing sense.
@@ -514,8 +514,12 @@ def find(job: dict, lined: dict) -> list[dict]:
             # Overlapping talk. An insertion is checked on the words either side of it.
             span = range(w0, w1) if w1 > w0 else range(max(0, w0 - 1), min(len(turns), w0 + 1))
             span_turns = {turns[w] for w in span if w < len(turns)}
-            if len(span_turns) > 1:
+            # Two people only if the lines are two speakers': CORAAL's record breaks one
+            # speaker's talk into many lines, and every break counted as a change of
+            # speaker until 18 Nov 2026, leaving those errors out.
+            if len({transcript.turns[t].speaker for t in span_turns}) > 1:
                 continue
+            span_turns = {min(span_turns)} if span_turns else span_turns
             if job["corpus"] == "scotus":
                 if any(crowd.near_interruption(reference_words, w)
                        for w in range(max(0, w0 - 1), min(len(reference_words), w1 + 1))):

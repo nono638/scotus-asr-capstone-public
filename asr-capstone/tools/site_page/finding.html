@@ -1,0 +1,312 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>/*TITLE*/</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+<style>
+/*TOKENS*/
+/*SITECSS*/
+/* Each finding (20 Nov 2026, Noah: "too much text, not enough diagrams"): the result in one
+   line, a short second line, a small chart of the same numbers, and everything else (the
+   detail, the table, the rows and the fact-checks) folded under "More". */
+.finding { margin-top: 44px; padding-top: 26px; border-top: 1px solid var(--rule); }
+.finding h2 { font: 700 clamp(19px, 2.2vw, 24px)/1.3 var(--font-ui); max-width: 46rem; margin: 0; }
+.finding .sub { max-width: 46rem; font-size: 17px; line-height: 1.5; color: var(--muted); margin: 8px 0 0; }
+.finding details.more { max-width: 52rem; }
+.finding .detail { max-width: var(--measure); color: var(--muted); font-size: 15px; line-height: 1.55; margin: 10px 0 0; }
+.find-table { margin-top: 16px; overflow-x: auto; max-width: 100%; }
+.find-table table { border-collapse: collapse; font-size: 14px; min-width: 32rem; }
+.find-table th, .find-table td { text-align: left; padding: 6px 12px 6px 0; border-bottom: 1px solid var(--rule); vertical-align: top; color: var(--ink); }
+.find-table th { font-weight: 600; color: var(--muted); font-size: 13px; }
+.finding-links { font-size: 14px; color: var(--muted); margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.finding-links code { font-size: 12px; }
+.checked { font-weight: 600; }
+.checked.bad { color: var(--diff); }
+.section-head { margin-top: 64px; scroll-margin-top: 16px; }
+.section-head h2 { font: 400 clamp(26px, 3vw, 34px)/1.2 var(--font-display, Georgia, serif); margin: 0; }
+.section-head > p { color: var(--muted); margin: 6px 0 0; max-width: var(--measure); }
+.toc { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; margin: 22px 0 0; }
+.toc a { padding: 4px 0; }
+.gloss { font-size: 16px; color: var(--muted); margin-top: 10px; max-width: var(--measure); }
+.chart-ranges { font-size: 14px; color: var(--muted); margin-top: 6px; max-width: 60rem; }
+
+/* The charts (24 Nov 2026): Chart.facets, filtered by the bar at the top of the page. */
+#filters { display: contents; }
+.fchart { margin: 10px 0 0; max-width: 60rem; }
+.finding .fchart .facet-title { font: 700 15px/1.3 var(--font-ui); max-width: none; }
+.fchart .facet-grid { margin-top: 14px; }
+.fchart .facet-controls { margin-top: 12px; }
+.fchart figcaption { font-size: 14px; line-height: 1.5; color: var(--muted); margin-top: 10px; max-width: 46rem; }
+.flip-plot { position: relative; max-width: 34rem; margin-top: 8px; }
+.flip-plot svg { width: 100%; height: auto; display: block; }
+.finding, .section-head { scroll-margin-top: 130px; }
+#bars-chart { max-width: 56rem; margin-top: 14px; }
+#bars-chart .bar-row { grid-template-columns: minmax(0, 22rem) minmax(0, 1fr) 5rem; align-items: center; padding: 5px 0; }
+@media (max-width: 640px) { #bars-chart .bar-row { grid-template-columns: 1fr 5rem; } #bars-chart .bar-label { grid-column: 1 / -1; } }
+/* The literature: one strip, a part per answer. */
+.lit-strip { display: flex; gap: 3px; max-width: 46rem; margin-top: 14px; }
+.lit-strip button { font: inherit; font-size: 14px; text-align: left; border: 0; padding: 8px 10px; min-width: 0; min-height: 60px; cursor: pointer; color: var(--e-ink); background: var(--fill); overflow: hidden; }
+.lit-strip button:first-child { border-radius: 8px 0 0 8px; } .lit-strip button:last-child { border-radius: 0 8px 8px 0; }
+.lit-strip b { display: block; font-size: 18px; }
+.lit-strip span { font-size: 12.5px; line-height: 1.2; display: block; overflow-wrap: anywhere; }
+.lit-strip button[aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--ink); }
+.lit-0 { --fill: var(--nemotron); } .lit-1 { --fill: var(--qwen3); } .lit-2 { --fill: var(--diff); } .lit-3 { --fill: var(--granite); }
+@media (max-width: 640px) { .lit-strip { flex-direction: column; } .lit-strip button { border-radius: 6px !important; min-height: 44px; display: flex; gap: 8px; align-items: baseline; } }
+@media (forced-colors: active) { .lit-strip button { border: 1px solid CanvasText; } }
+/* "See more examples" (1 Dec 2026, Noah: "more cards, but in a collapsable way"): shut to begin with;
+   its cards are drawn the first time it opens, and no clip loads until one is played. */
+.more-cards { margin-top: 22px; max-width: 66rem; }
+.more-cards > summary { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 18px; border-radius: 999px; cursor: pointer;
+  border: 1.5px solid var(--accent); color: var(--accent); font: 600 15px/1.2 var(--font-ui); list-style: none; }
+.more-cards > summary::-webkit-details-marker { display: none; }
+.more-cards > summary::before { content: "\25B8\FE0E"; font-size: 16px; line-height: 1; transition: transform .15s; }
+.more-cards[open] > summary::before { transform: rotate(90deg); }
+.more-cards > summary:hover { background: var(--accent); color: var(--on-accent, #fff); }
+.more-cards > summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.more-cards .more-intro { max-width: var(--measure); margin: 16px 0 0; }
+.more-cards .more-set { font: 700 15px/1.3 var(--font-ui); color: var(--muted); margin: 26px 0 0; }
+.more-cards .cards { margin-top: 10px; }
+.more-cards .cards:has(> :only-child) { grid-template-columns: minmax(0, 46rem); }
+.more-cards .more-note { font-size: 14px; color: var(--muted); max-width: var(--measure); margin: 16px 0 0; }
+@media (forced-colors: active) { .more-cards > summary { border-color: ButtonText; color: ButtonText; } }
+</style>
+
+<!-- One finding's page (25 Nov 2026): something to hear, then the graphs, then the writing. Filled
+     by tools/build_site.py from tools/finding_pages.py; the numbers are tools/findings_page.py's. -->
+<div class="wrap">
+  <nav class="site-nav" id="nav" aria-label="Pages"></nav>
+  <h1 id="title"></h1>
+  <p class="answer" id="short"></p>
+  <div class="prose">
+    <p class="gloss" id="note" hidden></p>
+    <div class="cards" id="cards"></div>
+    <details class="more-cards" id="more" hidden><summary></summary><div id="more-body"></div></details>
+    <div id="scored"></div>
+    <div id="filters"></div>
+    <div id="findings"></div>
+    <section id="bars" hidden><h2></h2><p class="hint" id="bars-intro"></p><div id="bars-chart" class="no-tags"></div><p class="facet-note" id="bars-note"></p></section>
+    <section id="literature" hidden>
+      <div id="lit-chart"></div>
+      <details class="more">
+        <summary>More</summary>
+        <p>What published studies found, and whether our data shows the same. Their engines, years and data differ from ours, so each row says how comparable the two are.</p>
+        <div id="lit-table" class="find-table" tabindex="0" role="region" aria-label="Published findings compared with ours"></div>
+        <p class="finding-links" id="lit-links"></p>
+      </details>
+    </section>
+    <div id="write" class="prose"></div>
+    <div id="how-measured" hidden><h2>How we measured it</h2><p class="finding-links" id="how-links"></p>
+    <details class="more" id="how-count">
+      <summary>How we count</summary>
+      <p>Every number in these findings is worked out from the data each time the site is built, unless it gives a date. The literature table's numbers were worked out on 13 November and typed in.</p>
+      <p>Where two engines are compared, the gap comes with a 95% range from resampling recordings. A range that includes zero is called “within chance”: a gap so small that it could be luck.</p>
+      <p>Under each chart, the finding links to the rows it counts and to the fact-check rows that looked at it. Labels from the AI judge come from the text alone and are not yet checked by ear.</p>
+    </details></div>
+    <p class="next-page" id="next"></p>
+  </div>
+  <footer><p id="built"></p></footer>
+</div>
+
+<script>
+/*LISTEN*/
+</script>
+<script>
+/*COMPARE*/
+</script>
+<script>
+/*CARDS*/
+</script>
+<script>
+/*CHART*/
+</script>
+<script>
+/*SITEJS*/
+</script>
+<script>
+const D = /*DATA*/{};
+const page = D.page;
+siteNav($("#nav"), D.pages, page.file);
+$("#title").textContent = page.title;
+$("#short").textContent = page.short;
+if (page.note) { $("#note").textContent = page.note; $("#note").hidden = false; }
+(page.cards || []).forEach(c => Cards.failure($("#cards"), { ...c, hear: hearLink(c) }));
+if (!(page.cards || []).length) $("#cards").remove();
+// "See more examples" (1 Dec 2026): more cards of the same finding, a little from each data set,
+// drawn the first time the button is pressed. Closing it stops a clip playing inside it.
+if (page.more) {
+  const more = $("#more");
+  more.hidden = false;
+  more.querySelector("summary").textContent = page.more.label;
+  let drawn = false;
+  more.addEventListener("toggle", () => {
+    if (!more.open) {
+      if (Listen.active && more.contains(Listen.active.root)) Listen.stop();
+      return;
+    }
+    if (drawn) return;
+    drawn = true;
+    const body = $("#more-body");
+    if (page.more.intro) { const p = prose(page.more.intro); p.classList.add("more-intro"); body.append(p); }
+    for (const g of page.more.groups) {
+      body.append(el("h3", { class: "more-set" }, g.name));
+      const grid = el("div", { class: "cards" });
+      body.append(grid);
+      g.cards.forEach(c => Cards.failure(grid, { ...c, hear: hearLink(c) }));
+    }
+    page.more.notes.forEach(t => body.append(el("p", { class: "more-note" }, t)));
+  });
+}
+if (page.scored) scored($("#scored"), page.scored);
+const VERDICT = { "holds": "holds", "holds-reword": "holds, reworded here", "wrong": "was wrong, corrected here",
+                  "within-noise": "within chance", "pending-re-decode": "waits for a re-run", "cannot-check": "could not be checked" };
+
+// Every chart of engines answers to one filter bar (24 Nov 2026, Noah: "I want the different
+// visuals to be interactive so you can filter by dataset and/or models").
+const engineColour = e => `var(--${engineKey(e)}, var(--accent))`;
+const DATASETS = Object.entries(D.names).map(([key, name]) => ({ key, name, href: D.pages.find(p => p.corpus === key)?.file }));
+const anyFacets = page.findings.some(f => f.chart && f.chart.kind !== "scatter");
+const filters = anyFacets ? Chart.filterBar($("#filters"), { engines: D.engines, datasets: DATASETS, colour: engineColour, view: "dots",
+  note: "The filters change the charts. The sentences and tables always use every engine and data set." }) : null;
+const fmtOf = m => v => v.toFixed(m.digits) + m.suffix;
+
+function facetChart(fig, c) {
+  const box = el("div", { class: "no-tags" });
+  fig.append(box);
+  const series = c.series ? Object.keys(c.series) : null;
+  Chart.facets(box, {
+    cells: c.cells, datasets: DATASETS, engines: series || D.engines, filters, ends: c.ends,
+    engineFilter: series ? false : undefined,
+    letter: series ? k => c.series[k][0] : undefined,
+    colour: series ? k => c.series[k][1] : engineColour,
+    measures: c.measures.map(m => ({ key: m.key, label: m.label, fmt: fmtOf(m), tick: t => t + m.suffix })),
+  });
+}
+// Every argument as a dot, with the scoring rule as a switch; the terms can be switched off.
+function scatterChart(fig, c) {
+  const controls = el("div", { class: "facet-controls no-tags" }), said = el("p", { class: "facet-note" }), box = el("div", { class: "flip-plot no-tags" });
+  fig.append(controls, said, box);
+  const terms = [...new Set(c.points.map(p => p.group))].sort(), on = new Set(terms);
+  const colours = Object.fromEntries(terms.map(t => [t, `var(--t${t.replace("OT", "")}, var(--accent))`]));
+  const plot = Chart.scatter(box, { points: c.points, mode: c.modes[0][0], groups: colours,
+    ariaLabel: `${c.points.length} arguments: ${c.x}'s error rate across, ${c.y}'s up`,
+    xLabel: `${c.x} error rate (%)`, yLabel: `${c.y} error rate (%)`, below: `${c.y} better`, above: `${c.x} better`,
+    label: p => `${p.name}, ${p.group.replace("OT", "")} term`,
+    tip: (p, m) => `<b>${esc(p.name)}</b>, ${esc(p.group.replace("OT", ""))} term<br>${esc(c.x)} ${p.x[m].toFixed(1)}%, ${esc(c.y)} ${p.y[m].toFixed(1)}%` });
+  const tell = () => {
+    const wins = plot.count((p, m) => p.y[m] < p.x[m]);
+    said.textContent = `${c.y} has the lower error rate in ${wins} of the ${plot.shown()} arguments shown.`;
+  };
+  const rule = el("div", { class: "switch" });
+  switchOf(rule, c.modes, c.modes[0][0], m => { plot.setMode(m); tell(); });
+  controls.append(el("div", { class: "facet-group", role: "group", "aria-label": "Scoring rule" }, el("span", { class: "facet-label" }, "Scoring rule"), rule));
+  const chips = el("div", { class: "facet-chips" });
+  terms.forEach(t => {
+    const i = el("i", { "aria-hidden": "true" }); i.style.setProperty("--c", colours[t]);
+    const b = el("button", { type: "button", class: "facet-chip", "aria-pressed": "true" }, i, t.replace("OT", ""));
+    b.addEventListener("click", () => {
+      if (on.has(t) && on.size === 1) return;
+      on.has(t) ? on.delete(t) : on.add(t);
+      b.setAttribute("aria-pressed", String(on.has(t)));
+      plot.filter(p => on.has(p.group)); tell();
+    });
+    chips.append(b);
+  });
+  controls.append(el("div", { class: "facet-group", role: "group", "aria-label": "Terms" }, el("span", { class: "facet-label" }, "Terms"), chips));
+  tell();
+}
+function chartOf(c) {
+  const fig = el("figure", { class: "fchart" });
+  (c.kind === "scatter" ? scatterChart : facetChart)(fig, c);
+  if (c.key) fig.append(el("figcaption", {}, c.key));
+  // The gap and its 95% range for each data set, out of the folded table (3 Dec 2026).
+  if (c.ranges) fig.append(el("p", { class: "chart-ranges" }, c.ranges));
+  return fig;
+}
+
+function finding(f) {
+  const sec = el("section", { class: "finding", id: f.id });
+  sec.append(el("h2", {}, f.headline));
+  if (f.sub && f.sub !== page.short) sec.append(el("p", { class: "sub" }, f.sub));
+  if (f.link) sec.append(el("p", { class: "sub" }, el("a", { href: f.link.href }, f.link.text)));
+  if (f.chart) sec.append(chartOf(f.chart));
+  const more = el("details", { class: "more" }, el("summary", {}, "The numbers, the rows and the fact-checks"));
+  for (const line of f.detail) more.append(el("p", { class: "detail" }, line));
+  if (f.table.length) {
+    const cols = Object.keys(f.table[0]);
+    const table = el("table", {},
+      el("thead", {}, el("tr", {}, ...cols.map(c => el("th", { scope: "col" }, c)))),
+      el("tbody", {}, ...f.table.map(r => el("tr", {}, ...cols.map(c => el("td", {}, String(r[c])))))));
+    more.append(el("div", { class: "find-table", tabindex: "0", role: "region", "aria-label": "The numbers behind this finding" }, table));
+  }
+  const links = el("p", { class: "finding-links" });
+  links.append(el("a", { href: f.rows, download: "" }, "The rows behind it (CSV)"));
+  links.append(el("span", {}, "From ", ...f.sources.flatMap((s, i) => [i ? ", " : "", el("code", {}, s)])));
+  if (f.checks.length) {
+    const span = el("span", {}, "Fact-checked: ");
+    f.checks.forEach((c, i) => {
+      span.append(i ? ", " : "", `${c.id} `, el("span", { class: "checked" + (c.verdict === "wrong" ? " bad" : "") },
+        `(${VERDICT[c.verdict] || c.verdict || "not found"})`));
+    });
+    links.append(span);
+  }
+  more.append(links);
+  sec.append(more);
+  return sec;
+}
+$("#findings").append(...page.findings.map(finding));
+// "Within chance", said where the page first uses it in plain view (3 Dec 2026; it was
+// defined only in the "How we count" fold).
+{
+  const first = [...document.querySelectorAll("#short, #findings h2, #findings .sub, #findings figcaption, #findings .chart-ranges")]
+    .find(n => n.textContent.includes("within chance"));
+  if (first) first.after(el("p", { class: "gloss chance-gloss" }, "“Within chance” means a gap small enough that it could be luck: its 95% range includes zero."));
+}
+if (page.bars) {
+  $("#bars").hidden = false;
+  $("#bars h2").textContent = page.bars.title;
+  $("#bars-intro").textContent = page.bars.intro;
+  $("#bars-note").textContent = page.bars.note;
+  Chart.plain($("#bars-chart"), { rows: page.bars.rows.map(r => ({ ...r, label: r.href ? el("a", { href: r.href, target: "_blank", rel: "noopener" }, r.label) : r.label, colour: "var(--accent)" })),
+    fmt: v => page.bars.rows.find(r => r.value === v)?.text || v + "%" });
+}
+// The literature: how many published findings we see too, as one line and a chart; the
+// table, one row per published finding with ours beside it, under "More".
+if (page.literature && D.literature.length) {
+  $("#literature").hidden = false;
+  const n = v => D.literature.filter(r => r.verdict === v).length;
+  const ORDER = [["we see it", "We see it too"], ["we see it weaker", "We see it, weaker"],
+                 ["we do not see it", "We don't see it"], ["not comparable", "Can't compare"]];
+  // One strip for the whole (24 Nov 2026; it was four bars): each part is a button that opens
+  // the table on just those studies.
+  const cols = [["paper", "Study"], ["what_they_found", "What they found"], ["our_number", "What we see"],
+                ["comparable", "How comparable"], ["verdict", "So"]];
+  const body = el("tbody");
+  const litRows = D.literature.map(r => { const tr = el("tr", {}, ...cols.map(([k]) => el("td", {}, r[k] || ""))); body.append(tr); return [r.verdict, tr]; });
+  $("#lit-table").append(el("table", {}, el("thead", {}, el("tr", {}, ...cols.map(([, h]) => el("th", { scope: "col" }, h)))), body));
+  const strip = el("div", { class: "lit-strip no-tags", role: "group", "aria-label": "Studies, by what we see" });
+  const litKey = el("p", { class: "facet-note", "aria-live": "polite" }, "Press a part to see just those studies.");
+  let picked = null;
+  ORDER.forEach(([v, label], i) => {
+    if (!n(v)) return;
+    const b = el("button", { type: "button", class: "lit-" + i, "aria-pressed": "false", style: `flex: ${n(v)} 1 0` }, el("b", {}, String(n(v))), el("span", {}, label));
+    b.addEventListener("click", () => {
+      picked = picked === v ? null : v;
+      strip.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b && picked !== null)));
+      litRows.forEach(([rv, tr]) => { tr.hidden = picked !== null && rv !== picked; });
+      $("#literature details.more").open = true;
+      litKey.textContent = picked === null ? "Showing every study." : `Showing the ${n(v)} under “${label}”. Press it again for all of them.`;
+    });
+    strip.append(b);
+  });
+  $("#lit-chart").append(strip, litKey);
+  $("#lit-links").append(el("a", { href: "data/literature-vs-ours.csv", download: "" }, "Every row, with how ours was computed (CSV)"));
+}
+const write = $("#write");
+if ((page.write || []).length) write.append(el("h2", {}, "What it means"), ...page.write.map(t => prose(t)));
+if ((page.limits || []).length) write.append(el("h2", {}, "What this can't tell you"), el("ul", {}, ...page.limits.map(t => prose(t, "li"))));
+if (page.how.length || page.findings.length) $("#how-measured").hidden = false;
+page.how.forEach(([t, h]) => $("#how-links").append(el("a", { href: h }, t)));
+$("#next").append("Next: ", el("a", { href: page.next.file }, page.next.title));
+$("#built").textContent = `Built ${D.built}.`;
+</script>

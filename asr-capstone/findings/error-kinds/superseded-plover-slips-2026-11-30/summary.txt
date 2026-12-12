@@ -1,0 +1,62 @@
+Hypothesis 2, error kinds by side (26 Nov 2026). 221,338 cleaned spots; 10,000 permutations within recordings; one-sided where directional; Holm across the four data sets.
+
+Supreme Court: share of each side's spots
+             side              n     not_a_word  steno_one_key     one_letter      word_form     other_swap        omitted          added
+           record         19,744           1.6%           2.2%           2.9%          18.4%          25.5%          18.2%          31.2%
+           engine         53,798           2.4%           3.5%           3.4%          12.9%          26.0%          30.2%          21.5%
+
+CORAAL: share of each side's spots
+             side              n     not_a_word  steno_one_key     one_letter      word_form     other_swap        omitted          added
+           record         21,811           1.1%           2.0%           3.3%          19.5%          27.2%          13.3%          33.6%
+           engine         55,074           0.4%           2.0%           2.7%          17.0%          32.3%          31.7%          13.9%
+
+EdAcc: share of each side's spots
+             side              n     not_a_word  steno_one_key     one_letter      word_form     other_swap        omitted          added
+           record          5,152           1.6%           2.1%           3.2%          17.4%          28.5%          13.8%          33.4%
+           engine         18,324           1.3%           2.4%           2.7%          14.6%          32.3%          32.5%          14.3%
+
+Earnings-22: share of each side's spots
+             side              n     not_a_word  steno_one_key     one_letter      word_form     other_swap        omitted          added
+           record         20,502           1.2%           2.5%           3.6%          18.7%          32.3%          18.1%          23.6%
+           engine         26,933           2.6%           2.3%           4.5%          20.0%          32.8%          20.7%          17.3%
+
+Tests
+  Supreme Court: chi2 1,788, p 0.0001 (Holm 0.0004), V 0.156
+    slips: record 6.7%, engines 9.4%, D -2.7 points [-3.4, -2.0], p 1.0000 (Holm 1.0000); of swaps only: record 13.1%, engines 19.4%
+    without repeated pairs: chi2 161, p 0.0001, V 0.088; D -1.3 points, p 0.9590
+    exploratory: strict slips (sound-alikes out) record 4.5%, engines 6.3%, p 1.0000; sound-alike swaps record 7.4%, engines 7.6%, p (engines more) 0.7980
+    more likely word (35,945 swaps): engines 38.3%, record 45.3%, D -7.1 points [-8.6, -5.5], p 1.0000 (Holm 1.0000); mean l engines -1.71, record -0.50
+  CORAAL: chi2 5,477, p 0.0001 (Holm 0.0004), V 0.267
+    slips: record 6.4%, engines 5.2%, D +1.2 points [+0.8, +1.7], p 0.0001 (Holm 0.0004); of swaps only: record 12.1%, engines 9.5%
+    without repeated pairs: chi2 498, p 0.0001, V 0.161; D +4.4 points, p 0.0001
+    exploratory: strict slips (sound-alikes out) record 5.5%, engines 4.6%, p 0.0001; sound-alike swaps record 4.1%, engines 3.0%, p (engines more) 1.0000
+    more likely word (41,541 swaps): engines 42.8%, record 33.7%, D +9.1 points [+7.8, +10.6], p 0.0001 (Holm 0.0004); mean l engines -0.80, record -1.99
+  EdAcc: chi2 1,332, p 0.0001 (Holm 0.0004), V 0.238
+    slips: record 6.9%, engines 6.3%, D +0.5 points [-0.4, +1.4], p 0.1041 (Holm 0.3123); of swaps only: record 13.0%, engines 11.9%
+    without repeated pairs: chi2 200, p 0.0001, V 0.136; D +2.0 points, p 0.0159
+    exploratory: strict slips (sound-alikes out) record 5.6%, engines 5.1%, p 0.0727; sound-alike swaps record 5.0%, engines 5.0%, p (engines more) 0.4371
+    more likely word (12,467 swaps): engines 43.6%, record 40.5%, D +3.1 points [+0.7, +5.5], p 0.0028 (Holm 0.0056); mean l engines -0.93, record -1.20
+  Earnings-22: chi2 416, p 0.0001 (Holm 0.0004), V 0.094
+    slips: record 7.3%, engines 9.3%, D -2.1 points [-2.9, -1.2], p 1.0000 (Holm 1.0000); of swaps only: record 12.5%, engines 15.0%
+    without repeated pairs: chi2 513, p 0.0001, V 0.156; D -4.8 points, p 1.0000
+    exploratory: strict slips (sound-alikes out) record 6.0%, engines 7.7%, p 1.0000; sound-alike swaps record 4.6%, engines 6.4%, p (engines more) 0.0001
+    more likely word (28,673 swaps): engines 39.8%, record 36.3%, D +3.5 points [+1.2, +5.8], p 0.0001 (Holm 0.0004); mean l engines -1.48, record -1.62
+
+Stenographer (Supreme Court record) against typists (the other three records): chi2 193, p 0.0001 (whole recordings shuffled), V 0.054
+                      not_a_word  steno_one_key     one_letter      word_form     other_swap        omitted          added
+            steno           1.6%           2.2%           2.9%          18.4%          25.5%          18.2%          31.2%
+          typists           1.2%           2.2%           3.4%          18.9%          29.5%          15.4%          29.3%
+
+Listening check: 49 spots whose side Noah's listening settled
+label   longer  not_a_word  omitted  one_letter  other_swap  steno_one_key
+side                                                                      
+engine       6           0        2           0           5              1
+record       7           4        0           1           8             15
+Record errors: Noah's 'slip / misheard' against the label
+heard_as       misheard  other  slip
+label                               
+longer                3      0     2
+not_a_word            0      0     3
+one_letter            0      0     1
+other_swap            4      0     1
+steno_one_key         5      2     6

@@ -1,0 +1,43 @@
+check,corpus,what,value,note
+syllable counter,coraal,"Spearman correlation, counter's rate against the reference's (5 s, clean seconds)",0.376,"383,643 seconds"
+syllable counter,coraal,median syllables a second: counter / reference,3.77 / 3.60,
+syllable counter,coraal,reference syllables a second where labelled fast speech,4.35,"22,537 seconds"
+syllable counter,coraal,reference syllables a second where labelled slow speech,3.17,"22,589 seconds"
+syllable counter,coraal,reference syllables a second where labelled neither,3.66,"338,517 seconds"
+syllable counter,earnings22,"Spearman correlation, counter's rate against the reference's (5 s, clean seconds)",0.378,"334,952 seconds"
+syllable counter,earnings22,median syllables a second: counter / reference,4.28 / 3.60,
+syllable counter,earnings22,reference syllables a second where labelled fast speech,4.14,"24,443 seconds"
+syllable counter,earnings22,reference syllables a second where labelled slow speech,2.98,"25,757 seconds"
+syllable counter,earnings22,reference syllables a second where labelled neither,3.5,"284,752 seconds"
+syllable counter,edacc,"Spearman correlation, counter's rate against the reference's (5 s, clean seconds)",0.456,"93,735 seconds"
+syllable counter,edacc,median syllables a second: counter / reference,3.83 / 3.20,
+syllable counter,edacc,reference syllables a second where labelled fast speech,3.91,"6,218 seconds"
+syllable counter,edacc,reference syllables a second where labelled slow speech,2.58,"7,003 seconds"
+syllable counter,edacc,reference syllables a second where labelled neither,3.21,"80,514 seconds"
+syllable counter,scotus,"Spearman correlation, counter's rate against the reference's (5 s, clean seconds)",0.497,"1,014,278 seconds"
+syllable counter,scotus,median syllables a second: counter / reference,4.05 / 4.20,
+syllable counter,scotus,reference syllables a second where labelled fast speech,5.03,"82,049 seconds"
+syllable counter,scotus,reference syllables a second where labelled slow speech,3.35,"77,395 seconds"
+syllable counter,scotus,reference syllables a second where labelled neither,4.29,"854,834 seconds"
+uncertain language,coraal,spans / seconds / share of the audio,"14,962 / 84,122 s / 14.5%",
+uncertain language,coraal,most frequent top languages,"Welsh 2301, Maori 1053, Swahili 900, Danish 881, Portuguese 710, Haitian 554",
+uncertain language,coraal,WER in clean seconds: uncertain language / not,13.21 / 10.74,"62,751 seconds uncertain"
+uncertain language,earnings22,spans / seconds / share of the audio,"14,673 / 146,852 s / 34.0%",
+uncertain language,earnings22,most frequent top languages,"Welsh 2198, Latin 798, Dutch 795, Catalan 531, French 478, Chinese 472",
+uncertain language,earnings22,WER in clean seconds: uncertain language / not,10.94 / 9.6,"129,922 seconds uncertain"
+uncertain language,edacc,spans / seconds / share of the audio,"4,948 / 40,469 s / 31.6%",
+uncertain language,edacc,most frequent top languages,"Latin 828, Tagalog 358, Welsh 329, Polish 171, Swahili 167, Catalan 149",
+uncertain language,edacc,WER in clean seconds: uncertain language / not,9.96 / 9.66,"32,462 seconds uncertain"
+uncertain language,scotus,spans / seconds / share of the audio,"6,570 / 34,535 s / 3.1%",
+uncertain language,scotus,most frequent top languages,"Welsh 4714, Maori 307, Latin 194, Tagalog 118, Afrikaans 97, Malay 83",
+uncertain language,scotus,WER in clean seconds: uncertain language / not,5.34 / 3.79,"31,558 seconds uncertain"
+Supreme Court 'music',scotus,spans / seconds / recordings with any,"778 / 1,287 s / 231 of 258",
+Supreme Court 'music',scotus,confident spans (peak 0.5 or more),119,
+Supreme Court 'music',scotus,spans in the first 30 s / the last 30 s of the recording,13 / 6,
+Supreme Court 'music',scotus,share of its seconds in the 10 recordings with most,13%,
+Supreme Court 'music',scotus,"median span length, seconds",2.0,
+Supreme Court 'vehicle',scotus,spans / seconds / recordings with any,522 / 837 s / 159 of 258,
+Supreme Court 'vehicle',scotus,confident spans (peak 0.5 or more),2,
+Supreme Court 'vehicle',scotus,spans in the first 30 s / the last 30 s of the recording,22 / 1,
+Supreme Court 'vehicle',scotus,share of its seconds in the 10 recordings with most,23%,
+Supreme Court 'vehicle',scotus,"median span length, seconds",2.0,

@@ -23,9 +23,13 @@ all of them. The transcript rows are `Line Spkr StTime Content EnTime`, read by
 - `(pause 0.52)` rows - silent stretches; dropped.
 - `/RD-NAME-2/` and the like - a name or address bleeped out of the audio; the
   engines hear a tone. `/unintelligible/`, `/inaudible/`, `/??/` - talk nobody
-  could make out. `/word/` - a best guess, or a mispronounced word written as
-  said; the two cannot be told apart. A row holding any of these cannot be scored
-  fairly, so its time is ignored in scoring, as EdAcc's read-aloud passages are.
+  could make out. A row holding any of these has nothing to score an engine
+  against there, so the row is set aside from scoring, as EdAcc's read-aloud
+  passages are (and the engine's words for it are found by `drop_set_aside`).
+- `/word/` - a best guess, or a mispronounced word written as said (`/Folumbus/`);
+  the two cannot be told apart. The slashes go and the words stay, as Koenecke et
+  al. did (since 11 November 2026; until then the whole row was set aside, which
+  threw away about 42,000 clear words in 6,256 rows).
 - `<laugh>`, `<cough>` and other sounds, and line notes like `(whispered)` -
   removed.
 - `[ ]` around overlapping speech - the brackets go, the words stay.
@@ -33,10 +37,11 @@ all of them. The transcript rows are `Line Spkr StTime Content EnTime`, read by
   as Koenecke et al. did. Engines seldom write the fragments, so they count as
   missed words.
 
-Leaving out a whole row for one bleeped name is cautious. In Princeville it sets
-aside 2,380 of 44,313 rows, 71 minutes and 10% of the words (counted 19 Oct
-2026). Koenecke et al. instead deleted only the marked words and kept the rest
-of the row, which charges an engine for anything it writes over the beep.
+Leaving out a whole row for one bleeped name is cautious. Koenecke et al. instead
+deleted only the marked words and kept the rest of the row, which charges an
+engine for anything it writes over the beep. (Before 11 November, with best
+guesses also set aside, Princeville lost 2,380 of 44,313 rows, 71 minutes and
+10% of the words, counted 19 Oct 2026.)
 
 Fillers ("uh", "um") stay in the reference; the benchmark rule removes them on
 both sides. The reference has normal punctuation and capitals but follows its own
@@ -116,18 +121,37 @@ COMPONENTS = {
 }
 
 _PAUSE = re.compile(r"^\(pause\s+[\d.]+\)$")
-_UNSCORABLE = re.compile(r"/[^/]*/")
+_SLASHED = re.compile(r"/([^/]*)/")
+#: What a slashed stretch holds when it has no words: a bleep, or talk nobody made out.
+_NO_WORDS = re.compile(r"\s*(RD-[^/]*|unintelligible|inaudible|\?+)\s*", re.IGNORECASE)
 _TAG = re.compile(r"<[^>]*>")
 _NOTE = re.compile(r"\([^)]*\)")
 
 
+def _no_words_unpaired(text: str) -> bool:
+    """A bleep or unintelligible tag whose other slash is missing or on another row,
+    e.g. "you know, /RD-NAME-3." - still nothing to score there."""
+    for token in text.split():
+        bare = token.strip("[](),.;:!")
+        if "/" not in bare:
+            continue
+        inside = bare.strip("/")
+        if _NO_WORDS.fullmatch(inside) or inside.startswith("RD-"):
+            return True
+    return False
+
+
 def clean(text: str) -> str | None:
-    """A CORAAL row's words to score: "" for a pause, None if it cannot be scored."""
+    """A CORAAL row's words to score: "" for a pause, None if it cannot be scored
+    (a bleep or talk nobody made out; a best guess is scored)."""
     text = text.strip()
     if _PAUSE.match(text):
         return ""
-    if _UNSCORABLE.search(text):
+    slashed = _SLASHED.findall(text)
+    if any(_NO_WORDS.fullmatch(inside) for inside in slashed) or _no_words_unpaired(text):
         return None
+    # A best guess or a word written as mispronounced: keep the words, lose the slashes.
+    text = _SLASHED.sub(lambda m: f" {m.group(1)} ", text).replace("/", " ")
     text = _NOTE.sub(" ", _TAG.sub(" ", text)).replace("[", " ").replace("]", " ")
     words = [w[:-1] if w.endswith("-") and len(w) > 1 else w for w in text.split()]
     return " ".join(w for w in words if w)

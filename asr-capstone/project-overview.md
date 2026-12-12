@@ -46,6 +46,10 @@ and answering that means running the same measurements on other speech. Since Oc
   models (`tools/crowd.py`) takes whichever runs it is given - a saved list, every engine
   found in a folder, or names typed on the command line - and scales its thresholds to how
   many there are. (`pipeline/scotus_asr/model_sets.py`)
+- **One command from transcripts to website.** `tools/rebuild.py` reruns every count, search
+  and page in order when a transcript, the scoring or an AI judge's answer changes, and the
+  site refuses to publish numbers made from older data. A new engine that has run on every
+  data set joins the site's per-engine figures by itself (`tools/catalog.py`).
 - **Honest about what a reference can support.** A reference with no punctuation or
   capitals can only fairly be scored the benchmark way; the tool says so rather than
   reporting a meaningless verbatim figure.

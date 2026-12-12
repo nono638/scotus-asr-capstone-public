@@ -1,0 +1,9 @@
+model,what,0,1,2,3,4,controls (no error)
+"RoBERTa, texts as a pair (the first run)",middle of the lower score,0.8457,0.4378,0.0914,0.056,0.1023,0.9793
+"RoBERTa, texts as a pair (the first run)",share with the lower score under 0.5,0.1845,0.5403,0.8784,0.9475,1.0,0.04
+RoBERTa,middle of the lower score,0.8588,0.4516,0.1152,0.0546,0.1002,0.979
+RoBERTa,share with the lower score under 0.5,0.1638,0.5409,0.8649,0.9475,1.0,0.02
+DeBERTa,middle of the lower score,0.2892,0.1497,0.0316,0.0188,0.0212,0.558
+DeBERTa,share with the lower score under 0.5,0.7342,0.8587,0.9801,1.0,0.9425,0.46
+Flan-T5,middle of the lower score,0.6526,0.1693,0.0446,0.026,0.0159,0.8127
+Flan-T5,share with the lower score under 0.5,0.4248,0.7179,0.9243,1.0,1.0,0.26

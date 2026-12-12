@@ -1,0 +1,961 @@
+corpus,engine,spots_counted,type,differences,pct,per_1000_words
+scotus,Parakeet,other side right,aae_standardized,0,0.0,0.0
+scotus,Parakeet,other side right,name,7543,22.2,2.309
+scotus,Parakeet,other side right,number,501,1.5,0.153
+scotus,Parakeet,other side right,repeat_dropped,225,0.7,0.069
+scotus,Parakeet,other side right,repeat_added,3440,10.1,1.053
+scotus,Parakeet,other side right,cutoff_added,230,0.7,0.07
+scotus,Parakeet,other side right,filler_dropped,15,0.0,0.005
+scotus,Parakeet,other side right,filler_added,7,0.0,0.002
+scotus,Parakeet,other side right,small_word_dropped,3424,10.1,1.048
+scotus,Parakeet,other side right,small_word_added,3883,11.4,1.189
+scotus,Parakeet,other side right,word_dropped,1352,4.0,0.414
+scotus,Parakeet,other side right,word_added,806,2.4,0.247
+scotus,Parakeet,other side right,non_word,810,2.4,0.248
+scotus,Parakeet,other side right,short_form,63,0.2,0.019
+scotus,Parakeet,other side right,word_form,3067,9.0,0.939
+scotus,Parakeet,other side right,small_word_swap,3032,8.9,0.928
+scotus,Parakeet,other side right,rare_to_common,746,2.2,0.228
+scotus,Parakeet,other side right,common_to_rare,1182,3.5,0.362
+scotus,Parakeet,other side right,other_word,1361,4.0,0.417
+scotus,Parakeet,other side right,other,2319,6.8,0.71
+scotus,Parakeet,only this engine differs,aae_standardized,0,0.0,0.0
+scotus,Parakeet,only this engine differs,name,3281,22.7,1.004
+scotus,Parakeet,only this engine differs,number,209,1.4,0.064
+scotus,Parakeet,only this engine differs,repeat_dropped,82,0.6,0.025
+scotus,Parakeet,only this engine differs,repeat_added,1315,9.1,0.403
+scotus,Parakeet,only this engine differs,cutoff_added,154,1.1,0.047
+scotus,Parakeet,only this engine differs,filler_dropped,2,0.0,0.001
+scotus,Parakeet,only this engine differs,filler_added,5,0.0,0.002
+scotus,Parakeet,only this engine differs,small_word_dropped,1261,8.7,0.386
+scotus,Parakeet,only this engine differs,small_word_added,1474,10.2,0.451
+scotus,Parakeet,only this engine differs,word_dropped,676,4.7,0.207
+scotus,Parakeet,only this engine differs,word_added,372,2.6,0.114
+scotus,Parakeet,only this engine differs,non_word,509,3.5,0.156
+scotus,Parakeet,only this engine differs,short_form,23,0.2,0.007
+scotus,Parakeet,only this engine differs,word_form,1235,8.5,0.378
+scotus,Parakeet,only this engine differs,small_word_swap,1346,9.3,0.412
+scotus,Parakeet,only this engine differs,rare_to_common,315,2.2,0.096
+scotus,Parakeet,only this engine differs,common_to_rare,668,4.6,0.205
+scotus,Parakeet,only this engine differs,other_word,553,3.8,0.169
+scotus,Parakeet,only this engine differs,other,972,6.7,0.298
+scotus,Qwen3,other side right,aae_standardized,0,0.0,0.0
+scotus,Qwen3,other side right,name,1597,12.3,0.489
+scotus,Qwen3,other side right,number,293,2.3,0.09
+scotus,Qwen3,other side right,repeat_dropped,36,0.3,0.011
+scotus,Qwen3,other side right,repeat_added,3109,24.0,0.952
+scotus,Qwen3,other side right,cutoff_added,85,0.7,0.026
+scotus,Qwen3,other side right,filler_dropped,3,0.0,0.001
+scotus,Qwen3,other side right,filler_added,3,0.0,0.001
+scotus,Qwen3,other side right,small_word_dropped,2265,17.5,0.693
+scotus,Qwen3,other side right,small_word_added,957,7.4,0.293
+scotus,Qwen3,other side right,word_dropped,411,3.2,0.126
+scotus,Qwen3,other side right,word_added,191,1.5,0.058
+scotus,Qwen3,other side right,non_word,130,1.0,0.04
+scotus,Qwen3,other side right,short_form,37,0.3,0.011
+scotus,Qwen3,other side right,word_form,1207,9.3,0.37
+scotus,Qwen3,other side right,small_word_swap,1137,8.8,0.348
+scotus,Qwen3,other side right,rare_to_common,182,1.4,0.056
+scotus,Qwen3,other side right,common_to_rare,232,1.8,0.071
+scotus,Qwen3,other side right,other_word,380,2.9,0.116
+scotus,Qwen3,other side right,other,712,5.5,0.218
+scotus,Qwen3,only this engine differs,aae_standardized,0,0.0,0.0
+scotus,Qwen3,only this engine differs,name,800,10.6,0.245
+scotus,Qwen3,only this engine differs,number,177,2.3,0.054
+scotus,Qwen3,only this engine differs,repeat_dropped,14,0.2,0.004
+scotus,Qwen3,only this engine differs,repeat_added,2050,27.2,0.628
+scotus,Qwen3,only this engine differs,cutoff_added,73,1.0,0.022
+scotus,Qwen3,only this engine differs,filler_dropped,0,0.0,0.0
+scotus,Qwen3,only this engine differs,filler_added,2,0.0,0.001
+scotus,Qwen3,only this engine differs,small_word_dropped,1337,17.7,0.409
+scotus,Qwen3,only this engine differs,small_word_added,461,6.1,0.141
+scotus,Qwen3,only this engine differs,word_dropped,249,3.3,0.076
+scotus,Qwen3,only this engine differs,word_added,113,1.5,0.035
+scotus,Qwen3,only this engine differs,non_word,101,1.3,0.031
+scotus,Qwen3,only this engine differs,short_form,17,0.2,0.005
+scotus,Qwen3,only this engine differs,word_form,653,8.7,0.2
+scotus,Qwen3,only this engine differs,small_word_swap,616,8.2,0.189
+scotus,Qwen3,only this engine differs,rare_to_common,93,1.2,0.028
+scotus,Qwen3,only this engine differs,common_to_rare,153,2.0,0.047
+scotus,Qwen3,only this engine differs,other_word,244,3.2,0.075
+scotus,Qwen3,only this engine differs,other,383,5.1,0.117
+scotus,Nemotron,other side right,aae_standardized,0,0.0,0.0
+scotus,Nemotron,other side right,name,1622,12.7,0.497
+scotus,Nemotron,other side right,number,271,2.1,0.083
+scotus,Nemotron,other side right,repeat_dropped,96,0.8,0.029
+scotus,Nemotron,other side right,repeat_added,2405,18.8,0.736
+scotus,Nemotron,other side right,cutoff_added,283,2.2,0.087
+scotus,Nemotron,other side right,filler_dropped,4,0.0,0.001
+scotus,Nemotron,other side right,filler_added,7,0.1,0.002
+scotus,Nemotron,other side right,small_word_dropped,1431,11.2,0.438
+scotus,Nemotron,other side right,small_word_added,1946,15.2,0.596
+scotus,Nemotron,other side right,word_dropped,371,2.9,0.114
+scotus,Nemotron,other side right,word_added,659,5.2,0.202
+scotus,Nemotron,other side right,non_word,128,1.0,0.039
+scotus,Nemotron,other side right,short_form,32,0.3,0.01
+scotus,Nemotron,other side right,word_form,1182,9.3,0.362
+scotus,Nemotron,other side right,small_word_swap,1014,7.9,0.31
+scotus,Nemotron,other side right,rare_to_common,176,1.4,0.054
+scotus,Nemotron,other side right,common_to_rare,130,1.0,0.04
+scotus,Nemotron,other side right,other_word,349,2.7,0.107
+scotus,Nemotron,other side right,other,659,5.2,0.202
+scotus,Nemotron,only this engine differs,aae_standardized,0,0.0,0.0
+scotus,Nemotron,only this engine differs,name,901,12.1,0.276
+scotus,Nemotron,only this engine differs,number,157,2.1,0.048
+scotus,Nemotron,only this engine differs,repeat_dropped,58,0.8,0.018
+scotus,Nemotron,only this engine differs,repeat_added,1410,18.9,0.432
+scotus,Nemotron,only this engine differs,cutoff_added,269,3.6,0.082
+scotus,Nemotron,only this engine differs,filler_dropped,0,0.0,0.0
+scotus,Nemotron,only this engine differs,filler_added,6,0.1,0.002
+scotus,Nemotron,only this engine differs,small_word_dropped,646,8.6,0.198
+scotus,Nemotron,only this engine differs,small_word_added,1337,17.9,0.409
+scotus,Nemotron,only this engine differs,word_dropped,245,3.3,0.075
+scotus,Nemotron,only this engine differs,word_added,543,7.3,0.166
+scotus,Nemotron,only this engine differs,non_word,98,1.3,0.03
+scotus,Nemotron,only this engine differs,short_form,15,0.2,0.005
+scotus,Nemotron,only this engine differs,word_form,603,8.1,0.185
+scotus,Nemotron,only this engine differs,small_word_swap,502,6.7,0.154
+scotus,Nemotron,only this engine differs,rare_to_common,97,1.3,0.03
+scotus,Nemotron,only this engine differs,common_to_rare,71,0.9,0.022
+scotus,Nemotron,only this engine differs,other_word,184,2.5,0.056
+scotus,Nemotron,only this engine differs,other,335,4.5,0.103
+scotus,Whisper,other side right,aae_standardized,0,0.0,0.0
+scotus,Whisper,other side right,name,1166,11.8,0.357
+scotus,Whisper,other side right,number,189,1.9,0.058
+scotus,Whisper,other side right,repeat_dropped,137,1.4,0.042
+scotus,Whisper,other side right,repeat_added,279,2.8,0.085
+scotus,Whisper,other side right,cutoff_added,7,0.1,0.002
+scotus,Whisper,other side right,filler_dropped,6,0.1,0.002
+scotus,Whisper,other side right,filler_added,1,0.0,0.0
+scotus,Whisper,other side right,small_word_dropped,1655,16.7,0.507
+scotus,Whisper,other side right,small_word_added,1227,12.4,0.376
+scotus,Whisper,other side right,word_dropped,790,8.0,0.242
+scotus,Whisper,other side right,word_added,177,1.8,0.054
+scotus,Whisper,other side right,non_word,114,1.1,0.035
+scotus,Whisper,other side right,short_form,25,0.3,0.008
+scotus,Whisper,other side right,word_form,1166,11.8,0.357
+scotus,Whisper,other side right,small_word_swap,1056,10.7,0.323
+scotus,Whisper,other side right,rare_to_common,160,1.6,0.049
+scotus,Whisper,other side right,common_to_rare,306,3.1,0.094
+scotus,Whisper,other side right,other_word,732,7.4,0.224
+scotus,Whisper,other side right,other,722,7.3,0.221
+scotus,Whisper,only this engine differs,aae_standardized,0,0.0,0.0
+scotus,Whisper,only this engine differs,name,631,10.0,0.193
+scotus,Whisper,only this engine differs,number,134,2.1,0.041
+scotus,Whisper,only this engine differs,repeat_dropped,99,1.6,0.03
+scotus,Whisper,only this engine differs,repeat_added,221,3.5,0.068
+scotus,Whisper,only this engine differs,cutoff_added,3,0.0,0.001
+scotus,Whisper,only this engine differs,filler_dropped,1,0.0,0.0
+scotus,Whisper,only this engine differs,filler_added,0,0.0,0.0
+scotus,Whisper,only this engine differs,small_word_dropped,927,14.8,0.284
+scotus,Whisper,only this engine differs,small_word_added,878,14.0,0.269
+scotus,Whisper,only this engine differs,word_dropped,609,9.7,0.186
+scotus,Whisper,only this engine differs,word_added,106,1.7,0.032
+scotus,Whisper,only this engine differs,non_word,84,1.3,0.026
+scotus,Whisper,only this engine differs,short_form,9,0.1,0.003
+scotus,Whisper,only this engine differs,word_form,638,10.2,0.195
+scotus,Whisper,only this engine differs,small_word_swap,588,9.4,0.18
+scotus,Whisper,only this engine differs,rare_to_common,106,1.7,0.032
+scotus,Whisper,only this engine differs,common_to_rare,232,3.7,0.071
+scotus,Whisper,only this engine differs,other_word,582,9.3,0.178
+scotus,Whisper,only this engine differs,other,434,6.9,0.133
+edacc,Parakeet,other side right,aae_standardized,0,0.0,0.0
+edacc,Parakeet,other side right,name,0,0.0,0.0
+edacc,Parakeet,other side right,number,234,2.6,0.768
+edacc,Parakeet,other side right,repeat_dropped,1161,13.1,3.812
+edacc,Parakeet,other side right,repeat_added,376,4.2,1.235
+edacc,Parakeet,other side right,cutoff_added,10,0.1,0.033
+edacc,Parakeet,other side right,filler_dropped,35,0.4,0.115
+edacc,Parakeet,other side right,filler_added,20,0.2,0.066
+edacc,Parakeet,other side right,small_word_dropped,1101,12.4,3.615
+edacc,Parakeet,other side right,small_word_added,896,10.1,2.942
+edacc,Parakeet,other side right,word_dropped,381,4.3,1.251
+edacc,Parakeet,other side right,word_added,222,2.5,0.729
+edacc,Parakeet,other side right,non_word,345,3.9,1.133
+edacc,Parakeet,other side right,short_form,23,0.3,0.076
+edacc,Parakeet,other side right,word_form,916,10.3,3.008
+edacc,Parakeet,other side right,small_word_swap,760,8.6,2.495
+edacc,Parakeet,other side right,rare_to_common,438,4.9,1.438
+edacc,Parakeet,other side right,common_to_rare,275,3.1,0.903
+edacc,Parakeet,other side right,other_word,533,6.0,1.75
+edacc,Parakeet,other side right,other,1154,13.0,3.789
+edacc,Parakeet,only this engine differs,aae_standardized,0,0.0,0.0
+edacc,Parakeet,only this engine differs,name,0,0.0,0.0
+edacc,Parakeet,only this engine differs,number,33,2.3,0.108
+edacc,Parakeet,only this engine differs,repeat_dropped,30,2.1,0.099
+edacc,Parakeet,only this engine differs,repeat_added,198,14.1,0.65
+edacc,Parakeet,only this engine differs,cutoff_added,4,0.3,0.013
+edacc,Parakeet,only this engine differs,filler_dropped,2,0.1,0.007
+edacc,Parakeet,only this engine differs,filler_added,5,0.4,0.016
+edacc,Parakeet,only this engine differs,small_word_dropped,184,13.1,0.604
+edacc,Parakeet,only this engine differs,small_word_added,156,11.1,0.512
+edacc,Parakeet,only this engine differs,word_dropped,40,2.8,0.131
+edacc,Parakeet,only this engine differs,word_added,37,2.6,0.121
+edacc,Parakeet,only this engine differs,non_word,79,5.6,0.259
+edacc,Parakeet,only this engine differs,short_form,2,0.1,0.007
+edacc,Parakeet,only this engine differs,word_form,115,8.2,0.378
+edacc,Parakeet,only this engine differs,small_word_swap,118,8.4,0.387
+edacc,Parakeet,only this engine differs,rare_to_common,77,5.5,0.253
+edacc,Parakeet,only this engine differs,common_to_rare,61,4.3,0.2
+edacc,Parakeet,only this engine differs,other_word,124,8.8,0.407
+edacc,Parakeet,only this engine differs,other,142,10.1,0.466
+edacc,Qwen3,other side right,aae_standardized,0,0.0,0.0
+edacc,Qwen3,other side right,name,0,0.0,0.0
+edacc,Qwen3,other side right,number,81,2.5,0.266
+edacc,Qwen3,other side right,repeat_dropped,254,7.8,0.834
+edacc,Qwen3,other side right,repeat_added,179,5.5,0.588
+edacc,Qwen3,other side right,cutoff_added,3,0.1,0.01
+edacc,Qwen3,other side right,filler_dropped,3,0.1,0.01
+edacc,Qwen3,other side right,filler_added,129,4.0,0.424
+edacc,Qwen3,other side right,small_word_dropped,769,23.7,2.525
+edacc,Qwen3,other side right,small_word_added,291,9.0,0.955
+edacc,Qwen3,other side right,word_dropped,132,4.1,0.433
+edacc,Qwen3,other side right,word_added,91,2.8,0.299
+edacc,Qwen3,other side right,non_word,41,1.3,0.135
+edacc,Qwen3,other side right,short_form,13,0.4,0.043
+edacc,Qwen3,other side right,word_form,374,11.5,1.228
+edacc,Qwen3,other side right,small_word_swap,281,8.7,0.923
+edacc,Qwen3,other side right,rare_to_common,65,2.0,0.213
+edacc,Qwen3,other side right,common_to_rare,102,3.1,0.335
+edacc,Qwen3,other side right,other_word,115,3.5,0.378
+edacc,Qwen3,other side right,other,321,9.9,1.054
+edacc,Qwen3,only this engine differs,aae_standardized,0,0.0,0.0
+edacc,Qwen3,only this engine differs,name,0,0.0,0.0
+edacc,Qwen3,only this engine differs,number,13,1.8,0.043
+edacc,Qwen3,only this engine differs,repeat_dropped,5,0.7,0.016
+edacc,Qwen3,only this engine differs,repeat_added,70,9.6,0.23
+edacc,Qwen3,only this engine differs,cutoff_added,1,0.1,0.003
+edacc,Qwen3,only this engine differs,filler_dropped,0,0.0,0.0
+edacc,Qwen3,only this engine differs,filler_added,85,11.7,0.279
+edacc,Qwen3,only this engine differs,small_word_dropped,182,25.0,0.598
+edacc,Qwen3,only this engine differs,small_word_added,55,7.6,0.181
+edacc,Qwen3,only this engine differs,word_dropped,16,2.2,0.053
+edacc,Qwen3,only this engine differs,word_added,27,3.7,0.089
+edacc,Qwen3,only this engine differs,non_word,10,1.4,0.033
+edacc,Qwen3,only this engine differs,short_form,4,0.6,0.013
+edacc,Qwen3,only this engine differs,word_form,77,10.6,0.253
+edacc,Qwen3,only this engine differs,small_word_swap,67,9.2,0.22
+edacc,Qwen3,only this engine differs,rare_to_common,9,1.2,0.03
+edacc,Qwen3,only this engine differs,common_to_rare,22,3.0,0.072
+edacc,Qwen3,only this engine differs,other_word,20,2.8,0.066
+edacc,Qwen3,only this engine differs,other,64,8.8,0.21
+edacc,Nemotron,other side right,aae_standardized,0,0.0,0.0
+edacc,Nemotron,other side right,name,0,0.0,0.0
+edacc,Nemotron,other side right,number,275,4.7,0.903
+edacc,Nemotron,other side right,repeat_dropped,94,1.6,0.309
+edacc,Nemotron,other side right,repeat_added,400,6.8,1.313
+edacc,Nemotron,other side right,cutoff_added,43,0.7,0.141
+edacc,Nemotron,other side right,filler_dropped,5,0.1,0.016
+edacc,Nemotron,other side right,filler_added,160,2.7,0.525
+edacc,Nemotron,other side right,small_word_dropped,505,8.6,1.658
+edacc,Nemotron,other side right,small_word_added,1779,30.2,5.841
+edacc,Nemotron,other side right,word_dropped,128,2.2,0.42
+edacc,Nemotron,other side right,word_added,740,12.5,2.43
+edacc,Nemotron,other side right,non_word,68,1.2,0.223
+edacc,Nemotron,other side right,short_form,11,0.2,0.036
+edacc,Nemotron,other side right,word_form,477,8.1,1.566
+edacc,Nemotron,other side right,small_word_swap,374,6.3,1.228
+edacc,Nemotron,other side right,rare_to_common,109,1.8,0.358
+edacc,Nemotron,other side right,common_to_rare,154,2.6,0.506
+edacc,Nemotron,other side right,other_word,154,2.6,0.506
+edacc,Nemotron,other side right,other,423,7.2,1.389
+edacc,Nemotron,only this engine differs,aae_standardized,0,0.0,0.0
+edacc,Nemotron,only this engine differs,name,0,0.0,0.0
+edacc,Nemotron,only this engine differs,number,168,5.1,0.552
+edacc,Nemotron,only this engine differs,repeat_dropped,5,0.2,0.016
+edacc,Nemotron,only this engine differs,repeat_added,293,8.9,0.962
+edacc,Nemotron,only this engine differs,cutoff_added,34,1.0,0.112
+edacc,Nemotron,only this engine differs,filler_dropped,0,0.0,0.0
+edacc,Nemotron,only this engine differs,filler_added,119,3.6,0.391
+edacc,Nemotron,only this engine differs,small_word_dropped,159,4.9,0.522
+edacc,Nemotron,only this engine differs,small_word_added,1286,39.3,4.223
+edacc,Nemotron,only this engine differs,word_dropped,65,2.0,0.213
+edacc,Nemotron,only this engine differs,word_added,563,17.2,1.849
+edacc,Nemotron,only this engine differs,non_word,25,0.8,0.082
+edacc,Nemotron,only this engine differs,short_form,3,0.1,0.01
+edacc,Nemotron,only this engine differs,word_form,152,4.6,0.499
+edacc,Nemotron,only this engine differs,small_word_swap,132,4.0,0.433
+edacc,Nemotron,only this engine differs,rare_to_common,39,1.2,0.128
+edacc,Nemotron,only this engine differs,common_to_rare,62,1.9,0.204
+edacc,Nemotron,only this engine differs,other_word,57,1.7,0.187
+edacc,Nemotron,only this engine differs,other,113,3.5,0.371
+edacc,Whisper,other side right,aae_standardized,0,0.0,0.0
+edacc,Whisper,other side right,name,0,0.0,0.0
+edacc,Whisper,other side right,number,90,2.0,0.296
+edacc,Whisper,other side right,repeat_dropped,1113,25.0,3.654
+edacc,Whisper,other side right,repeat_added,78,1.8,0.256
+edacc,Whisper,other side right,cutoff_added,0,0.0,0.0
+edacc,Whisper,other side right,filler_dropped,11,0.2,0.036
+edacc,Whisper,other side right,filler_added,7,0.2,0.023
+edacc,Whisper,other side right,small_word_dropped,880,19.7,2.889
+edacc,Whisper,other side right,small_word_added,360,8.1,1.182
+edacc,Whisper,other side right,word_dropped,388,8.7,1.274
+edacc,Whisper,other side right,word_added,61,1.4,0.2
+edacc,Whisper,other side right,non_word,46,1.0,0.151
+edacc,Whisper,other side right,short_form,7,0.2,0.023
+edacc,Whisper,other side right,word_form,351,7.9,1.152
+edacc,Whisper,other side right,small_word_swap,279,6.3,0.916
+edacc,Whisper,other side right,rare_to_common,122,2.7,0.401
+edacc,Whisper,other side right,common_to_rare,81,1.8,0.266
+edacc,Whisper,other side right,other_word,173,3.9,0.568
+edacc,Whisper,other side right,other,409,9.2,1.343
+edacc,Whisper,only this engine differs,aae_standardized,0,0.0,0.0
+edacc,Whisper,only this engine differs,name,0,0.0,0.0
+edacc,Whisper,only this engine differs,number,18,1.8,0.059
+edacc,Whisper,only this engine differs,repeat_dropped,37,3.7,0.121
+edacc,Whisper,only this engine differs,repeat_added,41,4.1,0.135
+edacc,Whisper,only this engine differs,cutoff_added,0,0.0,0.0
+edacc,Whisper,only this engine differs,filler_dropped,0,0.0,0.0
+edacc,Whisper,only this engine differs,filler_added,1,0.1,0.003
+edacc,Whisper,only this engine differs,small_word_dropped,229,22.9,0.752
+edacc,Whisper,only this engine differs,small_word_added,112,11.2,0.368
+edacc,Whisper,only this engine differs,word_dropped,104,10.4,0.341
+edacc,Whisper,only this engine differs,word_added,11,1.1,0.036
+edacc,Whisper,only this engine differs,non_word,16,1.6,0.053
+edacc,Whisper,only this engine differs,short_form,1,0.1,0.003
+edacc,Whisper,only this engine differs,word_form,100,10.0,0.328
+edacc,Whisper,only this engine differs,small_word_swap,90,9.0,0.296
+edacc,Whisper,only this engine differs,rare_to_common,44,4.4,0.144
+edacc,Whisper,only this engine differs,common_to_rare,28,2.8,0.092
+edacc,Whisper,only this engine differs,other_word,59,5.9,0.194
+edacc,Whisper,only this engine differs,other,111,11.1,0.364
+edacc,Canary,other side right,aae_standardized,0,0.0,0.0
+edacc,Canary,other side right,name,0,0.0,0.0
+edacc,Canary,other side right,number,116,1.4,0.381
+edacc,Canary,other side right,repeat_dropped,2381,29.7,7.818
+edacc,Canary,other side right,repeat_added,18,0.2,0.059
+edacc,Canary,other side right,cutoff_added,2,0.0,0.007
+edacc,Canary,other side right,filler_dropped,16,0.2,0.053
+edacc,Canary,other side right,filler_added,3,0.0,0.01
+edacc,Canary,other side right,small_word_dropped,1447,18.1,4.751
+edacc,Canary,other side right,small_word_added,491,6.1,1.612
+edacc,Canary,other side right,word_dropped,757,9.4,2.486
+edacc,Canary,other side right,word_added,94,1.2,0.309
+edacc,Canary,other side right,non_word,130,1.6,0.427
+edacc,Canary,other side right,short_form,47,0.6,0.154
+edacc,Canary,other side right,word_form,683,8.5,2.243
+edacc,Canary,other side right,small_word_swap,382,4.8,1.254
+edacc,Canary,other side right,rare_to_common,280,3.5,0.919
+edacc,Canary,other side right,common_to_rare,140,1.7,0.46
+edacc,Canary,other side right,other_word,404,5.0,1.327
+edacc,Canary,other side right,other,620,7.7,2.036
+edacc,Canary,only this engine differs,aae_standardized,0,0.0,0.0
+edacc,Canary,only this engine differs,name,0,0.0,0.0
+edacc,Canary,only this engine differs,number,35,1.2,0.115
+edacc,Canary,only this engine differs,repeat_dropped,240,8.2,0.788
+edacc,Canary,only this engine differs,repeat_added,15,0.5,0.049
+edacc,Canary,only this engine differs,cutoff_added,1,0.0,0.003
+edacc,Canary,only this engine differs,filler_dropped,2,0.1,0.007
+edacc,Canary,only this engine differs,filler_added,0,0.0,0.0
+edacc,Canary,only this engine differs,small_word_dropped,528,18.0,1.734
+edacc,Canary,only this engine differs,small_word_added,214,7.3,0.703
+edacc,Canary,only this engine differs,word_dropped,431,14.7,1.415
+edacc,Canary,only this engine differs,word_added,47,1.6,0.154
+edacc,Canary,only this engine differs,non_word,65,2.2,0.213
+edacc,Canary,only this engine differs,short_form,35,1.2,0.115
+edacc,Canary,only this engine differs,word_form,352,12.0,1.156
+edacc,Canary,only this engine differs,small_word_swap,172,5.9,0.565
+edacc,Canary,only this engine differs,rare_to_common,185,6.3,0.607
+edacc,Canary,only this engine differs,common_to_rare,71,2.4,0.233
+edacc,Canary,only this engine differs,other_word,251,8.6,0.824
+edacc,Canary,only this engine differs,other,288,9.8,0.946
+edacc,Granite,other side right,aae_standardized,0,0.0,0.0
+edacc,Granite,other side right,name,0,0.0,0.0
+edacc,Granite,other side right,number,178,2.2,0.584
+edacc,Granite,other side right,repeat_dropped,2598,32.8,8.53
+edacc,Granite,other side right,repeat_added,19,0.2,0.062
+edacc,Granite,other side right,cutoff_added,0,0.0,0.0
+edacc,Granite,other side right,filler_dropped,18,0.2,0.059
+edacc,Granite,other side right,filler_added,3,0.0,0.01
+edacc,Granite,other side right,small_word_dropped,1609,20.3,5.283
+edacc,Granite,other side right,small_word_added,348,4.4,1.143
+edacc,Granite,other side right,word_dropped,765,9.6,2.512
+edacc,Granite,other side right,word_added,78,1.0,0.256
+edacc,Granite,other side right,non_word,117,1.5,0.384
+edacc,Granite,other side right,short_form,11,0.1,0.036
+edacc,Granite,other side right,word_form,519,6.5,1.704
+edacc,Granite,other side right,small_word_swap,412,5.2,1.353
+edacc,Granite,other side right,rare_to_common,193,2.4,0.634
+edacc,Granite,other side right,common_to_rare,130,1.6,0.427
+edacc,Granite,other side right,other_word,259,3.3,0.85
+edacc,Granite,other side right,other,675,8.5,2.216
+edacc,Granite,only this engine differs,aae_standardized,0,0.0,0.0
+edacc,Granite,only this engine differs,name,0,0.0,0.0
+edacc,Granite,only this engine differs,number,73,2.8,0.24
+edacc,Granite,only this engine differs,repeat_dropped,443,17.0,1.455
+edacc,Granite,only this engine differs,repeat_added,17,0.7,0.056
+edacc,Granite,only this engine differs,cutoff_added,0,0.0,0.0
+edacc,Granite,only this engine differs,filler_dropped,2,0.1,0.007
+edacc,Granite,only this engine differs,filler_added,1,0.0,0.003
+edacc,Granite,only this engine differs,small_word_dropped,582,22.4,1.911
+edacc,Granite,only this engine differs,small_word_added,126,4.8,0.414
+edacc,Granite,only this engine differs,word_dropped,367,14.1,1.205
+edacc,Granite,only this engine differs,word_added,32,1.2,0.105
+edacc,Granite,only this engine differs,non_word,58,2.2,0.19
+edacc,Granite,only this engine differs,short_form,3,0.1,0.01
+edacc,Granite,only this engine differs,word_form,185,7.1,0.607
+edacc,Granite,only this engine differs,small_word_swap,179,6.9,0.588
+edacc,Granite,only this engine differs,rare_to_common,80,3.1,0.263
+edacc,Granite,only this engine differs,common_to_rare,66,2.5,0.217
+edacc,Granite,only this engine differs,other_word,123,4.7,0.404
+edacc,Granite,only this engine differs,other,267,10.3,0.877
+coraal,Parakeet,other side right,aae_standardized,452,1.1,0.277
+coraal,Parakeet,other side right,name,3220,8.1,1.971
+coraal,Parakeet,other side right,number,747,1.9,0.457
+coraal,Parakeet,other side right,repeat_dropped,1745,4.4,1.068
+coraal,Parakeet,other side right,repeat_added,1160,2.9,0.71
+coraal,Parakeet,other side right,cutoff_added,67,0.2,0.041
+coraal,Parakeet,other side right,filler_dropped,354,0.9,0.217
+coraal,Parakeet,other side right,filler_added,64,0.2,0.039
+coraal,Parakeet,other side right,small_word_dropped,6169,15.4,3.777
+coraal,Parakeet,other side right,small_word_added,3002,7.5,1.838
+coraal,Parakeet,other side right,word_dropped,1621,4.1,0.992
+coraal,Parakeet,other side right,word_added,555,1.4,0.34
+coraal,Parakeet,other side right,non_word,456,1.1,0.279
+coraal,Parakeet,other side right,short_form,225,0.6,0.138
+coraal,Parakeet,other side right,word_form,5104,12.8,3.125
+coraal,Parakeet,other side right,small_word_swap,4670,11.7,2.859
+coraal,Parakeet,other side right,rare_to_common,1740,4.4,1.065
+coraal,Parakeet,other side right,common_to_rare,1064,2.7,0.651
+coraal,Parakeet,other side right,other_word,2137,5.3,1.308
+coraal,Parakeet,other side right,other,5432,13.6,3.326
+coraal,Parakeet,only this engine differs,aae_standardized,96,0.8,0.059
+coraal,Parakeet,only this engine differs,name,1028,8.4,0.629
+coraal,Parakeet,only this engine differs,number,218,1.8,0.133
+coraal,Parakeet,only this engine differs,repeat_dropped,387,3.2,0.237
+coraal,Parakeet,only this engine differs,repeat_added,839,6.9,0.514
+coraal,Parakeet,only this engine differs,cutoff_added,46,0.4,0.028
+coraal,Parakeet,only this engine differs,filler_dropped,4,0.0,0.002
+coraal,Parakeet,only this engine differs,filler_added,38,0.3,0.023
+coraal,Parakeet,only this engine differs,small_word_dropped,1371,11.2,0.839
+coraal,Parakeet,only this engine differs,small_word_added,1074,8.8,0.658
+coraal,Parakeet,only this engine differs,word_dropped,405,3.3,0.248
+coraal,Parakeet,only this engine differs,word_added,254,2.1,0.156
+coraal,Parakeet,only this engine differs,non_word,224,1.8,0.137
+coraal,Parakeet,only this engine differs,short_form,71,0.6,0.043
+coraal,Parakeet,only this engine differs,word_form,1471,12.0,0.901
+coraal,Parakeet,only this engine differs,small_word_swap,1486,12.1,0.91
+coraal,Parakeet,only this engine differs,rare_to_common,553,4.5,0.339
+coraal,Parakeet,only this engine differs,common_to_rare,441,3.6,0.27
+coraal,Parakeet,only this engine differs,other_word,843,6.9,0.516
+coraal,Parakeet,only this engine differs,other,1392,11.4,0.852
+coraal,Qwen3,other side right,aae_standardized,121,0.5,0.074
+coraal,Qwen3,other side right,name,729,3.3,0.446
+coraal,Qwen3,other side right,number,343,1.6,0.21
+coraal,Qwen3,other side right,repeat_dropped,1515,6.9,0.928
+coraal,Qwen3,other side right,repeat_added,291,1.3,0.178
+coraal,Qwen3,other side right,cutoff_added,15,0.1,0.009
+coraal,Qwen3,other side right,filler_dropped,495,2.2,0.303
+coraal,Qwen3,other side right,filler_added,132,0.6,0.081
+coraal,Qwen3,other side right,small_word_dropped,6598,29.8,4.04
+coraal,Qwen3,other side right,small_word_added,934,4.2,0.572
+coraal,Qwen3,other side right,word_dropped,1711,7.7,1.048
+coraal,Qwen3,other side right,word_added,156,0.7,0.096
+coraal,Qwen3,other side right,non_word,124,0.6,0.076
+coraal,Qwen3,other side right,short_form,384,1.7,0.235
+coraal,Qwen3,other side right,word_form,2275,10.3,1.393
+coraal,Qwen3,other side right,small_word_swap,2166,9.8,1.326
+coraal,Qwen3,other side right,rare_to_common,531,2.4,0.325
+coraal,Qwen3,other side right,common_to_rare,675,3.1,0.413
+coraal,Qwen3,other side right,other_word,777,3.5,0.476
+coraal,Qwen3,other side right,other,2132,9.6,1.305
+coraal,Qwen3,only this engine differs,aae_standardized,38,0.5,0.023
+coraal,Qwen3,only this engine differs,name,272,3.4,0.167
+coraal,Qwen3,only this engine differs,number,127,1.6,0.078
+coraal,Qwen3,only this engine differs,repeat_dropped,80,1.0,0.049
+coraal,Qwen3,only this engine differs,repeat_added,210,2.6,0.129
+coraal,Qwen3,only this engine differs,cutoff_added,13,0.2,0.008
+coraal,Qwen3,only this engine differs,filler_dropped,21,0.3,0.013
+coraal,Qwen3,only this engine differs,filler_added,104,1.3,0.064
+coraal,Qwen3,only this engine differs,small_word_dropped,2727,34.2,1.67
+coraal,Qwen3,only this engine differs,small_word_added,362,4.5,0.222
+coraal,Qwen3,only this engine differs,word_dropped,423,5.3,0.259
+coraal,Qwen3,only this engine differs,word_added,82,1.0,0.05
+coraal,Qwen3,only this engine differs,non_word,53,0.7,0.032
+coraal,Qwen3,only this engine differs,short_form,15,0.2,0.009
+coraal,Qwen3,only this engine differs,word_form,892,11.2,0.546
+coraal,Qwen3,only this engine differs,small_word_swap,895,11.2,0.548
+coraal,Qwen3,only this engine differs,rare_to_common,198,2.5,0.121
+coraal,Qwen3,only this engine differs,common_to_rare,264,3.3,0.162
+coraal,Qwen3,only this engine differs,other_word,338,4.2,0.207
+coraal,Qwen3,only this engine differs,other,857,10.8,0.525
+coraal,Nemotron,other side right,aae_standardized,92,0.4,0.056
+coraal,Nemotron,other side right,name,802,3.5,0.491
+coraal,Nemotron,other side right,number,814,3.6,0.498
+coraal,Nemotron,other side right,repeat_dropped,640,2.8,0.392
+coraal,Nemotron,other side right,repeat_added,587,2.6,0.359
+coraal,Nemotron,other side right,cutoff_added,37,0.2,0.023
+coraal,Nemotron,other side right,filler_dropped,586,2.6,0.359
+coraal,Nemotron,other side right,filler_added,236,1.0,0.144
+coraal,Nemotron,other side right,small_word_dropped,3226,14.1,1.975
+coraal,Nemotron,other side right,small_word_added,4383,19.1,2.684
+coraal,Nemotron,other side right,word_dropped,876,3.8,0.536
+coraal,Nemotron,other side right,word_added,1369,6.0,0.838
+coraal,Nemotron,other side right,non_word,81,0.4,0.05
+coraal,Nemotron,other side right,short_form,395,1.7,0.242
+coraal,Nemotron,other side right,word_form,2386,10.4,1.461
+coraal,Nemotron,other side right,small_word_swap,2332,10.2,1.428
+coraal,Nemotron,other side right,rare_to_common,507,2.2,0.31
+coraal,Nemotron,other side right,common_to_rare,610,2.7,0.373
+coraal,Nemotron,other side right,other_word,805,3.5,0.493
+coraal,Nemotron,other side right,other,2134,9.3,1.307
+coraal,Nemotron,only this engine differs,aae_standardized,33,0.3,0.02
+coraal,Nemotron,only this engine differs,name,413,3.5,0.253
+coraal,Nemotron,only this engine differs,number,554,4.6,0.339
+coraal,Nemotron,only this engine differs,repeat_dropped,103,0.9,0.063
+coraal,Nemotron,only this engine differs,repeat_added,498,4.2,0.305
+coraal,Nemotron,only this engine differs,cutoff_added,32,0.3,0.02
+coraal,Nemotron,only this engine differs,filler_dropped,61,0.5,0.037
+coraal,Nemotron,only this engine differs,filler_added,217,1.8,0.133
+coraal,Nemotron,only this engine differs,small_word_dropped,1199,10.1,0.734
+coraal,Nemotron,only this engine differs,small_word_added,3408,28.6,2.087
+coraal,Nemotron,only this engine differs,word_dropped,282,2.4,0.173
+coraal,Nemotron,only this engine differs,word_added,1209,10.1,0.74
+coraal,Nemotron,only this engine differs,non_word,46,0.4,0.028
+coraal,Nemotron,only this engine differs,short_form,54,0.5,0.033
+coraal,Nemotron,only this engine differs,word_form,1135,9.5,0.695
+coraal,Nemotron,only this engine differs,small_word_swap,1010,8.5,0.618
+coraal,Nemotron,only this engine differs,rare_to_common,194,1.6,0.119
+coraal,Nemotron,only this engine differs,common_to_rare,280,2.3,0.171
+coraal,Nemotron,only this engine differs,other_word,361,3.0,0.221
+coraal,Nemotron,only this engine differs,other,838,7.0,0.513
+coraal,Whisper,other side right,aae_standardized,269,0.8,0.165
+coraal,Whisper,other side right,name,964,2.9,0.59
+coraal,Whisper,other side right,number,513,1.5,0.314
+coraal,Whisper,other side right,repeat_dropped,6130,18.2,3.753
+coraal,Whisper,other side right,repeat_added,613,1.8,0.375
+coraal,Whisper,other side right,cutoff_added,8,0.0,0.005
+coraal,Whisper,other side right,filler_dropped,730,2.2,0.447
+coraal,Whisper,other side right,filler_added,12,0.0,0.007
+coraal,Whisper,other side right,small_word_dropped,7199,21.4,4.408
+coraal,Whisper,other side right,small_word_added,2583,7.7,1.581
+coraal,Whisper,other side right,word_dropped,3789,11.3,2.32
+coraal,Whisper,other side right,word_added,274,0.8,0.168
+coraal,Whisper,other side right,non_word,114,0.3,0.07
+coraal,Whisper,other side right,short_form,433,1.3,0.265
+coraal,Whisper,other side right,word_form,2820,8.4,1.727
+coraal,Whisper,other side right,small_word_swap,2502,7.4,1.532
+coraal,Whisper,other side right,rare_to_common,626,1.9,0.383
+coraal,Whisper,other side right,common_to_rare,456,1.4,0.279
+coraal,Whisper,other side right,other_word,838,2.5,0.513
+coraal,Whisper,other side right,other,2763,8.2,1.692
+coraal,Whisper,only this engine differs,aae_standardized,146,0.7,0.089
+coraal,Whisper,only this engine differs,name,528,2.7,0.323
+coraal,Whisper,only this engine differs,number,288,1.4,0.176
+coraal,Whisper,only this engine differs,repeat_dropped,4612,23.2,2.824
+coraal,Whisper,only this engine differs,repeat_added,570,2.9,0.349
+coraal,Whisper,only this engine differs,cutoff_added,7,0.0,0.004
+coraal,Whisper,only this engine differs,filler_dropped,35,0.2,0.021
+coraal,Whisper,only this engine differs,filler_added,5,0.0,0.003
+coraal,Whisper,only this engine differs,small_word_dropped,3926,19.7,2.404
+coraal,Whisper,only this engine differs,small_word_added,1709,8.6,1.046
+coraal,Whisper,only this engine differs,word_dropped,2377,11.9,1.455
+coraal,Whisper,only this engine differs,word_added,188,0.9,0.115
+coraal,Whisper,only this engine differs,non_word,72,0.4,0.044
+coraal,Whisper,only this engine differs,short_form,61,0.3,0.037
+coraal,Whisper,only this engine differs,word_form,1514,7.6,0.927
+coraal,Whisper,only this engine differs,small_word_swap,1320,6.6,0.808
+coraal,Whisper,only this engine differs,rare_to_common,353,1.8,0.216
+coraal,Whisper,only this engine differs,common_to_rare,299,1.5,0.183
+coraal,Whisper,only this engine differs,other_word,462,2.3,0.283
+coraal,Whisper,only this engine differs,other,1450,7.3,0.888
+earnings22,Parakeet,other side right,aae_standardized,0,0.0,0.0
+earnings22,Parakeet,other side right,name,4713,18.9,4.816
+earnings22,Parakeet,other side right,number,1202,4.8,1.228
+earnings22,Parakeet,other side right,repeat_dropped,1661,6.7,1.697
+earnings22,Parakeet,other side right,repeat_added,2254,9.0,2.303
+earnings22,Parakeet,other side right,cutoff_added,95,0.4,0.097
+earnings22,Parakeet,other side right,filler_dropped,17,0.1,0.017
+earnings22,Parakeet,other side right,filler_added,8,0.0,0.008
+earnings22,Parakeet,other side right,small_word_dropped,1808,7.3,1.847
+earnings22,Parakeet,other side right,small_word_added,2559,10.3,2.615
+earnings22,Parakeet,other side right,word_dropped,523,2.1,0.534
+earnings22,Parakeet,other side right,word_added,754,3.0,0.77
+earnings22,Parakeet,other side right,non_word,553,2.2,0.565
+earnings22,Parakeet,other side right,short_form,46,0.2,0.047
+earnings22,Parakeet,other side right,word_form,2553,10.2,2.609
+earnings22,Parakeet,other side right,small_word_swap,1500,6.0,1.533
+earnings22,Parakeet,other side right,rare_to_common,780,3.1,0.797
+earnings22,Parakeet,other side right,common_to_rare,756,3.0,0.772
+earnings22,Parakeet,other side right,other_word,1167,4.7,1.192
+earnings22,Parakeet,other side right,other,1987,8.0,2.03
+earnings22,Parakeet,only this engine differs,aae_standardized,0,0.0,0.0
+earnings22,Parakeet,only this engine differs,name,1548,17.1,1.582
+earnings22,Parakeet,only this engine differs,number,417,4.6,0.426
+earnings22,Parakeet,only this engine differs,repeat_dropped,104,1.2,0.106
+earnings22,Parakeet,only this engine differs,repeat_added,963,10.7,0.984
+earnings22,Parakeet,only this engine differs,cutoff_added,69,0.8,0.071
+earnings22,Parakeet,only this engine differs,filler_dropped,0,0.0,0.0
+earnings22,Parakeet,only this engine differs,filler_added,4,0.0,0.004
+earnings22,Parakeet,only this engine differs,small_word_dropped,569,6.3,0.581
+earnings22,Parakeet,only this engine differs,small_word_added,932,10.3,0.952
+earnings22,Parakeet,only this engine differs,word_dropped,234,2.6,0.239
+earnings22,Parakeet,only this engine differs,word_added,218,2.4,0.223
+earnings22,Parakeet,only this engine differs,non_word,374,4.1,0.382
+earnings22,Parakeet,only this engine differs,short_form,19,0.2,0.019
+earnings22,Parakeet,only this engine differs,word_form,899,10.0,0.919
+earnings22,Parakeet,only this engine differs,small_word_swap,591,6.5,0.604
+earnings22,Parakeet,only this engine differs,rare_to_common,359,4.0,0.367
+earnings22,Parakeet,only this engine differs,common_to_rare,397,4.4,0.406
+earnings22,Parakeet,only this engine differs,other_word,594,6.6,0.607
+earnings22,Parakeet,only this engine differs,other,737,8.2,0.753
+earnings22,Qwen3,other side right,aae_standardized,0,0.0,0.0
+earnings22,Qwen3,other side right,name,1194,11.4,1.22
+earnings22,Qwen3,other side right,number,482,4.6,0.492
+earnings22,Qwen3,other side right,repeat_dropped,1612,15.4,1.647
+earnings22,Qwen3,other side right,repeat_added,392,3.7,0.401
+earnings22,Qwen3,other side right,cutoff_added,21,0.2,0.021
+earnings22,Qwen3,other side right,filler_dropped,9,0.1,0.009
+earnings22,Qwen3,other side right,filler_added,21,0.2,0.021
+earnings22,Qwen3,other side right,small_word_dropped,1630,15.5,1.666
+earnings22,Qwen3,other side right,small_word_added,686,6.5,0.701
+earnings22,Qwen3,other side right,word_dropped,403,3.8,0.412
+earnings22,Qwen3,other side right,word_added,282,2.7,0.288
+earnings22,Qwen3,other side right,non_word,104,1.0,0.106
+earnings22,Qwen3,other side right,short_form,13,0.1,0.013
+earnings22,Qwen3,other side right,word_form,1458,13.9,1.49
+earnings22,Qwen3,other side right,small_word_swap,660,6.3,0.674
+earnings22,Qwen3,other side right,rare_to_common,205,2.0,0.209
+earnings22,Qwen3,other side right,common_to_rare,311,3.0,0.318
+earnings22,Qwen3,other side right,other_word,344,3.3,0.351
+earnings22,Qwen3,other side right,other,672,6.4,0.687
+earnings22,Qwen3,only this engine differs,aae_standardized,0,0.0,0.0
+earnings22,Qwen3,only this engine differs,name,492,13.3,0.503
+earnings22,Qwen3,only this engine differs,number,144,3.9,0.147
+earnings22,Qwen3,only this engine differs,repeat_dropped,39,1.1,0.04
+earnings22,Qwen3,only this engine differs,repeat_added,231,6.2,0.236
+earnings22,Qwen3,only this engine differs,cutoff_added,19,0.5,0.019
+earnings22,Qwen3,only this engine differs,filler_dropped,0,0.0,0.0
+earnings22,Qwen3,only this engine differs,filler_added,17,0.5,0.017
+earnings22,Qwen3,only this engine differs,small_word_dropped,661,17.9,0.675
+earnings22,Qwen3,only this engine differs,small_word_added,266,7.2,0.272
+earnings22,Qwen3,only this engine differs,word_dropped,94,2.5,0.096
+earnings22,Qwen3,only this engine differs,word_added,98,2.6,0.1
+earnings22,Qwen3,only this engine differs,non_word,73,2.0,0.075
+earnings22,Qwen3,only this engine differs,short_form,4,0.1,0.004
+earnings22,Qwen3,only this engine differs,word_form,614,16.6,0.627
+earnings22,Qwen3,only this engine differs,small_word_swap,255,6.9,0.261
+earnings22,Qwen3,only this engine differs,rare_to_common,102,2.8,0.104
+earnings22,Qwen3,only this engine differs,common_to_rare,160,4.3,0.163
+earnings22,Qwen3,only this engine differs,other_word,178,4.8,0.182
+earnings22,Qwen3,only this engine differs,other,255,6.9,0.261
+earnings22,Nemotron,other side right,aae_standardized,0,0.0,0.0
+earnings22,Nemotron,other side right,name,1326,13.1,1.355
+earnings22,Nemotron,other side right,number,554,5.5,0.566
+earnings22,Nemotron,other side right,repeat_dropped,1486,14.6,1.518
+earnings22,Nemotron,other side right,repeat_added,482,4.8,0.492
+earnings22,Nemotron,other side right,cutoff_added,72,0.7,0.074
+earnings22,Nemotron,other side right,filler_dropped,5,0.0,0.005
+earnings22,Nemotron,other side right,filler_added,11,0.1,0.011
+earnings22,Nemotron,other side right,small_word_dropped,944,9.3,0.965
+earnings22,Nemotron,other side right,small_word_added,1047,10.3,1.07
+earnings22,Nemotron,other side right,word_dropped,258,2.5,0.264
+earnings22,Nemotron,other side right,word_added,364,3.6,0.372
+earnings22,Nemotron,other side right,non_word,77,0.8,0.079
+earnings22,Nemotron,other side right,short_form,20,0.2,0.02
+earnings22,Nemotron,other side right,word_form,1330,13.1,1.359
+earnings22,Nemotron,other side right,small_word_swap,666,6.6,0.681
+earnings22,Nemotron,other side right,rare_to_common,186,1.8,0.19
+earnings22,Nemotron,other side right,common_to_rare,291,2.9,0.297
+earnings22,Nemotron,other side right,other_word,355,3.5,0.363
+earnings22,Nemotron,other side right,other,673,6.6,0.688
+earnings22,Nemotron,only this engine differs,aae_standardized,0,0.0,0.0
+earnings22,Nemotron,only this engine differs,name,642,16.2,0.656
+earnings22,Nemotron,only this engine differs,number,253,6.4,0.259
+earnings22,Nemotron,only this engine differs,repeat_dropped,95,2.4,0.097
+earnings22,Nemotron,only this engine differs,repeat_added,332,8.4,0.339
+earnings22,Nemotron,only this engine differs,cutoff_added,67,1.7,0.068
+earnings22,Nemotron,only this engine differs,filler_dropped,0,0.0,0.0
+earnings22,Nemotron,only this engine differs,filler_added,9,0.2,0.009
+earnings22,Nemotron,only this engine differs,small_word_dropped,275,6.9,0.281
+earnings22,Nemotron,only this engine differs,small_word_added,536,13.5,0.548
+earnings22,Nemotron,only this engine differs,word_dropped,76,1.9,0.078
+earnings22,Nemotron,only this engine differs,word_added,169,4.3,0.173
+earnings22,Nemotron,only this engine differs,non_word,45,1.1,0.046
+earnings22,Nemotron,only this engine differs,short_form,10,0.3,0.01
+earnings22,Nemotron,only this engine differs,word_form,537,13.5,0.549
+earnings22,Nemotron,only this engine differs,small_word_swap,269,6.8,0.275
+earnings22,Nemotron,only this engine differs,rare_to_common,85,2.1,0.087
+earnings22,Nemotron,only this engine differs,common_to_rare,143,3.6,0.146
+earnings22,Nemotron,only this engine differs,other_word,162,4.1,0.166
+earnings22,Nemotron,only this engine differs,other,259,6.5,0.265
+earnings22,Whisper,other side right,aae_standardized,0,0.0,0.0
+earnings22,Whisper,other side right,name,1205,6.0,1.231
+earnings22,Whisper,other side right,number,872,4.4,0.891
+earnings22,Whisper,other side right,repeat_dropped,7537,37.6,7.701
+earnings22,Whisper,other side right,repeat_added,249,1.2,0.254
+earnings22,Whisper,other side right,cutoff_added,2,0.0,0.002
+earnings22,Whisper,other side right,filler_dropped,9,0.0,0.009
+earnings22,Whisper,other side right,filler_added,1,0.0,0.001
+earnings22,Whisper,other side right,small_word_dropped,3009,15.0,3.075
+earnings22,Whisper,other side right,small_word_added,1250,6.2,1.277
+earnings22,Whisper,other side right,word_dropped,1690,8.4,1.727
+earnings22,Whisper,other side right,word_added,273,1.4,0.279
+earnings22,Whisper,other side right,non_word,91,0.5,0.093
+earnings22,Whisper,other side right,short_form,23,0.1,0.024
+earnings22,Whisper,other side right,word_form,1360,6.8,1.39
+earnings22,Whisper,other side right,small_word_swap,705,3.5,0.72
+earnings22,Whisper,other side right,rare_to_common,234,1.2,0.239
+earnings22,Whisper,other side right,common_to_rare,308,1.5,0.315
+earnings22,Whisper,other side right,other_word,394,2.0,0.403
+earnings22,Whisper,other side right,other,831,4.1,0.849
+earnings22,Whisper,only this engine differs,aae_standardized,0,0.0,0.0
+earnings22,Whisper,only this engine differs,name,567,4.5,0.579
+earnings22,Whisper,only this engine differs,number,635,5.0,0.649
+earnings22,Whisper,only this engine differs,repeat_dropped,5312,41.8,5.428
+earnings22,Whisper,only this engine differs,repeat_added,220,1.7,0.225
+earnings22,Whisper,only this engine differs,cutoff_added,2,0.0,0.002
+earnings22,Whisper,only this engine differs,filler_dropped,0,0.0,0.0
+earnings22,Whisper,only this engine differs,filler_added,1,0.0,0.001
+earnings22,Whisper,only this engine differs,small_word_dropped,1779,14.0,1.818
+earnings22,Whisper,only this engine differs,small_word_added,814,6.4,0.832
+earnings22,Whisper,only this engine differs,word_dropped,1242,9.8,1.269
+earnings22,Whisper,only this engine differs,word_added,132,1.0,0.135
+earnings22,Whisper,only this engine differs,non_word,48,0.4,0.049
+earnings22,Whisper,only this engine differs,short_form,14,0.1,0.014
+earnings22,Whisper,only this engine differs,word_form,608,4.8,0.621
+earnings22,Whisper,only this engine differs,small_word_swap,344,2.7,0.351
+earnings22,Whisper,only this engine differs,rare_to_common,144,1.1,0.147
+earnings22,Whisper,only this engine differs,common_to_rare,185,1.5,0.189
+earnings22,Whisper,only this engine differs,other_word,227,1.8,0.232
+earnings22,Whisper,only this engine differs,other,433,3.4,0.442
+ALL,Parakeet,other side right,aae_standardized,452,0.4,0.073
+ALL,Parakeet,other side right,name,15476,14.4,2.503
+ALL,Parakeet,other side right,number,2684,2.5,0.434
+ALL,Parakeet,other side right,repeat_dropped,4792,4.4,0.775
+ALL,Parakeet,other side right,repeat_added,7230,6.7,1.169
+ALL,Parakeet,other side right,cutoff_added,402,0.4,0.065
+ALL,Parakeet,other side right,filler_dropped,421,0.4,0.068
+ALL,Parakeet,other side right,filler_added,99,0.1,0.016
+ALL,Parakeet,other side right,small_word_dropped,12502,11.6,2.022
+ALL,Parakeet,other side right,small_word_added,10340,9.6,1.672
+ALL,Parakeet,other side right,word_dropped,3877,3.6,0.627
+ALL,Parakeet,other side right,word_added,2337,2.2,0.378
+ALL,Parakeet,other side right,non_word,2164,2.0,0.35
+ALL,Parakeet,other side right,short_form,357,0.3,0.058
+ALL,Parakeet,other side right,word_form,11640,10.8,1.883
+ALL,Parakeet,other side right,small_word_swap,9962,9.2,1.611
+ALL,Parakeet,other side right,rare_to_common,3704,3.4,0.599
+ALL,Parakeet,other side right,common_to_rare,3277,3.0,0.53
+ALL,Parakeet,other side right,other_word,5198,4.8,0.841
+ALL,Parakeet,other side right,other,10892,10.1,1.762
+ALL,Parakeet,only this engine differs,aae_standardized,96,0.3,0.016
+ALL,Parakeet,only this engine differs,name,5857,15.8,0.947
+ALL,Parakeet,only this engine differs,number,877,2.4,0.142
+ALL,Parakeet,only this engine differs,repeat_dropped,603,1.6,0.098
+ALL,Parakeet,only this engine differs,repeat_added,3315,8.9,0.536
+ALL,Parakeet,only this engine differs,cutoff_added,273,0.7,0.044
+ALL,Parakeet,only this engine differs,filler_dropped,8,0.0,0.001
+ALL,Parakeet,only this engine differs,filler_added,52,0.1,0.008
+ALL,Parakeet,only this engine differs,small_word_dropped,3385,9.1,0.547
+ALL,Parakeet,only this engine differs,small_word_added,3636,9.8,0.588
+ALL,Parakeet,only this engine differs,word_dropped,1355,3.6,0.219
+ALL,Parakeet,only this engine differs,word_added,881,2.4,0.142
+ALL,Parakeet,only this engine differs,non_word,1186,3.2,0.192
+ALL,Parakeet,only this engine differs,short_form,115,0.3,0.019
+ALL,Parakeet,only this engine differs,word_form,3720,10.0,0.602
+ALL,Parakeet,only this engine differs,small_word_swap,3541,9.5,0.573
+ALL,Parakeet,only this engine differs,rare_to_common,1304,3.5,0.211
+ALL,Parakeet,only this engine differs,common_to_rare,1567,4.2,0.253
+ALL,Parakeet,only this engine differs,other_word,2114,5.7,0.342
+ALL,Parakeet,only this engine differs,other,3243,8.7,0.525
+ALL,Qwen3,other side right,aae_standardized,121,0.2,0.02
+ALL,Qwen3,other side right,name,3520,7.2,0.569
+ALL,Qwen3,other side right,number,1199,2.5,0.194
+ALL,Qwen3,other side right,repeat_dropped,3417,7.0,0.553
+ALL,Qwen3,other side right,repeat_added,3971,8.1,0.642
+ALL,Qwen3,other side right,cutoff_added,124,0.3,0.02
+ALL,Qwen3,other side right,filler_dropped,510,1.0,0.082
+ALL,Qwen3,other side right,filler_added,285,0.6,0.046
+ALL,Qwen3,other side right,small_word_dropped,11262,23.1,1.821
+ALL,Qwen3,other side right,small_word_added,2868,5.9,0.464
+ALL,Qwen3,other side right,word_dropped,2657,5.4,0.43
+ALL,Qwen3,other side right,word_added,720,1.5,0.116
+ALL,Qwen3,other side right,non_word,399,0.8,0.065
+ALL,Qwen3,other side right,short_form,447,0.9,0.072
+ALL,Qwen3,other side right,word_form,5314,10.9,0.859
+ALL,Qwen3,other side right,small_word_swap,4244,8.7,0.686
+ALL,Qwen3,other side right,rare_to_common,983,2.0,0.159
+ALL,Qwen3,other side right,common_to_rare,1320,2.7,0.213
+ALL,Qwen3,other side right,other_word,1616,3.3,0.261
+ALL,Qwen3,other side right,other,3837,7.9,0.621
+ALL,Qwen3,only this engine differs,aae_standardized,38,0.2,0.006
+ALL,Qwen3,only this engine differs,name,1564,7.8,0.253
+ALL,Qwen3,only this engine differs,number,461,2.3,0.075
+ALL,Qwen3,only this engine differs,repeat_dropped,138,0.7,0.022
+ALL,Qwen3,only this engine differs,repeat_added,2561,12.8,0.414
+ALL,Qwen3,only this engine differs,cutoff_added,106,0.5,0.017
+ALL,Qwen3,only this engine differs,filler_dropped,21,0.1,0.003
+ALL,Qwen3,only this engine differs,filler_added,208,1.0,0.034
+ALL,Qwen3,only this engine differs,small_word_dropped,4907,24.6,0.794
+ALL,Qwen3,only this engine differs,small_word_added,1144,5.7,0.185
+ALL,Qwen3,only this engine differs,word_dropped,782,3.9,0.126
+ALL,Qwen3,only this engine differs,word_added,320,1.6,0.052
+ALL,Qwen3,only this engine differs,non_word,237,1.2,0.038
+ALL,Qwen3,only this engine differs,short_form,40,0.2,0.006
+ALL,Qwen3,only this engine differs,word_form,2236,11.2,0.362
+ALL,Qwen3,only this engine differs,small_word_swap,1833,9.2,0.296
+ALL,Qwen3,only this engine differs,rare_to_common,402,2.0,0.065
+ALL,Qwen3,only this engine differs,common_to_rare,599,3.0,0.097
+ALL,Qwen3,only this engine differs,other_word,780,3.9,0.126
+ALL,Qwen3,only this engine differs,other,1559,7.8,0.252
+ALL,Nemotron,other side right,aae_standardized,92,0.2,0.015
+ALL,Nemotron,other side right,name,3750,7.3,0.607
+ALL,Nemotron,other side right,number,1914,3.7,0.31
+ALL,Nemotron,other side right,repeat_dropped,2316,4.5,0.375
+ALL,Nemotron,other side right,repeat_added,3874,7.5,0.627
+ALL,Nemotron,other side right,cutoff_added,435,0.8,0.07
+ALL,Nemotron,other side right,filler_dropped,600,1.2,0.097
+ALL,Nemotron,other side right,filler_added,414,0.8,0.067
+ALL,Nemotron,other side right,small_word_dropped,6106,11.8,0.988
+ALL,Nemotron,other side right,small_word_added,9155,17.7,1.481
+ALL,Nemotron,other side right,word_dropped,1633,3.2,0.264
+ALL,Nemotron,other side right,word_added,3132,6.1,0.507
+ALL,Nemotron,other side right,non_word,354,0.7,0.057
+ALL,Nemotron,other side right,short_form,458,0.9,0.074
+ALL,Nemotron,other side right,word_form,5375,10.4,0.869
+ALL,Nemotron,other side right,small_word_swap,4386,8.5,0.709
+ALL,Nemotron,other side right,rare_to_common,978,1.9,0.158
+ALL,Nemotron,other side right,common_to_rare,1185,2.3,0.192
+ALL,Nemotron,other side right,other_word,1663,3.2,0.269
+ALL,Nemotron,other side right,other,3889,7.5,0.629
+ALL,Nemotron,only this engine differs,aae_standardized,33,0.1,0.005
+ALL,Nemotron,only this engine differs,name,1956,7.3,0.316
+ALL,Nemotron,only this engine differs,number,1132,4.2,0.183
+ALL,Nemotron,only this engine differs,repeat_dropped,261,1.0,0.042
+ALL,Nemotron,only this engine differs,repeat_added,2533,9.5,0.41
+ALL,Nemotron,only this engine differs,cutoff_added,402,1.5,0.065
+ALL,Nemotron,only this engine differs,filler_dropped,61,0.2,0.01
+ALL,Nemotron,only this engine differs,filler_added,351,1.3,0.057
+ALL,Nemotron,only this engine differs,small_word_dropped,2279,8.6,0.369
+ALL,Nemotron,only this engine differs,small_word_added,6567,24.6,1.062
+ALL,Nemotron,only this engine differs,word_dropped,668,2.5,0.108
+ALL,Nemotron,only this engine differs,word_added,2484,9.3,0.402
+ALL,Nemotron,only this engine differs,non_word,214,0.8,0.035
+ALL,Nemotron,only this engine differs,short_form,82,0.3,0.013
+ALL,Nemotron,only this engine differs,word_form,2427,9.1,0.393
+ALL,Nemotron,only this engine differs,small_word_swap,1913,7.2,0.309
+ALL,Nemotron,only this engine differs,rare_to_common,415,1.6,0.067
+ALL,Nemotron,only this engine differs,common_to_rare,556,2.1,0.09
+ALL,Nemotron,only this engine differs,other_word,764,2.9,0.124
+ALL,Nemotron,only this engine differs,other,1545,5.8,0.25
+ALL,Whisper,other side right,aae_standardized,269,0.4,0.044
+ALL,Whisper,other side right,name,3335,4.9,0.539
+ALL,Whisper,other side right,number,1664,2.4,0.269
+ALL,Whisper,other side right,repeat_dropped,14917,21.9,2.413
+ALL,Whisper,other side right,repeat_added,1219,1.8,0.197
+ALL,Whisper,other side right,cutoff_added,17,0.0,0.003
+ALL,Whisper,other side right,filler_dropped,756,1.1,0.122
+ALL,Whisper,other side right,filler_added,21,0.0,0.003
+ALL,Whisper,other side right,small_word_dropped,12743,18.7,2.061
+ALL,Whisper,other side right,small_word_added,5420,8.0,0.877
+ALL,Whisper,other side right,word_dropped,6657,9.8,1.077
+ALL,Whisper,other side right,word_added,785,1.2,0.127
+ALL,Whisper,other side right,non_word,365,0.5,0.059
+ALL,Whisper,other side right,short_form,488,0.7,0.079
+ALL,Whisper,other side right,word_form,5697,8.4,0.921
+ALL,Whisper,other side right,small_word_swap,4542,6.7,0.735
+ALL,Whisper,other side right,rare_to_common,1142,1.7,0.185
+ALL,Whisper,other side right,common_to_rare,1151,1.7,0.186
+ALL,Whisper,other side right,other_word,2137,3.1,0.346
+ALL,Whisper,other side right,other,4725,6.9,0.764
+ALL,Whisper,only this engine differs,aae_standardized,146,0.4,0.024
+ALL,Whisper,only this engine differs,name,1726,4.3,0.279
+ALL,Whisper,only this engine differs,number,1075,2.7,0.174
+ALL,Whisper,only this engine differs,repeat_dropped,10060,25.2,1.627
+ALL,Whisper,only this engine differs,repeat_added,1052,2.6,0.17
+ALL,Whisper,only this engine differs,cutoff_added,12,0.0,0.002
+ALL,Whisper,only this engine differs,filler_dropped,36,0.1,0.006
+ALL,Whisper,only this engine differs,filler_added,7,0.0,0.001
+ALL,Whisper,only this engine differs,small_word_dropped,6861,17.2,1.11
+ALL,Whisper,only this engine differs,small_word_added,3513,8.8,0.568
+ALL,Whisper,only this engine differs,word_dropped,4332,10.9,0.701
+ALL,Whisper,only this engine differs,word_added,437,1.1,0.071
+ALL,Whisper,only this engine differs,non_word,220,0.6,0.036
+ALL,Whisper,only this engine differs,short_form,85,0.2,0.014
+ALL,Whisper,only this engine differs,word_form,2860,7.2,0.463
+ALL,Whisper,only this engine differs,small_word_swap,2342,5.9,0.379
+ALL,Whisper,only this engine differs,rare_to_common,647,1.6,0.105
+ALL,Whisper,only this engine differs,common_to_rare,744,1.9,0.12
+ALL,Whisper,only this engine differs,other_word,1330,3.3,0.215
+ALL,Whisper,only this engine differs,other,2428,6.1,0.393
+ALL,Canary,other side right,aae_standardized,0,0.0,0.0
+ALL,Canary,other side right,name,0,0.0,0.0
+ALL,Canary,other side right,number,116,1.4,0.381
+ALL,Canary,other side right,repeat_dropped,2381,29.7,7.818
+ALL,Canary,other side right,repeat_added,18,0.2,0.059
+ALL,Canary,other side right,cutoff_added,2,0.0,0.007
+ALL,Canary,other side right,filler_dropped,16,0.2,0.053
+ALL,Canary,other side right,filler_added,3,0.0,0.01
+ALL,Canary,other side right,small_word_dropped,1447,18.1,4.751
+ALL,Canary,other side right,small_word_added,491,6.1,1.612
+ALL,Canary,other side right,word_dropped,757,9.4,2.486
+ALL,Canary,other side right,word_added,94,1.2,0.309
+ALL,Canary,other side right,non_word,130,1.6,0.427
+ALL,Canary,other side right,short_form,47,0.6,0.154
+ALL,Canary,other side right,word_form,683,8.5,2.243
+ALL,Canary,other side right,small_word_swap,382,4.8,1.254
+ALL,Canary,other side right,rare_to_common,280,3.5,0.919
+ALL,Canary,other side right,common_to_rare,140,1.7,0.46
+ALL,Canary,other side right,other_word,404,5.0,1.327
+ALL,Canary,other side right,other,620,7.7,2.036
+ALL,Canary,only this engine differs,aae_standardized,0,0.0,0.0
+ALL,Canary,only this engine differs,name,0,0.0,0.0
+ALL,Canary,only this engine differs,number,35,1.2,0.115
+ALL,Canary,only this engine differs,repeat_dropped,240,8.2,0.788
+ALL,Canary,only this engine differs,repeat_added,15,0.5,0.049
+ALL,Canary,only this engine differs,cutoff_added,1,0.0,0.003
+ALL,Canary,only this engine differs,filler_dropped,2,0.1,0.007
+ALL,Canary,only this engine differs,filler_added,0,0.0,0.0
+ALL,Canary,only this engine differs,small_word_dropped,528,18.0,1.734
+ALL,Canary,only this engine differs,small_word_added,214,7.3,0.703
+ALL,Canary,only this engine differs,word_dropped,431,14.7,1.415
+ALL,Canary,only this engine differs,word_added,47,1.6,0.154
+ALL,Canary,only this engine differs,non_word,65,2.2,0.213
+ALL,Canary,only this engine differs,short_form,35,1.2,0.115
+ALL,Canary,only this engine differs,word_form,352,12.0,1.156
+ALL,Canary,only this engine differs,small_word_swap,172,5.9,0.565
+ALL,Canary,only this engine differs,rare_to_common,185,6.3,0.607
+ALL,Canary,only this engine differs,common_to_rare,71,2.4,0.233
+ALL,Canary,only this engine differs,other_word,251,8.6,0.824
+ALL,Canary,only this engine differs,other,288,9.8,0.946
+ALL,Granite,other side right,aae_standardized,0,0.0,0.0
+ALL,Granite,other side right,name,0,0.0,0.0
+ALL,Granite,other side right,number,178,2.2,0.584
+ALL,Granite,other side right,repeat_dropped,2598,32.8,8.53
+ALL,Granite,other side right,repeat_added,19,0.2,0.062
+ALL,Granite,other side right,cutoff_added,0,0.0,0.0
+ALL,Granite,other side right,filler_dropped,18,0.2,0.059
+ALL,Granite,other side right,filler_added,3,0.0,0.01
+ALL,Granite,other side right,small_word_dropped,1609,20.3,5.283
+ALL,Granite,other side right,small_word_added,348,4.4,1.143
+ALL,Granite,other side right,word_dropped,765,9.6,2.512
+ALL,Granite,other side right,word_added,78,1.0,0.256
+ALL,Granite,other side right,non_word,117,1.5,0.384
+ALL,Granite,other side right,short_form,11,0.1,0.036
+ALL,Granite,other side right,word_form,519,6.5,1.704
+ALL,Granite,other side right,small_word_swap,412,5.2,1.353
+ALL,Granite,other side right,rare_to_common,193,2.4,0.634
+ALL,Granite,other side right,common_to_rare,130,1.6,0.427
+ALL,Granite,other side right,other_word,259,3.3,0.85
+ALL,Granite,other side right,other,675,8.5,2.216
+ALL,Granite,only this engine differs,aae_standardized,0,0.0,0.0
+ALL,Granite,only this engine differs,name,0,0.0,0.0
+ALL,Granite,only this engine differs,number,73,2.8,0.24
+ALL,Granite,only this engine differs,repeat_dropped,443,17.0,1.455
+ALL,Granite,only this engine differs,repeat_added,17,0.7,0.056
+ALL,Granite,only this engine differs,cutoff_added,0,0.0,0.0
+ALL,Granite,only this engine differs,filler_dropped,2,0.1,0.007
+ALL,Granite,only this engine differs,filler_added,1,0.0,0.003
+ALL,Granite,only this engine differs,small_word_dropped,582,22.4,1.911
+ALL,Granite,only this engine differs,small_word_added,126,4.8,0.414
+ALL,Granite,only this engine differs,word_dropped,367,14.1,1.205
+ALL,Granite,only this engine differs,word_added,32,1.2,0.105
+ALL,Granite,only this engine differs,non_word,58,2.2,0.19
+ALL,Granite,only this engine differs,short_form,3,0.1,0.01
+ALL,Granite,only this engine differs,word_form,185,7.1,0.607
+ALL,Granite,only this engine differs,small_word_swap,179,6.9,0.588
+ALL,Granite,only this engine differs,rare_to_common,80,3.1,0.263
+ALL,Granite,only this engine differs,common_to_rare,66,2.5,0.217
+ALL,Granite,only this engine differs,other_word,123,4.7,0.404
+ALL,Granite,only this engine differs,other,267,10.3,0.877

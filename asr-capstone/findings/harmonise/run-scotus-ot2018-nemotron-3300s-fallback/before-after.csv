@@ -1,0 +1,2 @@
+model,term,cases,leaderboard,standard_before,standard_after,standard_change,lowercase_nopunct_before,lowercase_nopunct_after,lowercase_nopunct_change,verbatim_before,verbatim_after,verbatim_change
+Nemotron-3.5-Transcribe-30B-A4B-3300s-fallback,OT2018,71,6.053,6.053,5.583,-0.47,8.211,7.96,-0.251,18.963,18.484,-0.479

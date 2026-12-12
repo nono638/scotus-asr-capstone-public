@@ -2,12 +2,48 @@
 
 Coursework folder for the Fall 2026 semester, and a git repository (see Version control).
 
-Most of it is the ASR capstone in `asr-capstone/`. Start there with
-`asr-capstone/WHERE-I-LEFT-OFF.md`: the state of the work, the results, and which file
-holds what. The corpus and the full runs live outside the repository on
-`D:/scotus-corpus/`, which only the 5090 laptop has.
+Most of it is the ASR capstone in `asr-capstone/`. Start there with two files:
+
+- `asr-capstone/WHERE-I-LEFT-OFF.md`: the state of the work now, the last few weeks'
+  entries, and the open work.
+- `asr-capstone/README.md`: the map. Every folder and document, which file answers which
+  question, and the rules for where new things go.
+
+The corpus and the full runs live outside the repository on `D:/scotus-corpus/`, which
+only the 5090 laptop has.
+
+My decisions about the website are logged in `asr-capstone/site-decisions.md`. Read it
+before changing the site, and add a dated entry whenever I decide something about it.
+
+After any change to transcripts, scoring, the normalizer or the judges' answers, bring the
+site's numbers up to date with `python asr-capstone/tools/rebuild.py` (`--dry-run` first;
+`--deploy` to publish), not by running the build tools one by one. Numbers in the site's
+sentences come from `asr-capstone/tools/site_stats.py`, never typed in.
 
 <!-- TODO: replace with the actual course name and number once the semester starts. -->
+
+## Where things are, and where new things go
+
+The layout is described in `asr-capstone/README.md` and three indexes: `tools/README.md`,
+`findings/README.md` and `notebooks/README.md`. Look a tool or a result up there before
+searching the code. Keep them true as the work grows:
+
+- **Do not move or rename tools, results folders or the documents in `asr-capstone/`.**
+  The tools import each other by bare name and find the data from their own location, and
+  about 140 other files name a tool by its path. A new tool goes directly in `tools/`.
+- **A new analysis is three things:** a script in `tools/` with a docstring (the question,
+  how to run it, what it writes); a folder under `findings/` with its own `README.md`; and,
+  if a reader needs a write-up, a notebook that reads only `findings/`.
+- **Then add a line to each index it belongs in**, and one to the map for a new document
+  or folder. `asr-capstone/pipeline/tests/test_repo_map.py` fails until they are there. Run
+  it after adding anything (a second, no GPU), from `asr-capstone/pipeline`:
+  `..\..\.venv\Scripts\python.exe -m pytest tests/test_repo_map.py`
+- **`WHERE-I-LEFT-OFF.md` holds the present.** A new entry goes at the top of "Recent
+  entries", and "The state of it now" is corrected when the state changes. When the file
+  passes about 1,200 lines, move its oldest entries, unchanged, to the top of
+  `WHERE-I-LEFT-OFF-archive.md`. Do not read the archive at the start of a session; open
+  it only to trace how something came about.
+- **A retired script** moves to `tools/archive/`, with a line in `tools/archive/README.md`.
 
 ## Never contact anyone on my behalf
 

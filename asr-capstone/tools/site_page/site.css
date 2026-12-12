@@ -8,61 +8,104 @@
   --t2010: #87a6e8; --t2017: #ec9468; --t2021: #a8c46a; --t2025: #c99adb; } }
 :root[data-theme="dark"] { --t2010: #87a6e8; --t2017: #ec9468; --t2021: #a8c46a; --t2025: #c99adb; }
 
-body { font: 16px/1.6 var(--font-ui); }
+body { font: 17px/1.6 var(--font-ui); }
 .wrap { max-width: var(--wide); margin: 0 auto; padding: 20px max(16px, env(safe-area-inset-right, 0px)) 80px max(16px, env(safe-area-inset-left, 0px)); }
 .column { max-width: var(--measure); }
-h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.15; text-wrap: balance; margin: 0; }
-h1 { font-size: clamp(2rem, 4.6vw, 3.4rem); max-width: 22ch; letter-spacing: -.01em; margin-top: 28px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.12; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.2rem, 5vw, 3.7rem); max-width: 22ch; letter-spacing: -.015em; margin-top: 28px; }
+h1:focus { outline: none; }
 h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin-top: 80px; }
 h3 { font-size: 1.2rem; margin-top: 32px; }
 p { margin: 14px 0 0; }
-.lede { font-family: var(--font-display); font-size: 1.2rem; line-height: 1.5; color: var(--muted); max-width: 40rem; margin-top: 18px; }
-.about { font-size: 14px; color: var(--muted); margin: 0; }
-.source { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
-.source code, code { font-family: var(--font-transcript); font-size: .92em; }
+.lede { font-family: var(--font-display); font-size: 1.3rem; line-height: 1.5; color: var(--muted); max-width: 40rem; margin-top: 18px; }
+.about { font-size: 15px; color: var(--muted); margin: 0; }
+.stat-hint { display: block; font: 400 13px/1.4 var(--font-ui); color: var(--muted); margin-top: 2px; }
+.source { font-size: 14px; color: var(--muted); margin-top: 10px; }
+.source code, code { font-family: var(--font-code); font-size: .88em; }
 a { color: var(--accent); text-underline-offset: 3px; }
 .num { font-variant-numeric: tabular-nums; }
-.hint { font-size: 13px; color: var(--muted); margin-top: 10px; }
+.hint { font-size: 15px; color: var(--muted); margin-top: 10px; }
 
-/* ---- the bar across the top: the site and its data sets --------------------- */
-.site-nav { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; border-bottom: 1px solid var(--rule); padding-bottom: 10px; font-size: 15px; }
-.site-nav .home { font-family: var(--font-display); font-size: 1.05rem; color: var(--ink); text-decoration: none; margin-right: auto; }
-.site-nav .links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
-.site-nav .recordings { flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 14px; font-size: 13px; color: var(--muted); }
-.site-nav a { color: var(--ink); opacity: .78; text-decoration: none; }
-.site-nav .recordings a { color: var(--accent); opacity: 1; }
-.site-nav .recordings a::after { content: " ↗"; }
-.site-nav .recordings a[aria-current]::after { content: none; }
-.site-nav .own { flex-basis: 100%; text-align: right; font-size: 13px; }
-.site-nav .own a { color: var(--accent); opacity: 1; }
-.site-nav a:hover { color: var(--accent); opacity: 1; }
-.site-nav a[aria-current="page"] { color: var(--ink); opacity: 1; font-weight: 600; box-shadow: inset 0 -2px 0 var(--diff); }
+/* ---- the bar across the top: web/widget/menu.js ------------------------------ */
+.skip-link { position: absolute; left: -999px; top: 8px; z-index: 60; background: var(--card); color: var(--accent); padding: 10px 14px; border-radius: 8px; }
+.skip-link:focus { left: 12px; }
+.site-nav { font-size: 16px; }
+.site-nav a { color: var(--ink); text-decoration: none; }
+.site-nav a:hover { color: var(--accent); }
+.nav-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 26px; }
+.site-nav .home { font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; margin-right: auto; line-height: 1.2; }
+.nav-groups, .nav-pages { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 26px; }
+.nav-groups a { display: block; padding: 10px 0; font-weight: 600; }
+.nav-groups a[aria-current] { box-shadow: inset 0 -3px 0 var(--accent); }
+.site-nav .nav-sign a { display: block; padding: 10px 0; color: var(--accent); }
+.nav-row { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin-top: 4px; font-size: 15px; }
+.site-nav .nav-row a { display: block; padding: 9px 0; color: var(--muted); }
+.site-nav .nav-row a:hover { color: var(--accent); }
+.site-nav .nav-row a[aria-current] { color: var(--ink); font-weight: 700; }
+.nav-all { display: none; }
+.menu-toggle { display: none; font: inherit; font-size: 16px; min-height: 44px; padding: 0 18px; border: 1.5px solid var(--control); border-radius: 999px; background: var(--card); color: var(--ink); cursor: pointer; }
+@media (max-width: 760px) {
+  .nav-groups, .nav-sign { display: none; }
+  .menu-toggle { display: inline-block; }
+  .site-nav.open .nav-all { display: block; border-top: 1px solid var(--rule); margin-top: 10px; }
+  .site-nav.open .nav-row { display: none; }
+  .nav-all p { margin: 14px 0 0; font-weight: 700; }
+  .nav-all ul { list-style: none; margin: 0; padding: 0 0 0 14px; }
+  .nav-all a { display: block; padding: 10px 0; }
+  .nav-all a[aria-current] { font-weight: 700; }
+  /* The group's pages: one line that scrolls sideways, not a stack. */
+  .nav-pages { flex-wrap: nowrap; overflow-x: auto; }
+  .site-nav .nav-row a { white-space: nowrap; padding: 12px 0; }
+}
 
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 14px 24px; margin-top: 24px; max-width: 56rem; }
-.facts div { font-size: 14px; color: var(--muted); }
+.facts div { font-size: 15px; color: var(--muted); }
 .facts b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 2rem; color: var(--ink); font-variant-numeric: tabular-nums; }
 
 /* ---- where it goes wrong: four kinds, each a sheet of cards ------------------- */
 .kinds-index { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.kinds-index a { display: inline-block; border: 1px solid var(--rule); border-radius: 999px; padding: 4px 12px; font-size: 14px; text-decoration: none; color: var(--ink); background: var(--card); }
+.kinds-index a { display: inline-block; border: 1.5px solid var(--control); border-radius: 999px; padding: 7px 14px; font-size: 15px; text-decoration: none; color: var(--ink); background: var(--card); }
 .kinds-index a:hover { border-color: var(--accent); }
 .kinds-index small { color: var(--muted); margin-left: 6px; font-variant-numeric: tabular-nums; }
 .kind-section { margin-top: 56px; scroll-margin-top: 16px; }
 .kind-section > h3 { font-size: clamp(1.3rem, 2.2vw, 1.6rem); margin-top: 0; }
 .kind-section .why { max-width: var(--measure); }
+/* A section's point in one sentence, then the detail smaller (13 Nov: "too text intensive"). */
+.headline { font: 500 clamp(20px, 2.2vw, 25px)/1.35 var(--font-display); color: var(--ink); max-width: 46rem; margin: 10px 0 0; }
+.small { font-size: 16px; line-height: 1.55; color: var(--muted); }
+details.more { margin-top: 8px; font-size: 15px; color: var(--muted); }
+details.more summary { cursor: pointer; color: var(--accent); width: max-content; }
+details.more p { margin: 6px 0 0; line-height: 1.55; }
 .kind-counts { max-width: 40rem; margin-top: 14px; }
 .kind-empty { color: var(--muted); font-style: italic; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 31rem), 1fr)); gap: 18px; margin-top: 20px; }
-.failure-card { background: var(--card); border: 1px solid var(--rule); border-left: 3px solid var(--diff); border-radius: 6px;
-                padding: 16px 18px 16px 22px; display: grid; gap: 10px; min-width: 0; }
-.failure-card .card-kind { font-size: 13px; font-weight: 600; color: var(--diff); margin: 0; }
-.failure-card h3 { margin: 0; font-size: 1.1rem; font-style: italic; }
-.failure-card .card-where { font-size: 13px; color: var(--muted); margin: 0; }
-.failure-card .card-note { font-size: 15px; margin: 0; }
-.failure-card .card-heard { font-size: 12px; color: var(--muted); margin: 0; }
-.failure-card mark:empty::before { content: "nothing here"; font-family: var(--font-ui); font-size: 12px; }
-.failure-card mark:empty { background: transparent; border: 1px dashed var(--gap); color: var(--gap); }
-.more-cards { font: inherit; font-size: 14px; margin-top: 14px; border: 1px solid var(--rule); background: var(--card); color: var(--accent); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+/* A card's colour says its kind of error (13 Oct), on its top edge and its label. */
+.failure-card { --kind: var(--diff); background: var(--card); border: 1px solid var(--rule); border-top: 4px solid var(--kind); border-radius: 12px;
+                padding: 18px 22px; display: grid; gap: 12px; min-width: 0; align-content: start; }
+.failure-card[data-kind="meaning"] { --kind: var(--e-meaning); }
+.failure-card[data-kind="invented"] { --kind: var(--e-invented); }
+.failure-card[data-kind="edits"] { --kind: var(--e-edits); }
+.failure-card[data-kind="skips"] { --kind: var(--e-skips); }
+.failure-card .card-kind { font-size: 15px; font-weight: 700; color: var(--kind); margin: 0; }
+/* "Error type: negation error": the type holds its definition (cards.js, kindLine). */
+.failure-card .card-kind button.stat { white-space: nowrap; }
+.failure-card .card-kind .stat-tip { font-weight: 400; }
+.failure-card .card-kind button.stat:hover, .failure-card .card-kind button.stat[aria-expanded="true"] { color: var(--kind); text-decoration-style: solid; }
+.failure-card h3 { margin: 0; font-size: 1.35rem; font-weight: 600; }
+.failure-card .card-where { font-size: 15px; color: var(--muted); margin: 0; }
+.failure-card .card-note { font-size: 17px; margin: 0; }
+/* The one sentence on every card, under the transcripts (6 Dec 2026). */
+.failure-card .card-explain { font-size: 17px; line-height: 1.5; margin: 0; max-width: 40rem; }
+.failure-card .card-heard { font-size: 14px; color: var(--muted); margin: 0; }
+.failure-card mark:empty::before { content: "nothing here"; font-family: var(--font-ui); font-size: 14px; }
+.failure-card mark:empty { background: transparent; border: 1px dashed var(--muted); color: var(--muted); }
+.card-share { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0; font-size: 14px; }
+.share-card { font: inherit; font-size: 15px; min-height: 36px; padding: 0 14px; border: 1.5px solid var(--control); border-radius: 999px; background: var(--card); color: var(--accent); cursor: pointer; }
+.share-card:hover { border-color: var(--accent); }
+.share-said { color: var(--muted); }
+.share-said:empty { display: none; }
+.cards.single { grid-template-columns: minmax(0, 48rem); }
+.more-cards { font: inherit; font-size: 16px; margin-top: 16px; border: 1.5px solid var(--control); background: var(--card); color: var(--accent); border-radius: 999px; padding: 9px 18px; cursor: pointer; }
 
 /* ---- the front page's opening: one failure, large ----------------------------- */
 .feature { margin-top: 30px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 20rem); gap: 24px 40px; align-items: start; }
@@ -74,19 +117,42 @@ a { color: var(--accent); text-underline-offset: 3px; }
 @media (max-width: 860px) { .feature { grid-template-columns: 1fr; } }
 
 .kind-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 18px 28px; margin-top: 22px; }
-.kind-grid > div { border-top: 2px solid var(--ink); padding-top: 10px; font-size: 15px; }
-.kind-grid b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 1.2rem; margin-bottom: 4px; }
-.kind-grid ul { list-style: none; padding: 0; margin: 10px 0 0; font-size: 14px; display: grid; gap: 2px; }
+.kind-grid > div { border-top: 4px solid var(--kind, var(--ink)); padding-top: 10px; font-size: 16px; }
+.kind-grid > div[data-kind="opposite"], .kind-grid > div[data-kind="meaning"] { --kind: var(--e-meaning); }
+.kind-grid > div[data-kind="fact"] { --kind: var(--e-fact); }
+.kind-grid > div[data-kind="invented"] { --kind: var(--e-invented); }
+.kind-grid > div[data-kind="skips"] { --kind: var(--e-skips); }
+.kind-grid > div[data-kind="edits"] { --kind: var(--e-edits); }
+.kind-grid b { display: block; font-family: var(--font-display); font-weight: 600; font-size: 1.3rem; margin-bottom: 4px; }
+.kind-grid ul { list-style: none; padding: 0; margin: 10px 0 0; font-size: 15px; display: grid; gap: 2px; }
 .kind-grid li { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px dotted var(--rule); }
 .kind-grid li span:last-child { font-variant-numeric: tabular-nums; color: var(--muted); }
 
-.datasets { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 18px; margin-top: 20px; }
-.dataset-card { display: grid; gap: 6px; align-content: start; background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 16px 18px; color: var(--ink); text-decoration: none; }
-a.dataset-card:hover { border-color: var(--accent); }
-.dataset-card b { font-family: var(--font-display); font-weight: 400; font-size: 1.3rem; }
-.dataset-card span { font-size: 14px; color: var(--muted); }
-.dataset-card p { margin: 4px 0 0; font-size: 15px; }
-.dataset-card .go { color: var(--accent); font-size: 14px; }
+/* The data sets: the corpus's name large, what it is beneath (14 Nov 2026). */
+.datasets { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0 28px; margin-top: 22px; border-top: 2px solid var(--ink); }
+.dataset-card { display: grid; gap: 4px; align-content: start; padding: 18px 0 20px; color: var(--ink); border-bottom: 1px solid var(--rule); }
+.dataset-card .name { font-family: var(--font-display); font-weight: 600; font-size: 2rem; line-height: 1.05; color: var(--ink); text-decoration: none; }
+.dataset-card .name:hover { color: var(--accent); }
+.dataset-card .what { font-size: 17px; font-weight: 700; color: var(--muted); }
+.dataset-card span { font-size: 15px; color: var(--muted); }
+.dataset-card p { margin: 6px 0 4px; font-size: 16px; }
+.dataset-card .go { color: var(--accent); font-size: 16px; padding: 4px 0; }
+
+/* ---- the front page's opening: listen first (14 Nov 2026) ---------------------- */
+/* 4 Dec 2026 (Noah): the first clip is a standard card (web/widget/cards.js), so the big
+   round button and the wide waveform that were here are gone. */
+#hero { margin-top: 30px; }
+.wave .bar { fill: var(--faint); opacity: .55; }
+.wave .bar.done { fill: var(--accent); opacity: 1; }
+.wave .err { fill: var(--mark); }
+.wave svg { display: block; width: 100%; cursor: pointer; }
+.card-wave { margin: 12px 0 6px; }
+.card-wave svg { height: 44px; }
+@media (max-width: 600px) {
+  .lede { font-size: 1.1rem; margin-top: 12px; }
+  .about { font-size: 14px; }
+  h1 { margin-top: 18px; }
+}
 
 /* ---- the Supreme Court's Figure 1 --------------------------------------------- */
 .hero-tools { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-top: 22px; }
@@ -125,31 +191,47 @@ button.term-cell:hover { border-color: var(--accent); }
 
 .switch-row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-top: 18px; }
 .roadmap { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 6px; }
-.roadmap li { display: grid; grid-template-columns: 5rem 1fr; gap: 10px; font-size: 15px; }
-.roadmap .state { font-size: 12px; color: var(--muted); padding-top: 3px; }
+.roadmap li { display: grid; grid-template-columns: 5rem 1fr; gap: 10px; font-size: 16px; }
+.roadmap .state { font-size: 14px; color: var(--muted); padding-top: 2px; }
 .roadmap li.done .state { color: var(--done); font-weight: 600; }
-footer { margin-top: 90px; border-top: 1px solid var(--rule); padding-top: 16px; font-size: 13px; color: var(--muted); max-width: var(--measure); }
+footer { margin-top: 90px; border-top: 1px solid var(--rule); padding-top: 16px; font-size: 14px; color: var(--muted); max-width: var(--measure); }
 footer p { margin: 6px 0 0; }
 
 /* ---- the link to the data set, the big picture, who wrote the record ---------- */
 .go-source { margin-top: 20px; }
-.source-button { display: inline-block; border: 1px solid var(--accent); border-radius: 6px; padding: 8px 14px; font-weight: 600; text-decoration: none; background: var(--accent-soft); }
+.source-button { display: inline-block; border: 1.5px solid var(--accent); border-radius: 999px; padding: 9px 18px; font-weight: 700; text-decoration: none; background: var(--accent-soft); }
 .source-button::after { content: " ↗"; }
+/* The way into the whole recordings (18 Nov 2026): filled, so it is the first thing to press. */
+.go-source { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.listen-button { display: inline-block; border-radius: 999px; padding: 10px 20px; font-weight: 700; text-decoration: none; background: var(--accent); color: var(--on-accent, #fff); border: 1.5px solid var(--accent); }
+.listen-button::before { content: "▶\FE0E  "; }
+.listen-button.text-only::before { content: none; }
+.listen-button:hover { filter: brightness(1.08); }
+.listen-button.big { font-size: 1.15rem; padding: 14px 26px; }
+.whole-panel { background: var(--accent-soft); border-radius: 16px; padding: 26px clamp(18px, 3vw, 34px); margin-top: 36px; }
+.whole-panel h2 { margin-top: 0; }
+.whole-panel #whole-text { max-width: 46rem; font-size: 17px; }
+.whole-panel .facts { margin: 8px 0 14px; }
 .big-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 24px 40px; margin-top: 26px; }
+.big-grid > div { min-width: 0; }
+@media (min-width: 64rem) { .big-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } }
 .big-grid h3 { margin-top: 0; }
 .big-grid .table-wrap, .big-grid table { margin-top: 10px; }
 #classes { overflow-x: auto; }
 .plain-bars { margin-top: 12px; }
 .plain-bars .bar-row { grid-template-columns: minmax(5rem, 8rem) 1fr 4rem; }
-.truth { margin-top: 70px; background: var(--card); border: 1px solid var(--rule); border-left: 4px solid var(--record); border-radius: 6px; padding: 4px 22px 18px; max-width: 52rem; }
+.truth { margin-top: 70px; background: var(--card); border: 1px solid var(--rule); border-left: 4px solid var(--record); border-radius: 12px; padding: 4px 24px 20px; max-width: 52rem; }
 .truth h2 { margin-top: 18px; font-size: clamp(1.3rem, 2.2vw, 1.6rem); }
 .truth ul { margin: 12px 0 0; padding-left: 20px; display: grid; gap: 4px; }
-.truth-small { font-size: 14px; color: var(--muted); }
+.truth-small { font-size: 15px; color: var(--muted); }
 .truth-small b { color: var(--ink); font-weight: 600; }
 
 /* ---- back to the top ------------------------------------------------------------ */
-.to-top { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: 18px; z-index: 20; font: inherit; font-size: 14px; font-weight: 600;
-          border: 1px solid var(--rule); background: var(--card); color: var(--accent); border-radius: 999px; padding: 8px 14px; cursor: pointer; box-shadow: 0 2px 8px rgb(20 33 61 / .15); }
+/* Small and round, and the page ends with room for it, so it never sits on the last words. */
+.to-top { position: fixed; right: max(12px, env(safe-area-inset-right, 0px)); bottom: 14px; z-index: 20; font: inherit; font-size: 0; width: 44px; height: 44px;
+          border: 1.5px solid var(--control); background: var(--card); color: var(--accent); border-radius: 50%; padding: 0; cursor: pointer; box-shadow: 0 2px 8px rgb(20 33 61 / .15); }
+.to-top::before { content: "\2191"; font-size: 20px; font-weight: 700; }
+body:has(.to-top) .wrap { padding-bottom: 96px; }
 .to-top:hover { border-color: var(--accent); }
 .to-top[hidden] { display: none; }
 .dataset-card .go + .go { margin-top: -2px; }
@@ -157,8 +239,129 @@ footer p { margin: 6px 0 0; }
 .across .source-button::after { content: none; }
 
 /* ---- who made what, under what licence ------------------------------------------- */
-.credit-list { display: grid; gap: 16px; margin-top: 12px; font-size: 13.5px; color: var(--muted); max-width: var(--measure); }
-.credit-one h3 { font-size: 14px; margin: 0; color: var(--ink); }
+.credit-list { display: grid; gap: 16px; margin-top: 12px; font-size: 15px; color: var(--muted); max-width: var(--measure); }
+.credit-one h3 { font-size: 16px; margin: 0; color: var(--ink); }
 .credit-one p { margin: 4px 0 0; }
 .credit-one ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 4px; }
 .credit-one summary { cursor: pointer; margin-top: 6px; color: var(--accent); }
+
+/* A statistic inside a sentence (site.js, rich()): dotted underline; its detail opens in
+   a small box above the line. */
+button.stat { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: help;
+  text-decoration: underline dotted; text-decoration-color: var(--accent); text-underline-offset: 0.2em;
+  text-decoration-thickness: 1.5px; display: inline; line-height: inherit; letter-spacing: inherit; }
+button.stat:hover, button.stat[aria-expanded="true"] { color: var(--accent); }
+button.stat:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.stat-tip { position: fixed; z-index: 50; box-sizing: border-box; padding: 10px 12px; border-radius: 6px;
+  background: var(--card); color: var(--ink); border: 1px solid var(--rule); box-shadow: 0 6px 20px rgb(0 0 0 / 0.18);
+  font: 400 0.85rem/1.45 var(--font-ui); text-align: left; letter-spacing: normal; text-transform: none; }
+.stat-tip[hidden] { display: none; }
+.stat-tip a { color: var(--accent); }
+.dataset-card .listen-button { justify-self: start; margin: 8px 0 4px; }
+
+/* Data sets and speech engines named in the text (site.js nameTags, 18 Nov 2026). */
+.name-tag { border-radius: 4px; padding: 0 .18em; white-space: nowrap; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.name-tag.dataset { background: var(--tag-dataset); }
+.name-tag.engine { background: var(--tag-engine); }
+.name-tag.engine::before { content: ""; display: inline-block; width: .5em; height: .5em; border-radius: 50%;
+  background: var(--dot, var(--muted)); margin-right: .28em; vertical-align: .08em; }
+a .name-tag { text-decoration: inherit; }
+@media (forced-colors: active) { .name-tag { border: 1px solid CanvasText; } }
+
+/* The front page's diagram (19 Nov 2026, Noah): the recording goes to a person and to an
+   algorithm, each writes a transcript, and you compare them with the audio. Left to right
+   on a wide screen; top to bottom on a phone, the two paths side by side. */
+.flow { margin: 28px 0 8px; max-width: 64rem; }
+.flow-grid { display: grid; align-items: stretch; gap: 10px 0;
+  grid-template-columns: minmax(0, 1.1fr) 40px minmax(0, 1fr) 34px minmax(0, 1fr) 40px minmax(0, 1fr);
+  grid-template-areas: "rec fork person a1 hdoc join you" "rec fork machine a2 mdoc join you"; }
+.flow-node { display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; border-radius: 10px;
+  background: var(--card); border: 1px solid var(--rule); font-size: 14px; line-height: 1.35; color: var(--ink); }
+.flow-node b { font-size: 15.5px; font-weight: 700; }
+.flow-node span { color: var(--muted); }
+.flow-icon { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7;
+  stroke-linecap: round; stroke-linejoin: round; color: var(--muted); margin-bottom: 2px; }
+.flow-rec { grid-area: rec; justify-content: center; }
+.flow-person { grid-area: person; }
+.flow-machine { grid-area: machine; background: var(--tag-engine); border-color: transparent; }
+.flow-human-doc { grid-area: hdoc; }
+.flow-machine-doc { grid-area: mdoc; background: var(--tag-engine); border-color: transparent; }
+.flow-you { grid-area: you; justify-content: center; text-decoration: none; background: var(--accent-soft);
+  border: 1.5px solid var(--accent); }
+.flow-you b, .flow-you .flow-icon { color: var(--accent); }
+.flow-you:hover { border-width: 2px; }
+.flow-you:hover b { text-decoration: underline; }
+.flow-fork, .flow-join, .flow-arrow { fill: none; stroke: var(--faint); stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.flow-fork { grid-area: fork; width: 100%; height: 100%; }
+.flow-join { grid-area: join; width: 100%; height: 100%; }
+.flow-arrow { width: 100%; height: 12px; align-self: center; }
+.flow-arrow.a1 { grid-area: a1; } .flow-arrow.a2 { grid-area: a2; }
+.flow .narrow { display: none; }
+.flow-cap { font-size: 16px; line-height: 1.55; color: var(--muted); max-width: 46rem; margin-top: 16px; }
+@media (max-width: 700px) {
+  .flow-grid { gap: 0 10px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "rec rec" "fork fork" "person machine" "a1 a2" "hdoc mdoc" "join join" "you you"; }
+  .flow .wide { display: none; }
+  .flow .narrow { display: block; }
+  .flow-fork, .flow-join { height: 30px; }
+  .flow-arrow { transform: rotate(90deg); width: 24px; height: 24px; justify-self: center; margin: 2px 0; }
+  .flow-node { font-size: 13.5px; padding: 10px 12px; }
+  .flow-cap { font-size: 15px; }
+}
+@media (forced-colors: active) { .flow-node { border: 1px solid CanvasText; } }
+
+/* "ground truth" on a card's reference line: in quotes, italic, with a hover note that a
+   person made it and may be wrong (Noah, 20 Nov 2026). */
+.compare-ref-title button.stat { font-style: italic; font-weight: inherit; }
+
+/* ---- 25 Nov 2026: cards first, then graphs, then writing ------------------------ */
+/* The card: title, player, the two transcripts, two buttons; the rest folds. */
+.cards { align-items: start; }
+.card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 4px 0 0; font-size: 15px; }
+.card-context { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; background: var(--accent); color: var(--on-accent);
+  font: 600 15px/1.2 var(--font-ui); text-decoration: none; }
+.card-context:hover { text-decoration: underline; }
+.card-actions .share-card { min-height: 40px; }
+.card-about { font-size: 15px; color: var(--muted); }
+.card-about > summary { cursor: pointer; color: var(--accent); width: max-content; padding: 4px 0; }
+.card-about p { margin: 6px 0 0; line-height: 1.5; max-width: 40rem; color: var(--ink); }
+.card-about p.card-where { color: var(--muted); }
+.listen-controls .label:empty { display: none; }
+
+/* A finding's page, and the pages made of short sections. */
+.prose > p, .prose > ul { max-width: var(--measure); }
+.prose > h2 { margin-top: 60px; }
+.prose > ul { padding-left: 1.1em; }
+.prose > ul li { margin-top: 10px; }
+.prose > .cards { max-width: 66rem; }
+.prose > .cards:has(> :only-child) { grid-template-columns: minmax(0, 46rem); }
+.answer { font: 400 1.3rem/1.5 var(--font-display); max-width: 42rem; margin-top: 18px; }
+.next-page { margin-top: 60px; border-top: 1px solid var(--rule); padding-top: 18px; }
+
+/* One sentence, as the score sees it. */
+.scored { margin: 26px 0 0; max-width: 54rem; }
+.scored-how { font-size: 14px; color: var(--muted); margin: 0 0 8px; max-width: none; }
+.scored-words { font: 400 clamp(1.15rem, 2.2vw, 1.5rem)/1.75 var(--font-transcript); color: var(--ink); margin: 10px 0 0; }
+.scored-words .missed { background: var(--mark); color: var(--mark-ink); padding: 1px 6px; border-radius: 3px; text-decoration: line-through; text-decoration-color: var(--strike); text-decoration-thickness: 2px; }
+.scored-words .missed.now { box-shadow: 0 0 0 3px var(--now); }
+.scored-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 8px 40px; margin-top: 18px; }
+.scored-two p { margin: 0; padding-top: 12px; border-top: 3px solid var(--done); color: var(--muted); font-size: 16px; line-height: 1.5; max-width: none; }
+.scored-two .harm { border-top-color: var(--e-meaning); }
+.scored-two b { display: block; font: 500 1.3rem/1.3 var(--font-display); color: var(--ink); }
+
+/* Lists of pages: what is in a group, and what each is for. */
+.page-list { max-width: 60rem; margin: 26px 0 0; }
+.page-list > div { display: grid; grid-template-columns: minmax(11rem, 17rem) minmax(0, 1fr); gap: 2px 32px; border-top: 1px solid var(--rule); padding: 18px 0; }
+.page-list dt { font: 500 1.3rem/1.25 var(--font-display); }
+.page-list dd { margin: 0; color: var(--muted); }
+.page-list dd > span { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin-top: 10px; }
+.page-list dd > span a { white-space: nowrap; }
+@media (max-width: 640px) { .page-list > div { grid-template-columns: 1fr; } }
+/* Highlights first, the whole recordings a quieter second (Noah, 25 Nov). */
+a.main-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 17px; text-decoration: none; }
+a.main-link:hover { text-decoration: underline; }
+a.quiet-link { font-size: 15px; color: var(--muted); }
+
+/* Where a card's link lands in a whole recording. */
+.word.m-here { outline: 3px solid var(--proof); outline-offset: 2px; border-radius: 3px; }

@@ -3,67 +3,196 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>/*TITLE*/</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600;700&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
 <style>
 /*TOKENS*/
 /*SITECSS*/
+
+/* ---- this page only (20 Nov 2026 redesign: one line per idea, the rest under a caret,
+   and pictures where the text was describing a process) ------------------------------ */
+.ds h2 { margin-top: 64px; }
+.ds header .more { max-width: 40rem; }
+/* The first card as near the top as it will go. */
+.ds h1 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); max-width: none; }
+.ds .lede { font-size: 1.15rem; max-width: 60rem; margin-top: 8px; }
+.ds .go-source { margin-top: 12px; }
+#highlights h2 { margin-top: 34px; }
+
+/* A process drawn as steps: left to right on a wide screen, top to bottom on a phone.
+   Used for how the human transcript was made and for how a card gets made. */
+.steps { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px 26px; max-width: 66rem;
+  grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); }
+.steps li { position: relative; display: flex; flex-direction: column; gap: 2px; padding: 10px 12px;
+  border-radius: 10px; background: var(--card); border: 1px solid var(--rule); font-size: 14px; line-height: 1.35; color: var(--ink); }
+.steps li b { font-size: 15px; font-weight: 700; }
+.steps li span { color: var(--muted); }
+.steps li.machine { background: var(--tag-engine); border-color: transparent; }
+.steps li.human { border-left: 3px solid var(--record); }
+.steps li.end { background: var(--accent-soft); border: 1.5px solid var(--accent); }
+.steps li.end b, .steps li.end a { color: var(--accent); }
+.steps li + li::before { content: ""; position: absolute; left: -22px; top: calc(50% - 1px); width: 16px; height: 2px; background: var(--faint); }
+.steps li + li::after { content: ""; position: absolute; left: -9px; top: calc(50% - 5px);
+  border: 5px solid transparent; border-left: 6px solid var(--faint); border-right: 0; }
+.steps-cap { font-size: 15px; color: var(--muted); margin-top: 10px; max-width: 46rem; }
+@media (max-width: 760px) {
+  .steps { grid-template-columns: 1fr; gap: 12px; }
+  .steps li { display: block; padding: 7px 12px; }
+  .steps li b::after { content: ": "; }
+  .steps li + li::before { left: 22px; top: -12px; width: 2px; height: 12px; }
+  .steps li + li::after { left: 18px; top: -6px; border: 5px solid transparent; border-top: 6px solid var(--faint); border-bottom: 0; }
+}
+@media (forced-colors: active) { .steps li { border: 1px solid CanvasText; } }
+
+/* Who wrote the reference: a slimmer box than before, the detail folded. */
+.ds .truth { margin-top: 72px; padding-bottom: 16px; }
+.ds .truth .steps { --n: 3; }
+.truth-lead { font-size: 17px; }
+
+/* The whole-recording panel, one line and the button. */
+.ds .whole-panel { padding: 20px clamp(18px, 3vw, 34px); margin-top: 32px; }
+.ds .whole-panel h2 { margin: 0; font-size: clamp(1.3rem, 2.2vw, 1.6rem); }
+.ds .whole-panel p { margin-top: 8px; }
+
+/* How to read a card: a key, drawn with the cards' own marks. */
+.card-key { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 8px 22px; max-width: 60rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); font-size: 15px; color: var(--muted); }
+.card-key li { display: grid; grid-template-columns: 6.6rem minmax(0, 1fr); gap: 10px; align-items: baseline; }
+.card-key .sw, .key-line .sw { justify-self: start; white-space: nowrap; color: var(--ink); font-family: var(--font-transcript); font-size: 16px; }
+.card-key .sw.ref, .key-line .sw.ref { display: inline-block; background: var(--bg); border-left: 3px solid var(--record); padding: 0 8px; font-family: var(--font-ui); font-size: 13px; font-weight: 700; }
+.card-key .soft, .key-line .soft { background: var(--mark-soft); padding: 0 4px; border-radius: 2px; }
+/* 3 Dec 2026: the word error rate before the first card, and a short key and the caution about
+   the human transcript before it too (they were 10 and 8 thousand pixels down). */
+.ds .rate-line { font-size: 16px; color: var(--muted); max-width: 60rem; margin-top: 8px; }
+.ds #wrong-intro { margin-top: 14px; }
+.key-line { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 6px 18px; max-width: 60rem; font-size: 14px; color: var(--muted); }
+.key-line li { display: inline-flex; align-items: baseline; gap: 8px; }
+.how-often { margin-top: 6px; }
+.card-key .sw.btn { font-family: var(--font-ui); font-size: 13px; padding: 2px 10px; min-height: 0; line-height: 1.4; pointer-events: none; }
+
+.ds .kind-section { margin-top: 40px; }
+.ds .kind-section:first-child { margin-top: 22px; }
+.ds .kind-section .more { margin-top: 6px; }
+.chart-title { font-size: 15px; color: var(--muted); margin-top: 18px; }
+.chart-title b { color: var(--ink); font-weight: 600; }
+.ds .plain-bars { max-width: 40rem; }
+.ds #rates-box { max-width: 60rem; margin-top: 24px; }
+.ds .kind-empty { max-width: var(--measure); }
+.ds #scores h3 { margin-top: 28px; }
+/* On a phone, an engine's bar on one line with its name (engine names are short). */
+@media (max-width: 640px) {
+  .ds .plain-bars .bar-row { grid-template-columns: 6.6rem 1fr 3.4rem; gap: 8px; }
+  .ds .plain-bars .bar-row .bar-label { grid-column: auto; }
+}
 </style>
 
 <!-- One data set's page. Every data set uses this template, filled with its own
-     data by tools/build_site.py: the big picture, who wrote the "true"
-     transcript, the failures by what they do to a reader, then the numbers. -->
-<div class="wrap">
+     data by tools/build_site.py. Order (20 Oct 2026): the finding, the cards, the scores,
+     the extras, how much is done. Redesigned 20 Nov 2026 (Noah: "too much text, not
+     enough diagrams"): each block opens with one sentence, the rest folds under "More". -->
+<div class="wrap ds">
   <nav class="site-nav" id="nav" aria-label="Pages"></nav>
   <header>
     <h1 id="title"></h1>
     <p class="lede" id="lede"></p>
-    <p class="go-source"><a id="home-link" class="source-button" target="_blank" rel="noopener"></a></p>
+    <p class="rate-line" id="rate-line"></p>
+    <p class="go-source"><a id="listen-top" class="quiet-link" hidden></a></p>
   </header>
 
+  <!-- 25 Nov 2026 (Noah): the cards lead, then the graphs, then the writing. -->
+  <section id="highlights">
+    <h2 id="highlights-head">Highlights</h2>
+    <ul class="kinds-index" id="kinds-index"></ul>
+    <!-- 3 Dec 2026: what a card is, how sure the human transcript is, how the cards were picked
+         and the key to their marks, before the first card. The full key stays under the cards. -->
+    <p class="column small" id="wrong-intro"></p>
+    <ul class="key-line" id="key-line" aria-label="The marks on a card">
+      <li><span class="sw ref">Reference</span><span>human transcript</span></li>
+      <li><span class="sw"><span class="proof-ring">word</span></span><span>the engine's error</span></li>
+      <li><span class="sw"><span class="proof-gap" role="img" aria-label="a small red circle"></span></span><span>words left out</span></li>
+      <li><span class="sw"><span class="soft">word</span></span><span>other differences</span></li>
+    </ul>
+    <div id="kinds"></div>
+    <details class="more" id="key-more"><summary>How to read a card</summary>
+    <ul class="card-key" id="card-key">
+      <li><span class="sw ref">Reference</span><span>The human transcript, with the words in question highlighted.</span></li>
+      <li><span class="sw"><span class="proof-ring">word</span></span><span>The engine's error the card is about.</span></li>
+      <li><span class="sw"><span class="proof-gap" role="img" aria-label="a small red circle"></span></span><span>Where the engine left words out.</span></li>
+      <li><span class="sw"><span class="soft">word</span></span><span>Other words that differ from the human transcript.</span></li>
+      <li><span class="sw btn" aria-hidden="true">▶ 16 seconds</span><span>Plays the clip. The word being spoken lights up; click a word to play from it.</span></li>
+    </ul>
+      <p>Each card plays a shorter and a longer stretch, cut between sentences where possible. The longer one also shows more of the text. Words count as different once both texts are normalized. Another engine's version sits under “For comparison”, a click away.</p></details>
+  </section>
+
   <section id="big">
-    <h2 class="column">The big picture</h2>
+    <h2 class="column">Overall accuracy</h2>
+    <p class="headline" id="big-head"></p>
     <div class="facts" id="facts"></div>
-    <div class="big-grid">
-      <div>
-        <h3>Error rate by engine</h3>
-        <p class="hint">Errors over every reference word, in percent, on the benchmark rule (case, punctuation and fillers ignored). Lower is better.</p>
-        <div id="rates"></div>
-      </div>
-      <div>
-        <h3>What the rules found, per hour of audio</h3>
-        <p class="hint" id="classes-hint"></p>
-        <div id="classes"></div>
-      </div>
+    <div id="rates-box">
+      <h3 id="rates-head">Word error rate (WER) by engine</h3>
+      <p class="hint">Errors per 100 words of the human transcript. Lower is better.</p>
+      <details class="more"><summary>How it is scored</summary>
+        <p>A word error is a substitution, a deletion or an insertion. We count them over every word of the reference transcript, pooled over the recordings. Both texts are normalized first, as the benchmarks do: case, punctuation and fillers are ignored.</p></details>
+      <div id="rates" class="no-tags"></div>
     </div>
   </section>
 
+  <section id="wrong">
+    <h2 class="column">How the cards were found</h2>
+    <p class="headline" id="wrong-head"></p>
+    <figure id="card-flow" style="margin: 0">
+      <!-- Step names (Noah, 20 Nov 2026): the field's own terms, not plain-English stand-ins
+           ("Lined up", "Rules flag", "AI judge"). The checks are a footnote, since they run at
+           several steps rather than as one step of their own. -->
+      <ol class="steps" id="flow-steps" style="--n: 6" aria-label="How a card gets made">
+        <li><b>The recording</b><span>the audio, as published</span></li>
+        <li class="machine"><b id="flow-engines">The engines</b><span>each writes its own transcript</span></li>
+        <li class="human"><b>Transcripts compared</b><span>each engine's, word by word, against the human transcript</span></li>
+        <li><b>Deterministic evaluation</b><span>fixed rules flag a lost “not”, a changed number, words in a pause</span></li>
+        <li class="machine"><b>LLM as a judge</b><span>Claude Sonnet, a large language model (LLM), reads each case and says what it does to the meaning</span></li>
+        <li class="end"><b><a href="#kinds-index">Interesting errors found algorithmically*</a></b><span>these become the cards</span></li>
+      </ol>
+      <figcaption class="steps-cap">How a card gets made. Data-integrity checks run at several steps in the pipeline.<br>
+        * Ranked by machine-learning models trained on the author's ratings, by ear, of <span id="flow-rated"></span> error spots.</figcaption>
+    </figure>
+    <details class="more column" id="wrong-more"><summary>How the cards were picked</summary></details>
+  </section>
+
+  <!-- Every recording, start to finish: just under the big picture since 18 Nov 2026 (Noah:
+       "the all recordings data should be featured much more prominently"). -->
+  <section id="whole" class="whole-panel">
+    <h2 id="whole-head">Every recording, start to finish</h2>
+    <p id="whole-line"></p>
+    <p><a id="whole-go" class="listen-button" hidden></a></p>
+    <details class="more"><summary>More</summary><div class="facts" id="whole-facts"></div><p id="whole-text"></p></details>
+  </section>
+
+  <!-- Who wrote the reference: after the cards since 20 Nov 2026, so the first card is nearer the top
+       (design audit, 14 Nov: it was 4.6 phone screens down). -->
   <section id="truth" class="truth">
     <h2>Who wrote the “true” transcript</h2>
-    <p id="truth-by"></p>
-    <p id="truth-doubt"></p>
-    <ul id="truth-links"></ul>
-    <p class="truth-small"><b>Licence:</b> <span id="truth-licence"></span></p>
-    <p class="truth-small"><b>Cite as:</b> <span id="truth-cite"></span></p>
-  </section>
-
-  <section id="wrong">
-    <h2 class="column">Where it goes wrong</h2>
-    <p class="column" id="wrong-intro"></p>
-    <ul class="kinds-index" id="kinds-index"></ul>
-    <div id="kinds"></div>
-    <p class="compare-key column">Each card plays a shorter and a longer stretch, both cut between sentences; the longer one also shows more of the text. The word being spoken lights up; click a word to play from it. A yellow highlight marks an engine's word that differs from the record; the highlighted words in the record are the ones in question.</p>
-  </section>
-
-  <section id="whole">
-    <h2 class="column">Every recording, start to finish</h2>
-    <p class="column" id="whole-text"></p>
+    <p class="truth-lead" id="truth-by"></p>
+    <ol class="steps" id="truth-steps" aria-label="How the human transcript was made"></ol>
+    <p class="go-source"><a id="home-link" class="source-button" target="_blank" rel="noopener"></a></p>
+    <p class="truth-small" id="truth-doubt"></p>
+    <details class="more"><summary>Sources, licence and how to cite</summary>
+      <p id="truth-quote"></p>
+      <p id="truth-doubt-more"></p>
+      <ul id="truth-links"></ul>
+      <p class="truth-small"><b>Licence:</b> <span id="truth-licence"></span></p>
+      <p class="truth-small"><b>Cite as:</b> <span id="truth-cite"></span></p>
+    </details>
   </section>
 
   <section id="scores">
-    <h2 class="column">Error rates by part</h2>
-    <p class="column" id="scores-intro"></p>
+    <h2 class="column">The scores in detail</h2>
+    <h3 id="scores-head"></h3>
+    <p class="hint" id="scores-intro"></p>
+    <details class="more"><summary>More</summary><p id="scores-more"></p><p id="scores-source"></p></details>
     <div id="scores-table" style="max-width: 52rem; margin-top: 14px"></div>
-    <p class="source" id="scores-source"></p>
+    <h3>What the rules flagged, per hour of audio</h3>
+    <p class="hint">Counted by the rules, fixed checks written in Python code, before any judge or ear has looked. So these are upper bounds: some of what a rule flags turns out not to be an error once it is read or heard.</p>
+    <details class="more" id="classes-more"><summary>More</summary></details>
+    <div id="classes" style="max-width: 60rem; overflow-x: auto"></div>
   </section>
 
   <div id="extras"></div>
@@ -71,12 +200,13 @@
   <section id="done">
     <h2 class="column">How much is done</h2>
     <p class="column" id="done-intro"></p>
-    <div class="coverage" id="coverage"></div>
-    <p class="key" id="coverage-key"></p>
-    <p class="source">Counted from the transcripts in each run folder when the page was built.</p>
+    <details class="more"><summary>Show the progress, part by part</summary>
+      <div class="coverage" id="coverage"></div>
+      <p class="key" id="coverage-key"></p>
+      <p class="source">Counted from the transcripts in each run folder when the page was built.</p></details>
   </section>
 
-  <footer><p id="credit"></p><div id="credits"></div><p id="built"></p></footer>
+  <footer><p id="credit"></p><details class="more"><summary>Full credit, as the licence asks</summary><div id="credits"></div></details><p id="built"></p></footer>
 </div>
 
 <script>
@@ -101,70 +231,140 @@
 <script>
 const D = /*DATA*/{};
 const engineColour = e => `var(--${e.toLowerCase()}, var(--accent))`;
+// The detail behind a one-line block, folded under a caret (20 Nov 2026).
+const fold = (texts, label = "More", cls = "more column") => {
+  const ps = [].concat(texts).filter(Boolean);
+  return ps.length ? el("details", { class: cls }, el("summary", {}, label), ...ps.map(t => typeof t === "string" ? el("p", {}, t) : t)) : "";
+};
 
 siteNav($("#nav"), D.pages, D.file);
 $("#title").textContent = D.title;
 $("#lede").textContent = D.lede;
+if (D.rateLine) $("#rate-line").append(D.rateLine + " ", el("a", { href: "#big" }, "Every engine's rate")); else $("#rate-line").remove();
+if (D.ledeMore) $("#lede").after(fold(D.ledeMore, "About this data set", "more"));
+if (D.bigHead) $("#big-head").textContent = D.bigHead; else $("#big-head").remove();
 $("#home-link").href = D.source.home[1];
 $("#home-link").textContent = `Go to the data set: ${D.source.home[0]}`;
 
 // ---- the big picture ----------------------------------------------------------
 D.facts.forEach(f => $("#facts").append(el("div", {}, el("b", {}, f.n), f.what)));
-Chart.plain($("#rates"), {
-  rows: D.big.rates.slice().sort((a, b) => a.rate - b.rate).map(r => ({ label: r.engine, value: r.rate, colour: engineColour(r.engine) })),
-  fmt: v => v.toFixed(1) + "%",
+// The whole data set first, then each of its terms or parts (24 Nov 2026: filtered by engine
+// and by part; it was four bars). The same numbers as "The scores in detail".
+const partCells = (rows, value) => D.scores.parts.flatMap(p => rows.filter(r => value(r, p.key) !== null)
+  .map(r => ({ dataset: p.key, engine: r.engine, values: value(r, p.key) })));
+const PARTS = [...D.scores.parts.filter(p => p.key === "all"), ...D.scores.parts.filter(p => p.key !== "all")]
+  .map(p => ({ key: p.key, name: p.key === "all" ? `All of ${D.name}` : p.label }));
+const partNames = D.corpus === "scotus" ? { datasets: "Terms", dataset: "Term" } : { datasets: "Parts", dataset: "Part" };
+const ENGINES = D.big.rates.map(r => r.engine);
+$("#rates-head").textContent = `Word error rate (WER) by engine and ${partNames.dataset.toLowerCase()}`;
+Chart.facets($("#rates"), {
+  cells: partCells(D.scores.rows, (r, k) => k === "all" ? { wer: D.big.rates.find(x => x.engine === r.engine)?.rate ?? r.all }
+    : r[k] === null || r[k] === undefined ? null : { wer: r[k] }),
+  datasets: PARTS, engines: ENGINES, colour: engineColour, view: "dots", names: partNames,
+  measures: [{ key: "wer", label: "Word error rate", fmt: v => v.toFixed(1) + "%", tick: t => t + "%" }],
 });
-const share = D.big.opposite;
-$("#classes-hint").textContent = "Counted by the Python rules, before any judge or ear has looked, so these are upper bounds." +
-  (share.n ? ` Of the ${share.n} “not” cases Claude Sonnet has judged here, it says ${share.share}% really reverse the meaning.` : "");
-Table.sortable($("#classes"), { columns: withFormats(D.big.classes.columns), rows: D.big.classes.rows, sort: D.big.classes.sort });
 
 // ---- who wrote the reference ------------------------------------------------------
-$("#truth-by").textContent = D.source.by;
-if (D.referenceDoubt) $("#truth-doubt").textContent = D.referenceDoubt; else $("#truth-doubt").remove();
+$("#truth-by").textContent = D.source.byShort;
+$("#truth-steps").style.setProperty("--n", D.source.steps.length);
+D.source.steps.forEach(([b, s], i) => $("#truth-steps").append(
+  el("li", { class: i === D.source.steps.length - 1 ? "human" : "" }, el("b", {}, b), el("span", {}, s))));
+$("#truth-quote").textContent = D.source.by;
+$("#truth-doubt").textContent = D.doubtLine;
+$("#truth-doubt-more").textContent = D.referenceDoubt;
 [[D.source.home[0], D.source.home[1]], ...D.source.links].forEach(([label, url]) =>
   $("#truth-links").append(el("li", {}, el("a", { href: url, target: "_blank", rel: "noopener" }, label))));
 $("#truth-licence").textContent = D.source.licence;
 $("#truth-cite").textContent = D.source.cite;
 
 // ---- where it goes wrong -------------------------------------------------------
-$("#wrong-intro").textContent = D.wrongIntro;
-if (D.compareKey) $(".compare-key").textContent = D.compareKey;
+$("#wrong-head").textContent = D.wrongIntro.head;
+$("#wrong-intro").textContent = [D.wrongIntro.detail, D.wrongIntro.picked].filter(Boolean).join(" ");
+D.wrongIntro.more.forEach(t => $("#wrong-more").append(el("p", {}, t)));
+if (D.noAudio) {
+  // No cards without audio (Noah, 14 Nov 2026): no picture of how a card is made, no key.
+  ["#card-flow", "#key-more", "#key-line"].forEach(s => $(s).remove());
+  $("#highlights-head").textContent = "What went wrong, and how often";
+  $("#wrong-more").querySelector("summary").textContent = "More";
+} else {
+  $("#flow-engines").textContent = `${D.big.rates.length} engines`;
+  $("#flow-rated").textContent = D.flowRated;
+  $("#key-more").after(normalizedToggle());
+}
 D.failures.forEach(k => {
-  $("#kinds-index").append(el("li", {}, el("a", { href: "#" + k.kind }, k.title, el("small", {}, k.cards.length ? `${k.cards.length}` : "none yet"))));
+  $("#kinds-index").append(el("li", {}, el("a", { href: "#" + k.kind }, k.title, el("small", {}, k.cards.length ? `${k.cards.length}` : D.noAudio ? "" : "none yet"))));
   const s = el("section", { class: "kind-section", id: k.kind });
-  s.append(el("h3", {}, k.title), el("p", { class: "why" }, k.why));
-  if (k.tally) s.append(el("p", { class: "column" }, k.tally));
+  s.append(el("h3", {}, k.title), el("p", { class: "headline" }, k.head));
+  // How often this kind happens here, and who counted it, beside the examples (3 Dec 2026).
+  if (k.often) s.append(el("p", { class: "column small how-often" }, k.often));
+  const folded = [k.why, k.more];
+  if (k.bars) folded.push(k.tally, el("p", {}, el("a", { href: "finding-opposite.html#reversals" }, "Which differences between engines are beyond chance")));
   if (k.empty) s.append(el("p", { class: "kind-empty" }, k.empty));
+  if (k.emptyMore) s.append(fold(k.emptyMore, "Why"));
   if (k.rates) {
-    s.append(el("p", { class: "column" }, k.rates.intro));
+    s.append(el("p", { class: "column small" }, k.rates.intro));
     const box = el("div", { class: "kind-counts", style: "max-width: 56rem" });
     s.append(box);
     Table.sortable(box, { columns: withFormats(k.rates.columns), rows: k.rates.rows, sort: k.rates.sort });
   }
   if (k.cards.length) cardGrid(s, k.cards, 4);
+  s.append(fold(folded, "What this is, and how it was counted"));
+  if (k.bars) {
+    // How many reversals Sonnet found for each engine, as bars (it was a sentence), under
+    // the cards so the first card stays near the top.
+    s.append(el("p", { class: "chart-title" }, el("b", {}, k.bars.title), " ", k.bars.note));
+    const box = el("div");
+    s.append(box);
+    Chart.facets(box, { cells: k.bars.cells, datasets: PARTS.filter(p => k.bars.cells.some(c => c.dataset === p.key)), engines: ENGINES,
+      colour: engineColour, view: "dots", names: partNames,
+      measures: [{ key: "hour", label: "Per hour of audio", fmt: v => v.toFixed(2) }, { key: "count", label: "How many", fmt: v => String(v) }] });
+  }
   $("#kinds").append(s);
 });
 
 // ---- whole recordings ------------------------------------------------------------
+// A button at the top of the page and a panel under the big picture (18 Nov 2026). The
+// counts are the public site's catalog's (build_site.whole_recordings()).
 const whole = EXPLORERS[D.corpus];
-const wholeText = $("#whole-text");
-if (whole) {
-  wholeText.append(`Every ${D.name} recording in the study, with the record and each engine's transcript side by side and every case the rules found highlighted before you reach it. Some recordings have their audio there; the page says which. `,
-    el("a", { href: whole, target: "_blank", rel: "noopener" }, `Open the ${D.name} recordings`), ".");
+const W = D.whole || {};
+if (whole && W.n) {
+  const all = W.audio === W.n, none = !W.audio;
+  const label = none ? `Read all ${W.n} ${W.unit}, every transcript` :
+    all ? `Listen to all ${W.n} ${W.unit}` : `Listen to ${W.audio} of the ${W.n} ${W.unit}`;
+  for (const a of [$("#listen-top"), $("#whole-go")]) {
+    a.href = whole; a.textContent = a.id === "listen-top" ? `Whole recordings: ${label.charAt(0).toLowerCase()}${label.slice(1)}` : label; a.hidden = false;
+    if (none && a.id !== "listen-top") a.classList.add("text-only");
+  }
+  $("#whole-head").textContent = none ? `Read every ${D.name} call, start to finish` : `Listen to every ${D.name} recording, start to finish`;
+  $("#whole-line").textContent = none
+    ? "Each call's human transcript and every engine's, side by side."
+    : "Play a recording with every transcript running beside it, and hear for yourself who got it right.";
+  [[W.n.toLocaleString(), W.unit], [W.hours.toLocaleString(), none ? "hours of calls" : "hours you can play"],
+   [String(D.big.rates.length), "engines' transcripts beside the record"]]
+    .forEach(([n, what]) => $("#whole-facts").append(el("div", {}, el("b", {}, n), what)));
+  $("#whole-text").textContent = (none
+      ? "Rev, who made Earnings-22, states no licence for its audio, so these pages have the transcripts only. "
+      : "Click any word to play from it; the word being spoken lights up. ") +
+    "The cases the searches found are marked, and a button jumps from one to the next: the serious ones, or every one.";
 } else {
-  wholeText.textContent = "Not built yet.";
+  $("#whole").hidden = true;
 }
 
-// ---- error rates by part -----------------------------------------------------------
+// ---- the scores ------------------------------------------------------------------
 const S = D.scores;
+$("#scores-head").textContent = S.head;
 $("#scores-intro").textContent = S.intro;
+$("#scores-more").textContent = S.more;
 $("#scores-source").textContent = S.source;
 Table.sortable($("#scores-table"), {
   columns: [{ key: "engine", label: "Engine" },
     ...S.parts.map(p => ({ key: p.key, label: p.label, num: true, fmt: S.digits === 2 ? pct2 : pct }))],
   rows: S.rows, sort: { key: S.parts[S.parts.length - 1].key, dir: 1 },
 });
+const share = D.big.opposite;
+$("#classes-more").append(el("p", {}, "Each column is one kind of case the rules look for, per hour of audio, for each engine. Click a heading to sort." +
+  (share.n ? ` Of the ${share.n} negation cases (a “not” lost or added) Claude Sonnet has judged here, it says ${share.share}% really reverse the meaning.` : "")));
+Table.sortable($("#classes"), { columns: withFormats(D.big.classes.columns), rows: D.big.classes.rows, sort: D.big.classes.sort });
 
 // ---- the extras a data set asks for ---------------------------------------------
 const EXTRAS = {
@@ -173,12 +373,17 @@ const EXTRAS = {
     const O = D.odds;
     box.innerHTML = `<section id="error-model">
       <h2 class="column">What makes a word go wrong</h2>
-      <p class="column">A model of every record word, for every engine: was it written? The odds of a miss go up this many times when&hellip;</p>
+      <p class="headline" id="odds-head">Where a word falls matters far more than which engine wrote it.</p>
+      <p class="hint" id="odds-fit"></p>
+      <p class="hint">The bars: how many times the odds that an engine misses a word go up when&hellip; The odds are the chance of a miss set against the chance of writing the word.</p>
+      <p class="hint" id="odds-top"></p>
+      <details class="more column"><summary>More</summary>
+        <p>The two shares are McFadden's pseudo R&sup2;: how much of the remaining uncertainty about which words are missed each set of facts accounts for, beyond a model that knows only the recording.</p>
+        <p>A model of every word in the human transcript, for each engine in it (Nemotron is not): did the engine write it?</p>
+        ${O.refit ? `<p>${esc(O.refit)}</p>` : ""}
+        <p>${esc(O.source)}</p></details>
       <div class="switch-row"><div class="switch" id="odds-switch" role="group" aria-label="Part"></div></div>
-      <p class="column" id="odds-fit"></p>
-      <div id="odds" style="max-width: 52rem; margin-top: 14px"></div>
-      ${O.refit ? `<p class="column">${esc(O.refit)}</p>` : ""}
-      <p class="source">${esc(O.source)}</p></section>`;
+      <div id="odds" style="max-width: 52rem; margin-top: 14px"></div></section>`;
     const bars = Chart.bars($("#odds"), {
       rows: O.rows, mode: O.modes[0][0], max: 20,
       value: (r, m) => O.values[m][r.key],
@@ -186,7 +391,11 @@ const EXTRAS = {
     });
     function fit(m) {
       const f = O.fit[m];
-      $("#odds-fit").textContent = f ? `What is going on around a word explains about ${Math.round(f.conditions / f.engine)} times as much as which engine wrote it (McFadden pseudo R² ${f.conditions.toFixed(3)} against ${f.engine.toFixed(4)}).` : "";
+      $("#odds-head").hidden = !f;
+      $("#odds-fit").textContent = f ? `Of what the recording alone leaves unexplained about which words are missed, what is going on around the word accounts for ${(100 * f.conditions).toFixed(0)}%, and which engine wrote it for ${(100 * f.engine).toFixed(1)}%.` : "";
+      // The top bar, read out in words (3 Dec 2026): what one bar means.
+      const top = O.rows.map(r => ({ r, d: O.values[m][r.key] })).filter(x => x.d).sort((a, b) => b.d.v - a.d.v)[0];
+      $("#odds-top").textContent = top ? `Reading the top bar: “${top.r.label}” has ${top.d.v.toFixed(1)} times the odds of a miss.` : "";
     }
     if (O.modes.length > 1) switchOf($("#odds-switch"), O.modes, O.modes[0][0], m => { bars.setMode(m); fit(m); });
     else $("#odds-switch").parentElement.remove();
@@ -218,5 +427,6 @@ $("#coverage-key").prepend("Bars, top to bottom: ");
 
 $("#credit").textContent = D.credit;
 Credits.list($("#credits"), D.credits);
-$("#built").textContent = `Built ${D.built} by tools/build_site.py from the files in findings/. Every number on this page comes from the file named beside it.`;
+$("#built").textContent = `Built ${D.built} by tools/build_site.py from the files in findings/. Tap or hover over an underlined number for its count.`;
+$("#built").after(fold("Every number on this page is worked out from the files in findings/ when the page is built, and each table names its file.", "More", "more"));
 </script>

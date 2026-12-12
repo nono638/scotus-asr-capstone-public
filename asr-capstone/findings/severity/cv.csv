@@ -1,0 +1,10 @@
+training,model,log_loss,within_one,serious_expected,serious_judged
+sample,tree max_depth=3,0.8686,0.9627,0.0225,0.0234
+sample,tree max_depth=4,0.8491,0.9656,0.0229,0.0234
+sample,logistic C=0.1,0.7592,0.9613,0.0237,0.0234
+sample,logistic C=1.0,0.7524,0.9628,0.0239,0.0234
+sample and old cases,tree max_depth=3,0.8403,0.9579,0.0394,0.0234
+sample and old cases,tree max_depth=4,0.803,0.9469,0.0364,0.0234
+sample and old cases,logistic C=0.1,0.7827,0.966,0.0315,0.0234
+sample and old cases,logistic C=1.0,0.7792,0.9647,0.0301,0.0234
+none,the same profile for every sentence,0.9392,0.9058,0.0234,0.0234

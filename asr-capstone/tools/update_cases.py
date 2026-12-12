@@ -17,6 +17,12 @@ its punctuation back.
 
     python tools/update_cases.py --dry-run
     python tools/update_cases.py
+    python tools/update_cases.py --gone-reason "gone when Nemotron joined"
+
+Every reason that marks a case gone starts with "gone", and any of them keeps a case out of
+the counts. Nemotron joining the line-up (10 November 2026) used its own: with four engines a
+word change needs two of the three others to have heard the record's word, not one of two, so
+some cases stop qualifying although nothing about them changed.
 """
 
 from __future__ import annotations
@@ -59,7 +65,11 @@ def found_now() -> pd.DataFrame:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--dry-run", action="store_true", help="Say what would change, and write nothing.")
+    parser.add_argument("--gone-reason", default=GONE,
+                        help=f"what not_counted says for a case no longer found (default {GONE!r}); must start with 'gone'")
     args = parser.parse_args()
+    if not args.gone_reason.startswith("gone"):
+        parser.error("--gone-reason must start with 'gone'")
 
     old = pd.read_csv(PATH, dtype=str, keep_default_na=False)
     if "not_counted" not in old:
@@ -77,8 +87,8 @@ def main() -> int:
     for at, row in old.iterrows():
         candidates = waiting.get(key(row), [])
         if not candidates:
-            if not row["not_counted"].startswith(GONE):
-                old.at[at, "not_counted"] = GONE
+            if not row["not_counted"].startswith("gone"):
+                old.at[at, "not_counted"] = args.gone_reason
                 gone += 1
             continue
         best = min(candidates, key=lambda i: abs(float(now.at[i, "start"]) - float(row["start"])))
@@ -102,7 +112,7 @@ def main() -> int:
     table = pd.concat([old, pd.DataFrame(added, columns=old.columns)], ignore_index=True).fillna("")
 
     # Counted once, and not where the cut may be to blame. Neither applies to a case that's gone.
-    live = ~table.not_counted.str.startswith(GONE)
+    live = ~table.not_counted.str.startswith("gone")
     table.loc[live & table.not_counted.isin([SEAM, SAME_SPOT]), "not_counted"] = ""
     at_seam = table.apply(lambda r: key(r) in seam_keys, axis=1)
     table.loc[live & at_seam, "not_counted"] = SEAM
@@ -116,7 +126,7 @@ def main() -> int:
     new_rows = pd.DataFrame(added)
     if len(new_rows):
         print(new_rows.groupby(["corpus", "engine", "kind"]).size().to_string())
-    lost = table[table.not_counted.str.startswith(GONE)]
+    lost = table[table.not_counted.str.startswith("gone")]
     if len(lost):
         print("gone, by engine:", lost.groupby(["corpus", "engine"]).size().to_dict())
     if not args.dry_run:

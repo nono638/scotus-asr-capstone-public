@@ -1,0 +1,13 @@
+prediction,kind,original,original_lo,original_hi,heldout,heldout_lo,heldout_hi,heldout_recordings,heldout_ref_tokens,verdict
+15a overlap only,main,8.085,7.803,8.378,7.221,6.876,7.585,135.0,33902.0,confirmed
+15b overlap and speaker change,main,7.89,7.645,8.142,7.143,6.837,7.462,135.0,55387.0,confirmed
+15c speaker change only,main,3.978,3.887,4.071,3.761,3.59,3.94,135.0,253795.0,confirmed
+"15d low or very low SNR, adjusted",main,1.621,1.568,1.677,1.643,1.572,1.716,135.0,57981.0,confirmed
+justice against advocate,secondary,1.262,1.228,1.296,1.259,1.211,1.308,135.0,2056803.0,confirmed
+poor quality,secondary,1.203,1.118,1.295,1.197,1.035,1.385,36.0,23400.0,confirmed
+fast speech,secondary,1.094,1.069,1.12,1.046,1.01,1.084,135.0,556161.0,confirmed
+slow speech,secondary,0.867,0.832,0.903,0.833,0.796,0.871,135.0,337159.0,confirmed
+15e raw low-SNR ratio at least twice the adjusted one,main,3.81,,,3.94,,,,,confirmed
+"overlap and speaker changes: under 10% of words, over 20% of errors",secondary,"6% of words, 26% of errors",,,"6.0% of words, 25.8% of errors",,,,,confirmed
+best engine on clean seconds between 2.5% and 3.7%,secondary,3.05 (Qwen3),,,3.17 (Qwen3),,,,,confirmed
+Whisper's error rate rises least in overlap,secondary,every other engine's extra ratio above 1,,,Qwen3 1.443 (1.375-1.515); Parakeet 1.512 (1.444-1.583); Nemotron 1.171 (1.068-1.284),,,,,confirmed

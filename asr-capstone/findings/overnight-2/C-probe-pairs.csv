@@ -1,0 +1,69 @@
+group,what,reference,engine,benchmark_errors,openai_errors,ncra_errors,benchmark_alignment,openai_alignment,ncra_alignment
+contraction,a contraction against its full form,I'd like to go,I would like to go,0,0,2,i would like to go,i would like to go,[nothing > i] [i'd > would] like to go
+contraction,'d that means had,I'd seen it,I had seen it,0,1,2,i would seen it,i [would > had] seen it,[nothing > i] [i'd > had] seen it
+contraction,'s that means has,he's finished already,he has finished already,0,1,2,he is finished already,he [is > has] finished already,[nothing > he] [he's > has] finished already
+contraction,a contraction against its full form,I don't know,I do not know,0,0,2,i do not know,i do not know,i [nothing > do] [don't > not] know
+contraction,"the same words, one with a curly apostrophe",I don't know,I don’t know,2,2,0,i [do > don] [not > t] know,i [do > don] [not > t] know,i don't know
+contraction,a sound-alike: it's against its,it's over,its over,2,2,1,[it > its] [is > nothing] over,[it > its] [is > nothing] over,[it's > its] over
+contraction,a sound-alike: who's against whose,who's there,whose there,2,2,1,[who > whose] [is > nothing] there,[who > whose] [is > nothing] there,[who's > whose] there
+contraction,a sound-alike: they're against their,they're here,their here,2,2,1,[they > their] [are > nothing] here,[they > their] [are > nothing] here,[they're > their] here
+contraction,ain't made standard,it ain't right,it isn't right,2,2,1,it [nothing > is] [aint > not] right,it [nothing > is] [aint > not] right,it [ain't > isn't] right
+possessive,possessive against plural,the court's ruling,the courts ruling,0,2,1,the courts ruling,the [court > courts] [is > nothing] ruling,the [court's > courts] ruling
+possessive,"'s that means is, on a noun",the court's going to rule,the court is going to rule,2,0,2,the [nothing > court] [courts > is] going to rule,the court is going to rule,the [nothing > court] [court's > is] going to rule
+possessive,possessive of a pronoun,everyone's rights,everyones rights,2,2,1,[everyone > everyones] [is > nothing] rights,[everyone > everyones] [is > nothing] rights,[everyone's > everyones] rights
+possessive,"the same words, the reference in capitals (EdAcc)",THE PEOPLE'S CHOICE,the people's choice,2,0,0,the [people > peoples] [is > nothing] choice,the people is choice,the people's choice
+cause,'cause against because,'cause I said so,because I said so,0,0,1,because i said so,because i said so,[cause > because] i said so
+cause,"cause, the noun, against because",the probable cause standard,the probable because standard,0,0,1,the probable because standard,the probable because standard,the probable [cause > because] standard
+informal,gonna against going to,I'm gonna go,I am going to go,0,0,4,i am going to go,i am going to go,[nothing > i] [nothing > am] [i'm > going] [gonna > to] go
+informal,y'all against you all,y'all come back,you all come back,0,0,2,you all come back,you all come back,[nothing > you] [y'all > all] come back
+informal,'em against them,tell 'em,tell them,1,1,1,tell [em > them],tell [em > them],tell [em > them]
+informal,dropped g,nothin' goin' on,nothing going on,2,2,2,[nothin > nothing] [goin > going] on,[nothin > nothing] [goin > going] on,[nothin > nothing] [goin > going] on
+back-channel,a yes sound left out,Mm-hmm. I did.,I did.,1,0,1,[uhhuh > nothing] i did,i did,[mm-hmm > nothing] i did
+back-channel,a yes sound written as a hum,Mm-hmm. I did.,Mm. I did.,1,0,1,[uhhuh > nothing] i did,i did,[mm-hmm > nothing] i did
+back-channel,two yes sounds,Mm-hmm. I did.,Uh-huh. I did.,0,1,1,uhhuh i did,[nothing > huh] i did,[mm-hmm > uh-huh] i did
+back-channel,a yes sound written as two words,Mm-hmm. I did.,mm hmm I did,1,0,0,[uhhuh > nothing] i did,i did,mm-hmm i did
+back-channel,a no sound against a yes sound,Uh-uh. I didn't.,Uh-huh. I didn't.,1,1,1,[uhuh > uhhuh] i did not,[nothing > huh] i did not,[uh-uh > uh-huh] i didn't
+back-channel,a no sound left out,Mm-mm. I didn't.,I didn't.,0,0,1,i did not,i did not,[mm-mm > nothing] i didn't
+back-channel,a hum left out,Hm. I see.,I see.,0,1,0,i see,[hm > nothing] i see,i see
+filler,fillers left out,"Um, I, uh, think so",I think so,0,0,0,i think so,i think so,i think so
+filler,a filler OpenAI's list does not have,"Er, I think so",I think so,1,1,0,[er > nothing] i think so,[er > nothing] i think so,i think so
+filler,restarts written once,I -- I think we -- we do,I think we do,2,2,2,i [i > nothing] think [we > nothing] we do,i [i > nothing] think [we > nothing] we do,i [i > nothing] think [we > nothing] we do
+number,a decimal in words,one point five,1.5,0,0,0,one.5,one.5,1.5
+number,a half in words,one and a half,1.5,4,0,2,[one > one.5] [and > nothing] [a > nothing] [half > nothing],one.5,[1 > 1.5] [1/2 > nothing]
+number,a half as a fraction,one and a half,1 1/2,3,3,0,one [and > one] [a > 2] [half > nothing],[nothing > one] [nothing > one] [one.5 > 2],1 1/2
+number,money with a scale word,1.5 million dollars,$1.5 million,2,0,0,[nothing > one.5] [$1500000 > 1000000],$1500000,$1500000
+number,dollars and cents,five dollars and twenty-five cents,$5.25,4,0,0,[$5 > $5.25] [and > nothing] [25 > nothing] [cents > nothing],$5.25,$5.25
+number,a hundred,a hundred dollars,$100,1,1,0,[a > nothing] $100,[a > nothing] $100,$100
+number,a year in words,nineteen ninety-five,1995,0,0,0,19 95,1995,1995
+number,a decade,the nineties,the 1990s,1,1,1,the [90s > 1990s],the [90s > 1990s],the [nineties > 1990s]
+number,a time,five o'clock,5:00,1,2,0,5 [oclock > 0],[50 > 5] [clock > 0],5
+number,a time,ten thirty,10:30,0,2,0,1030,[nothing > 10] [1030 > 30],1030
+number,a fraction,two thirds,2/3,1,1,2,2 [thirds > 3],2 [thirds > 3],[2 > 2/3] [thirds > nothing]
+number,a date,"May first, 1951","May 1, 1951",1,1,0,may [1st > one] 1951,may [1st > one] 1951,may 1 1951
+number,an ordinal,the Fifth Amendment,the 5th Amendment,0,0,0,the 5th amendment,the 5th amendment,the 5th amendment
+number,oh read as zero,"oh, one more","0, one more",0,1,1,0 one more,[01 > one] more,[oh > 0] 1 more
+number,one as a digit,no one came,no 1 came,0,0,0,no one came,no one came,no 1 came
+number,"ninth, the one ordinal OpenAI's table misses",in the ninth grade,in the 9th grade,1,1,0,in the [ninth > 9th] grade,in the [ninth > 9th] grade,in the 9th grade
+number,a hyphen inside a number in words,twenty-four thousand people,"24,000 people",2,0,0,[24 > 24000] [1000 > nothing] people,24000 people,24000 people
+number,"money with a scale word, in words",raised $12.3 million,raised twelve point three million dollars,2,0,0,raised [$12.3 > $12300000] [1000000 > nothing],raised $12300000,raised $12300000
+number,"""one second"" read as a number",wait one second,wait 1 second,0,0,0,wait 12nd,wait 12nd,wait 1 2nd
+number,"the same words, a comma between two numbers","count one, two",count one two,2,0,0,count [one > 12] [2 > nothing],count 12,count 1 2
+symbol,a filler with an ellipsis,"and, uh… I'm also",and I'm also,1,1,0,and [.. > nothing] i am also,and [. > nothing] i am also,and i'm also
+symbol,an ampersand,you & me,you and me,1,1,1,you [nothing > and] me,you [nothing > and] me,you [nothing > and] me
+symbol,an ampersand inside a word,our R&D spend,our R and D spend,1,1,1,our r [nothing > and] d spend,our r [nothing > and] d spend,our r [nothing > and] d spend
+symbol,parentheses inside a word,a 401(k) plan,a 401k plan,0,1,0,a 401 k plan,a 401 [nothing > k] plan,a 401k plan
+citation,a section letter in parentheses,section 3553(e),section 3553 E,0,1,2,section 3553 e,section 3553 [nothing > e],section [nothing > 3553] [3553e > e]
+citation,a Roman numeral,Title VII,Title 7,0,1,1,title 7,title [vii > 7],title [VII > 7]
+spelling,British against American,the colour of the centre,the color of the center,0,0,0,the color of the center,the color of the center,the color of the center
+title,a title,Mr. Smith,Mister Smith,0,0,0,mister smith,mister smith,mister smith
+title,Ms. against Miss,Ms. Smith,Miss Smith,1,1,0,[ms > miss] smith,[ms > miss] smith,ms smith
+title,St. read as saint,Main St.,Main Street,1,1,1,main [saint > street],main [saint > street],main [st > street]
+title,rep read as representative,the sales rep said,the sales representative said,0,0,1,the sales representative said,the sales representative said,the sales [rep > representative] said
+initialism,full stops in an initialism,the U.S. Government,the US Government,0,2,0,the us government,the [u > us] [s > nothing] government,the US government
+hyphen,a hyphen,an e-mail,an email,0,2,1,an e mail,an [e > email] [mail > nothing],an [e-mail > email]
+hyphen,open against closed compound,the cash flow,the cashflow,0,2,2,the cash flow,the [cash > cashflow] [flow > nothing],the [cash > cashflow] [flow > nothing]
+hyphen,a hyphen,a well-known case,a well known case,0,0,2,a well known case,a well known case,a [nothing > well] [well-known > known] case
+alternate,two spellings,all right,alright,0,2,2,all right,[all > alright] [right > nothing],[all > alright] [right > nothing]
+alternate,v. against versus,Roe v. Wade,Roe versus Wade,0,1,0,roe v wade,roe [v > versus] wade,roe v wade
+alternate,two spellings,OK,okay,0,1,0,okay,[ok > okay],okay
+deleted,a note in parentheses,Yes. (Laughter.) No.,Yes. No.,0,0,0,yes no,yes no,yes no

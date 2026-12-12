@@ -169,11 +169,28 @@ def main() -> int:
     if args.case:
         files = [f for f in files if f.name.split(".")[0] in args.case]
 
-    plan, seconds = {}, 0.0
+    def case_audio(docket: str) -> str | None:
+        """A Supreme Court recording not in the explorer's list (a term not on the site yet,
+        such as OT2016 on 26 Nov 2026): its audio in the case folder."""
+        if args.corpus != "scotus":
+            return None
+        term = "*"
+        if m := re.fullmatch(r"(.+)_(OT\d{4})", docket):   # argued twice: "15-1204_OT2016"
+            docket, term = m.group(1), m.group(2)
+        day = ""
+        if m := re.fullmatch(r"(.+)_(\d{4}-\d{2}-\d{2})", docket):   # argued twice in a term: "17-647_2018-10-03"
+            docket, day = m.group(1), "_" + m.group(2)
+        found = sorted((root / "cases").glob(f"{term}_{docket}_*{day}/{docket}_audio.mp3"))
+        return str(found[0]) if len(found) == 1 else None
+
+    plan, seconds, no_audio = {}, 0.0, []
     for path in files:
         data = json.loads(path.read_text(encoding="utf-8"))
         docket = data["docket"]
-        where = audio_of.get(docket) or audio_of.get(docket.replace("_OT2017", ""))
+        where = (audio_of.get(docket) or audio_of.get(docket.replace("_OT2017", ""))
+                 or case_audio(docket))
+        if not where:
+            no_audio.append(docket)
         chunks = damaged(data, chunk, step, args.missing_only) if where else []
         if args.chunks:
             wanted = {int(x) for x in args.chunks.split(",")}
@@ -184,6 +201,11 @@ def main() -> int:
             seconds += len(chunks) * chunk
     print(f"{source.name}: {len(files)} transcripts, {sum(len(c) for _, c in plan.values())} chunks to decode in "
           f"{len(plan)} recordings, {seconds / 3600:.1f} h of audio", flush=True)
+    if no_audio:
+        # Said aloud: before 26 Nov 2026 these were skipped in silence, which read as "nothing
+        # damaged" for a whole term.
+        print(f"WARNING: no audio found for {len(no_audio)} recordings, not checked: "
+              f"{', '.join(no_audio[:10])}{' ...' if len(no_audio) > 10 else ''}", flush=True)
     if args.dry_run:
         return 0
 

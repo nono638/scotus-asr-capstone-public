@@ -1,0 +1,103 @@
+corpus,recording,stretch,pass,broken_from,broken_to,action,old_words_out,old_times,new_words_in
+scotus,09-115,09-115_at_300,run-broken-nemotron-2,300.0,360.0,spliced,82.0,275.909-359.92,166.0
+scotus,10-382,10-382_at_1260,run-broken-nemotron-2,1260.0,1380.0,spliced,52.0,1363.92-1379.84,359.0
+scotus,10-76,10-76_at_2280,run-broken-nemotron-2,2280.0,2400.0,spliced,8.0,2277.48-2400.76,305.0
+scotus,10-76,10-76_at_2100,run-broken-nemotron-2,2100.0,2220.0,spliced,31.0,2223.44-2226.1,283.0
+scotus,10-76,10-76_at_1800,run-broken-nemotron-2,1800.0,2040.0,spliced,13.0,1793.97-2237.534,695.0
+scotus,15-1204_OT2017,15-1204_OT2017_at_2100,run-broken-nemotron-2,2100.0,2160.0,spliced,0.0,,222.0
+scotus,16-712,16-712_at_3720,run-broken-nemotron-2,3720.0,3780.0,spliced,2.0,3704.957-3725.115,69.0
+scotus,17-43,17-43_at_600,run-broken-nemotron-2,600.0,720.0,spliced,54.0,703.76-720.08,364.0
+scotus,17-43,17-43_at_480,run-broken-nemotron-2,480.0,540.0,spliced,2.0,540.02-540.1,198.0
+scotus,17-494,17-494_at_480,run-broken-nemotron-2,480.0,540.0,spliced,0.0,,160.0
+scotus,17-5639,17-5639_at_2940,run-broken-nemotron-2,2940.0,3000.0,spliced,77.0,2976.8-2999.04,224.0
+scotus,20-1143,20-1143_at_540,run-broken-nemotron-2,540.0,1140.0,spliced,47.0,539.69-1139.92,1997.0
+scotus,20-493,20-493_at_4680,run-broken-nemotron-2,4680.0,4740.0,spliced,93.0,4713.28-4739.2,131.0
+scotus,20-5279,20-5279_at_2460,run-broken-nemotron-2,2460.0,2580.0,spliced,39.0,2457.736-2591.32,426.0
+scotus,20-603,20-603_at_3120,run-broken-nemotron-2,3120.0,3180.0,spliced,30.0,3104.12-3106.46,149.0
+scotus,20-603,20-603_at_3000,run-broken-nemotron-2,3000.0,3060.0,spliced,1.0,3060.0-3060.0,172.0
+scotus,21-439,21-439_at_2340,run-broken-nemotron-2,2340.0,3000.0,spliced,0.0,,1912.0
+scotus,21A244,21A244_at_1500,run-broken-nemotron-2,1500.0,1560.0,spliced,59.0,1540.16-1560.08,153.0
+scotus,24-1046,24-1046_at_3840,run-broken-nemotron-2,3840.0,4080.0,spliced,0.0,,768.0
+scotus,24-482,24-482_at_600,run-broken-nemotron-2,600.0,840.0,spliced,45.0,820.16-839.9200000000001,606.0
+scotus,24-781,24-781_at_2160,run-broken-nemotron-2,2160.0,2340.0,spliced,0.0,,465.0
+scotus,24-781,24-781_at_2040,run-broken-nemotron-2,2040.0,2100.0,spliced,1.0,2100.0-2100.0,152.0
+scotus,24-924,24-924_at_4320,run-broken-nemotron-2,4320.0,4380.0,spliced,53.0,4364.16-4379.76,169.0
+scotus,10-313,10-313_at_1500,run-broken-nemotron-2,1500.0,1560.0,spliced,101.0,1498.16-1560.4,175.0
+coraal,DTA_se3_ag3_f_02_1,DTA_se3_ag3_f_02_1_at_0,run-broken-nemotron-2,0.0,60.0,held back: 60 errors again against 60 before,,,
+coraal,DCB_se1_ag2_m_02_3,DCB_se1_ag2_m_02_3_at_60,run-broken-nemotron-2,60.0,120.0,spliced,23.0,112.56-118.96000000000001,175.0
+coraal,DCB_se2_ag3_m_01_1,DCB_se2_ag3_m_01_1_at_2340,run-broken-nemotron-2,2340.0,2400.0,spliced,0.0,,195.0
+earnings22,4351517,4351517_at_3240,run-broken-nemotron,3240.0,3300.0,held back: not scored,,,
+earnings22,4430051,4430051_at_0,run-broken-nemotron,0.0,60.0,held back: 65 errors again against 45 before,,,
+earnings22,4430051,4430051_at_3120,run-broken-nemotron-2,3120.0,3180.0,held back: 53 errors again against 0 before,,,
+earnings22,4453076,4453076_at_180,run-broken-nemotron,180.0,240.0,held back: 70 errors again against 58 before,,,
+earnings22,4463693,4463693_at_2880,run-broken-nemotron,2880.0,3000.0,held back: 129 errors again against 129 before,,,
+earnings22,4463693,4463693_at_3480,run-broken-nemotron,3480.0,3540.0,held back: 49 errors again against 39 before,,,
+earnings22,4463693,4463693_at_720,run-broken-nemotron-2,720.0,840.0,held back: 179 errors again against 98 before,,,
+earnings22,4473238,4473238_at_1440,run-broken-nemotron,1440.0,1680.0,held back: 261 errors again against 261 before,,,
+earnings22,4479944,4479944_at_900,run-broken-nemotron,900.0,960.0,held back: 80 errors again against 79 before,,,
+earnings22,4481766,4481766_at_1020,run-broken-nemotron,1020.0,1080.0,held back: 71 errors again against 68 before,,,
+earnings22,4481766,4481766_at_4080,run-broken-nemotron,4080.0,4140.0,held back: 110 errors again against 35 before,,,
+earnings22,4481766,4481766_at_4800,run-broken-nemotron,4800.0,4860.0,held back: not scored,,,
+earnings22,4481766,4481766_at_4020,run-broken-nemotron-2,4020.0,4080.0,held back: 22 errors again against 22 before,,,
+earnings22,4481967,4481967_at_3660,run-broken-nemotron,3660.0,3840.0,held back: 372 errors again against 228 before,,,
+earnings22,4481967,4481967_at_4440,run-broken-nemotron,4440.0,4500.0,held back: 68 errors again against 63 before,,,
+earnings22,4481967,4481967_at_4800,run-broken-nemotron,4800.0,4860.0,held back: 97 errors again against 64 before,,,
+earnings22,4481967,4481967_at_5100,run-broken-nemotron-2,5100.0,5160.0,held back: 6 errors again against 0 before,,,
+earnings22,4481967,4481967_at_5220,run-broken-nemotron-2,5220.0,5280.0,held back: 61 errors again against 36 before,,,
+earnings22,4481967,4481967_at_5340,run-broken-nemotron-2,5340.0,5400.0,held back: 6 errors again against 0 before,,,
+earnings22,4481967,4481967_at_5460,run-broken-nemotron-2,5460.0,5580.0,held back: 11 errors again against 1 before,,,
+earnings22,4481967,4481967_at_5640,run-broken-nemotron-2,5640.0,5700.0,held back: 53 errors again against 46 before,,,
+earnings22,4351517,4351517_at_240,run-broken-nemotron,240.0,300.0,spliced,133.0,240.58-298.42,132.0
+earnings22,4426736,4426736_at_180,run-broken-nemotron,180.0,240.0,spliced,114.0,180.56-238.48,116.0
+earnings22,4430051,4430051_at_3480,run-broken-nemotron,3480.0,3540.0,spliced,33.0,3438.351-3537.152,163.0
+earnings22,4430051,4430051_at_3300,run-broken-nemotron,3300.0,3420.0,spliced,56.0,3319.9-3435.264,152.0
+earnings22,4430051,4430051_at_3240,run-broken-nemotron-2,3240.0,3300.0,spliced,60.0,3264.48-3313.12,107.0
+earnings22,4430051,4430051_at_3000,run-broken-nemotron-2,3000.0,3060.0,spliced,20.0,3000.24-3080.88,80.0
+earnings22,4430051,4430051_at_2280,run-broken-nemotron,2280.0,2340.0,spliced,180.0,2258.273-2339.76,64.0
+earnings22,4430051,4430051_at_1440,run-broken-nemotron,1440.0,1560.0,spliced,34.0,1462.66-1559.68,159.0
+earnings22,4430051,4430051_at_360,run-broken-nemotron,360.0,480.0,spliced,195.0,360.891-480.26,121.0
+earnings22,4430051,4430051_at_120,run-broken-nemotron-2,120.0,240.0,spliced,0.0,,283.0
+earnings22,4463693,4463693_at_3660,run-broken-nemotron-2,3660.0,3720.0,spliced,0.0,,55.0
+earnings22,4463693,4463693_at_2400,run-broken-nemotron-2,2400.0,2460.0,spliced,12.0,2456.08-2460.16,94.0
+earnings22,4463693,4463693_at_2340,run-broken-nemotron,2340.0,2400.0,spliced,90.0,2340.24-2429.68,98.0
+earnings22,4463693,4463693_at_1920,run-broken-nemotron,1920.0,2040.0,spliced,275.0,1849.486-2029.28,169.0
+earnings22,4463693,4463693_at_1020,run-broken-nemotron,1020.0,1080.0,spliced,47.0,1028.16-1088.0,67.0
+earnings22,4468639,4468639_at_2100,run-broken-nemotron,2100.0,2160.0,spliced,81.0,2099.84-2160.253,173.0
+earnings22,4468678,4468678_at_660,run-broken-nemotron,660.0,720.0,spliced,117.0,660.31-719.28,118.0
+earnings22,4469184,4469184_at_3480,run-broken-nemotron,3480.0,3540.0,spliced,100.0,3480.48-3510.08,179.0
+earnings22,4469291,4469291_at_1020,run-broken-nemotron,1020.0,1080.0,spliced,135.0,1020.3199999999999-1098.16,124.0
+earnings22,4470570,4470570_at_780,run-broken-nemotron,780.0,840.0,spliced,52.0,820.3199999999999-839.76,212.0
+earnings22,4471586,4471586_at_600,run-broken-nemotron,600.0,720.0,spliced,42.0,601.6-743.6,301.0
+earnings22,4472895,4472895_at_1140,run-broken-nemotron,1140.0,1200.0,spliced,45.0,1141.28-1199.84,128.0
+earnings22,4473238,4473238_at_1260,run-broken-nemotron,1260.0,1320.0,spliced,121.0,1262.4-1320.16,131.0
+earnings22,4479741,4479741_at_3480,run-broken-nemotron,3480.0,3540.0,spliced,62.0,3480.24-3540.88,179.0
+earnings22,4481552,4481552_at_3720,run-broken-nemotron,3720.0,3780.0,spliced,34.0,3720.0-3784.7200000000003,213.0
+earnings22,4481766,4481766_at_4740,run-broken-nemotron-2,4740.0,4800.0,spliced,8.0,4781.12-4817.714,74.0
+earnings22,4481766,4481766_at_4620,run-broken-nemotron,4620.0,4740.0,spliced,5.0,4735.228-4780.96,167.0
+earnings22,4481766,4481766_at_4500,run-broken-nemotron-2,4500.0,4620.0,spliced,0.0,,107.0
+earnings22,4481766,4481766_at_4380,run-broken-nemotron,4380.0,4440.0,spliced,20.0,4380.16-4537.748,122.0
+earnings22,4481766,4481766_at_4200,run-broken-nemotron-2,4200.0,4320.0,spliced,1.0,4337.76-4337.76,177.0
+earnings22,4481766,4481766_at_2400,run-broken-nemotron,2400.0,2460.0,spliced,7.0,2456.231-2467.716,64.0
+earnings22,4481766,4481766_at_1620,run-broken-nemotron,1620.0,1800.0,spliced,196.0,1623.714-1802.16,168.0
+earnings22,4481766,4481766_at_60,run-broken-nemotron-2,60.0,120.0,spliced,120.0,65.04-119.92,125.0
+earnings22,4481766,4481766_at_0,run-broken-nemotron,0.0,60.0,spliced,156.0,0.8-64.88,136.0
+earnings22,4481967,4481967_at_6000,run-broken-nemotron,6000.0,6060.0,spliced,11.0,6000.72-6075.92,139.0
+earnings22,4481967,4481967_at_5280,run-broken-nemotron,5280.0,5340.0,spliced,33.0,5280.32-5295.36,37.0
+earnings22,4481967,4481967_at_4140,run-broken-nemotron,4140.0,4380.0,spliced,181.0,4157.6-4387.12,116.0
+earnings22,4481967,4481967_at_3480,run-broken-nemotron,3480.0,3540.0,spliced,20.0,3480.24-3487.52,76.0
+earnings22,4481967,4481967_at_3180,run-broken-nemotron,3180.0,3240.0,spliced,61.0,3180.698-3240.287,52.0
+earnings22,4482110,4482110_at_1920,run-broken-nemotron,1920.0,1980.0,spliced,98.0,1920.0-1990.904,165.0
+earnings22,4482682,4482682_at_1680,run-broken-nemotron-2,1680.0,1800.0,spliced,33.0,1788.72-1799.995,332.0
+earnings22,4482682,4482682_at_1620,run-broken-nemotron,1620.0,1680.0,spliced,65.0,1621.28-1788.48,184.0
+earnings22,4482968,4482968_at_240,run-broken-nemotron,240.0,300.0,spliced,144.0,240.08-299.547,145.0
+earnings22,4482976,4482976_at_420,run-broken-nemotron,420.0,480.0,spliced,196.0,421.44-479.68,170.0
+earnings22,4482983,4482983_at_2100,run-broken-nemotron,2100.0,2160.0,spliced,154.0,2099.92-2162.08,150.0
+earnings22,4483297,4483297_at_3660,run-broken-nemotron-2,3660.0,3720.0,spliced,0.0,,137.0
+earnings22,4483297,4483297_at_3600,run-broken-nemotron,3600.0,3660.0,spliced,136.0,3601.04-3645.36,186.0
+earnings22,4483297,4483297_at_2340,run-broken-nemotron,2340.0,2400.0,spliced,266.0,2340.32-2399.92,204.0
+earnings22,4483857,4483857_at_4140,run-broken-nemotron-2,4140.0,4320.0,spliced,0.0,,117.0
+earnings22,4483857,4483857_at_4080,run-broken-nemotron,4080.0,4140.0,spliced,119.0,4080.08-4203.788,188.0
+edacc,EDACC-C43_P1,EDACC-C43_P1_at_1680,run-broken-nemotron-2,1680.0,1740.0,held back: 4 errors again against 0 before,,,
+edacc,EDACC-C59,EDACC-C59_at_120,run-broken-nemotron,120.0,180.0,held back: 146 errors again against 111 before,,,
+edacc,EDACC-C43_P1,EDACC-C43_P1_at_1620,run-broken-nemotron,1620.0,1680.0,spliced,20.0,1621.28-1636.08,76.0
+edacc,EDACC-C59,EDACC-C59_at_180,run-broken-nemotron-2,180.0,300.0,spliced,52.0,273.2-299.3,222.0

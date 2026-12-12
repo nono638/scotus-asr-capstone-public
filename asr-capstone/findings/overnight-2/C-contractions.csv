@@ -1,0 +1,417 @@
+corpus,engine,rule,what_the_rule_does,written_in_reference,written_by_engine,hidden_scored_same_written_differently,charged_stretches,charged_errors,created_errors_written_the_same,charged_errors_same_under_openai_whole_text,charged_errors_same_under_ncra,extra_errors_one_word_swap,errors_made_by_plural_rule,reference_words,hidden_as_points_of_wer,charged_as_points_of_wer,upper_bound_points_of_wer
+scotus,Qwen3,'d,"-> would (""had"" only when the other side wrote had)",1536,1695,342,353,534,0,0,0,4,0,3272196,0.01,0.016,0.027
+scotus,Qwen3,'em,"left as ""em"" (not ""them"")",0,0,0,0,0,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Qwen3,'ll,-> will,1586,1564,165,237,543,0,0,0,11,0,3272196,0.005,0.017,0.022
+scotus,Qwen3,'m,-> am,6503,6110,556,950,2398,0,0,0,16,0,3272196,0.017,0.073,0.09
+scotus,Qwen3,'re,-> are,13058,12984,1092,1046,2614,0,0,0,177,0,3272196,0.033,0.08,0.113
+scotus,Qwen3,"'s on a pronoun (it's, that's, he's)","-> is (-> has before been, got, gotten)",41448,41052,2113,3327,7752,2,2,2,200,0,3272196,0.065,0.237,0.301
+scotus,Qwen3,'s on any other word (court's),"project: -> plural (""courts""); OpenAI alone: -> ""court is""",11999,11541,694,1183,1822,0,431,0,22,431,3272196,0.021,0.056,0.077
+scotus,Qwen3,'ve,-> have,3289,3305,255,533,863,0,0,0,3,0,3272196,0.008,0.026,0.034
+scotus,Qwen3,-in' (dropped g),"left as written (""goin"")",1,2,1,0,0,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Qwen3,I'ma / imma,"-> i am going to (""I'mma"" is left as ""i mma"")",0,0,0,0,0,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Qwen3,ain't,"-> aint (one word; not ""is not"")",2,2,0,0,0,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Qwen3,can't,-> cannot (OpenAI: can not; project joins it),2782,2756,4,76,153,0,0,0,0,0,3272196,0.0,0.005,0.005
+scotus,Qwen3,cause (no apostrophe),"-> because, the noun too (""probable cause"" -> ""probable because"")",1563,1592,18,36,78,0,0,0,0,0,3272196,0.001,0.002,0.003
+scotus,Qwen3,dunno,-> do not know,0,0,0,0,0,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Qwen3,finna / tryna / lemme / gimme,left as written,0,0,0,0,0,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Qwen3,gonna,-> going to,0,23,22,1,1,0,0,0,0,0,3272196,0.001,0.0,0.001
+scotus,Qwen3,gotta,-> got to,0,7,7,0,0,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Qwen3,kinda / sorta,-> kind of / sort of,0,0,0,0,0,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Qwen3,let's,-> let us,1176,1160,15,78,214,0,0,0,8,0,3272196,0.0,0.007,0.007
+scotus,Qwen3,ma'am,-> madam,4,1,0,3,5,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Qwen3,n't (others),-> not as a word of its own,25774,25336,83,886,2775,0,0,0,26,0,3272196,0.003,0.085,0.087
+scotus,Qwen3,s' (plural possessive),project: apostrophe dropped; OpenAI alone: the same,1046,807,557,67,82,0,1,1,1,0,3272196,0.017,0.003,0.02
+scotus,Qwen3,wanna,-> want to,0,2,2,0,0,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Qwen3,won't / shan't,-> will not / shall not,336,331,2,10,26,0,0,0,1,0,3272196,0.0,0.001,0.001
+scotus,Qwen3,woulda / coulda / shoulda,-> would have ...,0,0,0,0,0,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Qwen3,y'all,"y'all -> you all (""yall"" is left as written)",0,1,1,0,0,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Whisper,'d,"-> would (""had"" only when the other side wrote had)",1536,1627,304,320,580,0,0,0,3,0,3272196,0.009,0.018,0.027
+scotus,Whisper,'em,"left as ""em"" (not ""them"")",0,0,0,0,0,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Whisper,'ll,-> will,1586,1508,167,270,653,2,0,2,15,0,3272196,0.005,0.02,0.025
+scotus,Whisper,'m,-> am,6503,5867,436,1072,3073,0,0,0,15,0,3272196,0.013,0.094,0.107
+scotus,Whisper,'re,-> are,13058,12693,826,1338,3615,0,0,0,120,0,3272196,0.025,0.11,0.136
+scotus,Whisper,"'s on a pronoun (it's, that's, he's)","-> is (-> has before been, got, gotten)",41448,39181,2012,4786,12595,2,0,2,159,0,3272196,0.061,0.385,0.446
+scotus,Whisper,'s on any other word (court's),"project: -> plural (""courts""); OpenAI alone: -> ""court is""",11999,11893,697,1147,1901,6,429,6,33,423,3272196,0.021,0.058,0.079
+scotus,Whisper,'ve,-> have,3289,3359,290,548,1055,0,0,0,6,0,3272196,0.009,0.032,0.041
+scotus,Whisper,-in' (dropped g),"left as written (""goin"")",1,0,0,1,2,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Whisper,I'ma / imma,"-> i am going to (""I'mma"" is left as ""i mma"")",0,0,0,0,0,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Whisper,ain't,"-> aint (one word; not ""is not"")",2,2,0,0,0,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Whisper,can't,-> cannot (OpenAI: can not; project joins it),2782,2712,11,116,282,0,0,0,0,0,3272196,0.0,0.009,0.009
+scotus,Whisper,cause (no apostrophe),"-> because, the noun too (""probable cause"" -> ""probable because"")",1563,1543,15,45,96,0,0,0,0,0,3272196,0.0,0.003,0.003
+scotus,Whisper,dunno,-> do not know,0,0,0,0,0,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Whisper,finna / tryna / lemme / gimme,left as written,0,0,0,0,0,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Whisper,gonna,-> going to,0,4,4,0,0,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Whisper,gotta,-> got to,0,1,1,0,0,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Whisper,kinda / sorta,-> kind of / sort of,0,0,0,0,0,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Whisper,let's,-> let us,1176,1070,19,136,381,0,0,0,7,0,3272196,0.001,0.012,0.012
+scotus,Whisper,ma'am,-> madam,4,3,0,5,9,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Whisper,n't (others),-> not as a word of its own,25774,24585,87,1428,4880,0,0,0,19,0,3272196,0.003,0.149,0.152
+scotus,Whisper,s' (plural possessive),project: apostrophe dropped; OpenAI alone: the same,1046,709,631,99,148,0,1,1,0,0,3272196,0.019,0.005,0.024
+scotus,Whisper,wanna,-> want to,0,0,0,0,0,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Whisper,won't / shan't,-> will not / shall not,336,322,1,16,44,0,0,0,2,0,3272196,0.0,0.001,0.001
+scotus,Whisper,woulda / coulda / shoulda,-> would have ...,0,0,0,0,0,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Whisper,y'all,"y'all -> you all (""yall"" is left as written)",0,0,0,0,0,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Parakeet,'d,"-> would (""had"" only when the other side wrote had)",1536,886,685,300,474,0,0,0,5,0,3272196,0.021,0.014,0.035
+scotus,Parakeet,'em,"left as ""em"" (not ""them"")",0,0,0,0,0,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Parakeet,'ll,-> will,1586,1141,406,236,582,0,0,0,10,0,3272196,0.012,0.018,0.03
+scotus,Parakeet,'m,-> am,6503,3744,2443,1050,3100,0,0,0,18,0,3272196,0.075,0.095,0.169
+scotus,Parakeet,'re,-> are,13058,8415,4754,1125,3107,0,0,0,160,0,3272196,0.145,0.095,0.24
+scotus,Parakeet,"'s on a pronoun (it's, that's, he's)","-> is (-> has before been, got, gotten)",41448,29312,12115,3826,9941,2,2,2,175,0,3272196,0.37,0.304,0.674
+scotus,Parakeet,'s on any other word (court's),"project: -> plural (""courts""); OpenAI alone: -> ""court is""",11999,11183,908,1645,2634,0,597,0,21,597,3272196,0.028,0.08,0.108
+scotus,Parakeet,'ve,-> have,3289,1530,1637,452,811,0,0,0,8,0,3272196,0.05,0.025,0.075
+scotus,Parakeet,-in' (dropped g),"left as written (""goin"")",1,0,0,1,2,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Parakeet,I'ma / imma,"-> i am going to (""I'mma"" is left as ""i mma"")",0,0,0,0,0,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Parakeet,ain't,"-> aint (one word; not ""is not"")",2,2,0,0,0,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Parakeet,can't,-> cannot (OpenAI: can not; project joins it),2782,2753,3,111,252,0,0,0,0,0,3272196,0.0,0.008,0.008
+scotus,Parakeet,cause (no apostrophe),"-> because, the noun too (""probable cause"" -> ""probable because"")",1563,1549,12,51,94,0,0,0,0,0,3272196,0.0,0.003,0.003
+scotus,Parakeet,dunno,-> do not know,0,0,0,0,0,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Parakeet,finna / tryna / lemme / gimme,left as written,0,0,0,0,0,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Parakeet,gonna,-> going to,0,361,349,5,8,0,0,0,2,0,3272196,0.011,0.0,0.011
+scotus,Parakeet,gotta,-> got to,0,30,29,0,0,0,0,0,0,0,3272196,0.001,0.0,0.001
+scotus,Parakeet,kinda / sorta,-> kind of / sort of,0,2,1,1,1,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Parakeet,let's,-> let us,1176,1119,20,106,323,0,0,0,7,0,3272196,0.001,0.01,0.01
+scotus,Parakeet,ma'am,-> madam,4,2,0,4,6,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Parakeet,n't (others),-> not as a word of its own,25774,25013,82,1195,4043,0,0,0,30,0,3272196,0.003,0.124,0.126
+scotus,Parakeet,s' (plural possessive),project: apostrophe dropped; OpenAI alone: the same,1046,769,580,90,106,0,1,1,0,0,3272196,0.018,0.003,0.021
+scotus,Parakeet,wanna,-> want to,0,2,2,0,0,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Parakeet,won't / shan't,-> will not / shall not,336,332,0,7,27,0,0,0,2,0,3272196,0.0,0.001,0.001
+scotus,Parakeet,woulda / coulda / shoulda,-> would have ...,0,0,0,0,0,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Parakeet,y'all,"y'all -> you all (""yall"" is left as written)",0,0,0,0,0,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Nemotron,'d,"-> would (""had"" only when the other side wrote had)",1536,1596,347,342,540,0,0,0,5,0,3272196,0.011,0.017,0.027
+scotus,Nemotron,'em,"left as ""em"" (not ""them"")",0,8,0,8,10,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Nemotron,'ll,-> will,1586,1537,200,258,605,0,0,0,15,0,3272196,0.006,0.018,0.025
+scotus,Nemotron,'m,-> am,6503,6308,420,1056,2832,0,0,0,17,0,3272196,0.013,0.087,0.099
+scotus,Nemotron,'re,-> are,13058,13325,858,1125,2909,0,0,0,160,0,3272196,0.026,0.089,0.115
+scotus,Nemotron,"'s on a pronoun (it's, that's, he's)","-> is (-> has before been, got, gotten)",41448,41569,1989,3791,9338,2,2,2,196,0,3272196,0.061,0.285,0.346
+scotus,Nemotron,'s on any other word (court's),"project: -> plural (""courts""); OpenAI alone: -> ""court is""",11999,12028,627,1181,1969,0,584,0,11,584,3272196,0.019,0.06,0.079
+scotus,Nemotron,'ve,-> have,3289,3344,276,554,899,0,0,0,8,0,3272196,0.008,0.027,0.036
+scotus,Nemotron,-in' (dropped g),"left as written (""goin"")",1,0,1,0,0,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Nemotron,I'ma / imma,"-> i am going to (""I'mma"" is left as ""i mma"")",0,0,0,0,0,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Nemotron,ain't,"-> aint (one word; not ""is not"")",2,2,0,0,0,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Nemotron,can't,-> cannot (OpenAI: can not; project joins it),2782,2748,20,81,174,0,0,0,0,0,3272196,0.001,0.005,0.006
+scotus,Nemotron,cause (no apostrophe),"-> because, the noun too (""probable cause"" -> ""probable because"")",1563,1618,58,26,56,0,0,0,0,0,3272196,0.002,0.002,0.003
+scotus,Nemotron,dunno,-> do not know,0,0,0,0,0,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Nemotron,finna / tryna / lemme / gimme,left as written,0,0,0,0,0,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Nemotron,gonna,-> going to,0,428,422,3,5,0,0,0,2,0,3272196,0.013,0.0,0.013
+scotus,Nemotron,gotta,-> got to,0,33,33,0,0,0,0,0,0,0,3272196,0.001,0.0,0.001
+scotus,Nemotron,kinda / sorta,-> kind of / sort of,0,4,4,0,0,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Nemotron,let's,-> let us,1176,1136,19,88,251,0,0,0,6,0,3272196,0.001,0.008,0.008
+scotus,Nemotron,ma'am,-> madam,4,4,0,5,10,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Nemotron,n't (others),-> not as a word of its own,25774,24852,408,1052,3448,0,0,0,32,0,3272196,0.012,0.105,0.118
+scotus,Nemotron,s' (plural possessive),project: apostrophe dropped; OpenAI alone: the same,1046,521,638,82,99,0,1,1,0,0,3272196,0.019,0.003,0.023
+scotus,Nemotron,wanna,-> want to,0,26,24,2,5,0,0,0,0,0,3272196,0.001,0.0,0.001
+scotus,Nemotron,won't / shan't,-> will not / shall not,336,334,0,9,31,0,0,0,0,0,3272196,0.0,0.001,0.001
+scotus,Nemotron,woulda / coulda / shoulda,-> would have ...,0,1,1,0,0,0,0,0,0,0,3272196,0.0,0.0,0.0
+scotus,Nemotron,y'all,"y'all -> you all (""yall"" is left as written)",0,0,0,0,0,0,0,0,0,0,3272196,0.0,0.0,0.0
+coraal,Qwen3,'d,"-> would (""had"" only when the other side wrote had)",2309,1556,127,1411,2206,0,0,0,46,0,1636245,0.008,0.135,0.143
+coraal,Qwen3,'em,"left as ""em"" (not ""them"")",5,1,0,6,18,0,0,0,0,0,1636245,0.0,0.001,0.001
+coraal,Qwen3,'ll,-> will,1777,1359,45,784,1386,0,0,0,67,0,1636245,0.003,0.085,0.087
+coraal,Qwen3,'m,-> am,7117,7213,220,1077,3065,0,0,0,55,0,1636245,0.013,0.187,0.201
+coraal,Qwen3,'re,-> are,3844,4450,122,1768,3265,0,0,0,149,0,1636245,0.007,0.2,0.207
+coraal,Qwen3,"'s on a pronoun (it's, that's, he's)","-> is (-> has before been, got, gotten)",22289,20668,421,5090,12730,0,0,0,419,0,1636245,0.026,0.778,0.804
+coraal,Qwen3,'s on any other word (court's),"project: -> plural (""courts""); OpenAI alone: -> ""court is""",2390,2190,366,808,1578,0,294,0,14,294,1636245,0.022,0.096,0.119
+coraal,Qwen3,'ve,-> have,2186,2115,187,732,1288,0,0,0,9,0,1636245,0.011,0.079,0.09
+coraal,Qwen3,-in' (dropped g),"left as written (""goin"")",3,29,5,23,55,0,0,0,0,0,1636245,0.0,0.003,0.004
+coraal,Qwen3,I'ma / imma,"-> i am going to (""I'mma"" is left as ""i mma"")",0,12,0,12,26,0,0,0,12,0,1636245,0.0,0.002,0.002
+coraal,Qwen3,ain't,"-> aint (one word; not ""is not"")",1076,867,0,277,636,0,0,0,25,0,1636245,0.0,0.039,0.039
+coraal,Qwen3,can't,-> cannot (OpenAI: can not; project joins it),1609,1568,2,154,417,0,0,0,4,0,1636245,0.0,0.025,0.026
+coraal,Qwen3,cause (no apostrophe),"-> because, the noun too (""probable cause"" -> ""probable because"")",4263,718,3171,410,855,0,0,0,3,0,1636245,0.194,0.052,0.246
+coraal,Qwen3,dunno,-> do not know,0,0,0,0,0,0,0,0,0,0,1636245,0.0,0.0,0.0
+coraal,Qwen3,finna / tryna / lemme / gimme,left as written,367,16,0,331,744,0,0,0,11,0,1636245,0.0,0.045,0.045
+coraal,Qwen3,gonna,-> going to,3129,2233,1090,508,1267,0,0,0,310,0,1636245,0.067,0.077,0.144
+coraal,Qwen3,gotta,-> got to,594,348,282,76,179,0,0,0,5,0,1636245,0.017,0.011,0.028
+coraal,Qwen3,kinda / sorta,-> kind of / sort of,10,7,16,1,1,0,0,0,0,0,1636245,0.001,0.0,0.001
+coraal,Qwen3,let's,-> let us,896,793,2,188,552,0,0,0,41,0,1636245,0.0,0.034,0.034
+coraal,Qwen3,ma'am,-> madam,84,68,0,26,44,0,0,0,0,0,1636245,0.0,0.003,0.003
+coraal,Qwen3,n't (others),-> not as a word of its own,16900,16114,34,1691,5273,0,0,0,163,0,1636245,0.002,0.322,0.324
+coraal,Qwen3,s' (plural possessive),project: apostrophe dropped; OpenAI alone: the same,59,137,51,6,10,0,0,0,1,0,1636245,0.003,0.001,0.004
+coraal,Qwen3,wanna,-> want to,1908,47,1707,130,318,0,0,0,16,0,1636245,0.104,0.019,0.124
+coraal,Qwen3,won't / shan't,-> will not / shall not,249,292,0,85,213,0,0,0,19,0,1636245,0.0,0.013,0.013
+coraal,Qwen3,woulda / coulda / shoulda,-> would have ...,224,2,180,42,93,0,0,0,4,0,1636245,0.011,0.006,0.017
+coraal,Qwen3,y'all,"y'all -> you all (""yall"" is left as written)",786,805,37,121,378,0,0,0,21,0,1636245,0.002,0.023,0.025
+coraal,Whisper,'d,"-> would (""had"" only when the other side wrote had)",2309,2158,193,1635,2865,0,0,0,62,0,1636245,0.012,0.175,0.187
+coraal,Whisper,'em,"left as ""em"" (not ""them"")",5,0,0,5,10,0,0,0,0,0,1636245,0.0,0.001,0.001
+coraal,Whisper,'ll,-> will,1777,1606,90,829,1786,0,0,0,69,0,1636245,0.006,0.109,0.115
+coraal,Whisper,'m,-> am,7117,6888,164,1356,4171,0,0,0,64,0,1636245,0.01,0.255,0.265
+coraal,Whisper,'re,-> are,3844,4993,135,2309,4494,0,0,0,148,0,1636245,0.008,0.275,0.283
+coraal,Whisper,"'s on a pronoun (it's, that's, he's)","-> is (-> has before been, got, gotten)",22289,19877,512,6378,17233,0,0,2,365,0,1636245,0.031,1.053,1.084
+coraal,Whisper,'s on any other word (court's),"project: -> plural (""courts""); OpenAI alone: -> ""court is""",2390,2187,347,906,1903,0,272,0,13,272,1636245,0.021,0.116,0.138
+coraal,Whisper,'ve,-> have,2186,2318,222,950,1789,0,0,0,18,0,1636245,0.014,0.109,0.123
+coraal,Whisper,-in' (dropped g),"left as written (""goin"")",3,55,3,47,82,0,0,0,0,0,1636245,0.0,0.005,0.005
+coraal,Whisper,I'ma / imma,"-> i am going to (""I'mma"" is left as ""i mma"")",0,7,0,6,19,0,0,0,3,0,1636245,0.0,0.001,0.001
+coraal,Whisper,ain't,"-> aint (one word; not ""is not"")",1076,836,0,312,888,0,0,0,55,0,1636245,0.0,0.054,0.054
+coraal,Whisper,can't,-> cannot (OpenAI: can not; project joins it),1609,1551,1,167,465,0,0,0,1,0,1636245,0.0,0.028,0.028
+coraal,Whisper,cause (no apostrophe),"-> because, the noun too (""probable cause"" -> ""probable because"")",4263,111,3542,554,1279,0,0,0,4,0,1636245,0.216,0.078,0.295
+coraal,Whisper,dunno,-> do not know,0,0,0,0,0,0,0,0,0,0,1636245,0.0,0.0,0.0
+coraal,Whisper,finna / tryna / lemme / gimme,left as written,367,16,0,322,763,0,0,0,7,0,1636245,0.0,0.047,0.047
+coraal,Whisper,gonna,-> going to,3129,1107,1879,375,1038,0,0,0,181,0,1636245,0.115,0.063,0.178
+coraal,Whisper,gotta,-> got to,594,255,325,85,251,0,0,0,6,0,1636245,0.02,0.015,0.035
+coraal,Whisper,kinda / sorta,-> kind of / sort of,10,9,16,3,6,0,0,0,1,0,1636245,0.001,0.0,0.001
+coraal,Whisper,let's,-> let us,896,745,2,203,672,0,0,0,27,0,1636245,0.0,0.041,0.041
+coraal,Whisper,ma'am,-> madam,84,66,0,19,41,0,0,0,0,0,1636245,0.0,0.003,0.003
+coraal,Whisper,n't (others),-> not as a word of its own,16900,16003,65,2147,7364,0,0,0,163,0,1636245,0.004,0.45,0.454
+coraal,Whisper,s' (plural possessive),project: apostrophe dropped; OpenAI alone: the same,59,90,58,10,17,0,0,0,1,0,1636245,0.004,0.001,0.005
+coraal,Whisper,wanna,-> want to,1908,15,1697,133,409,0,0,0,5,0,1636245,0.104,0.025,0.129
+coraal,Whisper,won't / shan't,-> will not / shall not,249,239,0,78,210,0,0,0,10,0,1636245,0.0,0.013,0.013
+coraal,Whisper,woulda / coulda / shoulda,-> would have ...,224,9,179,35,113,0,0,0,1,0,1636245,0.011,0.007,0.018
+coraal,Whisper,y'all,"y'all -> you all (""yall"" is left as written)",786,784,46,113,367,0,0,0,20,0,1636245,0.003,0.022,0.025
+coraal,Parakeet,'d,"-> would (""had"" only when the other side wrote had)",2309,1792,121,1401,2306,0,0,0,47,0,1636245,0.007,0.141,0.148
+coraal,Parakeet,'em,"left as ""em"" (not ""them"")",5,2,0,7,15,0,0,0,0,0,1636245,0.0,0.001,0.001
+coraal,Parakeet,'ll,-> will,1777,1669,45,759,1493,0,0,0,62,0,1636245,0.003,0.091,0.094
+coraal,Parakeet,'m,-> am,7117,7162,93,1024,3064,0,0,0,70,0,1636245,0.006,0.187,0.193
+coraal,Parakeet,'re,-> are,3844,4501,92,1859,3733,0,0,0,189,0,1636245,0.006,0.228,0.234
+coraal,Parakeet,"'s on a pronoun (it's, that's, he's)","-> is (-> has before been, got, gotten)",22289,21560,396,5225,13439,0,0,0,446,0,1636245,0.024,0.821,0.846
+coraal,Parakeet,'s on any other word (court's),"project: -> plural (""courts""); OpenAI alone: -> ""court is""",2390,2339,385,882,1747,0,231,0,11,231,1636245,0.024,0.107,0.13
+coraal,Parakeet,'ve,-> have,2186,2126,185,740,1354,0,0,0,14,0,1636245,0.011,0.083,0.094
+coraal,Parakeet,-in' (dropped g),"left as written (""goin"")",3,26,5,23,38,0,0,0,0,0,1636245,0.0,0.002,0.003
+coraal,Parakeet,I'ma / imma,"-> i am going to (""I'mma"" is left as ""i mma"")",0,25,0,25,52,0,0,0,25,0,1636245,0.0,0.003,0.003
+coraal,Parakeet,ain't,"-> aint (one word; not ""is not"")",1076,878,0,265,685,0,0,0,26,0,1636245,0.0,0.042,0.042
+coraal,Parakeet,can't,-> cannot (OpenAI: can not; project joins it),1609,1598,1,170,451,0,0,0,4,0,1636245,0.0,0.028,0.028
+coraal,Parakeet,cause (no apostrophe),"-> because, the noun too (""probable cause"" -> ""probable because"")",4263,448,3113,631,1372,0,0,0,4,0,1636245,0.19,0.084,0.274
+coraal,Parakeet,dunno,-> do not know,0,1,0,1,6,0,0,0,0,0,1636245,0.0,0.0,0.0
+coraal,Parakeet,finna / tryna / lemme / gimme,left as written,367,24,0,322,741,0,0,0,6,0,1636245,0.0,0.045,0.045
+coraal,Parakeet,gonna,-> going to,3129,3411,178,564,1418,0,0,0,338,0,1636245,0.011,0.087,0.098
+coraal,Parakeet,gotta,-> got to,594,731,136,123,302,0,0,0,13,0,1636245,0.008,0.018,0.027
+coraal,Parakeet,kinda / sorta,-> kind of / sort of,10,469,454,17,43,0,0,0,3,0,1636245,0.028,0.003,0.03
+coraal,Parakeet,let's,-> let us,896,793,1,208,627,0,0,0,36,0,1636245,0.0,0.038,0.038
+coraal,Parakeet,ma'am,-> madam,84,64,0,22,38,0,0,0,0,0,1636245,0.0,0.002,0.002
+coraal,Parakeet,n't (others),-> not as a word of its own,16900,16439,33,1875,5883,0,0,0,236,0,1636245,0.002,0.36,0.362
+coraal,Parakeet,s' (plural possessive),project: apostrophe dropped; OpenAI alone: the same,59,129,56,7,12,0,0,0,0,0,1636245,0.003,0.001,0.004
+coraal,Parakeet,wanna,-> want to,1908,515,1407,177,490,0,0,0,27,0,1636245,0.086,0.03,0.116
+coraal,Parakeet,won't / shan't,-> will not / shall not,249,335,0,112,318,0,0,0,28,0,1636245,0.0,0.019,0.019
+coraal,Parakeet,woulda / coulda / shoulda,-> would have ...,224,7,192,23,72,0,0,0,1,0,1636245,0.012,0.004,0.016
+coraal,Parakeet,y'all,"y'all -> you all (""yall"" is left as written)",786,782,37,100,304,0,0,0,18,0,1636245,0.002,0.019,0.021
+coraal,Nemotron,'d,"-> would (""had"" only when the other side wrote had)",2309,1701,135,1275,2060,0,0,0,46,0,1636245,0.008,0.126,0.134
+coraal,Nemotron,'em,"left as ""em"" (not ""them"")",5,214,173,41,55,0,0,0,0,0,1636245,0.011,0.003,0.014
+coraal,Nemotron,'ll,-> will,1777,1616,52,707,1346,0,0,0,59,0,1636245,0.003,0.082,0.085
+coraal,Nemotron,'m,-> am,7117,7453,93,995,2881,0,0,0,56,0,1636245,0.006,0.176,0.182
+coraal,Nemotron,'re,-> are,3844,4337,109,1556,3114,0,0,0,152,0,1636245,0.007,0.19,0.197
+coraal,Nemotron,"'s on a pronoun (it's, that's, he's)","-> is (-> has before been, got, gotten)",22289,22505,337,5057,12556,0,0,0,463,0,1636245,0.021,0.767,0.788
+coraal,Nemotron,'s on any other word (court's),"project: -> plural (""courts""); OpenAI alone: -> ""court is""",2390,2213,346,710,1473,0,272,0,10,272,1636245,0.021,0.09,0.111
+coraal,Nemotron,'ve,-> have,2186,2311,185,700,1189,0,0,0,17,0,1636245,0.011,0.073,0.084
+coraal,Nemotron,-in' (dropped g),"left as written (""goin"")",3,4,0,7,22,0,0,0,0,0,1636245,0.0,0.001,0.001
+coraal,Nemotron,I'ma / imma,"-> i am going to (""I'mma"" is left as ""i mma"")",0,78,0,76,172,0,0,0,70,0,1636245,0.0,0.011,0.011
+coraal,Nemotron,ain't,"-> aint (one word; not ""is not"")",1076,1050,0,240,638,0,0,0,19,0,1636245,0.0,0.039,0.039
+coraal,Nemotron,can't,-> cannot (OpenAI: can not; project joins it),1609,1612,2,150,391,0,0,0,1,0,1636245,0.0,0.024,0.024
+coraal,Nemotron,cause (no apostrophe),"-> because, the noun too (""probable cause"" -> ""probable because"")",4263,3525,698,513,1080,0,0,0,5,0,1636245,0.043,0.066,0.109
+coraal,Nemotron,dunno,-> do not know,0,0,0,0,0,0,0,0,0,0,1636245,0.0,0.0,0.0
+coraal,Nemotron,finna / tryna / lemme / gimme,left as written,367,33,0,323,732,0,0,0,4,0,1636245,0.0,0.045,0.045
+coraal,Nemotron,gonna,-> going to,3129,3345,216,523,1281,0,0,0,308,0,1636245,0.013,0.078,0.091
+coraal,Nemotron,gotta,-> got to,594,682,158,95,219,0,0,0,11,0,1636245,0.01,0.013,0.023
+coraal,Nemotron,kinda / sorta,-> kind of / sort of,10,651,635,14,42,0,0,0,1,0,1636245,0.039,0.003,0.041
+coraal,Nemotron,let's,-> let us,896,851,1,185,530,0,0,0,43,0,1636245,0.0,0.032,0.032
+coraal,Nemotron,ma'am,-> madam,84,89,0,13,33,0,0,0,1,0,1636245,0.0,0.002,0.002
+coraal,Nemotron,n't (others),-> not as a word of its own,16900,16696,41,1729,5194,0,0,0,184,0,1636245,0.003,0.317,0.32
+coraal,Nemotron,s' (plural possessive),project: apostrophe dropped; OpenAI alone: the same,59,10,58,8,18,0,0,0,1,0,1636245,0.004,0.001,0.005
+coraal,Nemotron,wanna,-> want to,1908,1542,579,175,403,0,0,0,21,0,1636245,0.035,0.025,0.06
+coraal,Nemotron,won't / shan't,-> will not / shall not,249,270,0,85,251,0,0,0,15,0,1636245,0.0,0.015,0.015
+coraal,Nemotron,woulda / coulda / shoulda,-> would have ...,224,17,181,26,58,0,0,0,1,0,1636245,0.011,0.004,0.015
+coraal,Nemotron,y'all,"y'all -> you all (""yall"" is left as written)",786,826,38,96,287,0,0,0,18,0,1636245,0.002,0.018,0.02
+edacc,Qwen3,'d,"-> would (""had"" only when the other side wrote had)",268,202,25,109,193,0,0,0,4,0,305000,0.008,0.063,0.071
+edacc,Qwen3,'em,"left as ""em"" (not ""them"")",0,0,0,0,0,0,0,0,0,0,305000,0.0,0.0,0.0
+edacc,Qwen3,'ll,-> will,405,307,43,148,283,0,0,0,15,0,305000,0.014,0.093,0.107
+edacc,Qwen3,'m,-> am,1424,1404,58,236,619,0,0,0,17,0,305000,0.019,0.203,0.222
+edacc,Qwen3,'re,-> are,1026,831,172,278,730,0,0,0,33,0,305000,0.056,0.239,0.296
+edacc,Qwen3,"'s on a pronoun (it's, that's, he's)","-> is (-> has before been, got, gotten)",5627,5400,202,1121,2646,2,4,2,81,0,305000,0.066,0.868,0.934
+edacc,Qwen3,'s on any other word (court's),"project: -> plural (""courts""); OpenAI alone: -> ""court is""",211,222,21,230,517,261,283,261,149,22,305000,0.007,0.17,0.176
+edacc,Qwen3,'ve,-> have,688,585,73,159,330,0,0,0,4,0,305000,0.024,0.108,0.132
+edacc,Qwen3,-in' (dropped g),"left as written (""goin"")",3,0,0,3,3,0,0,0,0,0,305000,0.0,0.001,0.001
+edacc,Qwen3,I'ma / imma,"-> i am going to (""I'mma"" is left as ""i mma"")",0,0,0,0,0,0,0,0,0,0,305000,0.0,0.0,0.0
+edacc,Qwen3,ain't,"-> aint (one word; not ""is not"")",1,2,0,1,1,0,0,0,0,0,305000,0.0,0.0,0.0
+edacc,Qwen3,can't,-> cannot (OpenAI: can not; project joins it),218,199,0,53,120,0,0,0,2,0,305000,0.0,0.039,0.039
+edacc,Qwen3,cause (no apostrophe),"-> because, the noun too (""probable cause"" -> ""probable because"")",19,22,28,1,1,0,0,0,0,0,305000,0.009,0.0,0.01
+edacc,Qwen3,dunno,-> do not know,43,0,42,1,4,0,0,0,0,0,305000,0.014,0.001,0.015
+edacc,Qwen3,finna / tryna / lemme / gimme,left as written,6,1,0,7,14,0,0,0,0,0,305000,0.0,0.005,0.005
+edacc,Qwen3,gonna,-> going to,354,309,82,17,49,0,0,0,3,0,305000,0.027,0.016,0.043
+edacc,Qwen3,gotta,-> got to,16,14,6,1,2,0,0,0,0,0,305000,0.002,0.001,0.003
+edacc,Qwen3,kinda / sorta,-> kind of / sort of,104,0,94,9,25,0,0,0,3,0,305000,0.031,0.008,0.039
+edacc,Qwen3,let's,-> let us,186,191,2,28,78,0,0,0,2,0,305000,0.001,0.026,0.026
+edacc,Qwen3,ma'am,-> madam,1,1,0,0,0,0,0,0,0,0,305000,0.0,0.0,0.0
+edacc,Qwen3,n't (others),-> not as a word of its own,2837,2803,10,266,836,0,0,0,14,0,305000,0.003,0.274,0.277
+edacc,Qwen3,s' (plural possessive),project: apostrophe dropped; OpenAI alone: the same,18,21,8,6,16,0,0,0,0,0,305000,0.003,0.005,0.008
+edacc,Qwen3,wanna,-> want to,178,20,140,27,66,0,0,0,14,0,305000,0.046,0.022,0.068
+edacc,Qwen3,won't / shan't,-> will not / shall not,61,68,0,8,28,0,0,0,2,0,305000,0.0,0.009,0.009
+edacc,Qwen3,woulda / coulda / shoulda,-> would have ...,0,0,0,0,0,0,0,0,0,0,305000,0.0,0.0,0.0
+edacc,Qwen3,y'all,"y'all -> you all (""yall"" is left as written)",0,0,0,0,0,0,0,0,0,0,305000,0.0,0.0,0.0
+edacc,Whisper,'d,"-> would (""had"" only when the other side wrote had)",268,206,16,96,171,0,0,0,4,0,305000,0.005,0.056,0.061
+edacc,Whisper,'em,"left as ""em"" (not ""them"")",0,0,0,0,0,0,0,0,0,0,305000,0.0,0.0,0.0
+edacc,Whisper,'ll,-> will,405,331,44,152,355,0,0,0,9,0,305000,0.014,0.116,0.131
+edacc,Whisper,'m,-> am,1424,1351,60,290,806,0,0,0,20,0,305000,0.02,0.264,0.284
+edacc,Whisper,'re,-> are,1026,949,144,308,830,0,0,0,39,0,305000,0.047,0.272,0.319
+edacc,Whisper,"'s on a pronoun (it's, that's, he's)","-> is (-> has before been, got, gotten)",5627,5348,232,1305,3255,0,2,0,75,0,305000,0.076,1.067,1.143
+edacc,Whisper,'s on any other word (court's),"project: -> plural (""courts""); OpenAI alone: -> ""court is""",211,211,27,219,504,254,273,257,144,19,305000,0.009,0.165,0.174
+edacc,Whisper,'ve,-> have,688,612,82,150,380,0,0,0,2,0,305000,0.027,0.125,0.151
+edacc,Whisper,-in' (dropped g),"left as written (""goin"")",3,0,1,2,2,0,0,0,0,0,305000,0.0,0.001,0.001
+edacc,Whisper,I'ma / imma,"-> i am going to (""I'mma"" is left as ""i mma"")",0,0,0,0,0,0,0,0,0,0,305000,0.0,0.0,0.0
+edacc,Whisper,ain't,"-> aint (one word; not ""is not"")",1,1,0,0,0,0,0,0,0,0,305000,0.0,0.0,0.0
+edacc,Whisper,can't,-> cannot (OpenAI: can not; project joins it),218,207,1,50,118,0,0,0,2,0,305000,0.0,0.039,0.039
+edacc,Whisper,cause (no apostrophe),"-> because, the noun too (""probable cause"" -> ""probable because"")",19,4,12,3,4,0,0,0,0,0,305000,0.004,0.001,0.005
+edacc,Whisper,dunno,-> do not know,43,0,40,1,8,0,0,0,0,0,305000,0.013,0.003,0.016
+edacc,Whisper,finna / tryna / lemme / gimme,left as written,6,0,0,6,12,0,0,0,0,0,305000,0.0,0.004,0.004
+edacc,Whisper,gonna,-> going to,354,288,91,22,56,0,0,0,5,0,305000,0.03,0.018,0.048
+edacc,Whisper,gotta,-> got to,16,18,1,4,6,0,0,0,0,0,305000,0.0,0.002,0.002
+edacc,Whisper,kinda / sorta,-> kind of / sort of,104,0,88,15,38,0,0,0,4,0,305000,0.029,0.012,0.041
+edacc,Whisper,let's,-> let us,186,188,3,30,102,0,0,0,2,0,305000,0.001,0.033,0.034
+edacc,Whisper,ma'am,-> madam,1,1,0,0,0,0,0,0,0,0,305000,0.0,0.0,0.0
+edacc,Whisper,n't (others),-> not as a word of its own,2837,2783,8,325,1110,0,0,0,14,0,305000,0.003,0.364,0.367
+edacc,Whisper,s' (plural possessive),project: apostrophe dropped; OpenAI alone: the same,18,1,12,5,10,0,0,0,0,0,305000,0.004,0.003,0.007
+edacc,Whisper,wanna,-> want to,178,1,143,33,92,0,0,0,11,0,305000,0.047,0.03,0.077
+edacc,Whisper,won't / shan't,-> will not / shall not,61,68,1,18,56,0,0,0,2,0,305000,0.0,0.018,0.019
+edacc,Whisper,woulda / coulda / shoulda,-> would have ...,0,0,0,0,0,0,0,0,0,0,305000,0.0,0.0,0.0
+edacc,Whisper,y'all,"y'all -> you all (""yall"" is left as written)",0,0,0,0,0,0,0,0,0,0,305000,0.0,0.0,0.0
+edacc,Parakeet,'d,"-> would (""had"" only when the other side wrote had)",268,212,25,106,191,0,0,0,6,0,305000,0.008,0.063,0.071
+edacc,Parakeet,'em,"left as ""em"" (not ""them"")",0,0,0,0,0,0,0,0,0,0,305000,0.0,0.0,0.0
+edacc,Parakeet,'ll,-> will,405,382,33,160,333,0,0,0,8,0,305000,0.011,0.109,0.12
+edacc,Parakeet,'m,-> am,1424,1373,46,259,690,0,0,0,21,0,305000,0.015,0.226,0.241
+edacc,Parakeet,'re,-> are,1026,929,144,319,831,0,0,0,46,0,305000,0.047,0.272,0.32
+edacc,Parakeet,"'s on a pronoun (it's, that's, he's)","-> is (-> has before been, got, gotten)",5627,5703,195,1290,3128,0,2,0,91,0,305000,0.064,1.026,1.09
+edacc,Parakeet,'s on any other word (court's),"project: -> plural (""courts""); OpenAI alone: -> ""court is""",211,226,24,242,541,238,262,238,138,24,305000,0.008,0.177,0.185
+edacc,Parakeet,'ve,-> have,688,604,80,166,372,0,0,0,8,0,305000,0.026,0.122,0.148
+edacc,Parakeet,-in' (dropped g),"left as written (""goin"")",3,0,0,3,4,0,0,0,0,0,305000,0.0,0.001,0.001
+edacc,Parakeet,I'ma / imma,"-> i am going to (""I'mma"" is left as ""i mma"")",0,0,0,0,0,0,0,0,0,0,305000,0.0,0.0,0.0
+edacc,Parakeet,ain't,"-> aint (one word; not ""is not"")",1,2,0,1,2,0,0,0,0,0,305000,0.0,0.001,0.001
+edacc,Parakeet,can't,-> cannot (OpenAI: can not; project joins it),218,197,1,49,114,0,0,0,1,0,305000,0.0,0.037,0.038
+edacc,Parakeet,cause (no apostrophe),"-> because, the noun too (""probable cause"" -> ""probable because"")",19,7,12,7,21,0,0,0,0,0,305000,0.004,0.007,0.011
+edacc,Parakeet,dunno,-> do not know,43,0,42,1,3,0,0,0,0,0,305000,0.014,0.001,0.015
+edacc,Parakeet,finna / tryna / lemme / gimme,left as written,6,0,0,6,11,0,0,0,0,0,305000,0.0,0.004,0.004
+edacc,Parakeet,gonna,-> going to,354,397,42,21,72,0,0,0,4,0,305000,0.014,0.024,0.037
+edacc,Parakeet,gotta,-> got to,16,17,1,2,2,0,0,0,0,0,305000,0.0,0.001,0.001
+edacc,Parakeet,kinda / sorta,-> kind of / sort of,104,2,93,7,17,0,0,0,2,0,305000,0.03,0.006,0.036
+edacc,Parakeet,let's,-> let us,186,185,3,25,78,0,0,0,5,0,305000,0.001,0.026,0.027
+edacc,Parakeet,ma'am,-> madam,1,1,0,0,0,0,0,0,0,0,305000,0.0,0.0,0.0
+edacc,Parakeet,n't (others),-> not as a word of its own,2837,2832,11,330,1086,0,0,0,25,0,305000,0.004,0.356,0.36
+edacc,Parakeet,s' (plural possessive),project: apostrophe dropped; OpenAI alone: the same,18,18,10,8,16,0,0,0,0,0,305000,0.003,0.005,0.009
+edacc,Parakeet,wanna,-> want to,178,18,137,24,56,0,0,0,12,0,305000,0.045,0.018,0.063
+edacc,Parakeet,won't / shan't,-> will not / shall not,61,70,1,12,43,0,0,0,2,0,305000,0.0,0.014,0.014
+edacc,Parakeet,woulda / coulda / shoulda,-> would have ...,0,0,0,0,0,0,0,0,0,0,305000,0.0,0.0,0.0
+edacc,Parakeet,y'all,"y'all -> you all (""yall"" is left as written)",0,0,0,0,0,0,0,0,0,0,305000,0.0,0.0,0.0
+edacc,Nemotron,'d,"-> would (""had"" only when the other side wrote had)",268,223,32,103,187,0,0,0,5,0,305000,0.01,0.061,0.072
+edacc,Nemotron,'em,"left as ""em"" (not ""them"")",0,0,0,0,0,0,0,0,0,0,305000,0.0,0.0,0.0
+edacc,Nemotron,'ll,-> will,405,374,43,154,310,0,0,0,10,0,305000,0.014,0.102,0.116
+edacc,Nemotron,'m,-> am,1424,1435,66,268,772,0,0,0,22,0,305000,0.022,0.253,0.275
+edacc,Nemotron,'re,-> are,1026,905,187,281,740,0,0,0,30,0,305000,0.061,0.243,0.304
+edacc,Nemotron,"'s on a pronoun (it's, that's, he's)","-> is (-> has before been, got, gotten)",5627,5937,200,1336,3293,0,0,0,86,0,305000,0.066,1.08,1.145
+edacc,Nemotron,'s on any other word (court's),"project: -> plural (""courts""); OpenAI alone: -> ""court is""",211,256,29,248,552,274,304,274,150,30,305000,0.01,0.181,0.19
+edacc,Nemotron,'ve,-> have,688,639,79,151,370,0,0,0,4,0,305000,0.026,0.121,0.147
+edacc,Nemotron,-in' (dropped g),"left as written (""goin"")",3,0,0,3,5,0,0,0,0,0,305000,0.0,0.002,0.002
+edacc,Nemotron,I'ma / imma,"-> i am going to (""I'mma"" is left as ""i mma"")",0,0,0,0,0,0,0,0,0,0,305000,0.0,0.0,0.0
+edacc,Nemotron,ain't,"-> aint (one word; not ""is not"")",1,2,0,1,8,0,0,0,0,0,305000,0.0,0.003,0.003
+edacc,Nemotron,can't,-> cannot (OpenAI: can not; project joins it),218,219,2,47,99,0,0,0,2,0,305000,0.001,0.032,0.033
+edacc,Nemotron,cause (no apostrophe),"-> because, the noun too (""probable cause"" -> ""probable because"")",19,261,220,32,60,0,0,0,0,0,305000,0.072,0.02,0.092
+edacc,Nemotron,dunno,-> do not know,43,0,43,1,4,0,0,0,0,0,305000,0.014,0.001,0.015
+edacc,Nemotron,finna / tryna / lemme / gimme,left as written,6,1,0,6,11,0,0,0,0,0,305000,0.0,0.004,0.004
+edacc,Nemotron,gonna,-> going to,354,396,38,21,73,0,0,0,4,0,305000,0.012,0.024,0.036
+edacc,Nemotron,gotta,-> got to,16,21,2,2,2,0,0,0,0,0,305000,0.001,0.001,0.001
+edacc,Nemotron,kinda / sorta,-> kind of / sort of,104,60,97,6,15,0,0,0,3,0,305000,0.032,0.005,0.037
+edacc,Nemotron,let's,-> let us,186,190,1,25,80,0,0,0,5,0,305000,0.0,0.026,0.027
+edacc,Nemotron,ma'am,-> madam,1,1,0,0,0,0,0,0,0,0,305000,0.0,0.0,0.0
+edacc,Nemotron,n't (others),-> not as a word of its own,2837,2963,22,305,960,0,0,0,12,0,305000,0.007,0.315,0.322
+edacc,Nemotron,s' (plural possessive),project: apostrophe dropped; OpenAI alone: the same,18,2,10,6,12,0,0,0,0,0,305000,0.003,0.004,0.007
+edacc,Nemotron,wanna,-> want to,178,204,55,26,74,0,0,0,4,0,305000,0.018,0.024,0.042
+edacc,Nemotron,won't / shan't,-> will not / shall not,61,63,0,11,33,0,0,0,2,0,305000,0.0,0.011,0.011
+edacc,Nemotron,woulda / coulda / shoulda,-> would have ...,0,0,0,0,0,0,0,0,0,0,305000,0.0,0.0,0.0
+edacc,Nemotron,y'all,"y'all -> you all (""yall"" is left as written)",0,0,0,0,0,0,0,0,0,0,305000,0.0,0.0,0.0
+earnings22,Qwen3,'d,"-> would (""had"" only when the other side wrote had)",381,341,61,101,157,0,0,0,8,0,981945,0.006,0.016,0.022
+earnings22,Qwen3,'em,"left as ""em"" (not ""them"")",30,0,0,29,49,0,0,0,0,0,981945,0.0,0.005,0.005
+earnings22,Qwen3,'ll,-> will,1409,1259,181,394,734,0,0,0,21,0,981945,0.018,0.075,0.093
+earnings22,Qwen3,'m,-> am,845,839,53,176,486,0,0,0,17,0,981945,0.005,0.049,0.055
+earnings22,Qwen3,'re,-> are,2736,2736,405,530,1166,0,0,0,86,0,981945,0.041,0.119,0.16
+earnings22,Qwen3,"'s on a pronoun (it's, that's, he's)","-> is (-> has before been, got, gotten)",6052,5714,283,1305,2933,0,0,0,142,0,981945,0.029,0.299,0.328
+earnings22,Qwen3,'s on any other word (court's),"project: -> plural (""courts""); OpenAI alone: -> ""court is""",1406,1386,181,595,1052,5,78,5,10,76,981945,0.018,0.107,0.126
+earnings22,Qwen3,'ve,-> have,1754,1670,138,334,622,0,0,0,20,0,981945,0.014,0.063,0.077
+earnings22,Qwen3,-in' (dropped g),"left as written (""goin"")",0,0,0,0,0,0,0,0,0,0,981945,0.0,0.0,0.0
+earnings22,Qwen3,I'ma / imma,"-> i am going to (""I'mma"" is left as ""i mma"")",0,0,0,0,0,0,0,0,0,0,981945,0.0,0.0,0.0
+earnings22,Qwen3,ain't,"-> aint (one word; not ""is not"")",0,0,0,0,0,0,0,0,0,0,981945,0.0,0.0,0.0
+earnings22,Qwen3,can't,-> cannot (OpenAI: can not; project joins it),108,105,2,13,32,0,0,0,1,0,981945,0.0,0.003,0.003
+earnings22,Qwen3,cause (no apostrophe),"-> because, the noun too (""probable cause"" -> ""probable because"")",51,41,5,8,14,0,0,0,1,0,981945,0.001,0.001,0.002
+earnings22,Qwen3,dunno,-> do not know,5,0,6,0,0,0,0,0,0,0,981945,0.001,0.0,0.001
+earnings22,Qwen3,finna / tryna / lemme / gimme,left as written,3,0,0,3,7,0,0,0,0,0,981945,0.0,0.001,0.001
+earnings22,Qwen3,gonna,-> going to,533,30,499,7,11,0,0,0,0,0,981945,0.051,0.001,0.052
+earnings22,Qwen3,gotta,-> got to,16,0,15,1,1,0,0,0,0,0,981945,0.002,0.0,0.002
+earnings22,Qwen3,kinda / sorta,-> kind of / sort of,38,0,36,2,4,0,0,0,0,0,981945,0.004,0.0,0.004
+earnings22,Qwen3,let's,-> let us,590,605,3,70,194,0,0,0,13,0,981945,0.0,0.02,0.02
+earnings22,Qwen3,ma'am,-> madam,4,3,0,1,1,0,0,0,0,0,981945,0.0,0.0,0.0
+earnings22,Qwen3,n't (others),-> not as a word of its own,1353,1352,16,104,293,0,0,0,6,0,981945,0.002,0.03,0.031
+earnings22,Qwen3,s' (plural possessive),project: apostrophe dropped; OpenAI alone: the same,93,137,94,25,32,0,0,0,0,0,981945,0.01,0.003,0.013
+earnings22,Qwen3,wanna,-> want to,124,1,119,4,13,0,0,0,0,0,981945,0.012,0.001,0.013
+earnings22,Qwen3,won't / shan't,-> will not / shall not,81,85,0,18,39,0,0,0,2,0,981945,0.0,0.004,0.004
+earnings22,Qwen3,woulda / coulda / shoulda,-> would have ...,0,0,0,0,0,0,0,0,0,0,981945,0.0,0.0,0.0
+earnings22,Qwen3,y'all,"y'all -> you all (""yall"" is left as written)",1,0,0,1,2,0,0,0,0,0,981945,0.0,0.0,0.0
+earnings22,Whisper,'d,"-> would (""had"" only when the other side wrote had)",381,371,67,94,170,0,0,0,4,0,981945,0.007,0.017,0.024
+earnings22,Whisper,'em,"left as ""em"" (not ""them"")",30,0,0,29,59,0,0,0,0,0,981945,0.0,0.006,0.006
+earnings22,Whisper,'ll,-> will,1409,1235,208,429,873,0,0,0,12,0,981945,0.021,0.089,0.11
+earnings22,Whisper,'m,-> am,845,825,53,207,629,0,0,0,13,0,981945,0.005,0.064,0.069
+earnings22,Whisper,'re,-> are,2736,2696,441,656,1539,0,0,0,86,0,981945,0.045,0.157,0.202
+earnings22,Whisper,"'s on a pronoun (it's, that's, he's)","-> is (-> has before been, got, gotten)",6052,5388,333,1747,4422,0,0,0,125,0,981945,0.034,0.45,0.484
+earnings22,Whisper,'s on any other word (court's),"project: -> plural (""courts""); OpenAI alone: -> ""court is""",1406,1401,170,628,1124,0,82,0,8,82,981945,0.017,0.114,0.132
+earnings22,Whisper,'ve,-> have,1754,1656,138,374,790,0,0,0,14,0,981945,0.014,0.08,0.095
+earnings22,Whisper,-in' (dropped g),"left as written (""goin"")",0,0,0,0,0,0,0,0,0,0,981945,0.0,0.0,0.0
+earnings22,Whisper,I'ma / imma,"-> i am going to (""I'mma"" is left as ""i mma"")",0,0,0,0,0,0,0,0,0,0,981945,0.0,0.0,0.0
+earnings22,Whisper,ain't,"-> aint (one word; not ""is not"")",0,0,0,0,0,0,0,0,0,0,981945,0.0,0.0,0.0
+earnings22,Whisper,can't,-> cannot (OpenAI: can not; project joins it),108,103,2,17,44,0,0,0,1,0,981945,0.0,0.004,0.005
+earnings22,Whisper,cause (no apostrophe),"-> because, the noun too (""probable cause"" -> ""probable because"")",51,42,5,9,16,0,0,0,1,0,981945,0.001,0.002,0.002
+earnings22,Whisper,dunno,-> do not know,5,0,5,0,0,0,0,0,0,0,981945,0.001,0.0,0.001
+earnings22,Whisper,finna / tryna / lemme / gimme,left as written,3,0,0,3,7,0,0,0,0,0,981945,0.0,0.001,0.001
+earnings22,Whisper,gonna,-> going to,533,11,498,12,36,0,0,0,2,0,981945,0.051,0.004,0.054
+earnings22,Whisper,gotta,-> got to,16,0,15,1,1,0,0,0,0,0,981945,0.002,0.0,0.002
+earnings22,Whisper,kinda / sorta,-> kind of / sort of,38,0,36,2,4,0,0,0,0,0,981945,0.004,0.0,0.004
+earnings22,Whisper,let's,-> let us,590,566,2,88,279,0,0,0,6,0,981945,0.0,0.028,0.029
+earnings22,Whisper,ma'am,-> madam,4,3,0,1,1,0,0,0,0,0,981945,0.0,0.0,0.0
+earnings22,Whisper,n't (others),-> not as a word of its own,1353,1313,18,149,483,0,0,0,5,0,981945,0.002,0.049,0.051
+earnings22,Whisper,s' (plural possessive),project: apostrophe dropped; OpenAI alone: the same,93,158,107,28,41,0,0,0,0,0,981945,0.011,0.004,0.015
+earnings22,Whisper,wanna,-> want to,124,0,117,6,16,0,0,0,0,0,981945,0.012,0.002,0.014
+earnings22,Whisper,won't / shan't,-> will not / shall not,81,78,1,22,70,0,0,0,3,0,981945,0.0,0.007,0.007
+earnings22,Whisper,woulda / coulda / shoulda,-> would have ...,0,0,0,0,0,0,0,0,0,0,981945,0.0,0.0,0.0
+earnings22,Whisper,y'all,"y'all -> you all (""yall"" is left as written)",1,0,0,1,2,0,0,0,0,0,981945,0.0,0.0,0.0
+earnings22,Parakeet,'d,"-> would (""had"" only when the other side wrote had)",381,365,54,106,197,0,0,0,1,0,981945,0.005,0.02,0.026
+earnings22,Parakeet,'em,"left as ""em"" (not ""them"")",30,2,0,31,59,0,0,0,0,0,981945,0.0,0.006,0.006
+earnings22,Parakeet,'ll,-> will,1409,1426,175,419,810,2,0,2,21,0,981945,0.018,0.082,0.1
+earnings22,Parakeet,'m,-> am,845,850,40,164,459,0,0,0,25,0,981945,0.004,0.047,0.051
+earnings22,Parakeet,'re,-> are,2736,2901,385,578,1288,0,0,0,99,0,981945,0.039,0.131,0.17
+earnings22,Parakeet,"'s on a pronoun (it's, that's, he's)","-> is (-> has before been, got, gotten)",6052,6223,240,1432,3320,0,0,0,157,0,981945,0.024,0.338,0.363
+earnings22,Parakeet,'s on any other word (court's),"project: -> plural (""courts""); OpenAI alone: -> ""court is""",1406,1290,170,644,1125,3,80,3,11,80,981945,0.017,0.115,0.132
+earnings22,Parakeet,'ve,-> have,1754,1694,122,337,634,0,0,0,22,0,981945,0.012,0.065,0.077
+earnings22,Parakeet,-in' (dropped g),"left as written (""goin"")",0,0,0,0,0,0,0,0,0,0,981945,0.0,0.0,0.0
+earnings22,Parakeet,I'ma / imma,"-> i am going to (""I'mma"" is left as ""i mma"")",0,0,0,0,0,0,0,0,0,0,981945,0.0,0.0,0.0
+earnings22,Parakeet,ain't,"-> aint (one word; not ""is not"")",0,0,0,0,0,0,0,0,0,0,981945,0.0,0.0,0.0
+earnings22,Parakeet,can't,-> cannot (OpenAI: can not; project joins it),108,103,0,18,35,0,0,0,1,0,981945,0.0,0.004,0.004
+earnings22,Parakeet,cause (no apostrophe),"-> because, the noun too (""probable cause"" -> ""probable because"")",51,44,5,13,27,0,0,0,0,0,981945,0.001,0.003,0.003
+earnings22,Parakeet,dunno,-> do not know,5,0,5,0,0,0,0,0,0,0,981945,0.001,0.0,0.001
+earnings22,Parakeet,finna / tryna / lemme / gimme,left as written,3,0,0,3,6,0,0,0,0,0,981945,0.0,0.001,0.001
+earnings22,Parakeet,gonna,-> going to,533,476,251,8,21,0,0,0,2,0,981945,0.026,0.002,0.028
+earnings22,Parakeet,gotta,-> got to,16,3,16,1,1,0,0,0,0,0,981945,0.002,0.0,0.002
+earnings22,Parakeet,kinda / sorta,-> kind of / sort of,38,0,36,2,4,0,0,0,0,0,981945,0.004,0.0,0.004
+earnings22,Parakeet,let's,-> let us,590,611,6,79,239,0,0,0,9,0,981945,0.001,0.024,0.025
+earnings22,Parakeet,ma'am,-> madam,4,2,0,2,3,0,0,0,0,0,981945,0.0,0.0,0.0
+earnings22,Parakeet,n't (others),-> not as a word of its own,1353,1404,13,133,398,0,0,0,9,0,981945,0.001,0.041,0.042
+earnings22,Parakeet,s' (plural possessive),project: apostrophe dropped; OpenAI alone: the same,93,115,99,29,45,0,0,0,0,0,981945,0.01,0.005,0.015
+earnings22,Parakeet,wanna,-> want to,124,4,120,6,19,0,0,0,0,0,981945,0.012,0.002,0.014
+earnings22,Parakeet,won't / shan't,-> will not / shall not,81,84,0,17,40,0,0,0,3,0,981945,0.0,0.004,0.004
+earnings22,Parakeet,woulda / coulda / shoulda,-> would have ...,0,0,0,0,0,0,0,0,0,0,981945,0.0,0.0,0.0
+earnings22,Parakeet,y'all,"y'all -> you all (""yall"" is left as written)",1,0,0,1,2,0,0,0,0,0,981945,0.0,0.0,0.0
+earnings22,Nemotron,'d,"-> would (""had"" only when the other side wrote had)",381,331,69,90,142,0,0,0,1,0,981945,0.007,0.014,0.021
+earnings22,Nemotron,'em,"left as ""em"" (not ""them"")",30,0,0,29,53,0,0,0,1,0,981945,0.0,0.005,0.005
+earnings22,Nemotron,'ll,-> will,1409,1300,213,353,673,0,0,0,15,0,981945,0.022,0.069,0.09
+earnings22,Nemotron,'m,-> am,845,836,48,169,479,0,0,0,23,0,981945,0.005,0.049,0.054
+earnings22,Nemotron,'re,-> are,2736,2748,408,535,1167,0,0,0,89,0,981945,0.042,0.119,0.16
+earnings22,Nemotron,"'s on a pronoun (it's, that's, he's)","-> is (-> has before been, got, gotten)",6052,6025,275,1354,3154,0,0,0,154,0,981945,0.028,0.321,0.349
+earnings22,Nemotron,'s on any other word (court's),"project: -> plural (""courts""); OpenAI alone: -> ""court is""",1406,1391,185,573,1032,2,68,2,6,66,981945,0.019,0.105,0.124
+earnings22,Nemotron,'ve,-> have,1754,1692,133,322,607,0,0,0,16,0,981945,0.014,0.062,0.075
+earnings22,Nemotron,-in' (dropped g),"left as written (""goin"")",0,1,0,1,2,0,0,0,0,0,981945,0.0,0.0,0.0
+earnings22,Nemotron,I'ma / imma,"-> i am going to (""I'mma"" is left as ""i mma"")",0,0,0,0,0,0,0,0,0,0,981945,0.0,0.0,0.0
+earnings22,Nemotron,ain't,"-> aint (one word; not ""is not"")",0,0,0,0,0,0,0,0,0,0,981945,0.0,0.0,0.0
+earnings22,Nemotron,can't,-> cannot (OpenAI: can not; project joins it),108,103,1,12,26,0,0,0,1,0,981945,0.0,0.003,0.003
+earnings22,Nemotron,cause (no apostrophe),"-> because, the noun too (""probable cause"" -> ""probable because"")",51,41,5,10,16,0,0,0,0,0,981945,0.001,0.002,0.002
+earnings22,Nemotron,dunno,-> do not know,5,0,4,1,5,0,0,0,0,0,981945,0.0,0.001,0.001
+earnings22,Nemotron,finna / tryna / lemme / gimme,left as written,3,0,0,3,5,0,0,0,0,0,981945,0.0,0.001,0.001
+earnings22,Nemotron,gonna,-> going to,533,360,314,11,27,0,0,0,2,0,981945,0.032,0.003,0.035
+earnings22,Nemotron,gotta,-> got to,16,1,15,0,0,0,0,0,0,0,981945,0.002,0.0,0.002
+earnings22,Nemotron,kinda / sorta,-> kind of / sort of,38,1,38,1,2,0,0,0,0,0,981945,0.004,0.0,0.004
+earnings22,Nemotron,let's,-> let us,590,618,6,76,219,0,0,0,11,0,981945,0.001,0.022,0.023
+earnings22,Nemotron,ma'am,-> madam,4,5,0,3,7,0,0,0,0,0,981945,0.0,0.001,0.001
+earnings22,Nemotron,n't (others),-> not as a word of its own,1353,1314,44,105,300,0,0,0,5,0,981945,0.004,0.031,0.035
+earnings22,Nemotron,s' (plural possessive),project: apostrophe dropped; OpenAI alone: the same,93,100,92,25,39,0,1,1,0,0,981945,0.009,0.004,0.013
+earnings22,Nemotron,wanna,-> want to,124,9,115,4,10,0,0,0,0,0,981945,0.012,0.001,0.013
+earnings22,Nemotron,won't / shan't,-> will not / shall not,81,83,0,16,39,0,0,0,2,0,981945,0.0,0.004,0.004
+earnings22,Nemotron,woulda / coulda / shoulda,-> would have ...,0,0,0,0,0,0,0,0,0,0,981945,0.0,0.0,0.0
+earnings22,Nemotron,y'all,"y'all -> you all (""yall"" is left as written)",1,0,0,1,2,0,0,0,0,0,981945,0.0,0.0,0.0

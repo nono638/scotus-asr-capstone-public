@@ -1,15 +1,100 @@
-  <h1>Admin: the ratings</h1>
-  <p class="lede">For the site's admin only. Download every rating as a CSV to analyse with <code>tools/read_ratings.py</code>.</p>
+  <h1>Admin</h1>
+  <p class="lede">For the site's admin only. Nothing here reads the database until you press a button, so opening the page costs nothing.</p>
   <p class="notice" id="not-admin" hidden></p>
-  <section class="panel" id="admin" hidden>
-    <h2>Export</h2>
-    <p id="summary">Loading…</p>
-    <p class="hint">The files have each person's random user id, never an email address or display name. Keep CORAAL's file apart from the others if you ever publish them: corrections of CORAAL material are CC BY-NC-SA 4.0, EdAcc's CC BY-SA 4.0 (going-public.md).</p>
-    <div class="row-buttons" style="margin-top: 12px">
-      <button class="primary" type="button" id="dl-all" data-licence="">All ratings (CSV)</button>
-      <button class="btn" type="button" data-licence="CC BY 4.0">Supreme Court only</button>
-      <button class="btn" type="button" data-licence="CC BY-SA 4.0">EdAcc only</button>
-      <button class="btn" type="button" data-licence="CC BY-NC-SA 4.0">CORAAL only</button>
-    </div>
-    <p class="say" id="say" role="status"></p>
-  </section>
+  <div id="admin" hidden>
+    <section class="panel wide" id="screen-panel">
+      <h2>Screen spots</h2>
+      <p class="hint">Listen to each candidate spot and say how interesting it would be for someone else to hear, before it goes on the rating page. Spots you rate 4 or 5 go first; 1 or 2, "our bug" and "can't make out" are never sent to raters. Your answers save as you go and only you can read them.</p>
+      <div class="row-buttons" style="margin-top: 12px">
+        <button class="primary" type="button" id="screen-go">Start screening</button>
+        <button class="btn" type="button" id="screen-csv">Download my answers (CSV)</button>
+      </div>
+      <p class="say" id="screen-say" role="status"></p>
+      <div id="screener" hidden>
+        <div class="sc-head"><b id="sc-title"></b><span id="sc-where"></span></div>
+        <div class="sc-bar"><div id="sc-progress"></div></div>
+        <div class="row-buttons">
+          <button class="btn" type="button" id="sc-short">Play</button>
+          <button class="btn" type="button" id="sc-long">Longer</button>
+          <button class="btn" type="button" id="sc-stop">Stop</button>
+        </div>
+        <audio id="sc-audio" preload="none"></audio>
+        <table class="sc-rows"><tbody id="sc-rows"></tbody></table>
+        <p class="hint">How interesting is this for someone else to hear?</p>
+        <div class="sc-answers">
+          <button class="btn" type="button" data-i="1" title="Nothing a listener would learn">1 Dull</button>
+          <button class="btn" type="button" data-i="2" title="A small, predictable slip">2 Minor</button>
+          <button class="btn" type="button" data-i="3" title="Worth a listen">3 Some</button>
+          <button class="btn" type="button" data-i="4" title="Shows something real about ASR">4 Interesting</button>
+          <button class="btn" type="button" data-i="5" title="One to show people first">5 Must share</button>
+        </div>
+        <div class="sc-answers">
+          <button class="btn" type="button" data-o="bug" title="The audio and versions don't line up, or something points at our pipeline">Looks like our bug (B)</button>
+          <button class="btn" type="button" data-o="inaudible">Can't make out the audio (0)</button>
+          <input type="text" id="sc-note" maxlength="500" placeholder="Note (optional)" aria-label="Note">
+        </div>
+        <p class="say" id="sc-saved" role="status"></p>
+        <div class="row-buttons sc-nav">
+          <button class="btn" type="button" id="sc-prev">Back</button>
+          <button class="btn" type="button" id="sc-next">Next not screened</button>
+        </div>
+        <details class="sc-why"><summary>Why this spot was picked (open after answering, so it doesn't steer your ear)</summary><div id="sc-why"></div></details>
+        <p class="hint">Keys: Space plays the short clip, L the longer one; 1 to 5 rate it; B our bug; 0 can't make out; N a note; arrows move. Clips are levelled to one volume, as on the cards.</p>
+      </div>
+      <details class="sc-upload">
+        <summary>Upload a new screening queue</summary>
+        <p class="hint">Choose <code>findings/screening/screening.json</code> (made by <code>tools/screen_spots.py export</code>). It replaces the queue; answers already saved here are kept, and answers given on the laptop's page are added where there is none here.</p>
+        <div class="row-buttons">
+          <input type="file" id="screen-file" accept=".json,application/json" aria-label="screening.json">
+          <button class="btn" type="button" id="screen-upload">Upload</button>
+        </div>
+      </details>
+    </section>
+
+    <section class="panel wide">
+      <h2>Accounts and evaluations</h2>
+      <p class="hint">How many people have accounts, when they joined, and how many clips each has rated. Reads every profile and every answer once, when you press the button.</p>
+      <button class="primary" type="button" id="dash-go">Load the dashboard</button>
+      <div id="dash"></div>
+      <p class="say" id="dash-say" role="status"></p>
+    </section>
+
+    <section class="panel wide">
+      <h2>Export the answers</h2>
+      <p class="hint">One row per answer, joined with the rater's two profile answers and your verified mark. The files have each person's random user id, never an email address or display name. Read them with <code>tools/read_ratings.py</code>, and keep CORAAL's apart from EdAcc's if you ever publish them (their licences differ).</p>
+      <div class="row-buttons" style="margin-top: 12px">
+        <button class="primary" type="button" data-licence="">All answers (CSV)</button>
+        <button class="btn" type="button" data-licence="CC BY 4.0">Supreme Court only</button>
+        <button class="btn" type="button" data-licence="CC BY-SA 4.0">EdAcc only</button>
+        <button class="btn" type="button" data-licence="CC BY-NC-SA 4.0">CORAAL only</button>
+      </div>
+      <p class="say" id="say" role="status"></p>
+    </section>
+
+    <section class="panel wide">
+      <h2>Upload where each transcript came from</h2>
+      <p class="hint">Choose <code>findings/spots/transcript-sources.json</code> (made by <code>tools/build_spots.py</code>). For each spot it says which transcript or engine each version came from and what the AI judges said (the spot's reveal). A reveal is readable only by a rater whose own answer on it is more than 24 hours old. Upload again after rebuilding the spots; it replaces what is there.</p>
+      <div class="row-buttons" style="margin-top: 12px">
+        <input type="file" id="reveals-file" accept=".json,application/json" aria-label="transcript-sources.json">
+        <button class="btn" type="button" id="reveals-go">Upload</button>
+      </div>
+      <p class="say" id="reveals-say" role="status"></p>
+    </section>
+
+    <section class="panel wide">
+      <h2>Publish tallies</h2>
+      <p class="hint">Counts how many people answered each spot (the rating page uses this to send people to spots with fewer than three or five answers) and, for spots with at least four answers, how they answered (shown on raters' dashboards). A scheduled task on the 5090 laptop does this once a day (<code>tools/publish_tallies.py</code>); press the button only to do it now. Reads every answer once.</p>
+      <div class="row-buttons" style="margin-top: 12px">
+        <button class="btn" type="button" id="tallies-go">Publish tallies</button>
+      </div>
+      <p class="say" id="tallies-say" role="status"></p>
+    </section>
+
+    <section class="panel wide">
+      <h2>Raters and the verified mark</h2>
+      <p class="hint">"Verified by Noah" is kept apart from the profiles, where nobody but you can see or set it.</p>
+      <button class="btn" type="button" id="people-go">Load the raters</button>
+      <div class="table-scroll" id="people"></div>
+      <p class="say" id="people-say" role="status"></p>
+    </section>
+  </div>

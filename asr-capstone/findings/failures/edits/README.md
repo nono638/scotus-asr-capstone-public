@@ -8,24 +8,26 @@ said it, rather than mishearing them. Two kinds:
    "it ain't no jobs". This counts how often each engine keeps that grammar and how
    often it writes the textbook form instead ("he's working", "we were", "there
    aren't any jobs").
-2. **Restarts tidied away (all three data sets).** The record keeps "I -- I think"
+2. **Restarts tidied away (all four data sets).** The record keeps "I -- I think"
    or "the the"; the engine writes the word once.
 
 Made by `tools/find_edits.py` (processor only, under a minute once
-`../cache/` is full). 51 CORAAL recordings (Rochester, ROC, 19, 13.2 h; Princeville,
-PRV, 32, 14.0 h), 76 EdAcc, 258 Supreme Court arguments.
+`../cache/` is full). Now all 271 CORAAL recordings (eight parts, 160.9 h),
+76 EdAcc, 258 Supreme Court arguments and 125 Earnings-22 calls. When this file was first
+written (19 October) CORAAL was 51 recordings: Rochester (ROC, 19, 13.2 h) and Princeville
+(PRV, 32, 14.0 h). Nemotron has been one of the engines since 10 November.
 
 ## Files
 
 | file | what |
 |---|---|
-| `dialect-rates.csv` | **the headline**: per component (ROC, PRV, both), feature and engine, how many times the record has the feature and the share kept, standardised and other. `clear_` columns repeat it for the places where the engine wrote the words just before and after correctly |
-| `candidates.csv` | every dialect feature an engine standardised or left out (650 rows), shared columns plus `outcome`, `how`, `sides_right`, `speaker`, `interviewer` |
-| `restarts-dropped.csv.gz` | every restart an engine wrote once, same columns. 58,000 rows, compressed (3 MB) and not in git: `python tools/find_edits.py` rebuilds it in under a minute |
+| `dialect-rates.csv` | **the headline**: per component (each of the eight, `ROC+PRV`, and `all`), feature and engine, how many times the record has the feature and the share kept, standardised and other. `clear_` columns repeat it for the places where the engine wrote the words just before and after correctly |
+| `candidates.csv` | every dialect feature an engine standardised or left out (5,572 rows on 8 December; 650 in October), shared columns plus `outcome`, `how`, `sides_right`, `speaker`, `interviewer` |
+| `restarts-dropped.csv.gz` | every restart an engine wrote once, same columns. 96,064 rows on 8 December (58,000 in October), compressed and not in git: `python tools/find_edits.py` rebuilds it in under a minute |
 | `dialect-instances.csv` | every dialect feature found, with every engine's outcome, kept or not, to check the rates by hand |
 | `restart-rates.csv` | per data set and engine: restarts in the record and the share kept |
 | `counts.csv` | per data set, part and engine: hours, candidates (dialect changes plus dropped restarts), candidates per hour |
-| `shortlist.csv` | 19 hand-picked cases: 15 dialect, 4 restarts. None heard yet |
+| `shortlist.csv` | 24 hand-picked cases: 19 dialect, 5 restarts. None heard yet |
 
 ## How it works
 
@@ -60,6 +62,9 @@ as unclear or bleeped are already out of the reference.
 
 ### Precision checks
 
+Done in October, on the runs and the three engines of the time (the dialect checks on ROC
+and PRV only); not done again since.
+
 - **30 random places, read by hand** (seed 2026, one row per place with all three
   engines' outcomes): all 30 were real features. 29 of 30 had every engine
   sorted right; the one miss was a repeated "I ain't I ain't" where an engine wrote
@@ -75,87 +80,109 @@ as unclear or bleeped are already out of the reference.
 - **Restarts**: 30 CORAAL, 15 EdAcc and 14 Supreme Court read; one false repeat
   ("2254(a), a") led to the rule that the two copies must be spelt the same.
 
-## The rate table (CORAAL, ROC and PRV together)
+## The rate table (CORAAL, all eight parts)
 
 Percent of the places where the record has the feature. Kept / standardised / other.
+Counted from `dialect-rates.csv` (component `all`) on 8 December 2026, on the runs
+`tools/lineup.py` uses now.
 
-| feature | in record (ROC / PRV) | Whisper kept / std / other | Qwen3 kept / std / other | Parakeet kept / std / other |
+| feature | in record | Whisper kept / std / other | Qwen3 kept / std / other | Parakeet kept / std / other | Nemotron kept / std / other |
+|---|---|---|---|---|---|
+| zero-copula | 2,114 | 32 / 37 / 31 | 50 / 26 / 24 | 47 / 26 / 27 | 63 / 17 / 20 |
+| negative-concord | 1,112 | 71 / 10 / 20 | 71 / 9 / 19 | 72 / 8 / 20 | 79 / 6 / 15 |
+| was-levelling | 923 | 62 / 12 / 26 | 71 / 8 / 20 | 72 / 9 / 18 | 81 / 6 / 13 |
+| aint | 1,076 | 71 / 11 / 18 | 75 / 6 / 19 | 76 / 7 / 17 | 85 / 4 / 12 |
+| third-person-s | 918 | 39 / 35 / 27 | 54 / 30 / 16 | 38 / 41 / 20 | 63 / 21 / 16 |
+| habitual-be | 469 | 34 / 42 / 24 | 54 / 28 / 18 | 46 / 35 / 19 | 66 / 20 / 14 |
+| completive-done | 76 | 30 / 9 / 60 | 21 / 12 / 67 | 34 / 4 / 62 | 68 / 1 / 30 |
+| existential-it | 145 | 46 / 23 / 32 | 63 / 14 / 23 | 67 / 10 / 23 | 68 / 12 / 20 |
+| finna | 37 | 43 / 30 / 27 | 38 / 32 / 30 | 60 / 19 / 22 | 70 / 11 / 19 |
+
+Until 8 December this section held the October tables: ROC and PRV together (51
+recordings), three engines, on the runs of the time (git has them). The same component on
+today's runs is the `ROC+PRV` rows of `dialect-rates.csv`.
+
+**Rochester and Princeville apart** (percent standardised, ROC / PRV; 8 December):
+
+| feature | Whisper | Qwen3 | Parakeet | Nemotron |
 |---|---|---|---|---|
-| zero-copula | 267 (68 / 199) | 30 / 35 / 35 | 43 / 26 / 31 | 41 / 24 / 35 |
-| negative-concord | 161 (33 / 128) | 70 / 9 / 21 | 70 / 9 / 21 | 68 / 9 / 24 |
-| was-levelling | 155 (19 / 136) | 53 / 19 / 28 | 65 / 13 / 22 | 67 / 14 / 19 |
-| aint | 145 (20 / 125) | 68 / 10 / 22 | 70 / 8 / 22 | 73 / 10 / 17 |
-| third-person-s | 109 (27 / 82) | 29 / 43 / 28 | 49 / 37 / 15 | 30 / 54 / 16 |
-| habitual-be | 58 (25 / 33) | 28 / 36 / 36 | 48 / 22 / 29 | 45 / 31 / 24 |
-| completive-done | 13 (4 / 9) | 15 / 15 / 69 | 8 / 8 / 85 | 15 / 8 / 77 |
-| existential-it | 11 (5 / 6) | 36 / 36 / 27 | 36 / 36 / 27 | 73 / 9 / 18 |
-| finna | 1 (0 / 1) | 0 / 0 / 100 | 0 / 0 / 100 | 0 / 0 / 100 |
-
-**Rochester and Princeville apart** (percent standardised, ROC / PRV):
-
-| feature | Whisper | Qwen3 | Parakeet |
-|---|---|---|---|
-| zero-copula | 31 / 37 | 31 / 25 | 15 / 27 |
-| negative-concord | 6 / 10 | 3 / 10 | 6 / 9 |
-| was-levelling | 5 / 21 | 0 / 15 | 0 / 16 |
-| aint | 5 / 11 | 10 / 7 | 10 / 10 |
-| third-person-s | 41 / 44 | 48 / 33 | 67 / 50 |
-| habitual-be | 36 / 36 | 20 / 24 | 24 / 36 |
+| zero-copula | 34 / 35 | 34 / 24 | 20 / 27 | 17 / 19 |
+| negative-concord | 6 / 12 | 3 / 10 | 6 / 8 | 3 / 5 |
+| was-levelling | 0 / 21 | 0 / 14 | 0 / 16 | 0 / 6 |
+| aint | 0 / 11 | 10 / 6 | 10 / 9 | 0 / 1 |
+| third-person-s | 37 / 42 | 44 / 30 | 63 / 48 | 33 / 20 |
+| habitual-be | 35 / 38 | 19 / 26 | 23 / 38 | 15 / 21 |
 
 **Only where the engine wrote the words either side correctly** (percent
-standardised, and how many such places). Here the engine was plainly following the
-speaker, so the rewrite was its own choice:
+standardised, and how many such places; all eight parts, 8 December). Here the engine
+was plainly following the speaker, so the rewrite was its own choice:
 
-| feature | Whisper | Qwen3 | Parakeet |
-|---|---|---|---|
-| zero-copula | 50 (of 161) | 36 (of 180) | 33 (of 180) |
-| negative-concord | 6 (of 105) | 5 (of 107) | 3 (of 99) |
-| was-levelling | 17 (of 109) | 10 (of 121) | 12 (of 115) |
-| aint | 11 (of 90) | 7 (of 98) | 7 (of 96) |
-| third-person-s | 46 (of 72) | 38 (of 80) | 60 (of 80) |
-| habitual-be | 41 (of 39) | 31 (of 39) | 40 (of 38) |
+| feature | Whisper | Qwen3 | Parakeet | Nemotron |
+|---|---|---|---|---|
+| zero-copula | 49 (of 1,436) | 32 (of 1,545) | 32 (of 1,556) | 20 (of 1,660) |
+| negative-concord | 5 (of 791) | 6 (of 843) | 5 (of 834) | 4 (of 887) |
+| was-levelling | 13 (of 676) | 8 (of 732) | 10 (of 721) | 6 (of 754) |
+| aint | 11 (of 681) | 7 (of 749) | 7 (of 742) | 4 (of 799) |
+| third-person-s | 38 (of 615) | 32 (of 664) | 43 (of 651) | 21 (of 685) |
+| habitual-be | 50 (of 311) | 33 (of 337) | 42 (of 331) | 23 (of 364) |
 
-What it says:
+What it says (8 December; where October said something different, it is noted):
 
-- **Whisper standardises most.** Where it clearly heard the speaker, it added
-  "is/are" to half of the zero-copula places and rewrote 41% of habitual be.
-- **Every engine rewrites the bare verb** ("she help", "he go") about half the
-  time, and mostly by **putting it in the past tense** (107 cases) rather than by
-  adding -s (39). In a story about the past that can be harmless; in "she help with
-  the after school program", said of someone who still does, it changes the facts.
+- **Whisper standardises most, Nemotron least.** Where it clearly heard the speaker,
+  Whisper added "is/are" to about half of the zero-copula places (49%) and rewrote half of
+  habitual be (50%; 41% in October). The exception is the bare verb, where Parakeet
+  rewrites more (43% against 38%). Nemotron, not in the October tables, standardises the
+  least of the four on all six common features.
+- **Every engine rewrites the bare verb** ("she help", "he go"), between a fifth and two
+  fifths of the time (Nemotron 21%, Parakeet 41%; in October, on ROC and PRV, it was
+  "about half"), and mostly by **putting it in the past tense** (806 cases, counting each
+  engine) rather than by adding -s (362). In October the counts were 107 and 39. In a
+  story about the past that can be harmless; in "she help with the after school
+  program", said of someone who still does, it changes the facts.
 - **Habitual be is the one that changes meaning.** "They be on the phone" (they
   regularly are) becomes "they'd be on the phone" or "they were on the phone".
-- **Double negatives and "ain't" mostly survive** (under 10% standardised). But
-  40 times (counting each engine) "ain't" was left out entirely where nothing else in the
-  sentence was negative, turning it positive: "I ain't have the slightest idea"
-  became "I have the slightest idea" in all three.
-- **"We was" is kept in Rochester and changed in Princeville**, partly because
-  Princeville has seven times as many (136 against 19).
+- **Double negatives and "ain't" mostly survive** (11% or less standardised). But
+  371 times (counting each engine; 40 in October, on ROC and PRV) "ain't" was left out
+  entirely where nothing else in the sentence was negative, turning it positive: in
+  October "I ain't have the slightest idea" became "I have the slightest idea" in all
+  three engines.
+- **"We was" is kept in Rochester and changed in Princeville**: no engine changes it in
+  Rochester, and in Princeville each changes 6-21% of them. Partly because Princeville
+  has seven times as many (140 against 19).
 
 ## Restarts (all four data sets)
 
 Of the restarts and repeated words the record keeps, the share each engine kept.
-CORAAL is all three components here; Earnings-22 all 125 calls.
+Counted from `restart-rates.csv` on 8 December 2026: CORAAL is all eight parts,
+Earnings-22 all 125 calls.
 
 | data set | engine | restarts in record | kept % | written once % | other % | kept %, clear places |
 |---|---|---|---|---|---|---|
-| CORAAL | Whisper | 5,288 | 23 | 51 | 26 | 28 |
-| CORAAL | Qwen3 | 5,288 | 62 | 20 | 18 | 67 |
-| CORAAL | Parakeet | 5,288 | 68 | 13 | 19 | 75 |
-| EdAcc | Whisper | 6,009 | 46 | 36 | 18 | 51 |
-| EdAcc | Qwen3 | 6,009 | 74 | 12 | 14 | 77 |
-| EdAcc | Parakeet | 6,009 | 60 | 21 | 19 | 64 |
-| EdAcc | Canary | 6,009 | 22 | 58 | 20 | 23 |
-| EdAcc | Granite | 6,009 | 15 | 62 | 23 | 17 |
-| Supreme Court | Whisper | 31,425 | 6 | 82 | 12 | 6 |
-| Supreme Court | Qwen3 | 31,425 | 70 | 21 | 10 | 73 |
-| Supreme Court | Parakeet | 31,425 | 43 | 42 | 15 | 47 |
-| Earnings-22 | Whisper | 13,595 | 9 | 71 | 20 | 10 |
-| Earnings-22 | Qwen3 | 13,595 | 67 | 20 | 12 | 70 |
-| Earnings-22 | Parakeet | 13,595 | 68 | 17 | 15 | 71 |
+| CORAAL | Whisper | 9,814 | 22 | 52 | 26 | 27 |
+| CORAAL | Qwen3 | 9,814 | 61 | 22 | 17 | 66 |
+| CORAAL | Parakeet | 9,814 | 66 | 13 | 21 | 72 |
+| CORAAL | Nemotron | 9,814 | 71 | 11 | 18 | 76 |
+| EdAcc | Whisper | 6,007 | 50 | 32 | 17 | 56 |
+| EdAcc | Qwen3 | 6,007 | 74 | 12 | 14 | 77 |
+| EdAcc | Parakeet | 6,007 | 60 | 21 | 19 | 64 |
+| EdAcc | Nemotron | 6,007 | 75 | 6 | 18 | 79 |
+| EdAcc | Canary | 6,007 | 22 | 58 | 20 | 23 |
+| EdAcc | Granite | 6,007 | 15 | 64 | 22 | 17 |
+| Supreme Court | Whisper | 31,468 | 5 | 84 | 11 | 6 |
+| Supreme Court | Qwen3 | 31,468 | 70 | 21 | 10 | 73 |
+| Supreme Court | Parakeet | 31,468 | 44 | 41 | 15 | 48 |
+| Supreme Court | Nemotron | 31,468 | 51 | 36 | 12 | 54 |
+| Earnings-22 | Whisper | 13,604 | 9 | 72 | 19 | 10 |
+| Earnings-22 | Qwen3 | 13,604 | 67 | 20 | 12 | 70 |
+| Earnings-22 | Parakeet | 13,604 | 68 | 17 | 15 | 71 |
+| Earnings-22 | Nemotron | 13,604 | 67 | 20 | 13 | 69 |
 
-Parakeet is from its `-reread` runs (23 October, `../../parakeet-stall/`); writing back
-the speech its decoder used to skip moved its rates by a point or two at most.
+The table here before 8 December was from 23 October: CORAAL's first three parts (5,288
+restarts), no Nemotron, Whisper's first runs and Parakeet's `-reread` runs. Its rates were
+within a few points of these (Whisper on the Supreme Court 6% kept, on EdAcc 46%).
+
+Parakeet was then from its `-reread` runs (23 October, `../../parakeet-stall/`); writing
+back the speech its decoder used to skip moved its rates by a point or two at most.
 
 A restart here is a word or phrase of up to three words said twice in a row inside
 one turn ("I I", "it was it was", "we -- we"). Not counted: a full stop between the
@@ -163,10 +190,11 @@ copies ("No. No."), words people repeat on purpose ("very very", "no no", "good,
 good", "that that"), lone letters (cut-off words), numbers. On the Supreme Court 96%
 of them carry the reporter's dash.
 
-**Whisper keeps 6% of the court reporter's restarts**: a certified transcript keeps
-"we -- we", and Whisper writes "we" almost every time. It does the same on the
-earnings calls (9% kept), where Rev's transcribers also wrote every restart. Qwen3 keeps
-most of them everywhere. Canary and Granite, run on EdAcc only, drop most.
+**Whisper keeps 5% of the court reporter's restarts** (6% in October): a certified
+transcript keeps "we -- we", and Whisper writes "we" almost every time. It does the same
+on the earnings calls (9% kept), where Rev's transcribers also wrote every restart. Qwen3
+keeps most of them everywhere, and so does Nemotron except on the Supreme Court, where
+it keeps about half (51%). Canary and Granite, run on EdAcc only, drop most.
 
 ## What it misses, and caveats
 
@@ -179,13 +207,16 @@ most of them everywhere. Canary and Granite, run on EdAcc only, drop most.
   what a trained transcriber wrote, not something checked by ear here. The three
   "ain't" meaning flips in the shortlist are worth hearing: a quick "ain't" before
   "have" can be very short.
-- **"Other" is large** (15-35%) because CORAAL is conversational with a lot of
-  overlapping talk; the `clear_` columns remove most of it.
-- **Small numbers**: completive done (13), existential it (11) and finna (1) are too
-  few for a rate.
-- **Speakers**: 4% of the dialect places are the interviewers, who in ROC and PRV
-  are often from the same community; they are kept in.
-- **Restart counts for the Supreme Court** are much larger than for the other two
+- **"Other" is large** (12-31% for the six common features over all eight parts; 15-35%
+  on ROC and PRV in October) because CORAAL is conversational with a lot of overlapping
+  talk; the `clear_` columns remove most of it.
+- **Small numbers**: on ROC and PRV alone completive done (13), existential it (11) and
+  finna (1) were too few for a rate (October). Over all eight parts there are 76, 145 and
+  37: enough to show, still small.
+- **Speakers**: in October 4% of the dialect places (ROC and PRV) were the interviewers,
+  who there are often from the same community; they are kept in. Over all eight parts it
+  is 9%, and 27% in Atlanta (ATL).
+- **Restart counts for the Supreme Court** are much larger than for the other three
   because the reporter writes every restart; EdAcc has no punctuation, so its only
   guard is the change of speaker.
 - **Alignment**: when a record has "the the" and an engine writes "the", which copy

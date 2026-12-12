@@ -1,0 +1,10 @@
+corpus,condition,engine,against,extra_ratio,lo,hi,p
+scotus,overlap,Qwen3,Whisper,1.443,1.375,1.515,2.6e-50
+scotus,overlap,Parakeet,Whisper,1.512,1.444,1.583,3.39e-70
+scotus,overlap,Nemotron,Whisper,1.171,1.068,1.284,0.000753
+scotus,speaker change only,Qwen3,Whisper,1.225,1.181,1.27,1.25e-27
+scotus,speaker change only,Parakeet,Whisper,1.326,1.285,1.368,6.89e-70
+scotus,speaker change only,Nemotron,Whisper,1.265,1.121,1.426,0.000131
+scotus,low or very low SNR,Qwen3,Whisper,0.996,0.944,1.051,0.881
+scotus,low or very low SNR,Parakeet,Whisper,0.988,0.935,1.043,0.657
+scotus,low or very low SNR,Nemotron,Whisper,0.956,0.893,1.024,0.202

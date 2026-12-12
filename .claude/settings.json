@@ -1,6 +1,20 @@
 {
+  "enabledPlugins": {
+    "code-simplifier@anthropic-plugin-directory": true,
+    "design@knowledge-work-plugins": true
+  },
+  "extraKnownMarketplaces": {
+    "knowledge-work-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/knowledge-work-plugins"
+      }
+    }
+  },
   "outputStyle": "Plain English",
   "modelSettings": {
-    "claude-fable-5-1": { "effortLevel": "high" }
+    "claude-fable-5-1": {
+      "effortLevel": "high"
+    }
   }
 }

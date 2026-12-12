@@ -1,0 +1,46 @@
+{
+ "model": "logistic C=1.0",
+ "training": "sample",
+ "kind": "logistic",
+ "setting": {
+  "C": 1.0
+ },
+ "tree": "tree max_depth=4",
+ "factors": [
+  "distance",
+  "passage_distance",
+  "negation",
+  "contradiction",
+  "number",
+  "name",
+  "n_sub",
+  "n_del",
+  "n_ins",
+  "c_sub",
+  "c_del",
+  "c_ins",
+  "ref_words",
+  "left_out",
+  "mostly_left_out",
+  "short",
+  "f_invented",
+  "f_skips",
+  "f_edits",
+  "f_breakdown",
+  "is_scotus",
+  "is_coraal",
+  "is_edacc",
+  "is_earnings22"
+ ],
+ "explore_sentences": 1504,
+ "old_cases_used": 0,
+ "old_cases": {
+  "cases": 18304,
+  "no sentence": 0,
+  "sentence has no error": 766,
+  "sentences labelled": 16713
+ },
+ "log_loss": 0.7524,
+ "sha256_of_chances_on_explore_sample": "8329a0ea180689d5d0c7a923fa52430b9510f7cd4e0cdb47575fd18fb0d0cbfe",
+ "frozen": "2026-12-05 00:39"
+}

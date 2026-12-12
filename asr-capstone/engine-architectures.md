@@ -1,6 +1,7 @@
 # How the seven engines turn speech into text
 
-1 November 2026
+1 November 2026. Updated 11 November 2026: Nemotron 3.5 Transcribe added (an eighth
+engine), with a dated note on what it does to the hypothesis.
 
 ## Why this note exists
 
@@ -37,6 +38,7 @@ counted" at the end).
 | Voxtral Mini 3B | Mistral | 4.7B | Audio encoder (from Whisper large-v3) + text LLM | Ministral 3B, 3.6B decoder | Not stated. Pseudo-labels from an unnamed ASR model where no transcript existed | "Transcribe mode" token and language only; no text prompt |
 | Granite Speech 4.1 2B | IBM | 2.3B* | CTC-trained encoder + text LLM | granite-4.0-1b-base, about 1.6B, adapted with LoRA | Not stated. Sources mix audiobooks, phone conversations, meetings and earnings calls | IBM's prompt "transcribe the speech with proper punctuation and capitalization." plus IBM's system prompt; no keywords |
 | Granite Speech 4.1 2B Plus | IBM | 2.1B* | Same as Granite base | Same LLM as base | Same data as base; output has no punctuation or capitals by design | IBM's timestamp prompt plus system prompt; no keywords, no previous text |
+| Nemotron 3.5 Transcribe (added 11 Nov) | NVIDIA | 34B, 4.3B active | Audio encoder (about 800M) + text LLM | Nemotron-3.5 Lightning 30B-A3B, a mixture of experts (about 30B) | Not looked up for this note. The style is chosen by the prompt | NVIDIA's verbatim prompt: "Wording: verbatim, including fillers and repetitions." |
 
 ## The four kinds of decoder, in one paragraph each
 
@@ -314,6 +316,36 @@ field to pass the previous transcription (model card). This project used IBM's
 timestamp prompt and system prompt only, with no keywords and no previous text, in
 120-second chunks (`granite_plus_engine.py`).
 
+### Nemotron 3.5 Transcribe (NVIDIA), added 11 November 2026
+
+The facts here come from `runpod-nemotron-estimate.md` section 1, which checked them
+against the model card on 8-9 November 2026, and from `findings/nemotron/README.md`. I
+did not open the card again for this note.
+
+**Design.** A speech LLM, and by far the biggest text side in the project: "34B (4.3B
+active), including the audio encoder". The language part is Nemotron-3.5 Lightning
+30B-A3B, a "Mamba-2-Transformer hybrid Mixture of Experts"; the audio encoder is about
+800M and a speaker encoder about 99M
+([model card](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B)).
+"Active" means only about 4.3B of the weights are used for any one token. Word timings
+come from built-in CTC heads.
+
+**Training data and style.** Not looked up for this note.
+
+**Disfluencies and hallucination.** The style is set by the prompt. Verbatim: "Audio
+transcription. Language: as spoken. Wording: verbatim, including fillers and
+repetitions." Clean: "omit fillers and accidental repetitions; keep the remaining spoken
+wording unchanged." The card lists its known errors as "substitutions, deletions,
+repetitions, hallucinated speech, incorrect language choice". This project saw two of
+them on 55-minute pieces: loops that repeat whole paragraphs, and fluent transcripts
+with half the words missing (`findings/nemotron/README.md`).
+
+**Context features, and what we used.** It takes "up to 1 hour of audio, with a
+65,536-token context", so it sees far more context than any other engine here. This
+project used the verbatim prompt on whole recordings in 55-minute pieces, with the
+280-second run standing in where a long piece looped or dropped speech
+(`tools/nemotron_fallback.py`).
+
 ## What this predicts for our data
 
 Two facts change how the hypothesis should be framed.
@@ -417,6 +449,49 @@ roughly doubling apparent silence. An invented phrase in a quiet stretch could b
 placed in the wrong place by the aligner. Only Whisper, Parakeet and Granite Plus
 time their own words.
 
+## Update, 11 November 2026: Nemotron, and Parakeet as the only weak-language-model engine
+
+**The line-up now has one weak-language-model engine.** The engines compared on all four
+data sets are Parakeet, Qwen3, Whisper and Nemotron, with Canary and Granite on EdAcc
+only. Parakeet's text side is 12M. The next smallest is Canary's 151M decoder (EdAcc
+only), then Whisper's 0.9B, then the LLMs at 1.6B to 30B. So "weak language model" is a
+group of one. Anything that sets Parakeet apart could come from its design or from its
+own training data, and this line-up cannot tell which. Findings should say "consistent
+with the design", not "caused by it".
+
+Nemotron against the five tests above:
+
+**(a) Garbled vs fluent.** Fits design. Sonnet called 11.9% of Nemotron's judged
+differences garbled, level with Qwen3 (12.2%) and far below Parakeet (33.9%); Whisper
+20.8% (`findings/with-nemotron/judge/sonnet-by-engine.csv`). At short spots Parakeet's
+differences contain a non-word 6.3% of the time, Nemotron's 1.9%, Qwen3's 2.5%,
+Whisper's 1.4% (`findings/smoothing/README.md`).
+
+**(b) Restarts kept.** Fits style, not design. The biggest language model in the study,
+told to be verbatim, keeps restarts about as well as anything: 50.5% on the Supreme
+Court, 71.0% on CORAAL, 66.4% on Earnings-22, 74.3% on EdAcc
+(`findings/failures/edits/restart-rates.csv`). Parakeet keeps 43.2%, 65.6%, 67.7% and
+59.6%. On Earnings-22's two references the same model moves from the verbatim side to
+the clean side when only the prompt changes (`findings/nemotron/README.md`). That is
+the cleanest sign so far that style can be set apart from design.
+
+**(c) African American English grammar.** Against the design prediction. Nemotron
+standardizes least: 11.9% of 6,907 places, against Qwen3 18.1%, Parakeet 19.7% and
+Whisper 23.8% (`findings/failures/edits/dialect-rates.csv`, component "all").
+Parakeet, with the weakest language model, standardizes more than two of the three
+engines with a strong one.
+
+**(d) Slips the reporter corrected.** Not counted for Nemotron yet.
+
+**(e) Words invented into silence.** Not compared here. Nemotron's own failure on long
+pieces is looping, which the fallback run works around.
+
+A direct look at design is in `findings/smoothing/README.md`: every short spot where
+Parakeet and a language-model engine come out differently. In short, Parakeet writes
+non-words and misspelt names several times as often, which fits the hypothesis. But the
+expected over-smoothing signature, a rare word replaced by a common one, is no more
+frequent for the language-model engines than for Parakeet.
+
 ## Background
 
 - **The internal language model.** End-to-end models "implicitly learn an internal LM
@@ -460,6 +535,9 @@ time their own words.
 - **Qwen3-ASR:** what made its 40 million hours of pseudo-labels, and from what
   sources. The Qwen announcement page (qwen.ai/blog?id=qwen3asr) did not load for me.
 - **Voxtral:** training hours, sources, and the ASR model used for pseudo-labels.
+- **Nemotron 3.5 Transcribe:** its training data and transcript style were not looked
+  up. The 30B figure for the language part is read off the model's name
+  ("Lightning 30B-A3B"); the card gives 34B for the whole model.
 - **Granite 4.1:** how the punctuated targets were produced, and whether the
   Switchboard/Fisher fillers were kept. Whether the LoRA adapter is merged into the
   released weights (the config says `has_lora_adapter: false`; the card does not say).
@@ -500,6 +578,7 @@ Model cards and configuration
 - IBM. granite-speech-4.1-2b model card. https://huggingface.co/ibm-granite/granite-speech-4.1-2b
 - IBM. granite-speech-4.1-2b-plus model card (updated 19 Oct 2026). https://huggingface.co/ibm-granite/granite-speech-4.1-2b-plus
 - IBM. granite-4.0-1b-base model card. https://huggingface.co/ibm-granite/granite-4.0-1b-base
+- NVIDIA. NVIDIA-Nemotron-3.5-Transcribe-30B-A4B model card. https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B
 
 Papers and reports on the engines
 

@@ -1,0 +1,17 @@
+corpus,measure,record,engines,record_minus_engines,range_95_lo,range_95_hi,clear
+coraal,mean_distance,0.0351,0.0479,-0.0128,-0.0146,-0.0111,True
+coraal,moved_pct,8.9681,15.5621,-6.594,-7.822,-5.4158,True
+coraal,negation_pct,0.7657,1.035,-0.2693,-0.4079,-0.1301,True
+coraal,contradicts_per_10k,55.9351,79.5294,-23.5943,-36.2579,-10.9859,True
+earnings22,mean_distance,0.0272,0.0265,0.0006,-0.0008,0.002,False
+earnings22,moved_pct,6.9989,6.7193,0.2797,-0.6912,1.2258,False
+earnings22,negation_pct,0.3707,0.3973,-0.0266,-0.1482,0.0911,False
+earnings22,contradicts_per_10k,29.7532,25.2478,4.5054,-6.9486,16.1101,False
+edacc,mean_distance,0.0305,0.0366,-0.0061,-0.0079,-0.0043,True
+edacc,moved_pct,8.4239,12.1533,-3.7294,-4.826,-2.6722,True
+edacc,negation_pct,1.3975,1.4025,-0.005,-0.4253,0.422,False
+edacc,contradicts_per_10k,95.1087,91.1373,3.9714,-29.972,36.2002,False
+scotus,mean_distance,0.0224,0.0279,-0.0055,-0.0067,-0.0041,True
+scotus,moved_pct,4.1685,6.4366,-2.2682,-3.0784,-1.4303,True
+scotus,negation_pct,0.7293,0.8569,-0.1276,-0.2758,0.0183,False
+scotus,contradicts_per_10k,58.2455,65.0582,-6.8126,-19.6959,5.8392,False

@@ -1,0 +1,179 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>/*TITLE*/</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+<style>
+/*TOKENS*/
+/*SITECSS*/
+section > h2:first-child { margin-top: 72px; }
+details.more { max-width: var(--measure); }
+details.more ul, .plain-list { padding-left: 1.2em; max-width: var(--measure); }
+details.more li, .plain-list li { margin-top: 6px; }
+.quote { max-width: var(--measure); margin: 18px 0 0; padding: 4px 0 4px 16px; border-left: 3px solid var(--rule);
+  font-family: var(--font-transcript); font-size: 18px; color: var(--ink); }
+.quote cite { display: block; font: 14px var(--font-ui); color: var(--muted); font-style: normal; margin-top: 4px; }
+
+/* Each engine's share, grouped by data set: a row per engine. */
+.chart { margin: 22px 0 0; max-width: 46rem; }
+.chart h3 { font-size: 1rem; margin: 22px 0 2px; }
+.chart figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; }
+.hbar { display: grid; grid-template-columns: minmax(6rem, 9rem) minmax(0, 1fr) 4rem; gap: 4px 12px; align-items: center; margin-top: 6px; font-size: 15px; }
+.hbar .track { display: block; height: 16px; background: var(--rule); border-radius: 4px; overflow: hidden; }
+.hbar .fill { display: block; height: 100%; border-radius: 4px; background: var(--fill, var(--accent)); }
+.hbar .value { text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 520px) { .hbar { grid-template-columns: minmax(0, 1fr) 4rem; } .hbar .label { grid-column: 1 / -1; } }
+
+/* The problems: a contents list, then one block each. */
+.jump { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.jump a { display: inline-block; border: 1.5px solid var(--control); border-radius: 999px; padding: 6px 13px; font-size: 15px;
+  text-decoration: none; color: var(--ink); background: var(--card); }
+.jump a:hover { border-color: var(--accent); }
+.jump small { color: var(--muted); margin-left: 6px; font-variant-numeric: tabular-nums; }
+.problem { scroll-margin-top: 16px; margin-top: 48px; }
+.problem > h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); margin: 0; }
+.problem > p { max-width: var(--measure); margin-top: 8px; }
+.problem .ask { color: var(--muted); }
+.problem .ask b { color: var(--ink); }
+.problem .tally { font-size: 14.5px; color: var(--muted); }
+
+/* One example: where, a player, then a small table, as written and as normalized. */
+.examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 16px; margin-top: 16px; }
+.ex { background: var(--card); border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px; min-width: 0; }
+.ex .where { font-size: 13.5px; color: var(--muted); margin: 0 0 8px; overflow-wrap: anywhere; }
+.ex audio { width: 100%; height: 36px; margin: 0 0 8px; }
+.ex table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.ex th { text-align: left; font: 600 12.5px var(--font-ui); color: var(--muted); padding: 6px 6px 2px 0; }
+.ex td { vertical-align: top; padding: 2px 6px 6px 0; overflow-wrap: anywhere; }
+.ex td.who { font-size: 13.5px; font-weight: 700; white-space: nowrap; width: 1%; }
+.ex .t { font-family: var(--font-transcript); font-size: 16.5px; }
+.ex .n { font-family: ui-monospace, monospace; font-size: 14px; color: var(--muted); }
+.ex .verdict { font-size: 14px; margin: 8px 0 0; padding-top: 8px; border-top: 1px solid var(--rule); }
+.ex .verdict b { color: var(--proof); }
+
+.asks { max-width: var(--measure); padding-left: 1.3em; }
+.asks li { margin-top: 10px; }
+</style>
+
+<!-- Where OpenAI's normalizer counts an error that is only how the words were written (Noah,
+     21 Nov 2026). Filled by tools/build_site.py from tools/normalizer_page.py, which reads
+     findings/normalizer/ (tools/normalizer_audit.py). The wording of each problem is in
+     normalizer_page.GROUPS; the numbers are statistics with hover boxes. -->
+<div class="wrap">
+  <nav class="site-nav" id="nav" aria-label="Pages"></nav>
+  <p class="hint"><a href="finding-normalization.html">Findings: normalization decisions can change which engine scores best</a></p>
+  <h1>The standard scoring counts some right answers as wrong</h1>
+  <p class="lede" id="lede"></p>
+  <details class="more"><summary>What a normalizer is</summary>
+    <p>Before two transcripts are compared word by word, both are “normalized”: put in lower case, stripped of punctuation, with fillers such as “um” removed and numbers written one way. Without it, “Ten dollars.” against “$10” would count as wrong. Published word error rates depend on how it is done.</p>
+    <p>The most widely used normalizer is OpenAI’s, released with the Whisper speech recognizer in 2022, or a version adapted from it. Many papers score with it, and the Hugging Face Open ASR Leaderboard began from it. During 2026 the leaderboard changed its own copy, which now handles several of the problems below; each one says so. Its authors call it a “best-effort attempt” and warn that it may be tuned to Whisper’s own way of writing.</p>
+  </details>
+
+  <figure class="chart" aria-labelledby="engines-cap">
+    <div id="engines" class="no-tags"></div>
+    <figcaption id="engines-cap">Share of the errors OpenAI’s normalizer counts against each engine that are only how the words were written: the human transcript and the engine wrote the same words differently.</figcaption>
+  </figure>
+
+  <blockquote class="quote">“Our text normalizer was developed through iterative manual inspection … this development procedure comes at a risk of overfitting to the transcription style of Whisper models.”
+    <cite>Radford et al. (2022), <a href="https://cdn.openai.com/papers/whisper.pdf">Robust Speech Recognition via Large-Scale Weak Supervision</a>, section 3.2. Appendix C: “an imperfect solution”.</cite></blockquote>
+
+  <section>
+    <h2 class="column">The problems</h2>
+    <p class="column">Each one is a rule in OpenAI’s normalizer that, on real speech, counts the same words as an error. The examples are real: play one and read what each side wrote.</p>
+    <details class="more"><summary>How the examples were picked</summary><p id="rule"></p></details>
+    <ul class="jump" id="jump" aria-label="Jump to a problem"></ul>
+    <div id="problems"></div>
+  </section>
+
+  <section>
+    <h2 class="column">What we would ask OpenAI to change</h2>
+    <p class="column">Each of these would stop a writing choice being counted as a mishearing. Several are already in the Open ASR Leaderboard’s adapted version; the list is for anyone who still scores with OpenAI’s original.</p>
+    <ol class="asks" id="asks"></ol>
+  </section>
+
+  <section>
+    <h2 class="column">Two of the faults we found were ours</h2>
+    <p class="column">OpenAI’s normalizer reads “I’d gone” as “I had gone” and “nineteen thousand” as “19000”, but only when it is given a whole sentence. Our pipeline gave it one word at a time, to keep each word’s timestamp, so for a while it got both wrong.</p>
+    <details class="more"><summary>More</summary>
+      <p>We fixed numbers on 17 November 2026 by reading a run of number words as one phrase, and contractions on 21 November. Every stretch on this page is checked against OpenAI’s normalizer given the stretch whole, so a stretch that came only from our word-by-word use of it is not counted here. The number of errors charged to each stretch is our scoring’s.</p>
+    </details>
+  </section>
+
+  <section>
+    <h2 class="column">How this was counted</h2>
+    <p class="column" id="method"></p>
+    <details class="more"><summary>More, and the limits</summary>
+      <ul>
+        <li>Every recording was scored twice for every engine: with OpenAI’s normalizer alone, and with OpenAI’s normalizer followed by our own rules, written with a court reporter (the project’s author). “Alone” still means one word at a time, to keep each word’s timestamp, with a run of number words read whole and every spelling of “hm” dropped as a filler. A stretch counts here when OpenAI’s normalizer finds an error and our rules find the same words.</li>
+        <li>Each such stretch was then given to OpenAI’s normalizer whole, with three matching words either side, as the published method gives it whole texts. Only stretches it still finds different are counted.</li>
+        <li>Each stretch is put in one problem by a rule in the code, from the words as written. Stretches that fit no problem are left out of every number here: most are places the two scorings lined the words up differently, not a normalizing difference. Also left out, because they may not be only a writing difference: a currency or percent sign on one side only, “uh-huh” against “mm-hm”, and long passages an engine wrote that the human transcript lacks.</li>
+        <li>Our rules make choices too. They treat digits glued or split as the same number, so a real mishearing of “twenty-two” as “two, two” would be forgiven; and they treat “uh-huh” and “mm-hmm” as one answer. <span id="pairs"></span></li>
+        <li id="both-ways"></li>
+        <li>The examples have not all been checked by ear yet.</li>
+      </ul>
+      <p class="source">Counted by tools/normalizer_audit.py into findings/normalizer/spots.csv (one row per stretch) and counts.csv. OpenAI’s normalizer here is whisper_normalizer 0.1.15, a packaging of the code OpenAI released. It adds four word rules (“kinda”, “sorta”, “dunno”, “cause”) and keeps an older form of one number rule that OpenAI has since fixed, which touches about 90 of the errors counted here. The Open ASR Leaderboard’s code was read on 22 November 2026.</p>
+    </details>
+  </section>
+
+  <section>
+    <h2 class="column">How AI was used on this page</h2>
+    <p class="column">Claude Code, Anthropic’s AI coding assistant, wrote the code that counted the stretches and picked the examples, and drafted this page. The project’s author, a court reporter, chose the problems and the rules. Claude suggested how each spacing pair should be treated, and those suggestions stand until the author marks the list. A second Claude agent fact-checked this page, and its corrections were applied.</p>
+  </section>
+
+  <footer><p id="credit" class="source"></p><p id="built"></p></footer>
+</div>
+
+<script>
+/*CHART*/
+</script>
+<script>
+/*SITEJS*/
+</script>
+<script>
+const D = /*DATA*/{};
+siteNav($("#nav"), D.pages, "normalizer.html");
+const R = D.ranges;
+$("#lede").textContent = `On the Supreme Court, ${D.scotus} of the errors it counts are the same words written two ways: “v.” for “versus”, “922(g)(3)” for “922 G three”, “attorney’s” for “attorneys’”. That is ${R.scotus.lo.toFixed(1)}% to ${R.scotus.hi.toFixed(1)}% for each engine, and ${D.otherRange.lo.toFixed(1)}% to ${D.otherRange.hi.toFixed(1)}% on the other data sets.`;
+$("#rule").textContent = `Two per problem, ${D.rule}: a short stretch, one per recording, in a fixed shuffled order, the Supreme Court first where it has one. The count shown must be what OpenAI’s normalizer gives on the two lines shown. ${D.limits.passedOver} picks that did not show their problem cleanly were passed over, with the reason recorded in the code. Earnings-22 has no example because its audio may not be played here. “As written” is each transcript’s own words around the spot; “OpenAI’s normalizer” is what it makes of them, given the stretch whole.`;
+$("#method").textContent = `${D.totalN} errors in all, ${D.total} of everything OpenAI’s normalizer counts across the four data sets and every engine, are the same words written two ways.`;
+
+$("#pairs").textContent = `${D.limits.pairs} spacing pairs, such as “cash flow” and “cashflow”, follow a list. Claude suggested a verdict for each, and ${D.limits.marked ? "the author has marked " + D.limits.marked + " so far" : "those stand until the author marks the list by hand"}. The ${D.limits.yourCall} pairs whose two forms can be different words, such as “every day” and “everyday”, are left out of every number here until they are marked (${D.limits.undecided} errors).`;
+$("#both-ways").textContent = `The two scorings differ in both directions. Our rules keep “uh-huh” and “mm-hmm” as words, which OpenAI’s normalizer drops, so on CORAAL they count ${D.limits.coraalMore} more errors for each engine than OpenAI’s alone.`;
+
+const colourOf = name => `var(--${name.toLowerCase()}, var(--accent))`;
+// Dots or bars, filtered by engine and data set (24 Nov 2026; it was bars only). The counts
+// behind each share are in its hover box.
+const sets = [...new Set(D.engines.map(e => e.dataset))];
+Chart.facets($("#engines"), {
+  cells: D.engines.map(e => ({ dataset: e.dataset, engine: e.engine, values: { share: e.share },
+    tip: [(e.mark.match(/\|([^|\]]+)/) || [])[1]].filter(Boolean) })),
+  datasets: sets.map(s => ({ key: s, name: s })), engines: [...new Set(D.engines.map(e => e.engine))], colour: colourOf, view: "dots",
+  measures: [{ key: "share", label: "Share", fmt: v => v.toFixed(1) + "%", tick: t => t + "%" }],
+});
+
+function example(x) {
+  const row = (who, written, normal) => el("tr", {}, el("td", { class: "who" }, who),
+    el("td", {}, el("div", { class: "t" }, written || "(nothing)"), el("div", { class: "n" }, "→ " + (normal || "(nothing)"))));
+  return el("article", { class: "ex" },
+    el("p", { class: "where" }, `${x.dataset}: ${x.where}`),
+    el("audio", { controls: "", preload: "none", src: x.clip, "aria-label": `Play ${x.seconds} seconds around the spot` }),
+    el("table", {}, el("thead", {}, el("tr", {}, el("th", {}, ""), el("th", {}, "As written, then after OpenAI’s normalizer"))),
+      el("tbody", {}, row("Human transcript", x.recordWindow, x.recordOpenai), row(x.engine, x.engineWindow, x.engineOpenai))),
+    el("p", { class: "verdict" }, el("b", {}, `Counted: ${x.errors} ${x.errors === 1 ? "error" : "errors"}.`), " The same words, by our rules."));
+}
+
+D.groups.forEach(g => {
+  const box = el("div", { class: "problem", id: g.id },
+    el("h3", {}, g.title), el("p", {}, g.does),
+    el("p", { class: "tally" }, g.mark, " errors counted, ", g.byDataset.filter(d => d.errors).map(d => `${d.dataset} ${d.errors.toLocaleString("en-US")}`).join(", "), "."),
+    el("p", { class: "ask" }, el("b", {}, "What would fix it: "), g.ask));
+  if (g.examples.length) { const grid = el("div", { class: "examples" }); g.examples.forEach(x => grid.append(example(x))); box.append(grid); }
+  $("#problems").append(box);
+  $("#jump").append(el("li", {}, el("a", { href: "#" + g.id }, g.title, el("small", {}, g.errors.toLocaleString("en-US")))));
+  if (!g.notOpenai) $("#asks").append(el("li", {}, el("b", {}, g.title + ". "), g.ask));
+});
+$("#credit").textContent = D.credit;
+$("#credit").append(" ", el("a", { href: "licences.html" }, "Full credits and licences."));
+$("#built").textContent = `Built ${D.built} by tools/build_site.py from findings/normalizer/.`;
+</script>

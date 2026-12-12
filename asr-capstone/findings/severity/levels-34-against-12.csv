@@ -1,0 +1,35 @@
+what,levels 1 and 2,levels 3 and 4,difference,low,high
+share: a negation differs,0.0532,0.3257,0.2725,0.1464,0.4198
+share: a number differs,0.0379,0.1997,0.1618,0.0895,0.2548
+share: a name differs,0.2121,0.2997,0.0875,-0.0342,0.2252
+share: left out wholly,0.1052,0.0277,-0.0774,-0.1229,-0.0162
+share: left out mostly,0.0352,0.1061,0.0709,-0.0321,0.2173
+share: a short sentence (1 to 3 words),0.2116,0.0337,-0.178,-0.2186,-0.1339
+share: past the embedding line,0.4056,0.7444,0.3388,0.1924,0.4615
+share: a contradiction (NLI over 0.5),0.0245,0.1875,0.163,0.1047,0.2458
+share: a failure search found something there,0.0143,0.0678,0.0536,-0.0001,0.1269
+"share: content words wrong, missing or added",0.6458,0.7531,0.1073,-0.0302,0.2256
+share: only one word wrong,0.3335,0.1326,-0.2009,-0.2807,-0.091
+share: Measure 1 counts it,0.5149,0.8007,0.2859,0.1445,0.4044
+share: no other main engine got it wrong,0.0706,0.0538,-0.0168,-0.0663,0.0511
+share: all three other main engines got it wrong,0.6776,0.7418,0.0641,-0.0636,0.1802
+share: Sonnet doubts the reference,0.1386,0.1215,-0.0171,-0.0697,0.0555
+share: Sonnet's label: changed,0.5164,0.6181,0.1016,-0.0472,0.2359
+share: Sonnet's label: garbled,0.0932,0.2432,0.15,0.0244,0.2819
+share: Sonnet's label: opposite,0.0015,0.1388,0.1373,0.0882,0.2061
+share: Sonnet's label: reworded,0.3219,0.0,-0.3219,-0.3586,-0.2846
+share: Sonnet's label: same,0.067,0.0,-0.067,-0.0906,-0.0466
+share: Sonnet's follow-up: cant tell,0.0066,0.0,-0.0066,-0.0146,-0.0013
+share: Sonnet's follow-up: changes meaning,0.3667,0.7291,0.3624,0.2243,0.4983
+"share: Sonnet's follow-up: content lost, gap hidden",0.0454,0.0277,-0.0177,-0.0588,0.0396
+"share: Sonnet's follow-up: content lost, gap shows",0.0017,0.0,-0.0017,-0.0045,-0.0001
+share: Sonnet's follow-up: garble,0.0883,0.2432,0.1549,0.0288,0.2864
+share: Sonnet's follow-up: little lost,0.0581,0.0,-0.0581,-0.0795,-0.039
+"share: Sonnet's follow-up: same meaning, other words",0.3431,0.0,-0.3431,-0.3796,-0.3048
+share: Sonnet's follow-up: same thing,0.0902,0.0,-0.0902,-0.117,-0.0668
+mean: words in the reference sentence,13.9636,15.2542,1.2906,-1.2358,4.2924
+"mean: words wrong, missing or added",2.7871,5.4673,2.6803,1.5024,4.1299
+mean: words wrong (substituted),1.1668,2.0131,0.8463,0.3969,1.3291
+mean: words missing,1.0671,2.496,1.4289,0.3437,2.7251
+mean: words added,0.5531,0.9582,0.4051,-0.0457,1.0719
+mean: other main engines also wrong (of 3),2.4318,2.5514,0.1197,-0.1084,0.3269

@@ -1,0 +1,5 @@
+corpus,engine,clean_share_of_words_pct,clean_share_of_seconds_with_words_pct,wer_all,wer_clean,wer_not_clean,errors_outside_clean_pct
+scotus,Whisper,92.88,94.06,5.68,4.57,20.06,25.15
+scotus,Qwen3,93.06,94.06,4.19,3.17,17.97,29.75
+scotus,Parakeet,93.47,94.09,5.67,4.28,25.61,29.5
+scotus,Nemotron,93.29,94.07,6.22,4.87,24.9,26.89

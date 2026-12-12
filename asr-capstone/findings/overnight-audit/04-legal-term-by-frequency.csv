@@ -1,0 +1,7 @@
+times_the_word_occurs,legal_words,legal_wrong_pct,content_words,content_wrong_pct
+1,1,25.0,4725,9.73
+2-5,0,,16186,4.74
+6-20,31,88.71,43897,3.69
+21-100,863,46.87,144298,2.71
+101-700,3621,8.57,421075,2.1
+over 700,0,,725507,3.37

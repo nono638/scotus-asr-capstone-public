@@ -87,8 +87,8 @@ import lineup  # noqa: E402
 from scotus_asr.scoring.normalize import normalize_tokens  # noqa: E402
 
 CAPSTONE = lineup.CAPSTONE
-FAILURES = CAPSTONE / "findings" / "failures"
-OUT = CAPSTONE / "findings" / "judge"
+FAILURES = lineup.FINDINGS / "failures"
+OUT = lineup.FINDINGS / "judge"
 SAMPLE = OUT / "sample-v1.csv"
 #: Samples drawn and judged before Parakeet's capped re-runs (27 Oct 2026). They keep
 #: its -reread transcripts, so a judge run on them later reads the same text.
@@ -360,15 +360,22 @@ def make_random_sample(n: int, seed: int, also_taken: pd.DataFrame | None = None
     return sample
 
 
-def make_full_sample(seed: int) -> pd.DataFrame:
+def make_full_sample(seed: int, engine: str | None = None) -> pd.DataFrame:
     """Every row: all four searches' candidates and the all-agree spots, in a random
     order, so the first rows of a run sent in parts are a fair cross-section rather
-    than one data set. Ids f00001, f00002, ... follow that order."""
+    than one data set. Ids f00001, f00002, ... follow that order.
+
+    With `engine`, only that engine's candidates and no all-agree spots (those are
+    filed under one engine for all of them): the cases for judging one engine added
+    later, as Nemotron was (LINEUP_EXTRA, tools/lineup.py)."""
     tables = [pd.read_csv(FAILURES / kind / "candidates.csv", dtype=str, keep_default_na=False).assign(source="candidates")
               for kind in KINDS]
-    tables.append(pd.read_csv(FAILURES / "meaning" / "all-agree.csv", dtype=str,
-                              keep_default_na=False).assign(source="all-agree"))
+    if engine is None:
+        tables.append(pd.read_csv(FAILURES / "meaning" / "all-agree.csv", dtype=str,
+                                  keep_default_na=False).assign(source="all-agree"))
     every = pd.concat(tables, ignore_index=True)
+    if engine is not None:
+        every = every[every.engine == engine]
     every = every.sample(frac=1, random_state=seed).reset_index(drop=True)
     sample = every.reindex(columns=SHARED + ["source"]).fillna("")
     sample.insert(0, "case", [f"f{i + 1:05d}" for i in range(len(sample))])
@@ -1160,6 +1167,15 @@ FOLLOW_V4 = {**FOLLOW, "meaning": ("What is the engine's word at the spot?", {
     "same thing": "a name, spelling or form of the same word; a reader would still understand",
     "garble": "a misheard word that makes nonsense",
     "cant tell": "the text is not enough to say"})}
+#: 4 Dec 2026: a whole sentence as the marked place (tools/severity.py, sample
+#: sentences-v1). The rest of the 0.4 meaning request is unchanged; only this follow-up
+#: is worded for a sentence, since "the engine's word at the spot" does not fit one.
+FOLLOW_V4["sentence"] = ("Taken together, what do the engine's differences in the marked sentence do?", {
+    "changes meaning": "the sentence now says something different",
+    "same meaning, other words": "different words that say the same thing",
+    "same thing": "the same words written another way (a name, a spelling, a number, a form of a word)",
+    "garble": "the sentence no longer makes sense",
+    "cant tell": "the text is not enough to say"})
 
 
 def other_engines(case: Case) -> str:
@@ -1174,6 +1190,10 @@ def other_engines(case: Case) -> str:
     spots = [same_form(re.search(r"\[\[(.*?)\]\]", text, re.S).group(1))
              for name, text in case.engine_versions(0).items() if name != row["engine"]]
     as_ref, as_mine = sum(s == ref for s in spots), sum(s == mine for s in spots)
+    if mine == ref:
+        # A control with no error (sentences-v1, 4 Dec 2026): one count, not the same engines twice.
+        return (f"The other {len(spots)} speech recognition engines at the marked place: {as_ref} wrote what "
+                f"the reference and this engine have, {len(spots) - as_ref} wrote something else.")
     rest = len(spots) - as_ref - as_mine
     return (f"The other {len(spots)} speech recognition engines at the marked place: {as_ref} wrote what the "
             f"reference has, {as_mine} wrote the same as this engine"
@@ -1453,6 +1473,63 @@ PROMPT_SETS["0.6"] = {**PROMPT_SETS["0.5"], **{a: "0.6" for a in NEW_V6}}
 
 
 # ---------------------------------------------------------------------------
+# Prompt 0.7 (18 Nov 2026): 0.6 plus "weight", how much rides on what is being
+# said at the spot. Noah: a front-page card about whether to listen to a band
+# "almost trivialized the work", and if every example is trivial, lay readers
+# may assume people speak casually only when nothing is at stake. Severity and
+# story measure how badly the error changes the sentence; this measures the
+# sentence's subject. (Not 0.3's yes/no "stakes" request, which asks whether
+# the error itself matters.) It must not mark talk down for being casual or dialect.
+# ---------------------------------------------------------------------------
+
+WEIGHT = {
+    0: "no content to speak of: a fragment, filler, or a word with no claim attached",
+    1: "everyday talk where little rides on it: tastes, recommendations, jokes, small talk, hypotheticals",
+    2: "a factual claim about a real person, place or event, or about the speaker's own life (work, school, "
+       "family, money, housing, health, police, discrimination) that the wrong version would misrepresent",
+    3: "something with real consequences if a reader relied on the wrong version: a legal argument, ruling "
+       "or right; money, figures or a business result; health or safety; a crime, an accusation or what "
+       "someone did to someone; a promise, or a decision or instruction someone acts on (a court's order, "
+       "a doctor's advice, a company's plan)",
+}
+
+
+def weight_message(case: Case) -> str:
+    row = case.row
+    return "\n".join([
+        tagged(case.context("minute")), "", at_the_spot(case), "",
+        *([AAE_NOTE, ""] if row["corpus"] == "coraal" else []),
+        "Set the error aside. How much rides on what the speaker is saying at the marked place? "
+        "Read the minute around it for context, and judge the sentence at the marked place by the "
+        "reference's version, which is what was really said.",
+        "Judge what is being talked about, not how it is said. Casual wording, slang, dialect, "
+        "hesitations and false starts never lower the stakes: a story told in everyday speech about "
+        "being stopped by the police is as weighty as a lawyer's argument, and a lawyer's aside about "
+        "lunch is not.",
+        "Answer, in this order:",
+        "- topic: what the sentence at the marked place is about, in a few words.",
+        "- reason: one sentence on what a reader relying on the transcript could get wrong about it.",
+        "- weight: 0 to 3",
+        *[f"    {k}  {v}" for k, v in WEIGHT.items()],
+    ])
+
+
+WEIGHT_SCHEMA = obj({"topic": STR, "reason": STR, "weight": {"type": "integer", "minimum": 0, "maximum": 3}})
+ASKS_V7 = ASKS_V6 + ["weight"]
+
+
+def requests_v7(case: Case, asks: list[str], sizes: list[str]) -> list[tuple]:
+    """Prompt 0.7: every request as in 0.6, plus weight."""
+    out = requests_v6(case, [a for a in asks if a != "weight"], sizes)
+    if "weight" in asks:
+        out.append(("weight", "minute", system_v3(case.row["corpus"]), weight_message(case), WEIGHT_SCHEMA, {}))
+    return out
+
+
+PROMPT_SETS["0.7"] = {**PROMPT_SETS["0.6"], "weight": "0.7"}
+
+
+# ---------------------------------------------------------------------------
 # Ollama
 # ---------------------------------------------------------------------------
 
@@ -1694,6 +1771,26 @@ def batch_file(model: str) -> Path:
     return OUT / f"batch-{stem(model)}.json"
 
 
+
+def batch_read(url: str, tries: int = 30, wait: int = 60) -> str:
+    """Read a batch's status or its results (a GET: it sends no request to the model, so asking
+    again costs nothing and can send nothing twice), trying again after a dropped connection.
+    Catches every OSError, which covers URLError, timeouts, resets and ssl.SSLError (an SSL
+    end-of-file while the reply is being read is none of the first three), and http.client's
+    errors such as IncompleteRead. An answer from the API with an error status (HTTPError) is
+    not a dropped connection and is raised at once."""
+    import http.client  # noqa: PLC0415
+    for attempt in range(1, tries + 1):
+        try:
+            return claude_call(url)
+        except (OSError, http.client.HTTPException) as error:
+            if isinstance(error, urllib.error.HTTPError) or attempt == tries:
+                raise
+            print(f"  could not read from the API ({type(error).__name__}: {error}); trying again in a minute", flush=True)
+            time.sleep(wait)
+    raise AssertionError("unreachable")
+
+
 def run_batch(args, jobs: list, prompt_of: dict, think: str, out_file: Path) -> int:
     if not is_claude(args.model):
         raise SystemExit("--batch is for Claude models only (Ollama has no batches)")
@@ -1731,7 +1828,9 @@ def run_batch(args, jobs: list, prompt_of: dict, think: str, out_file: Path) -> 
             if batch["collected"]:
                 continue
             while True:
-                status = json.loads(claude_call(f"{CLAUDE_BATCHES}/{batch['id']}"))
+                # A dropped connection while waiting must not end a wait of hours (10 Dec 2026:
+                # an SSL end-of-file ten minutes after sending). Reading a batch's status sends nothing.
+                status = json.loads(batch_read(f"{CLAUDE_BATCHES}/{batch['id']}"))
                 counts = status["request_counts"]
                 print(f"  {time.strftime('%H:%M')} {batch['id']}: {status['processing_status']}, "
                       + ", ".join(f"{k} {v}" for k, v in counts.items() if v), flush=True)
@@ -1739,7 +1838,9 @@ def run_batch(args, jobs: list, prompt_of: dict, think: str, out_file: Path) -> 
                     break
                 time.sleep(BATCH_CHECK_SECONDS)
             invalid = 0
-            for line in claude_call(status["results_url"]).splitlines():
+            # The whole results file is read (with the same retries) before any answer is saved,
+            # so a connection lost part-way through saves nothing twice.
+            for line in batch_read(status["results_url"]).splitlines():
                 if not line.strip():
                     continue
                 result = json.loads(line)
@@ -1775,11 +1876,12 @@ def run(args) -> int:
         sample = sample[sample.case.isin(args.cases.split(","))]
     if args.subset:
         sample = sample[sample.case.isin(pd.read_csv(OUT / f"{args.subset}.csv", dtype=str).case)]
-    default = {"0.2": ASKS, "0.5": ASKS_V5, "0.6": [a for a in ASKS_V6 if a != "qa_answer"]}.get(args.prompt, ASKS_V3)
+    default = {"0.2": ASKS, "0.5": ASKS_V5, "0.6": [a for a in ASKS_V6 if a != "qa_answer"],
+               "0.7": ["weight"]}.get(args.prompt, ASKS_V3)
     asks = (args.ask or ",".join(default)).split(",")
     prompt_of = PROMPT_SETS[args.prompt]
     build = {"0.2": requests_for, "0.3": requests_v3, "0.4": requests_v4, "0.5": requests_v5,
-             "0.6": requests_v6}[args.prompt]
+             "0.6": requests_v6, "0.7": requests_v7}[args.prompt]
     sizes = args.sizes.split(",")
     sample = sample.sort_values(["corpus", "part", "recording", "case"])
 
@@ -2067,6 +2169,7 @@ def main() -> int:
                              "gets its own answers-<model>-<sample>.csv")
     parser.add_argument("--make-random-sample", type=int, metavar="N",
                         help="write --sample (not sample-v1) as N rows drawn at random, each kind in proportion")
+    parser.add_argument("--engine", help="--make-full-sample: only this engine's cases")
     parser.add_argument("--seed", type=int, default=2027, help="seed for --make-random-sample and --add-agree")
     parser.add_argument("--add-agree", type=int, metavar="N",
                         help="write --sample as --base plus N spots where every engine agrees against the reference")
@@ -2103,7 +2206,8 @@ def main() -> int:
     if args.make_full_sample:
         if args.sample == "sample-v1" or SAMPLE.exists():
             raise SystemExit(f"Give a new --sample name; {SAMPLE.name} is kept fixed once drawn.")
-        sample = make_full_sample(args.seed)
+        sample = make_full_sample(args.seed, args.engine)
+        SAMPLE.parent.mkdir(parents=True, exist_ok=True)
         sample.to_csv(SAMPLE, index=False)
         print(sample.groupby(["source", "corpus"]).size().unstack(fill_value=0).to_string())
         return 0

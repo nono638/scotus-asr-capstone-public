@@ -1,0 +1,92 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>/*TITLE*/</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+<style>
+/*TOKENS*/
+/*SITECSS*/
+.pair { max-width: 46rem; margin: 18px 0 0; }
+.pair dt { font-size: 15px; color: var(--muted); margin-top: 12px; }
+.pair dd { margin: 2px 0 0; padding-left: 14px; border-left: 3px solid var(--rule); font: 400 1.25rem/1.5 var(--font-transcript); }
+</style>
+
+<!-- Transcription basics (25 Nov 2026, Noah: "tidying speech sounds like a good thing in isolation.
+     So we need to introduce some people to basic ideas of transcription"). -->
+<div class="wrap">
+  <nav class="site-nav" id="nav" aria-label="Pages"></nav>
+  <h1>Transcription basics</h1>
+  <p class="lede">Five ideas that make sense of the rest of this site. Nothing technical.</p>
+  <div class="prose">
+    <!-- 25 Nov 2026 (Noah): say what a transcript is for, and that reading it beside the audio, as
+         this site does, is unusual. Sources: literature/what-transcripts-are-for.md. No source says
+         that readers skip the audio; the last paragraph is the author's observation. -->
+    <h2 id="purpose">What a transcript is for</h2>
+    <p>A transcript lets people read a hearing instead of sitting through it. A judge, a lawyer or an appeals court can find what a witness said in a minute, quote it, and cite the page.</p>
+    <p>So the law treats the transcript as the record. In federal court, a transcript the court reporter certifies “shall be deemed prima facie a correct statement of the testimony taken and proceedings had” (<a href="https://www.law.cornell.edu/uscode/text/28/753">28 U.S.C. § 753(b)</a>). When a case is appealed, the record is the papers and exhibits filed in the trial court, “the transcript of proceedings, if any”, and the list of filings (<a href="https://www.law.cornell.edu/rules/frap/rule_10">Federal Rule of Appellate Procedure 10(a)</a>). The recording isn't on that list. New York's rules call a court transcript “a complete record of all court proceedings in a case” (<a href="https://www.law.cornell.edu/regulations/new-york/22-NYCRR-108.1">22 NYCRR § 108.1</a>).</p>
+    <p>More and more often, people don't read the transcript either: software summarizes it. One legal software company says a 300-page deposition transcript “can be effectively summarized in as few as five minutes” (<a href="https://www.lexisnexis.com/community/insights/legal/b/product-features/posts/new-summarization-features-in-casemap-ai-produces-transcript-and-document-summaries-in-minutes">LexisNexis, 2025</a>). A law firm had AI transcribe a 30-minute federal appeals argument and summarize it in under nine minutes. The transcript had “a stoppple” for the legal term “estoppel”, and the firm said it hadn't “thoroughly QC'ed the accuracy of these summaries” (<a href="https://www.debevoise.com/insights/publications/2025/09/ai-use-cases-for-lawyers-part-2-from-audio-of-a">Debevoise &amp; Plimpton, 2025</a>). New York's courts let their staff use AI summaries, but one that others will rely on “must be checked against the original material to ensure accuracy” (<a href="https://www.supremecourt.ohio.gov/docs/JCS/courtSvcs/AI/25-10NYSPolicy.pdf">New York court system's AI policy, 2025</a>).</p>
+    <p>This site does something most readers of a transcript never do: it puts the words beside the recording, so you can hear what was said. Someone who sees only the transcript, or only a summary of it, has to take whatever the person or the engine wrote as what was said.</p>
+    <h2>A transcript is somebody's version</h2>
+    <p>Speech has to be turned into words by someone, or by something. On this site a person has written down each recording, and so have several computer programs, called speech engines. We compare each engine's words with the person's. The person's transcript is called the reference. <a href="finding-human-errors.html">It can be wrong too</a>, and <a href="finding-disagreement.html">sometimes there is no single right answer</a>.</p>
+    <h2 id="tidying">Word for word, or tidied up</h2>
+    <p>People repeat themselves, stop halfway and start again. A verbatim transcript keeps all of that. A non-verbatim one, also called clean verbatim, leaves it out.</p>
+    <div id="pair"></div>
+    <p>The second is easier to read, and for meeting notes or a summary that may be just what you want. So why does it matter here?</p>
+    <ul>
+      <li><b>The words can be evidence.</b> In a courtroom or a research interview, a false start or a hesitation is part of what happened. A reader can't weigh what isn't on the page.</li>
+      <li><b>You can't see it happen.</b> A tidied transcript looks complete. Nothing marks the place where words were dropped.</li>
+      <li><b>It can change what was said.</b> An AI judge read a sample of places where an engine tidied, and says {stat:tidy-meaning-machine:one} of those changes altered the meaning. People tidy too, but that changed the meaning in {stat:tidy-meaning-human:count} places.</li>
+      <li><b>It can change how someone talks.</b> Here a speaker of African American Language says “it done changed too much”, meaning it has already changed. Two engines rewrite it as “it doesn't change too much”, which says the opposite.</li>
+    </ul>
+    <div class="cards" id="tidy-card"></div>
+    <h2>How a transcript gets its score</h2>
+    <p>Line the two transcripts up and count the words the engine swapped, left out or added. Do that for every 100 words in the reference, and you have the word error rate. An error rate of 5% means about 5 mistakes in every 100 words. Lower is better.</p>
+    <h2>What the score can't see</h2>
+    <p>The score counts mistakes. It doesn't ask which ones matter. Here is one real sentence, word by word:</p>
+    <div id="scored"></div>
+    <h2 id="names">Names you'll meet</h2>
+    <dl class="page-list" id="names"></dl>
+    <p class="next-page">Next: <a href="findings.html">what we found</a></p>
+  </div>
+  <footer><p id="built"></p></footer>
+</div>
+
+<script>
+/*LISTEN*/
+</script>
+<script>
+/*COMPARE*/
+</script>
+<script>
+/*CARDS*/
+</script>
+<script>
+/*SITEJS*/
+</script>
+<script>
+const D = /*DATA*/{};
+siteNav($("#nav"), D.pages, "basics.html");
+if (D.pair) {
+  // 4 Dec 2026 (Noah): the same card as every other clip on the site.
+  const grid = el("div", { class: "cards single" });
+  $("#pair").append(grid);
+  const P = D.pair;
+  Cards.clip(grid, { kindLabel: "Two ways to write it", title: "One sentence, word for word and tidied", where: P.where, said: "",
+                     about: "About this clip", clip: P.clip, view: "pair", peaks: P.peaks, hear: hearLink(P),
+                     views: [{ key: "pair", label: `${Math.round(P.to - P.from)} seconds`, from: P.from, to: P.to }] },
+    player => {
+      const dl = el("dl", { class: "pair" });
+      P.lines.forEach(([who, w]) => dl.append(el("dt", {}, who), el("dd", {}, ...player.words({ w }))));
+      return { nodes: [dl] };
+    });
+}
+D.tidyCards.forEach(c => Cards.failure($("#tidy-card"), { ...c, hear: hearLink(c) }));
+scored($("#scored"), D.scored);
+D.names.forEach(([name, text, href]) => {
+  const dd = el("dd", {}, text);
+  if (href) dd.append(el("span", {}, el("a", { href }, "Hear one")));
+  $("#names").append(el("div", {}, el("dt", {}, name), dd));
+});
+$("#built").textContent = `Built ${D.built} by tools/build_site.py from the files in findings/.`;
+</script>

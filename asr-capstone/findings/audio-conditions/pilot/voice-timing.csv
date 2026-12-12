@@ -1,0 +1,6 @@
+measure,device,seconds,seconds_per_audio_hour
+pitch,GPU (0 excerpts fell back to CPU),41.7,17.1
+loudness,CPU,8.3,3.4
+clipping,CPU,3.0,1.2
+bandwidth,CPU,11.4,4.7
+syllables,CPU,9.8,4.0

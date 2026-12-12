@@ -11,7 +11,7 @@ import pytest
 
 from scotus_asr.asr.base import Word
 from scotus_asr.scoring.align import align_words
-from scotus_asr.scoring.normalize import NORMALIZERS, normalize_tokens
+from scotus_asr.scoring.normalize import NORMALIZERS, normalize_tokens, number_phrases
 from scotus_asr.scoring.omissions import find_omissions, summarize_omissions
 
 
@@ -55,8 +55,44 @@ class TestNormalizers:
         with pytest.raises(KeyError, match="verbatim"):
             normalize_tokens(["word"], "nonsense")
 
-    def test_all_three_are_registered(self):
-        assert set(NORMALIZERS) == {"standard", "lowercase_nopunct", "verbatim"}
+    def test_all_four_are_registered(self):
+        assert set(NORMALIZERS) == {"standard", "lowercase_nopunct", "verbatim",
+                                    "standard_numbers"}
+
+
+class TestNumberPhrases:
+    """`standard_numbers` normalizes a run of number words whole, as leaderboards do."""
+
+    def same(self, record: str, engine: str) -> bool:
+        a = normalize_tokens(record.split(), "standard_numbers").tokens
+        b = normalize_tokens(engine.split(), "standard_numbers").tokens
+        return a == b
+
+    def test_spoken_and_written_numbers_match(self):
+        assert self.same("section 602 of the act", "section six oh two of the act")
+        assert self.same("in 2021 we saw", "in twenty twenty one we saw")
+        assert self.same("it grew 16%, which", "it grew sixteen percent, which")
+        assert self.same("revenue of $1.5 million", "revenue of one point five million dollars")
+        assert self.same("about 4.5% growth", "about four and a half percent growth")
+
+    def test_standard_reads_numbers_whole(self):
+        # Since 17 Nov 2026 `standard` reads a number phrase whole, as the
+        # leaderboards do (before, it gave "6 0 2").
+        assert normalize_tokens("six oh two".split(), "standard").tokens == ["602"]
+
+    def test_lone_number_words_are_left_alone(self):
+        for text in ("one of them said no one", "the vote was seven to two"):
+            words = text.split()
+            assert (normalize_tokens(words, "standard_numbers").tokens
+                    == normalize_tokens(words, "standard").tokens)
+
+    def test_a_clause_end_stops_the_phrase(self):
+        assert number_phrases("we had two, three of them".split()) == []
+
+    def test_tokens_point_at_the_phrase_start(self):
+        result = normalize_tokens("under section six oh two today".split(), "standard_numbers")
+        assert result.tokens == ["under", "section", "602", "today"]
+        assert result.source_index == [0, 1, 2, 5]
 
 
 class TestAlignment:
@@ -273,4 +309,5 @@ def test_leaderboard_rate_reads_the_whole_text():
 
     reference, hypothesis = ["twenty", "five", "dollars"], ["25", "dollars"]
     assert leaderboard_error_rate(reference, hypothesis) == 0
-    assert align_words(reference, hypothesis, "standard").wer > 0
+    # Word by word now agrees with the whole-text rate (17 Nov 2026).
+    assert align_words(reference, hypothesis, "standard").wer == 0

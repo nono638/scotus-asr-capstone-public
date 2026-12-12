@@ -1,0 +1,91 @@
+model,sample,engine,corpus,rate_ratio_vs_scotus,ratio_lo,ratio_hi,errors,ref_tokens,recordings,scotus_errors,scotus_ref_tokens,scotus_recordings,cells,terms,converged
+raw (data set + engine),all seconds,4 engines,coraal,2.716,2.555,2.888,887718,6544065,271,653618,13088567,258,2920,7,True
+raw (data set + engine),all seconds,4 engines,earnings22,2.248,2.024,2.497,440965,3927746,125,653618,13088567,258,2920,7,True
+raw (data set + engine),all seconds,4 engines,edacc,2.473,2.286,2.674,150636,1219944,76,653618,13088567,258,2920,7,True
+SNR bands only,all seconds,4 engines,coraal,1.866,1.753,1.985,887718,6544065,271,653614,13088567,258,22705,14,True
+SNR bands only,all seconds,4 engines,earnings22,2.388,2.157,2.644,440928,3927746,125,653614,13088567,258,22705,14,True
+SNR bands only,all seconds,4 engines,edacc,2.334,2.181,2.499,150636,1219944,76,653614,13088567,258,22705,14,True
+quality,all seconds,4 engines,coraal,1.541,1.435,1.655,885811,6544065,271,651985,13088567,258,1431130,40,True
+quality,all seconds,4 engines,earnings22,1.783,1.629,1.951,433213,3927746,125,651985,13088567,258,1431130,40,True
+quality,all seconds,4 engines,edacc,1.705,1.577,1.844,149221,1219944,76,651985,13088567,258,1431130,40,True
+turn-taking only,all seconds,4 engines,coraal,2.488,2.35,2.633,887718,6544065,271,653618,13088567,258,10973,10,True
+turn-taking only,all seconds,4 engines,earnings22,2.451,2.211,2.718,440943,3927746,125,653618,13088567,258,10973,10,True
+turn-taking only,all seconds,4 engines,edacc,2.176,2.022,2.343,150636,1219944,76,653618,13088567,258,10973,10,True
+quality + turn-taking,all seconds,4 engines,coraal,1.667,1.565,1.777,884983,6544065,271,651090,13088567,258,1713654,43,True
+quality + turn-taking,all seconds,4 engines,earnings22,1.972,1.805,2.154,432110,3927746,125,651090,13088567,258,1713654,43,True
+quality + turn-taking,all seconds,4 engines,edacc,1.689,1.566,1.821,148627,1219944,76,651090,13088567,258,1713654,43,True
+quality + turn-taking + other labels,all seconds,4 engines,coraal,1.663,1.561,1.771,884527,6544065,271,650673,13088567,258,2079002,48,True
+quality + turn-taking + other labels,all seconds,4 engines,earnings22,1.922,1.77,2.087,426433,3927746,125,650673,13088567,258,2079002,48,True
+quality + turn-taking + other labels,all seconds,4 engines,edacc,1.675,1.554,1.806,148316,1219944,76,650673,13088567,258,2079002,48,True
+"wider quality (+ energy above 4 kHz, speech level) + turn-taking",all seconds,4 engines,coraal,1.788,1.63,1.962,882786,6544065,271,648618,13088567,258,3415773,53,True
+"wider quality (+ energy above 4 kHz, speech level) + turn-taking",all seconds,4 engines,earnings22,1.828,1.629,2.051,426096,3927746,125,648618,13088567,258,3415773,53,True
+"wider quality (+ energy above 4 kHz, speech level) + turn-taking",all seconds,4 engines,edacc,1.707,1.577,1.849,146640,1219944,76,648618,13088567,258,3415773,53,True
+raw (data set + engine),all seconds,Qwen3,coraal,3.096,2.903,3.302,208474,1636027,271,134688,3272148,258,730,4,True
+raw (data set + engine),all seconds,Qwen3,earnings22,2.618,2.274,3.013,105796,981938,125,134688,3272148,258,730,4,True
+raw (data set + engine),all seconds,Qwen3,edacc,2.636,2.434,2.854,33090,304986,76,134688,3272148,258,730,4,True
+raw (data set + engine),all seconds,Nemotron,coraal,2.495,2.317,2.686,198809,1635992,271,159397,3272142,258,730,4,True
+raw (data set + engine),all seconds,Nemotron,earnings22,2.152,1.927,2.403,102942,981935,125,159397,3272142,258,730,4,True
+raw (data set + engine),all seconds,Nemotron,edacc,2.613,2.393,2.852,38816,304980,76,159397,3272142,258,730,4,True
+raw (data set + engine),all seconds,Parakeet,coraal,2.384,2.239,2.538,213438,1636026,271,179054,3272146,258,730,4,True
+raw (data set + engine),all seconds,Parakeet,earnings22,2.087,1.881,2.316,112149,981935,125,179054,3272146,258,730,4,True
+raw (data set + engine),all seconds,Parakeet,edacc,2.299,2.129,2.481,38363,304991,76,179054,3272146,258,730,4,True
+raw (data set + engine),all seconds,Whisper,coraal,2.959,2.797,3.13,266997,1636020,271,180479,3272131,258,730,4,True
+raw (data set + engine),all seconds,Whisper,earnings22,2.217,2.029,2.423,120078,981938,125,180479,3272131,258,730,4,True
+raw (data set + engine),all seconds,Whisper,edacc,2.4,2.208,2.608,40367,304987,76,180479,3272131,258,730,4,True
+quality,all seconds,Qwen3,coraal,1.751,1.624,1.888,208191,1636027,271,134320,3272148,258,354322,37,True
+quality,all seconds,Qwen3,earnings22,2.018,1.783,2.284,102872,981938,125,134320,3272148,258,354322,37,True
+quality,all seconds,Qwen3,edacc,1.804,1.659,1.962,32789,304986,76,134320,3272148,258,354322,37,True
+quality,all seconds,Nemotron,coraal,1.353,1.251,1.464,198198,1635992,271,158880,3272142,258,361917,37,True
+quality,all seconds,Nemotron,earnings22,1.682,1.525,1.856,102027,981935,125,158880,3272142,258,361917,37,True
+quality,all seconds,Nemotron,edacc,1.702,1.557,1.859,38215,304980,76,158880,3272142,258,361917,37,True
+quality,all seconds,Parakeet,coraal,1.3,1.207,1.4,213060,1636026,271,178655,3272146,258,362065,37,True
+quality,all seconds,Parakeet,earnings22,1.626,1.488,1.776,110007,981935,125,178655,3272146,258,362065,37,True
+quality,all seconds,Parakeet,edacc,1.55,1.436,1.673,38044,304991,76,178655,3272146,258,362065,37,True
+quality,all seconds,Whisper,coraal,1.804,1.686,1.931,266362,1636020,271,180130,3272131,258,352826,37,True
+quality,all seconds,Whisper,earnings22,1.849,1.708,2.001,118307,981938,125,180130,3272131,258,352826,37,True
+quality,all seconds,Whisper,edacc,1.779,1.639,1.93,40173,304987,76,180130,3272131,258,352826,37,True
+quality + turn-taking,all seconds,Qwen3,coraal,1.903,1.778,2.037,208104,1636027,271,134188,3272148,258,423692,40,True
+quality + turn-taking,all seconds,Qwen3,earnings22,2.244,1.987,2.534,102555,981938,125,134188,3272148,258,423692,40,True
+quality + turn-taking,all seconds,Qwen3,edacc,1.794,1.654,1.946,32675,304986,76,134188,3272148,258,423692,40,True
+quality + turn-taking,all seconds,Nemotron,coraal,1.476,1.375,1.584,197823,1635992,271,158537,3272142,258,433942,40,True
+quality + turn-taking,all seconds,Nemotron,earnings22,1.881,1.708,2.072,101789,981935,125,158537,3272142,258,433942,40,True
+quality + turn-taking,all seconds,Nemotron,edacc,1.678,1.541,1.827,37908,304980,76,158537,3272142,258,433942,40,True
+quality + turn-taking,all seconds,Parakeet,coraal,1.415,1.326,1.51,212953,1636026,271,178496,3272146,258,434214,40,True
+quality + turn-taking,all seconds,Parakeet,earnings22,1.806,1.657,1.968,109682,981935,125,178496,3272146,258,434214,40,True
+quality + turn-taking,all seconds,Parakeet,edacc,1.535,1.425,1.653,37920,304991,76,178496,3272146,258,434214,40,True
+quality + turn-taking,all seconds,Whisper,coraal,1.922,1.807,2.045,266103,1636020,271,179869,3272131,258,421806,40,True
+quality + turn-taking,all seconds,Whisper,earnings22,2.012,1.862,2.175,118084,981938,125,179869,3272131,258,421806,40,True
+quality + turn-taking,all seconds,Whisper,edacc,1.762,1.627,1.909,40124,304987,76,179869,3272131,258,421806,40,True
+raw (data set + engine),"single speaker, no change",4 engines,coraal,3.02,2.83,3.221,685181,5791399,271,482110,12304363,258,2920,7,True
+raw (data set + engine),"single speaker, no change",4 engines,earnings22,2.826,2.544,3.14,426252,3849237,125,482110,12304363,258,2920,7,True
+raw (data set + engine),"single speaker, no change",4 engines,edacc,2.613,2.392,2.855,108542,1060243,76,482110,12304363,258,2920,7,True
+quality,"single speaker, no change",4 engines,coraal,1.962,1.824,2.112,683438,5791399,271,480672,12304363,258,1325315,40,True
+quality,"single speaker, no change",4 engines,earnings22,2.245,2.049,2.461,418685,3849237,125,480672,12304363,258,1325315,40,True
+quality,"single speaker, no change",4 engines,edacc,2.003,1.83,2.193,107373,1060243,76,480672,12304363,258,1325315,40,True
+raw (data set + engine),clean,4 engines,coraal,2.909,2.722,3.108,591213,5259496,271,473361,12250016,258,2920,7,True
+raw (data set + engine),clean,4 engines,earnings22,2.733,2.484,3.007,393718,3728074,125,473361,12250016,258,2920,7,True
+raw (data set + engine),clean,4 engines,edacc,2.569,2.347,2.813,101989,1027312,76,473361,12250016,258,2920,7,True
+quality,clean,4 engines,coraal,2.011,1.87,2.162,589783,5259496,271,472149,12250016,258,1251412,37,True
+quality,clean,4 engines,earnings22,2.212,2.038,2.401,390317,3728074,125,472149,12250016,258,1251412,37,True
+quality,clean,4 engines,edacc,2.019,1.843,2.212,100961,1027312,76,472149,12250016,258,1251412,37,True
+raw (data set + engine),good by every measure,4 engines,coraal,2.615,2.393,2.858,139233,1696551,249,168846,5382272,258,2748,7,True
+raw (data set + engine),good by every measure,4 engines,earnings22,2.507,2.28,2.757,78471,997453,108,168846,5382272,258,2748,7,True
+raw (data set + engine),good by every measure,4 engines,edacc,2.173,1.884,2.506,15655,229604,72,168846,5382272,258,2748,7,True
+raw (data set + engine),good by every measure,Qwen3,coraal,3.175,2.888,3.491,33213,428640,249,32875,1347206,258,687,4,True
+raw (data set + engine),good by every measure,Qwen3,earnings22,2.988,2.618,3.409,18235,250130,108,32875,1347206,258,687,4,True
+raw (data set + engine),good by every measure,Qwen3,edacc,2.533,2.188,2.932,3575,57842,72,32875,1347206,258,687,4,True
+raw (data set + engine),good by every measure,Nemotron,coraal,2.31,2.079,2.567,29345,419527,249,40681,1343718,258,687,4,True
+raw (data set + engine),good by every measure,Nemotron,earnings22,2.421,2.153,2.723,18203,248312,108,40681,1343718,258,687,4,True
+raw (data set + engine),good by every measure,Nemotron,edacc,2.216,1.88,2.613,3823,56974,72,40681,1343718,258,687,4,True
+raw (data set + engine),good by every measure,Parakeet,coraal,2.359,2.152,2.587,33169,419757,249,45071,1345632,258,687,4,True
+raw (data set + engine),good by every measure,Parakeet,earnings22,2.314,2.091,2.56,19266,248597,108,45071,1345632,258,687,4,True
+raw (data set + engine),good by every measure,Parakeet,edacc,2.148,1.864,2.476,4100,56978,72,45071,1345632,258,687,4,True
+raw (data set + engine),good by every measure,Whisper,coraal,2.72,2.496,2.964,43506,428627,249,50219,1345716,258,687,4,True
+raw (data set + engine),good by every measure,Whisper,earnings22,2.436,2.227,2.665,22767,250414,108,50219,1345716,258,687,4,True
+raw (data set + engine),good by every measure,Whisper,edacc,1.927,1.671,2.222,4157,57810,72,50219,1345716,258,687,4,True
+raw (data set + engine),"all seconds, CORAAL interviewees only",4 engines,coraal,2.307,2.148,2.478,591264,5132024,271,653618,13088567,258,2920,7,True
+raw (data set + engine),"all seconds, CORAAL interviewees only",4 engines,earnings22,2.248,2.024,2.497,440965,3927746,125,653618,13088567,258,2920,7,True
+raw (data set + engine),"all seconds, CORAAL interviewees only",4 engines,edacc,2.473,2.286,2.674,150636,1219944,76,653618,13088567,258,2920,7,True
+quality + turn-taking,"all seconds, CORAAL interviewees only",4 engines,coraal,1.633,1.523,1.751,589004,5132024,271,651090,13088567,258,1570899,43,True
+quality + turn-taking,"all seconds, CORAAL interviewees only",4 engines,earnings22,1.957,1.792,2.137,432110,3927746,125,651090,13088567,258,1570899,43,True
+quality + turn-taking,"all seconds, CORAAL interviewees only",4 engines,edacc,1.661,1.537,1.795,148627,1219944,76,651090,13088567,258,1570899,43,True

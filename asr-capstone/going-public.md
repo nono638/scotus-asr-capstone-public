@@ -282,9 +282,11 @@ component citations there are the ones the CORAAL guide asks for.
 ### Contributor line (on the sign-up and rating pages)
 
 > What you submit here (ratings, labels, corrected transcripts) may be published for
-> research, without your name or email. You agree it is shared under the licence of the
-> recording it is about: CC BY-NC-SA 4.0 for CORAAL, CC BY-SA 4.0 for EdAcc and
-> Earnings-22, and CC BY 4.0 for the Supreme Court.
+> research, without your name or email. You agree it is shared under CC BY-NC-SA 4.0 for
+> CORAAL and CC BY-SA 4.0 for EdAcc and Earnings-22 (the licences of their transcripts),
+> and under CC BY 4.0 for the Supreme Court, whose material has no licence of its own.
+
+(Reworded 14 November 2026 by the claims fact-check: the Supreme Court recordings are public domain, so CC BY 4.0 there is our choice, not "the licence of the recording".)
 
 ---
 

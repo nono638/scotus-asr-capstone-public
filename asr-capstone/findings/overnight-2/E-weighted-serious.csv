@@ -1,0 +1,82 @@
+scope,weighting,sentences,recordings,figure,serious_sentences,value,low,high,effective_sentences
+all four data sets,product of the two sampling steps,96,83,Noah: serious share,24.0,0.1477,0.0656,0.2493,43.2687
+all four data sets,product of the two sampling steps,96,83,Sonnet: serious share,7.0,0.0145,0.0035,0.0315,43.2687
+all four data sets,product of the two sampling steps,96,83,Qwen: serious share,9.0,0.0176,0.0058,0.0351,43.2687
+all four data sets,product of the two sampling steps,96,83,Noah minus Sonnet: serious share,,0.1332,0.0497,0.2326,
+all four data sets,product of the two sampling steps,96,83,Noah minus Qwen: serious share,,0.13,0.0466,0.2294,
+all four data sets,product of the two sampling steps,96,83,"Noah against Sonnet: quadratic kappa, levels 0 to 4",,0.4556,0.3473,0.5577,
+all four data sets,product of the two sampling steps,96,83,"Noah against Qwen: quadratic kappa, levels 0 to 4",,0.5585,0.3938,0.6594,
+all four data sets,collapsed over engines,96,83,Noah: serious share,24.0,0.155,0.0682,0.259,43.8961
+all four data sets,collapsed over engines,96,83,Sonnet: serious share,7.0,0.0148,0.0032,0.0332,43.8961
+all four data sets,collapsed over engines,96,83,Qwen: serious share,9.0,0.0188,0.006,0.038,43.8961
+all four data sets,collapsed over engines,96,83,Noah minus Sonnet: serious share,,0.1401,0.0519,0.2452,
+all four data sets,collapsed over engines,96,83,Noah minus Qwen: serious share,,0.1362,0.0476,0.241,
+all four data sets,collapsed over engines,96,83,"Noah against Sonnet: quadratic kappa, levels 0 to 4",,0.4495,0.3413,0.5584,
+all four data sets,collapsed over engines,96,83,"Noah against Qwen: quadratic kappa, levels 0 to 4",,0.5628,0.4039,0.6577,
+all four data sets,unweighted,96,83,Noah: serious share,24.0,0.25,0.165,0.3431,96.0
+all four data sets,unweighted,96,83,Sonnet: serious share,7.0,0.0729,0.0217,0.1319,96.0
+all four data sets,unweighted,96,83,Qwen: serious share,9.0,0.0938,0.0408,0.1547,96.0
+all four data sets,unweighted,96,83,Noah minus Sonnet: serious share,,0.1771,0.0891,0.268,
+all four data sets,unweighted,96,83,Noah minus Qwen: serious share,,0.1562,0.07,0.25,
+all four data sets,unweighted,96,83,"Noah against Sonnet: quadratic kappa, levels 0 to 4",,0.4946,0.3736,0.6187,
+all four data sets,unweighted,96,83,"Noah against Qwen: quadratic kappa, levels 0 to 4",,0.5571,0.4249,0.6796,
+Supreme Court,product of the two sampling steps,25,22,Noah: serious share,4.0,0.123,0.0046,0.3587,12.5993
+Supreme Court,product of the two sampling steps,25,22,Sonnet: serious share,2.0,0.0204,0.0,0.0732,12.5993
+Supreme Court,product of the two sampling steps,25,22,Qwen: serious share,3.0,0.0251,0.0,0.0816,12.5993
+Supreme Court,product of the two sampling steps,25,22,Noah minus Sonnet: serious share,,0.1026,-0.0302,0.3362,
+Supreme Court,product of the two sampling steps,25,22,Noah minus Qwen: serious share,,0.0979,-0.0357,0.33,
+Supreme Court,collapsed over engines,25,22,Noah: serious share,4.0,0.1294,0.0042,0.3724,12.5057
+Supreme Court,collapsed over engines,25,22,Sonnet: serious share,2.0,0.0215,0.0,0.0794,12.5057
+Supreme Court,collapsed over engines,25,22,Qwen: serious share,3.0,0.0263,0.0,0.0882,12.5057
+Supreme Court,collapsed over engines,25,22,Noah minus Sonnet: serious share,,0.1079,-0.0359,0.3497,
+Supreme Court,collapsed over engines,25,22,Noah minus Qwen: serious share,,0.1031,-0.0423,0.346,
+Supreme Court,unweighted,25,22,Noah: serious share,4.0,0.16,0.0345,0.3333,25.0
+Supreme Court,unweighted,25,22,Sonnet: serious share,2.0,0.08,0.0,0.2105,25.0
+Supreme Court,unweighted,25,22,Qwen: serious share,3.0,0.12,0.0,0.2692,25.0
+Supreme Court,unweighted,25,22,Noah minus Sonnet: serious share,,0.08,-0.0741,0.25,
+Supreme Court,unweighted,25,22,Noah minus Qwen: serious share,,0.04,-0.0909,0.1875,
+CORAAL,product of the two sampling steps,24,23,Noah: serious share,5.0,0.1075,0.0073,0.2438,18.3569
+CORAAL,product of the two sampling steps,24,23,Sonnet: serious share,0.0,0.0,0.0,0.0,18.3569
+CORAAL,product of the two sampling steps,24,23,Qwen: serious share,1.0,0.0042,0.0,0.0164,18.3569
+CORAAL,product of the two sampling steps,24,23,Noah minus Sonnet: serious share,,0.1075,0.0073,0.2438,
+CORAAL,product of the two sampling steps,24,23,Noah minus Qwen: serious share,,0.1033,0.0008,0.2386,
+CORAAL,collapsed over engines,24,23,Noah: serious share,5.0,0.116,0.0084,0.2583,18.6411
+CORAAL,collapsed over engines,24,23,Sonnet: serious share,0.0,0.0,0.0,0.0,18.6411
+CORAAL,collapsed over engines,24,23,Qwen: serious share,1.0,0.0049,0.0,0.0189,18.6411
+CORAAL,collapsed over engines,24,23,Noah minus Sonnet: serious share,,0.116,0.0084,0.2583,
+CORAAL,collapsed over engines,24,23,Noah minus Qwen: serious share,,0.111,0.0,0.2535,
+CORAAL,unweighted,24,23,Noah: serious share,5.0,0.2083,0.0526,0.375,24.0
+CORAAL,unweighted,24,23,Sonnet: serious share,0.0,0.0,0.0,0.0,24.0
+CORAAL,unweighted,24,23,Qwen: serious share,1.0,0.0417,0.0,0.1429,24.0
+CORAAL,unweighted,24,23,Noah minus Sonnet: serious share,,0.2083,0.0526,0.375,
+CORAAL,unweighted,24,23,Noah minus Qwen: serious share,,0.1667,0.0,0.353,
+EdAcc,product of the two sampling steps,25,20,Noah: serious share,6.0,0.1713,0.0288,0.3614,16.3765
+EdAcc,product of the two sampling steps,25,20,Sonnet: serious share,3.0,0.0549,0.0,0.1686,16.3765
+EdAcc,product of the two sampling steps,25,20,Qwen: serious share,2.0,0.0136,0.0,0.0402,16.3765
+EdAcc,product of the two sampling steps,25,20,Noah minus Sonnet: serious share,,0.1164,0.0,0.2828,
+EdAcc,product of the two sampling steps,25,20,Noah minus Qwen: serious share,,0.1577,0.011,0.3437,
+EdAcc,collapsed over engines,25,20,Noah: serious share,6.0,0.171,0.0281,0.3502,16.3265
+EdAcc,collapsed over engines,25,20,Sonnet: serious share,3.0,0.0468,0.0,0.1453,16.3265
+EdAcc,collapsed over engines,25,20,Qwen: serious share,2.0,0.0131,0.0,0.0396,16.3265
+EdAcc,collapsed over engines,25,20,Noah minus Sonnet: serious share,,0.1242,0.0,0.2873,
+EdAcc,collapsed over engines,25,20,Noah minus Qwen: serious share,,0.1579,0.0093,0.3333,
+EdAcc,unweighted,25,20,Noah: serious share,6.0,0.24,0.0833,0.4,25.0
+EdAcc,unweighted,25,20,Sonnet: serious share,3.0,0.12,0.0,0.2632,25.0
+EdAcc,unweighted,25,20,Qwen: serious share,2.0,0.08,0.0,0.2,25.0
+EdAcc,unweighted,25,20,Noah minus Sonnet: serious share,,0.12,0.0,0.2414,
+EdAcc,unweighted,25,20,Noah minus Qwen: serious share,,0.16,0.0385,0.3043,
+Earnings-22,product of the two sampling steps,22,18,Noah: serious share,9.0,0.3531,0.092,0.6638,11.8054
+Earnings-22,product of the two sampling steps,22,18,Sonnet: serious share,2.0,0.0396,0.0,0.1292,11.8054
+Earnings-22,product of the two sampling steps,22,18,Qwen: serious share,3.0,0.0539,0.0,0.1571,11.8054
+Earnings-22,product of the two sampling steps,22,18,Noah minus Sonnet: serious share,,0.3135,0.0456,0.625,
+Earnings-22,product of the two sampling steps,22,18,Noah minus Qwen: serious share,,0.2992,0.0336,0.6056,
+Earnings-22,collapsed over engines,22,18,Noah: serious share,9.0,0.3552,0.0942,0.6619,12.1765
+Earnings-22,collapsed over engines,22,18,Sonnet: serious share,2.0,0.0401,0.0,0.1314,12.1765
+Earnings-22,collapsed over engines,22,18,Qwen: serious share,3.0,0.0546,0.0,0.158,12.1765
+Earnings-22,collapsed over engines,22,18,Noah minus Sonnet: serious share,,0.3151,0.0456,0.6232,
+Earnings-22,collapsed over engines,22,18,Noah minus Qwen: serious share,,0.3005,0.0335,0.6037,
+Earnings-22,unweighted,22,18,Noah: serious share,9.0,0.4091,0.1818,0.6429,22.0
+Earnings-22,unweighted,22,18,Sonnet: serious share,2.0,0.0909,0.0,0.24,22.0
+Earnings-22,unweighted,22,18,Qwen: serious share,3.0,0.1364,0.0,0.3125,22.0
+Earnings-22,unweighted,22,18,Noah minus Sonnet: serious share,,0.3182,0.0667,0.5716,
+Earnings-22,unweighted,22,18,Noah minus Qwen: serious share,,0.2727,0.0417,0.5238,

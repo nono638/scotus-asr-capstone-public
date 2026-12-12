@@ -1,5 +1,5 @@
 when_this_model_misses,Alpha,Bravo,Charlie,Delta
-Alpha,1.0,0.8,0.8,0.8
-Bravo,0.333,1.0,1.0,1.0
-Charlie,0.222,0.667,1.0,0.667
-Delta,0.286,0.857,0.857,1.0
+Alpha,1.0,1.0,1.0,1.0
+Bravo,0.111,1.0,1.0,1.0
+Charlie,0.071,0.643,1.0,0.643
+Delta,0.091,0.818,0.818,1.0

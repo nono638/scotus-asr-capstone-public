@@ -64,7 +64,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import crowd  # noqa: E402
 import lineup  # noqa: E402
 
-OUT = crowd.CAPSTONE / "findings" / "failures" / "edits"
+OUT = lineup.FINDINGS / "failures" / "edits"
 CONTEXT = 6
 
 SHARED = ["corpus", "part", "recording", "engine", "kind", "subkind", "start", "end",
@@ -558,7 +558,8 @@ def sides_right(view: EngineView, a: int, b: int) -> bool:
 def check(job: dict) -> list[dict]:
     """Every feature and restart in one recording, with each engine's outcome."""
     lined = lineup.load(job)
-    names = [e for e in ENGINES if e in lined]
+    # The usual order, then any engine a side study added (LINEUP_EXTRA).
+    names = [e for e in ENGINES if e in lined] + [e for e in lined if e not in ENGINES]
     transcript, reference_words, alignment, _ = lined[names[0]]
     R = alignment.reference.tokens
     ref_source = alignment.reference.source_index

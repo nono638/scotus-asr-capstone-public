@@ -73,7 +73,7 @@ details.panel > summary small { font-family: var(--font-ui); font-size: 13px; co
 
 /* ---- the data -------------------------------------------------------------------- */
 .data-folder { margin-top: 34px; }
-.data-folder h3 { font-family: var(--font-transcript); font-size: 1rem; margin-top: 0; }
+.data-folder h3 { font-family: var(--font-code); font-size: 1rem; margin-top: 0; }
 .data-list { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; }
 .data-list li { display: grid; grid-template-columns: minmax(12rem, 20rem) 1fr; gap: 2px 16px; font-size: 14px; border-bottom: 1px dotted var(--rule); padding-bottom: 6px; }
 .data-list .meta { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -100,6 +100,8 @@ details.panel > summary small { font-family: var(--font-ui); font-size: 13px; co
 .case-opposite, .case-fact, .case-invented, .case-skips, .case-edits,
 .word.case:not(.case-minor) { background: var(--c); color: var(--e-ink); font-weight: 700; box-shadow: 0 0 0 1px var(--c); }
 .word.miss.now, .word.miss-all.now, .word.case.now { background: var(--now); color: var(--ink); box-shadow: 0 0 0 2px var(--now); }
+/* The faint normalization shade (tokens.css) gives way to every highlight here too. */
+.word.miss .norm-ch, .word.miss-all .norm-ch, .word.case .norm-ch { background: none; }
 .word.flash { outline: 3px solid var(--c, var(--accent)); outline-offset: 2px; }
 .case-key { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); margin-top: 12px; }
 .case-key .case { padding: 1px 6px; }
@@ -111,3 +113,6 @@ details.panel > summary small { font-family: var(--font-ui); font-size: 13px; co
 .who-speaks { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 3px; font-size: 14px; color: var(--muted); }
 .who-speaks b { color: var(--ink); font-weight: 600; }
 .who-speaks .code { font-size: 12px; }
+.rec-sets { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; color: var(--muted); margin: 8px 0 0; }
+.site-nav .rec-sets a { color: var(--accent); }
+.site-nav .rec-sets a[aria-current] { color: var(--ink); font-weight: 700; }

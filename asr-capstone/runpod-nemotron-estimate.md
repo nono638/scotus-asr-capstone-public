@@ -1,5 +1,30 @@
 # Nemotron 3.5 Transcribe on RunPod: what it would take and cost
 
+## Measured, 8-9 November 2026 (the estimates below were made before this)
+
+It ran. **All four data sets plus an Earnings-22 clean pass cost $5.98**, against the
+estimate of about $12 at the middle speed. Results: `findings/nemotron/README.md`.
+
+| | Estimate | Measured |
+|---|---|---|
+| Speed | 40-300x, middle 100x | **about 450x** real time (32 requests at once, 280 s pieces, word times on, BF16, RTX PRO 6000) |
+| Setup (start, install, 67.5 GB download, load) | 30 min to an hour+ | 10-24 min (install and download together 2-5 min; loading 8-13 min) |
+| Four Supreme Court terms (319 h with overlaps) | about $6 | **$1.87** on Community, 70 min including setup |
+| Earnings-22, CORAAL, EdAcc and the clean pass (448 h) | - | **$2.99** on one Secure pod, 70 min |
+| Lifecycle test and a first night stopped part way | - | $1.12 |
+
+What changed from the plan in this note:
+- **Pieces of 280 s, not whole hours.** RunPod's proxy cuts requests at 100 s; a piece
+  is answered in 15-25 s. Same pieces as Qwen3, so the comparison is like for like.
+- **The laptop drives, the pod only serves** (vLLM 0.32.0 image, NeMo Speech installed at
+  start). Each answer is saved on D: as it arrives; no volume, nothing left to bill.
+- **REST v2**, since v1 retires on 15 November 2026; the balance comes from GraphQL.
+- **A watchdog on the pod** deletes it after 20 idle minutes with its pod-scoped key. It
+  did so twice: in a 5-cent test, and for real when a run was paused overnight.
+- Community Cloud had no PRO 6000 free at one point on 9 November; a card came within
+  4 minutes of waiting (`--wait-until`, `--fallback-cloud SECURE`).
+- The card's verbatim prompt spells numbers out ("six oh two"); no prompt changes that.
+
 Researched 8 November 2026. Research only: nothing was rented, logged in to or paid for.
 Prices are as RunPod's page showed them that day. **Every speed, time and dollar figure
 marked "estimate" is my own arithmetic, not a measurement or a quote.**

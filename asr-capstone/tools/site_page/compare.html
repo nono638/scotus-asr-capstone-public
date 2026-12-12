@@ -3,33 +3,80 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>/*TITLE*/</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600;700&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
 <style>
 /*TOKENS*/
 /*SITECSS*/
+/* 20 Nov 2026 (Noah: "too much text, not enough diagrams"): how the word error rate is
+   counted, as a picture; one line per chart, the rest folded. */
+.wer-fig { margin: 22px 0 0; max-width: 40rem; background: var(--card); border: 1px solid var(--rule); border-radius: 12px; padding: 16px clamp(12px, 3vw, 22px) 14px; }
+.wer-grid { display: grid; grid-template-columns: max-content repeat(6, minmax(0, 1fr)); gap: 6px 4px; align-items: center; text-align: center; }
+.wer-grid .who { text-align: left; font-size: 13px; color: var(--muted); padding-right: 6px; }
+.wer-grid .w { font: 500 clamp(15px, 2.4vw, 19px)/1.2 var(--font-transcript); padding: 6px 2px; border-radius: 6px; overflow-wrap: anywhere; }
+.wer-grid .w.same { color: var(--muted); }
+.wer-grid .w.ref { color: var(--proof); background: color-mix(in srgb, var(--proof) 8%, transparent); }
+.wer-grid .w.got { background: var(--mark); color: var(--mark-ink); }
+.wer-grid .w.none { border: 1.5px dashed var(--control); color: var(--muted); font-family: var(--font-ui); font-size: 13px; }
+.wer-fig .tag { justify-self: center; font-size: 12.5px; font-weight: 700; color: var(--e-ink); border-radius: 999px; min-width: 1.7em; padding: 1px 7px; }
+.wer-fig .tag.s { background: var(--e-meaning); } .wer-fig .tag.d { background: var(--e-skips); } .wer-fig .tag.i { background: var(--e-invented); }
+.wer-key { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 14px 0 0; padding: 12px 0 0; border-top: 1px solid var(--rule); font-size: 14.5px; color: var(--muted); list-style: none; }
+.wer-key .tag { display: inline-block; margin-right: 6px; text-align: center; }
+.wer-sum { margin: 10px 0 0; font-size: 15.5px; }
+.wer-sum b { font-variant-numeric: tabular-nums; }
+.kind-defs { margin: 8px 0 0; }
+.kind-defs dt { font-weight: 700; color: var(--ink); margin-top: 10px; }
+.kind-defs dd { margin: 2px 0 0; }
 </style>
 
 <!-- Every data set side by side: the engines' error rates, and the kinds of
      failure per hour. Filled by tools/build_site.py. -->
 <div class="wrap">
   <nav class="site-nav" id="nav" aria-label="Pages"></nav>
-  <h1>The big picture: four data sets side by side</h1>
-  <p class="lede">The same engines on four kinds of speech. The error rate says how many words they get wrong; the kinds of failure say what the wrong words do.</p>
+  <h1>Overall accuracy: four data sets side by side</h1>
+  <p class="lede">The same engines on four kinds of speech: how many words they get wrong, and what the wrong words do.</p>
 
   <section>
-    <h2 class="column">Error rate by engine and data set</h2>
-    <p class="column">Errors over every reference word, in percent, on the benchmark rule (case, punctuation and fillers ignored). Canary and Granite were run on EdAcc only.</p>
-    <div class="switch-row"><div class="switch" id="ds-switch" role="group" aria-label="Data set"></div></div>
-    <div id="rate-chart" style="max-width: 46rem; margin-top: 14px"></div>
-    <div id="rate-table" style="max-width: 52rem; margin-top: 22px"></div>
-    <p class="source">The “All” columns of each data set's error-rate table; the Supreme Court's is the average over its four terms, weighted by arguments.</p>
+    <h2 class="column">How the word error rate is counted</h2>
+    <p class="column">Line up the engine's words against the human transcript, count three kinds of mistake, and divide by the human transcript's words.</p>
+    <figure class="wer-fig" aria-labelledby="wer-cap">
+      <div class="wer-grid" role="img" aria-label="A made-up example. The person wrote: she can't see the car. The engine wrote: she can see car too. Can't became can, a substitution; the was left out, a deletion; too was added, an insertion.">
+        <span class="who">Person</span>
+        <span class="w same">she</span><span class="w ref">can't</span><span class="w same">see</span><span class="w ref">the</span><span class="w same">car</span><span class="w none">none</span>
+        <span class="who">Engine</span>
+        <span class="w same">she</span><span class="w got">can</span><span class="w same">see</span><span class="w none">none</span><span class="w same">car</span><span class="w got">too</span>
+        <span></span>
+        <span></span><span class="tag s">S</span><span></span><span class="tag d">D</span><span></span><span class="tag i">I</span>
+      </div>
+      <ul class="wer-key">
+        <li><span class="tag s">S</span>substitution: a different word</li>
+        <li><span class="tag d">D</span>deletion: a word left out</li>
+        <li><span class="tag i">I</span>insertion: a word added</li>
+      </ul>
+      <p class="wer-sum">Word error rate = (S + D + I) ÷ the person's words = <b>3 ÷ 5 = 60%</b></p>
+      <figcaption id="wer-cap" class="source">A made-up example. The lost “not” counts as one wrong word, the same as the lost “the”. That is why the second chart sorts the errors by kind.</figcaption>
+    </figure>
+  </section>
+
+  <div id="filters" style="display: contents"></div>
+  <section>
+    <h2 class="column" id="wer-chart">Word error rate (WER), by data set and engine</h2>
+    <p class="column">Wrong, missing and extra words per hundred words of the human transcript. Lower is better.</p>
+    <details class="more column"><summary>How it was scored</summary>
+      <p>Substitutions, deletions and insertions over every reference word, in percent. Both texts are normalized first, by the benchmark rule: case, punctuation and fillers are ignored, and numbers are compared as numbers.</p>
+      <p>Each data set's rate is pooled over all its reference words. Canary and Granite ran on EdAcc only. Every row uses the same scale; hover over a dot or a bar, or tab to it, for its rank.</p>
+    </details>
+    <div id="rate-chart" class="no-tags"></div>
   </section>
 
   <section>
-    <h2 class="column">Kinds of failure per hour, by data set</h2>
-    <p class="column">What the Python rules found per hour of audio, averaged over Qwen3, Whisper and Parakeet, before any judge or ear has looked. The last two columns say how many of the rule's “not” cases Claude Sonnet has judged, and what share of them it says really reverse the meaning: the rule's count times that share is a rough rate of real reversals.</p>
-    <div id="class-table" style="max-width: 70rem; margin-top: 14px"></div>
-    <p class="source">From <code>findings/failures/&lt;kind&gt;/counts.csv</code> and <code>findings/judge/answers-claude-sonnet-5-5-full-v1.csv</code>. Preliminary: the judged cases are not a random sample of every data set's “not” cases in the same proportions.</p>
+    <h2 class="column">Kinds of error per hour, by data set and engine</h2>
+    <p class="column">How often the searches flag each kind of error, per hour of audio. Pick a kind.</p>
+    <details class="more column"><summary>What each kind counts</summary>
+      <p>These are what the Python rules found, before any judge or ear has looked. Each kind has its own scale.</p>
+      <dl class="kind-defs" id="kind-defs"></dl>
+      <p>From <code>findings/failures/&lt;kind&gt;/counts.csv</code> and <code>findings/judge/answers-claude-sonnet-5-5-full-v1.csv</code>. Preliminary: Sonnet judged the negation cases from the text, and only some of them have been checked by ear.</p>
+    </details>
+    <div id="kind-chart" class="no-tags"></div>
   </section>
 
   <footer><p id="built"></p></footer>
@@ -39,9 +86,6 @@
 /*CHART*/
 </script>
 <script>
-/*TABLE*/
-</script>
-<script>
 /*SITEJS*/
 </script>
 <script>
@@ -49,29 +93,69 @@ const D = /*DATA*/{};
 const engineColour = e => `var(--${e.toLowerCase()}, var(--accent))`;
 siteNav($("#nav"), D.pages, "compare.html");
 
-function rateChart(key) {
-  const box = $("#rate-chart");
-  box.textContent = "";
-  Chart.plain(box, {
-    rows: D.rates.filter(r => r[key] !== null).sort((a, b) => a[key] - b[key])
-      .map(r => ({ label: r.engine, value: r[key], colour: engineColour(r.engine) })),
-    fmt: v => v.toFixed(1) + "%",
-  });
-}
-switchOf($("#ds-switch"), D.datasets.map(d => [d.key, d.name]), D.datasets[0].key, rateChart);
-rateChart(D.datasets[0].key);
-Table.sortable($("#rate-table"), {
-  columns: [{ key: "engine", label: "Engine" }, ...D.datasets.map(d => ({ key: d.key, label: d.name, num: true, fmt: pct }))],
-  rows: D.rates,
+const name = Object.fromEntries(D.datasets.map(d => [d.key, d.name]));
+const datasets = D.datasets.map(d => ({ key: d.key, name: d.name, href: d.file }));
+const ordinal = n => n + (["th", "st", "nd", "rd"][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10] || "th");
+
+// One filter bar for both charts (24 Nov 2026).
+const filters = Chart.filterBar($("#filters"), { engines: D.engines, datasets, colour: engineColour, view: "dots" });
+
+// Word error rate: one cell per engine and data set.
+const rateCells = D.rates.flatMap(r => D.datasets.filter(d => r[d.key] !== null && r[d.key] !== undefined)
+  .map(d => ({ dataset: d.key, engine: r.engine, values: { wer: r[d.key] } })));
+Chart.facets($("#rate-chart"), {
+  cells: rateCells, datasets, engines: D.engines, colour: engineColour, filters,
+  measures: [{ key: "wer", label: "Word error rate", fmt: v => v.toFixed(1) + "%", tick: t => t + "%" }],
+  tip: c => {
+    const others = rateCells.filter(x => x.dataset === c.dataset);
+    const rank = others.filter(x => x.values.wer < c.values.wer).length + 1;
+    return [`${ordinal(rank)} lowest of ${others.length} engines on ${name[c.dataset]}`];
+  },
 });
 
-const two = v => (v === null || v === undefined) ? "–" : v.toFixed(2);
-Table.sortable($("#class-table"), {
-  columns: [{ key: "dataset", label: "Data set" },
-    ...D.classColumns.map(c => ({ key: c.key, label: c.label + ", per hour", num: true, fmt: two })),
-    { key: "judged", label: "“Not” cases judged", num: true },
-    { key: "share", label: "Judged a real reversal", num: true, fmt: v => v === null ? "–" : v + "%" }],
-  rows: D.classes,
+// Kinds of error per hour: one cell per engine and data set, a value per kind.
+const per = v => v.toFixed(2);
+// Sonnet's verdicts on the rule's negation cases, over every engine and data set: not every
+// lost or added negation reverses the meaning (17 Nov 2026).
+const verdictTotal = D.kinds.reduce((t, k) => { for (const [v, n] of Object.entries(k.verdicts || {})) t[v] = (t[v] || 0) + n; return t; }, {});
+const judgedAll = Object.values(verdictTotal).reduce((a, b) => a + b, 0) || 1;
+const pctOf = (n, of) => Math.round(100 * n / of) + "%";
+const split = (v, of) => `${pctOf(v.opposite || 0, of)} reverse the meaning, ${pctOf((v.changed || 0) + (v.garbled || 0), of)} change or garble it, ${pctOf((v.reworded || 0) + (v.same || 0), of)} leave it as it was`;
+// Each kind: one line under the chart's switch (note), the full account folded above it (more).
+const KINDS = [
+  { key: "opposite", label: "Negations lost or added", fmt: per,
+    note: "A “not”, “no”, “never” or the like that the engine dropped or added. Not every one reverses the meaning.",
+    more: `A negation (“not”, “n't”, “no”, “never”, “nothing” and the like) that the engine dropped or added, per hour, as the rule finds it. Not every one reverses the meaning: an idiom (“if I'm not mistaken”), a double negative or a repeated answer can lose one harmlessly. Of the ${judgedAll.toLocaleString("en-US")} that Claude Sonnet read, it says ${split(verdictTotal, judgedAll)}.` },
+  { key: "reversals", label: "Judged real reversals", fmt: per,
+    note: "The negations lost or added, times the share Claude Sonnet says really reverse the meaning.",
+    more: "The rule's negations lost or added per hour, times the share Claude Sonnet, reading the text, says really reverse the meaning. A rough rate." },
+  { key: "fact", label: "Number substitutions", fmt: per,
+    note: "A number in the human transcript written as a different number.",
+    more: "A number in the human transcript written as a different number, per hour." },
+  { key: "invented", label: "Insertions in silence", fmt: per,
+    note: "Words written where the voice detector hears little or no speech.",
+    more: "Words written over a quiet stretch, where the voice detector hears little or no speech, per hour." },
+  { key: "skips", label: "Runs of deletions", fmt: per,
+    note: "A stretch of clear speech left out, with nothing to show the gap.",
+    more: "A stretch of one speaker's clear speech left out, with nothing to show the gap, per hour. Held back where most still show signs of our own pipeline." },
+  { key: "edits", label: "Non-verbatim edits", fmt: per,
+    note: "Speech tidied up: a restart written once, or African American Language grammar made standard.",
+    more: "Speech tidied up, per hour: African American Language grammar written as standard English (CORAAL), or a repeated or restarted word written once." },
+];
+KINDS.forEach(k => $("#kind-defs").append(el("dt", {}, k.label), el("dd", {}, k.more)));
+const kindCells = D.kinds.map(k => ({ dataset: k.dataset, engine: k.engine, k,
+  values: Object.fromEntries(KINDS.map(m => [m.key, k.held && k.held.includes(m.key) ? null : k[m.key]])) }));
+Chart.facets($("#kind-chart"), {
+  cells: kindCells, datasets, engines: D.engines, colour: engineColour, measures: KINDS, filters,
+  missing: (c, m) => c.k.held && c.k.held.includes(m.key) ? "held back" : null,
+  tip: (c, m) => {
+    const k = c.k, lines = [`${k.hours} hours of audio`];
+    if ((m.key === "opposite" || m.key === "reversals") && k.judged)
+      lines.push(`Sonnet read ${k.judged} of these: ${split(k.verdicts, k.judged)}.`);
+    if (k.held && k.held.includes(m.key))
+      lines.push("Held back: most of these runs show signs of our own pipeline (findings/audit/skips.csv).");
+    return lines;
+  },
 });
 $("#built").textContent = `Built ${D.built} by tools/build_site.py from the files in findings/.`;
 </script>

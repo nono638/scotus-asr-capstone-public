@@ -1,0 +1,37 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>/*TITLE*/</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+<style>
+/*TOKENS*/
+/*SITECSS*/
+</style>
+
+<!-- How it was done (25 Nov 2026): what is in this group of pages. -->
+<div class="wrap">
+  <nav class="site-nav" id="nav" aria-label="Pages"></nav>
+  <h1>How it was done</h1>
+  <p class="lede">Everything you'd need to check the findings, or to disagree with them.</p>
+  <div class="prose">
+    <dl class="page-list">
+      <div><dt>The engines</dt><dd>What each speech engine is, how it turns sound into text, and what it learned from. <span><a href="models.html">The models</a></span></dd></div>
+      <div><dt>The scoring rule</dt><dd>How errors are counted, and how many of them are only two ways of writing the same words. <span><a href="normalizer.html">The scoring rule</a></span></dd></div>
+      <div><dt>The human transcripts</dt><dd>How often the “true” transcript looks wrong itself, and when people could disagree. <span><a href="finding-human-errors.html">The human transcript can be wrong too</a> <a href="finding-disagreement.html">When people could disagree</a></span></dd></div>
+      <div><dt>How AI was used</dt><dd>The engines, the AI judge that labelled the errors, and the assistant that wrote most of the code. <span><a href="ai.html">How AI was used</a></span></dd></div>
+      <div><dt>The data files</dt><dd>The tables behind the site, to download. <span><a href="data.html">The data</a></span></dd></div>
+      <div><dt>About the project</dt><dd>Where the work stands and what is planned. <span><a href="about.html">About</a></span></dd></div>
+    </dl>
+  </div>
+  <footer><p id="built"></p></footer>
+</div>
+
+<script>
+/*SITEJS*/
+</script>
+<script>
+const D = /*DATA*/{};
+siteNav($("#nav"), D.pages, "how.html");
+$("#built").textContent = `Built ${D.built} by tools/build_site.py.`;
+</script>

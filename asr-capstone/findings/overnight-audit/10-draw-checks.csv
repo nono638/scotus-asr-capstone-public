@@ -1,0 +1,34 @@
+check,value,expected,ok
+first-draw sample rows in the v2 weights,3008,3008,True
+first-draw controls in the v2 weights,100,100,True
+second-draw rows drawn (sample + stale),12992,12992,True
+stale rows,107,107,True
+stale rows that are Nemotron's,94,94,True
+second-draw cases in sentences-v2.csv,12885,12885,True
+sentences-v2.csv cases = v2 weights' draw-2 sample cases,True,True,True
+no stale case is in sentences-v2.csv,0,0,True
+case ids shared by sentences-v1.csv and sentences-v2.csv,0,0,True
+"a sentence (data set, recording, engine, sentence) in the list twice",0,0,True
+a second-draw sentence that was also a first-draw sentence,0,0,True
+a second-draw sentence that was a first-draw control,0,0,True
+"first-draw rows unchanged in the v2 weights (case, cell, pool)",True,True,True
+cells (data set x engine x half x group) with a row,128,128,True
+cells where the rows' counts differ from sample-counts-v2.csv,0,0,True
+cells with more than one pool or weight,0,0,True
+cells where weight is not pool / judged rows,0,0,True
+cells where the pool or the first draw differs from sample-counts.csv,0,0,True
+"sum of the pools (all error sentences, four engines)",987291,987291,True
+sum of the weights over the judged rows = sum of the pools,987291,987291,True
+cells where the weights do not add up to the pool,0,0,True
+sum of the FIRST draw's own weights (sample-weights.csv),987291,987291,True
+"cells of A, B or C under the target because the pool ran out",0,0,True
+"  of those, cells where the whole pool was taken",0,0,True
+data set x engine x half with 500 in the list (before stale),32,32,True
+"cells of A, B or C over the target",0,0,True
+valid meaning answers in the v2 answers file,12885,12885,True
+invalid rows in the v2 answers file,0,0,True
+cases answered = cases sent,True,True,True
+distinct values of 'model' in the v2 answers,claude-sonnet-5-5,(see),True
+distinct values of 'model' in the v1 answers,claude-sonnet-5-5,(see),True
+first draw: most words of context around the sentence in the case list,12,12,True
+second draw: most words of context around the sentence in the case list,12,12,True

@@ -1,0 +1,8 @@
+data_set,engine,what,files,hours,"Burrus, times","Aaron Powell, times","Aaron Ross Powell, times","Burrus, files with it","Aaron Powell, files with it","Aaron Ross Powell, files with it"
+Supreme Court,Parakeet,run-scotus250-parakeet-guarded,258,310.1,724,37,16,202,28,15
+Supreme Court,Whisper,run-scotus250-whisper-w1,258,310.1,0,0,0,0,0,0
+Supreme Court,Qwen3,run-scotus250-qwen3-reread,568,705.5,0,0,0,0,0,0
+Supreme Court,Nemotron,run-scotus250-nemotron-3300s-fallback-spliced,258,310.1,0,0,0,0,0,0
+CORAAL,Parakeet,every Parakeet run of it,666,401.5,0,0,0,0,0,0
+EdAcc,Parakeet,every Parakeet run of it,230,107.3,0,0,0,0,0,0
+Earnings-22,Parakeet,every Parakeet run of it,377,362.0,0,0,0,0,0,0

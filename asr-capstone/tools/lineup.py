@@ -35,7 +35,7 @@ sys.path.insert(0, str(CAPSTONE / "pipeline"))
 from scotus_asr.config import local_path  # noqa: E402
 from scotus_asr.model_sets import ModelRun, engines_in  # noqa: E402
 from scotus_asr.scoring.align import align_words  # noqa: E402
-from scotus_asr.scoring.metrics import drop_ignored  # noqa: E402
+from scotus_asr.scoring.metrics import drop_set_aside  # noqa: E402
 from scotus_asr.scoring.normalize import normalize_tokens  # noqa: E402
 from scotus_asr.stages import _load_asr_result  # noqa: E402
 from scotus_asr.transcripts.model import Transcript  # noqa: E402
@@ -47,27 +47,53 @@ from scotus_asr.transcripts.model import Transcript  # noqa: E402
 #: Qwen3's, and the other engines' below, are the -reread runs too: the chunks the
 #: aligner stripped of punctuation or the engine gave up on, decoded again
 #: (tools/redecode_chunks.py, 6-7 November 2026).
+#: Nemotron (joined the line-up 10 November 2026) is NVIDIA's long-form set-up: whole
+#: recordings in 55-minute pieces, with its 280 s transcript standing in where a long
+#: piece looped or dropped speech (tools/nemotron_fallback.py, findings/nemotron/).
+#:
+#: Switched together on 16 November 2026, so every finder, card and judge case is
+#: rebuilt once:
+#: - Whisper: the W1 runs (word timestamps off, times from the forced aligner, so its
+#:   decoder no longer steps past speech at window edges; findings/failures/skips/
+#:   smoke-test-2026-11-14.md), every term in one run, word times put in order
+#:   (tools/order_w1_word_times.py).
+#: - Parakeet: the -guarded runs (every blank stretch of 2+ s read again, kept only when
+#:   two readings agree; tools/reread_parakeet_guarded.py, tools/drop_guarded_piles.py).
+#:   Each was made from exactly the file this line-up used before, -capped re-runs and
+#:   OT2017's own run included, so the capped swap below is no longer made.
+#: - Nemotron: the spliced runs, where the stretches a long piece collapsed on were
+#:   transcribed again on their own (tools/broken_stretches.py, tools/nemotron_splice.py,
+#:   findings/integrity/). Supreme Court and CORAAL since 16 Nov (-spliced), with the rest of
+#:   each long hole added 8 Dec (-spliced-2); Earnings-22 and EdAcc since 8 Dec (-spliced).
+#: - Granite on EdAcc: the -spliced run (17 Nov 2026). In 26 of its 60 s pieces every
+#:   temperature looped; its 25 broken minutes were read again in 30 s pieces
+#:   (broken_stretches.py redo-local) and spliced in the same way, guarded by word times.
+NEMOTRON_RUN = "nemotron-3300s-fallback"
 SCOTUS_RUNS = {
     "Qwen3": {"OT2017": "run-20260921-051927-reread", "*": "run-scotus250-qwen3-reread"},
-    "Whisper": {"OT2010": "run-20260918-035220", "OT2017": "run-20260918-035220",
-                "*": "run-scotus250-whisper"},
-    "Parakeet": {"OT2017": "run-20260924-064733-reread", "*": "run-scotus250-parakeet-reread"},
+    "Whisper": {"*": "run-scotus250-whisper-w1"},
+    "Parakeet": {"*": "run-scotus250-parakeet-guarded"},
+    "Nemotron": {"*": f"run-scotus250-{NEMOTRON_RUN}-spliced-2"},
 }
 
 #: The other data sets: one run per engine covers every part.
 OTHER_RUNS = {
-    "edacc": {"Whisper": "run-edacc-whisper", "Qwen3": "run-edacc-qwen3-reread",
-              "Parakeet": "run-edacc-parakeet-reread", "Canary": "run-edacc-canary-reread",
-              "Granite": "run-edacc-granite-reread"},
-    "coraal": {"Whisper": "run-coraal-whisper", "Qwen3": "run-coraal-qwen3-reread",
-               "Parakeet": "run-coraal-parakeet-reread"},
-    "earnings22": {"Whisper": "run-earnings22-whisper", "Qwen3": "run-earnings22-qwen3-reread",
-                   "Parakeet": "run-earnings22-parakeet-reread"},
+    "edacc": {"Whisper": "run-edacc-whisper-w1", "Qwen3": "run-edacc-qwen3-reread",
+              "Parakeet": "run-edacc-parakeet-guarded", "Canary": "run-edacc-canary-joined",
+              "Granite": "run-edacc-granite-joined-spliced", "Nemotron": f"run-edacc-{NEMOTRON_RUN}-spliced"},
+    "coraal": {"Whisper": "run-coraal-whisper-w1", "Qwen3": "run-coraal-qwen3-reread",
+               "Parakeet": "run-coraal-parakeet-guarded", "Nemotron": f"run-coraal-{NEMOTRON_RUN}-spliced-2"},
+    "earnings22": {"Whisper": "run-earnings22-whisper-w1", "Qwen3": "run-earnings22-qwen3-reread",
+                   "Parakeet": "run-earnings22-parakeet-guarded",
+                   "Nemotron": f"run-earnings22-{NEMOTRON_RUN}-spliced"},
 }
 
 #: Parakeet run again on the recordings where its decoder piled words on one moment
 #: of audio, with the per-frame cap (3392e30, 26-27 Oct 2026). Each holds only those
-#: recordings (67 in all), so it stands in for the run above recording by recording.
+#: recordings (67 in all), and stood in for the run above recording by recording until
+#: 16 Nov 2026. The -guarded runs were made from them, so with CAPPED_SWAP off they are
+#: kept only as a record.
+CAPPED_SWAP = False
 CAPPED_RUNS = {"scotus": "run-scotus250-parakeet-capped", "edacc": "run-edacc-parakeet-capped",
                "coraal": "run-coraal-parakeet-capped",
                "earnings22": "run-earnings22-parakeet-capped"}
@@ -82,6 +108,29 @@ PARTS = {
     "earnings22": ["English", "Spanish/Portuguese", "Asian", "Other Romance", "Germanic",
                    "Slavic", "African"],
 }
+
+
+#: An engine run alongside the line-up's, for a side study. With LINEUP_EXTRA set to its
+#: key, every recording gets it as one more engine, and FINDINGS - where the finders,
+#: their caches and the judge write - moves to findings/with-<key>/, so the published
+#: findings are never touched. Unset, nothing changes. Nemotron was tried this way first
+#: (9-10 November 2026, findings/with-nemotron/) and then joined the line-up above, so
+#: none is listed now; add one as {"key": ("Engine", "run suffix")}.
+EXTRA_ENGINES: dict[str, tuple[str, str]] = {}
+EXTRA = os.environ.get("LINEUP_EXTRA", "").strip().lower()
+if EXTRA and EXTRA not in EXTRA_ENGINES:
+    raise SystemExit(f"LINEUP_EXTRA={EXTRA!r}: known are {', '.join(EXTRA_ENGINES)}")
+FINDINGS = CAPSTONE / "findings" / f"with-{EXTRA}" if EXTRA else CAPSTONE / "findings"
+
+
+def extra_run(corpus: str) -> ModelRun | None:
+    """The side study's engine on this data set, if LINEUP_EXTRA names one."""
+    if not EXTRA:
+        return None
+    name, suffix = EXTRA_ENGINES[EXTRA]
+    root = scotus_root() if corpus == "scotus" else corpus_root(corpus)
+    stem = "scotus250" if corpus == "scotus" else corpus
+    return model_run(name, root / "runs" / f"run-{stem}-{suffix}")
 
 
 def scotus_root() -> Path:
@@ -109,15 +158,27 @@ def scotus_models(term: str) -> list[ModelRun]:
 def recordings(corpus: str, parts: list[str] | None = None, use_capped: bool = True) -> list[dict]:
     """Every recording in these parts of a data set that every engine has done.
 
-    use_capped=False keeps Parakeet's -reread runs everywhere, for the judge samples
+    use_capped=False kept Parakeet's -reread runs everywhere, for the judge samples
     drawn before the capped re-runs. Such a job, on a recording that has a re-run,
     has "not_cached" set: the saved line-up is the re-run's, so load() would be wrong.
+    Since the -guarded runs (16 Nov 2026, CAPPED_SWAP off) it changes nothing: there is
+    one Parakeet transcript per recording, and update_cases.py matches old cases to it.
+    With LINEUP_EXTRA set, its engine is added last, on the recordings it has done.
     """
+    jobs = _recordings(corpus, parts, use_capped)
+    extra = extra_run(corpus)
+    if extra is None:
+        return jobs
+    has = extra.recordings()
+    return [{**job, "models": [*job["models"], extra]} for job in jobs if job["docket"] in has]
+
+
+def _recordings(corpus: str, parts: list[str] | None, use_capped: bool) -> list[dict]:
     parts = parts or PARTS[corpus]
     jobs = []
     root = scotus_root() if corpus == "scotus" else corpus_root(corpus)
     capped = model_run("Parakeet", root / "runs" / CAPPED_RUNS[corpus])
-    capped_has = capped.recordings()
+    capped_has = capped.recordings() if CAPPED_SWAP else set()
 
     def with_capped(models: list[ModelRun], docket: str) -> list[ModelRun]:
         if docket not in capped_has or not use_capped:
@@ -164,7 +225,7 @@ def line_up(models: list[ModelRun], docket: str) -> dict:
     for run in models:
         transcript = Transcript.from_dict(
             json.loads(run.reference_file(docket).read_text(encoding="utf-8")))
-        words = drop_ignored(_load_asr_result(run.asr_file(docket)).words, transcript.ignore)
+        words = drop_set_aside(transcript, _load_asr_result(run.asr_file(docket)).words)
         loaded[run.name] = (transcript, words)
 
     first = loaded[models[0].name][0]
@@ -277,15 +338,25 @@ def longest_forward_run(times: list[float | None]) -> set[int]:
 #: transcript and reference it was made from, so a recording transcribed again,
 #: or a run swapped for another (as Parakeet's were on 23 Oct 2026), is lined up
 #: again without anyone remembering to delete anything.
-CACHE = CAPSTONE / "findings" / "failures" / "cache"
+CACHE = FINDINGS / "failures" / "cache"
+
+
+#: The scoring code a line-up depends on. A change to it (13 Nov 2026: the "hm" rule in
+#: normalize.py) makes every saved line-up stale; the dates of the transcripts alone
+#: never showed that, so the cache kept serving line-ups made with the old rule.
+#: Also the list of spacing pairs Noah marked "same" (21 Nov 2026): marking a pair changes
+#: the scores as much as changing the code does.
+_SCORING = Path(__file__).resolve().parents[1] / "pipeline" / "scotus_asr" / "scoring"
+SCORING_CODE = sorted(_SCORING.glob("*.py")) + sorted(_SCORING.glob("*.csv"))
 
 
 def fresh(path: Path, job: dict) -> bool:
-    """Whether the saved line-up at path is newer than everything it came from."""
+    """Whether the saved line-up at path is newer than everything it came from: the
+    transcripts, the references and the scoring code."""
     if not path.exists():
         return False
     sources = [f for m in job["models"]
-               for f in (m.asr_file(job["docket"]), m.reference_file(job["docket"]))]
+               for f in (m.asr_file(job["docket"]), m.reference_file(job["docket"]))] + SCORING_CODE
     return path.stat().st_mtime > max(f.stat().st_mtime for f in sources)
 
 
@@ -297,7 +368,11 @@ def load(job: dict) -> dict:
         return line_up(job["models"], job["docket"])
     path = CACHE / job["corpus"] / job["term"] / f"{job['docket']}.pkl.gz"
     if fresh(path, job):
-        return pickle.loads(gzip.decompress(path.read_bytes()))
+        lined = pickle.loads(gzip.decompress(path.read_bytes()))
+        # The dates alone miss an engine added to the line-up: the saved copy would
+        # be newer than every file it read, and simply lack the new engine.
+        if list(lined) == [m.name for m in job["models"]]:
+            return lined
     lined = line_up(job["models"], job["docket"])
     path.parent.mkdir(parents=True, exist_ok=True)
     # Written beside it and renamed, so a finder running at the same time never

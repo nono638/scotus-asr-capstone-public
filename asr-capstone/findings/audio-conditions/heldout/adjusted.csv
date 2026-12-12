@@ -1,0 +1,20 @@
+model,corpus,engine,term,level,recordings_with,ref_tokens_with,raw_wer_with,raw_wer_without,adj_wer_with,adj_wer_without,rate_ratio,ratio_lo,ratio_hi,p,raw_ratio,adj_with_lo,adj_with_hi,adj_without_lo,adj_without_hi,boot_reps
+data set,scotus,4 engines,low or very low SNR,yes,135,57981,33.37,5.15,8.71,5.31,1.643,1.572,1.716,9.79e-109,6.48,8.3,9.12,5.1,5.5,300.0
+data set,scotus,4 engines,fast speech,yes,135,556161,6.02,5.38,5.66,5.41,1.046,1.01,1.084,0.0115,1.119,5.41,5.91,5.22,5.62,300.0
+data set,scotus,4 engines,slow speech,yes,135,337159,4.36,5.51,4.57,5.49,0.833,0.796,0.871,2.67e-15,0.791,4.33,4.83,5.29,5.68,300.0
+data set,scotus,4 engines,poor quality,yes,36,23400,7.53,5.43,6.5,5.43,1.197,1.035,1.385,0.0153,1.387,5.46,7.56,5.23,5.62,300.0
+data set,scotus,4 engines,turns,overlap and speaker change,135,55387,39.28,4.29,30.91,4.33,7.143,6.837,7.462,0.0,9.156,29.76,32.0,4.18,4.49,300.0
+data set,scotus,4 engines,turns,overlap only,135,33902,40.52,4.29,31.26,4.33,7.221,6.876,7.585,0.0,9.445,29.85,32.68,4.18,4.49,300.0
+data set,scotus,4 engines,turns,speaker change only,135,253795,17.57,4.29,16.28,4.33,3.761,3.59,3.94,0.0,4.096,15.61,17.1,4.18,4.49,300.0
+data set,scotus,4 engines,who,justice,135,2056803,7.06,4.52,6.19,4.91,1.259,1.211,1.308,1.45e-31,1.562,6.02,6.34,4.68,5.16,300.0
+data set,scotus,4 engines,engine,Nemotron,135,1425630,6.21,5.68,6.25,5.61,1.114,1.028,1.208,0.00884,1.093,5.77,6.8,5.44,5.8,300.0
+data set,scotus,4 engines,engine,Parakeet,135,1425658,5.67,5.68,5.73,5.61,1.022,1.004,1.04,0.0146,0.998,5.57,5.9,5.44,5.8,300.0
+data set,scotus,4 engines,engine,Qwen3,135,1425658,4.19,5.68,4.18,5.61,0.745,0.73,0.76,4.01e-173,0.738,4.05,4.31,5.44,5.8,300.0
+within recording,scotus,4 engines,low or very low SNR,yes,135,57981,33.37,5.15,8.66,5.31,1.632,1.56,1.707,3.18e-101,6.48,,,,,
+within recording,scotus,4 engines,fast speech,yes,135,556161,6.02,5.38,5.69,5.41,1.053,1.017,1.09,0.00382,1.119,,,,,
+within recording,scotus,4 engines,slow speech,yes,135,337159,4.36,5.51,4.6,5.49,0.839,0.801,0.878,5.12e-14,0.791,,,,,
+within recording,scotus,4 engines,poor quality,yes,36,23400,7.53,5.43,6.71,5.43,1.235,1.073,1.42,0.00319,1.387,,,,,
+within recording,scotus,4 engines,turns,overlap and speaker change,135,55387,39.28,4.29,30.51,4.33,7.045,6.735,7.37,0.0,9.156,,,,,
+within recording,scotus,4 engines,turns,overlap only,135,33902,40.52,4.29,30.77,4.33,7.107,6.759,7.472,0.0,9.445,,,,,
+within recording,scotus,4 engines,turns,speaker change only,135,253795,17.57,4.29,16.21,4.33,3.743,3.571,3.923,0.0,4.096,,,,,
+within recording,scotus,4 engines,who,justice,135,2056803,7.06,4.52,6.18,4.92,1.257,1.21,1.306,2.75e-32,1.562,,,,,

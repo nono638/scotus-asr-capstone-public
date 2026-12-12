@@ -1,0 +1,76 @@
+corpus,split,seconds,share_of_words_pct,share_of_errors_pct,wer,errors_beyond_clean_rate_pct_of_all_errors
+coraal,four kinds (add up to 100),clean,74.36,61.37,11.2,0.0
+coraal,four kinds (add up to 100),speaker change,9.34,16.65,24.18,8.94
+coraal,four kinds (add up to 100),overlap,2.16,6.17,38.69,4.38
+coraal,four kinds (add up to 100),other flagged,14.14,15.82,15.17,4.14
+coraal,each condition alone (they overlap),overlap,2.16,6.17,38.69,4.38
+coraal,each condition alone (they overlap),speaker change,10.7,20.6,26.11,11.76
+coraal,each condition alone (they overlap),low or very low SNR,9.86,15.75,21.67,7.61
+coraal,each condition alone (they overlap),poor quality,9.2,10.59,15.61,3.0
+coraal,each condition alone (they overlap),music,0.18,0.33,24.96,0.18
+coraal,each condition alone (they overlap),laughter,0.05,0.16,40.07,0.11
+coraal,each condition alone (they overlap),not English,0.04,0.05,14.73,0.01
+coraal,each condition alone (they overlap),reverberant speaker,1.25,2.0,21.67,0.97
+coraal,each condition alone (they overlap),fast speech,7.18,6.24,11.8,0.32
+coraal,each condition alone (they overlap),slow speech,5.35,4.86,12.33,0.45
+coraal,each condition alone (they overlap),narrowband,0.03,0.03,13.65,0.01
+earnings22,four kinds (add up to 100),clean,88.77,79.88,10.1,0.0
+earnings22,four kinds (add up to 100),speaker change,1.85,2.88,17.52,1.22
+earnings22,four kinds (add up to 100),overlap,0.15,0.45,33.7,0.32
+earnings22,four kinds (add up to 100),other flagged,9.23,16.78,20.41,8.47
+earnings22,each condition alone (they overlap),overlap,0.15,0.45,33.7,0.32
+earnings22,each condition alone (they overlap),speaker change,1.9,3.08,18.18,1.37
+earnings22,each condition alone (they overlap),low or very low SNR,0.86,1.97,25.59,1.19
+earnings22,each condition alone (they overlap),poor quality,6.7,11.39,19.07,5.35
+earnings22,each condition alone (they overlap),music,0.04,0.08,20.92,0.04
+earnings22,each condition alone (they overlap),laughter,0.0,0.01,68.0,0.01
+earnings22,each condition alone (they overlap),not English,1.62,4.64,32.1,3.18
+earnings22,each condition alone (they overlap),reverberant speaker,0.7,1.34,21.53,0.71
+earnings22,each condition alone (they overlap),fast speech,8.42,8.33,11.11,0.76
+earnings22,each condition alone (they overlap),slow speech,6.56,6.45,11.05,0.55
+earnings22,each condition alone (they overlap),narrowband,24.09,29.47,13.74,7.79
+edacc,four kinds (add up to 100),clean,79.44,62.86,9.77,0.0
+edacc,four kinds (add up to 100),speaker change,9.92,17.98,22.37,10.13
+edacc,four kinds (add up to 100),overlap,3.17,9.97,38.87,7.46
+edacc,four kinds (add up to 100),other flagged,7.47,9.2,15.21,3.29
+edacc,each condition alone (they overlap),overlap,3.17,9.97,38.87,7.46
+edacc,each condition alone (they overlap),speaker change,11.82,24.06,25.14,14.71
+edacc,each condition alone (they overlap),low or very low SNR,4.32,10.68,30.54,7.26
+edacc,each condition alone (they overlap),poor quality,6.26,8.36,16.49,3.41
+edacc,each condition alone (they overlap),music,0.05,0.05,13.14,0.01
+edacc,each condition alone (they overlap),laughter,0.05,0.14,36.04,0.1
+edacc,each condition alone (they overlap),not English,0.62,0.64,12.75,0.15
+edacc,each condition alone (they overlap),reverberant speaker,0.1,0.13,15.82,0.05
+edacc,each condition alone (they overlap),fast speech,8.97,9.38,12.92,2.28
+edacc,each condition alone (they overlap),slow speech,5.89,5.01,10.5,0.35
+edacc,each condition alone (they overlap),narrowband,1.53,2.02,16.24,0.8
+scotus,four kinds (add up to 100),clean,90.67,69.7,3.84,0.0
+scotus,four kinds (add up to 100),speaker change,4.57,15.38,16.78,11.86
+scotus,four kinds (add up to 100),overlap,1.42,10.86,38.3,9.77
+scotus,four kinds (add up to 100),other flagged,3.34,4.06,6.09,1.5
+scotus,each condition alone (they overlap),overlap,1.42,10.86,38.3,9.77
+scotus,each condition alone (they overlap),speaker change,5.46,22.05,20.17,17.85
+scotus,each condition alone (they overlap),low or very low SNR,0.77,4.58,29.73,3.99
+scotus,each condition alone (they overlap),poor quality,3.18,4.07,6.38,1.62
+scotus,each condition alone (they overlap),music,0.09,0.13,7.08,0.06
+scotus,each condition alone (they overlap),laughter,0.01,0.02,17.42,0.02
+scotus,each condition alone (they overlap),not English,0.0,0.0,3.08,-0.0
+scotus,each condition alone (they overlap),reverberant speaker,0.0,0.0,,0.0
+scotus,each condition alone (they overlap),fast speech,9.9,11.43,5.77,3.83
+scotus,each condition alone (they overlap),slow speech,6.04,5.01,4.14,0.37
+scotus,each condition alone (they overlap),narrowband,0.1,0.07,3.41,-0.01
+all,four kinds (add up to 100),clean,85.51,67.85,6.83,0.0
+all,four kinds (add up to 100),speaker change,5.66,13.51,20.52,9.01
+all,four kinds (add up to 100),overlap,1.5,6.69,38.43,5.5
+all,four kinds (add up to 100),other flagged,7.33,11.95,14.03,6.13
+all,each condition alone (they overlap),overlap,1.5,6.69,38.43,5.5
+all,each condition alone (they overlap),speaker change,6.59,17.66,23.06,12.43
+all,each condition alone (they overlap),low or very low SNR,3.36,9.12,23.37,6.45
+all,each condition alone (they overlap),poor quality,5.48,8.6,13.5,4.25
+all,each condition alone (they overlap),music,0.1,0.2,16.21,0.11
+all,each condition alone (they overlap),laughter,0.02,0.08,36.47,0.07
+all,each condition alone (they overlap),not English,0.3,1.02,29.33,0.79
+all,each condition alone (they overlap),reverberant speaker,0.45,1.12,21.57,0.77
+all,each condition alone (they overlap),fast speech,8.9,8.49,8.21,1.43
+all,each condition alone (they overlap),slow speech,5.93,5.25,7.61,0.54
+all,each condition alone (they overlap),narrowband,3.95,6.27,13.65,3.13

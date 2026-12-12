@@ -1,0 +1,297 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>/*TITLE*/</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+<style>
+/*TOKENS*/
+/*SITECSS*/
+/* 20 Nov 2026 (Noah: "too much text, not enough diagrams"): two diagrams, then one card per
+   engine with its facts in a line and the makers' words folded away. */
+.models-intro { max-width: var(--measure); }
+.models-h2 { margin-top: 64px; }
+.models-line { max-width: var(--measure); margin-top: 10px; }
+details.more ul { margin: 6px 0 0; padding-left: 1.2em; }
+details.more li { margin-top: 4px; line-height: 1.5; }
+
+/* Diagram 1: speech goes into an audio encoder, then one of three kinds of text side. */
+.designs { margin: 24px 0 0; max-width: 64rem; }
+.designs-grid { display: grid; gap: 10px 0; align-items: stretch;
+  grid-template-columns: minmax(0, .8fr) 34px minmax(0, 1fr) 44px minmax(0, 2.6fr);
+  grid-template-rows: repeat(3, 1fr);
+  grid-template-areas: "aud a0 enc fork l1" "aud a0 enc fork l2" "aud a0 enc fork l3"; }
+.dnode { display: flex; flex-direction: column; justify-content: center; gap: 3px; padding: 12px 14px; border-radius: 10px;
+  background: var(--card); border: 1px solid var(--rule); font-size: 14px; line-height: 1.4; color: var(--ink); }
+.dnode b { font-size: 15.5px; }
+.dnode > span { color: var(--muted); }
+.d-audio { grid-area: aud; align-self: center; }
+.d-enc { grid-area: enc; align-self: center; }
+.d-icon { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round;
+  stroke-linejoin: round; color: var(--muted); margin-bottom: 2px; }
+.darrow, .dfork { fill: none; stroke: var(--faint); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  vector-effect: non-scaling-stroke; }
+.darrow.a0 { grid-area: a0; width: 100%; height: 12px; align-self: center; }
+.dfork { grid-area: fork; width: 100%; height: 100%; }
+.dlane { justify-content: flex-start; scroll-margin-top: 16px; background: var(--tag-engine); border-color: transparent; }
+.dlane.l1 { grid-area: l1; } .dlane.l2 { grid-area: l2; } .dlane.l3 { grid-area: l3; }
+.dlane-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; }
+.dsize { display: inline-flex; align-items: center; gap: 3px; font-size: 13px; color: var(--muted); }
+.dsize i { display: inline-block; width: 16px; height: 8px; border-radius: 2px; background: var(--ink); }
+.dsize i.off { background: none; border: 1.5px solid var(--control); box-sizing: border-box; }
+.dsize em { font-style: normal; margin-left: 4px; }
+.dwho, .src-to { display: flex; flex-wrap: wrap; gap: 2px 14px; }
+.dwho { margin-top: 4px; }
+.eng { color: var(--ink); font-weight: 600; white-space: nowrap; }
+.eng::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--c); margin-right: 6px; }
+.designs .narrow { display: none; }
+.designs figcaption, .sources figcaption { font-size: 16px; line-height: 1.55; color: var(--muted); max-width: 46rem; margin-top: 14px; }
+@media (max-width: 760px) {
+  .designs-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 0;
+    grid-template-areas: "aud" "a0" "enc" "fork" "l1" "l2" "l3"; }
+  .designs .wide { display: none; }
+  .designs .narrow { display: block; }
+  .darrow.a0, .dfork { width: 24px; height: 24px; justify-self: center; margin: 4px 0; }
+  .dlane { margin-top: 10px; }
+  .dlane.l1 { margin-top: 0; }
+}
+
+/* Diagram 2: who wrote the text each engine learned from. */
+.sources { margin: 22px 0 0; max-width: 56rem; }
+.src-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.src-list li { display: grid; grid-template-columns: minmax(0, 1.7fr) 36px minmax(0, 1fr); align-items: center; }
+.src-from { padding: 10px 14px; border-radius: 10px; background: var(--card); border: 1px solid var(--rule); font-size: 15px; line-height: 1.45; }
+.src-arrow { width: 100%; height: 12px; fill: none; stroke: var(--faint); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.src-to { padding: 10px 14px; border-radius: 10px; background: var(--tag-engine); font-size: 15px; font-weight: 600; }
+@media (max-width: 600px) {
+  .src-list { gap: 14px; }
+  .src-list li { grid-template-columns: minmax(0, 1fr); }
+  .src-arrow { width: 24px; height: 18px; transform: rotate(90deg); justify-self: center; margin: 2px 0; }
+}
+
+/* One card per engine. */
+.model-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 29rem), 1fr)); gap: 20px; margin-top: 22px; align-items: start; }
+.model { background: var(--card); border: 1px solid var(--rule); border-top: 4px solid var(--c, var(--muted)); border-radius: 12px;
+  padding: 18px 22px 20px; min-width: 0; scroll-margin-top: 16px; }
+.model h3 { font: 700 clamp(19px, 2vw, 22px)/1.3 var(--font-ui); margin: 0; }
+.model .idea { font: 500 19px/1.4 var(--font-display); color: var(--ink); margin: 6px 0 0; }
+.mfacts { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 8px 18px; margin: 14px 0 4px; }
+.mfacts div { min-width: 0; }
+.mfacts dt { font-size: 13px; color: var(--muted); }
+.mfacts dd { margin: 0; font-size: 15px; line-height: 1.35; overflow-wrap: anywhere; }
+.model details.more { margin-top: 6px; }
+.model details.more[open] { margin-bottom: 10px; }
+.model .design { color: var(--ink); }
+.model .specs { overflow-x: auto; margin-top: 8px; }
+.model table { border-collapse: collapse; font-size: 14px; }
+.model th, .model td { text-align: left; padding: 6px 12px 6px 0; border-bottom: 1px solid var(--rule); vertical-align: top; color: var(--ink); }
+.model th { font-weight: 600; color: var(--muted); font-size: 13px; width: 9rem; }
+.quote { margin: 8px 0 0; padding-left: 12px; border-left: 3px solid var(--rule); max-width: var(--measure); font-size: 15px; color: var(--ink); }
+.quote .src { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; overflow-wrap: anywhere; }
+.quote b { font-weight: 600; }
+.bench { font-size: 14px; max-width: var(--measure); padding-left: 1.2em; color: var(--ink); }
+.bench li { margin-top: 4px; }
+@media (forced-colors: active) { .dnode, .src-from, .src-to, .model { border: 1px solid CanvasText; } }
+</style>
+
+<!-- The engines as their makers describe them. Filled by tools/build_site.py from
+     tools/models_page.py, which reads findings/models/ (every fact sourced, with a quote).
+     The two diagrams are typed in here, from findings/models/README.md ("In short" and the
+     philosophies) and the architecture_plain and transcript_origin fields of models.json. -->
+<div class="wrap">
+  <nav class="site-nav" id="nav" aria-label="Pages"></nav>
+  <h1>The models</h1>
+  <p class="lede">The speech-recognition engines in this study, as their makers describe them.</p>
+  <details class="more models-intro">
+    <summary>Where these facts come from</summary>
+    <p>Every fact on this page comes from model cards, release posts or technical reports, with a link, and most with the makers' own words.</p>
+    <p>A figure one maker reported about another's model, or one we counted ourselves, is marked. Where the makers don't say, the page says “not stated”.</p>
+    <p>How the engines actually performed here is on the <a href="findings.html">findings page</a>.</p>
+  </details>
+
+  <h2 class="models-h2" id="designs">Three ways to turn speech into text</h2>
+  <p class="models-line">Every engine listens through an audio encoder. What differs is the part that writes the words.</p>
+  <figure class="designs" aria-labelledby="designs-cap">
+    <div class="designs-grid">
+      <div class="dnode d-audio">
+        <svg class="d-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 7v10M21 12h0"/></svg>
+        <b>Speech</b><span>the recording</span>
+      </div>
+      <svg class="darrow a0 wide" viewBox="0 0 30 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6h24M21 1l5 5-5 5"/></svg>
+      <svg class="darrow a0 narrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v18M7 15l5 5 5-5"/></svg>
+      <div class="dnode d-enc">
+        <svg class="d-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h3l2-5 3 10 3-8 2 3h5"/></svg>
+        <b>Audio encoder</b><span>turns the sound into numbers that the next part can read</span>
+      </div>
+      <svg class="dfork wide" viewBox="0 0 44 300" preserveAspectRatio="none" aria-hidden="true"><path d="M2 150 H14 C26 150 22 50 40 50 M14 150 H40 M14 150 C26 150 22 250 40 250"/></svg>
+      <svg class="dfork narrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v18M7 15l5 5 5-5"/></svg>
+      <div class="dnode dlane l1" id="design-transducer">
+        <div class="dlane-head"><b>Transducer</b><span class="dsize" aria-label="Text side: tiny"><i></i><i class="off"></i><i class="off"></i><em>tiny text side</em></span></div>
+        <span>A tiny network steps through the audio. At each step it writes a token, a word or part of one, or moves on.</span>
+        <span class="dwho no-tags"><span class="eng" style="--c: var(--parakeet, var(--muted))">Parakeet</span></span>
+      </div>
+      <div class="dnode dlane l2" id="design-encdec">
+        <div class="dlane-head"><b>Encoder-decoder</b><span class="dsize" aria-label="Text side: its own decoder"><i></i><i></i><i class="off"></i><em>its own text decoder</em></span></div>
+        <span>A text decoder writes the words one at a time, looking back at the audio. It learned to write only from transcripts.</span>
+        <span class="dwho no-tags"><span class="eng" style="--c: var(--whisper, var(--muted))">Whisper</span><span class="eng" style="--c: var(--canary, var(--muted))">Canary</span></span>
+      </div>
+      <div class="dnode dlane l3" id="design-llm">
+        <div class="dlane-head"><b>Audio encoder + language model</b><span class="dsize" aria-label="Text side: a large language model"><i></i><i></i><i></i><em>a large language model</em></span></div>
+        <span>The encoder feeds a language model that was first pretrained on text. It writes the words one at a time.</span>
+        <span class="dwho no-tags"><span class="eng" style="--c: var(--qwen3, var(--muted))">Qwen3</span><span class="eng" style="--c: var(--nemotron, var(--muted))">Nemotron</span><span class="eng" style="--c: var(--granite, var(--muted))">Granite</span><span class="eng" style="--c: var(--granite, var(--muted))">Granite Plus</span><span class="eng" style="--c: var(--voxtral, var(--muted))">Voxtral</span></span>
+      </div>
+    </div>
+    <figcaption id="designs-cap">From speech to text in three designs, by how big the part that writes the words is.</figcaption>
+  </figure>
+  <p class="models-line">Does the design show in the mistakes? Parakeet's errors are more often garbled than Qwen3's. Yet Whisper, whose text side learned only from transcripts, drops more repeated words than Qwen3, Nemotron or Parakeet. <a href="finding-opposite.html#garbled">See the findings</a>.</p>
+  <details class="more models-intro">
+    <summary>More about the three designs</summary>
+    <div id="in-short"></div>
+    <ul>
+      <li><b>Audio encoder:</b> the part that listens. It turns the sound into a sequence of numbers for the text side to read.</li>
+      <li><b>Transducer:</b> a large audio encoder plus a very small next-token network. It steps through the audio and writes a token or moves on. Parakeet's kind (TDT) also predicts how long each token lasts, so it can skip frames.</li>
+      <li><b>Encoder-decoder:</b> an audio encoder and its own text decoder, trained together on transcripts only.</li>
+      <li><b>Language model:</b> a model trained on large amounts of text to predict the next word.</li>
+      <li><b>LoRA:</b> small add-on layers trained on top of a language model, so the model itself is adapted rather than retrained (Granite).</li>
+      <li><b>Mixture of experts:</b> a language model split into many small expert networks, of which only a few are used for each token (Nemotron: 6 of 128, plus one shared expert).</li>
+    </ul>
+    <p>Nemotron's audio encoder was first trained as a transducer, Parakeet's kind, on newer data from the same source. In Nemotron, though, the language model writes the words; a separate CTC head adds word timings after decoding.</p>
+    <p>The size bars are rough. Parakeet's next-token network is about 12M of its 600M parameters (our own count; NVIDIA don't split it). Canary's text decoder is small beside its encoder, while Whisper's two halves are the same size. The language models run from 1.6B (Granite) to 31.6B (Nemotron, which uses about 3.5B for any one token).</p>
+  </details>
+
+  <h2 class="models-h2" id="training-text">Who wrote the text they learned from</h2>
+  <p class="models-line">Several of these engines learned from text that another engine wrote.</p>
+  <figure class="sources" aria-labelledby="sources-cap">
+    <ul class="src-list">
+      <li><span class="src-from">Transcripts people put on the web, plus text written by an earlier Whisper (large-v2)</span>
+        <svg class="src-arrow" viewBox="0 0 36 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 6h28M26 1l5 5-5 5"/></svg>
+        <span class="src-to no-tags"><span class="eng" style="--c: var(--whisper, var(--muted))">Whisper</span></span></li>
+      <li><span class="src-from">Whisper large-v3, through NVIDIA's Granary data set, plus sets transcribed by people</span>
+        <svg class="src-arrow" viewBox="0 0 36 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 6h28M26 1l5 5-5 5"/></svg>
+        <span class="src-to no-tags"><span class="eng" style="--c: var(--canary, var(--muted))">Canary</span><span class="eng" style="--c: var(--parakeet, var(--muted))">Parakeet</span></span></li>
+      <li><span class="src-from">Granary-v2: labels from a model NVIDIA don't name, plus labels improved by people</span>
+        <svg class="src-arrow" viewBox="0 0 36 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 6h28M26 1l5 5-5 5"/></svg>
+        <span class="src-to no-tags"><span class="eng" style="--c: var(--nemotron, var(--muted))">Nemotron</span></span></li>
+      <li><span class="src-from">Named public collections, most of them transcribed by people (IBM don't say so directly); one set written by Whisper large-v3, from Granary</span>
+        <svg class="src-arrow" viewBox="0 0 36 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 6h28M26 1l5 5-5 5"/></svg>
+        <span class="src-to no-tags"><span class="eng" style="--c: var(--granite, var(--muted))">Granite</span><span class="eng" style="--c: var(--granite, var(--muted))">Granite Plus</span></span></li>
+      <li><span class="src-from">An unnamed model labelled the audio its encoder learned from; the rest isn't described</span>
+        <svg class="src-arrow" viewBox="0 0 36 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 6h28M26 1l5 5-5 5"/></svg>
+        <span class="src-to no-tags"><span class="eng" style="--c: var(--qwen3, var(--muted))">Qwen3</span></span></li>
+      <li><span class="src-from">Existing transcripts, with the gaps filled by an unnamed model</span>
+        <svg class="src-arrow" viewBox="0 0 36 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 6h28M26 1l5 5-5 5"/></svg>
+        <span class="src-to no-tags"><span class="eng" style="--c: var(--voxtral, var(--muted))">Voxtral</span></span></li>
+    </ul>
+    <figcaption id="sources-cap">Where each engine's training transcripts came from, as its makers say.</figcaption>
+  </figure>
+  <p class="models-line">Only Nemotron's makers say whether it learned to write word for word or tidied.</p>
+  <details class="more models-intro">
+    <summary>More</summary>
+    <p>Nemotron learned from the same audio written in several styles: word for word, written form, and written form with disfluencies removed. The user picks one in the prompt.</p>
+    <p>No maker states a filler or restart policy for the other seven. Neither NVIDIA card mentions fillers; the nearest is a general warning in both: “Not recommended for word-for-word/incomplete sentences as accuracy varies based on the context of input text”.</p>
+    <p>Each engine's card, under <a href="#engines">Engine by engine</a>, says more about its training data, with sources.</p>
+  </details>
+
+  <h2 class="models-h2" id="stray-name">A flaw we found only on court audio</h2>
+  <p class="models-line">On the Supreme Court recordings Parakeet wrote “Trevor Burrus”, a name nobody said, {stat:stray-name-times}. On the other three data sets it wrote the name {stat:stray-name-elsewhere}.</p>
+  <details class="more models-intro">
+    <summary>More</summary>
+    <p>The name is in {stat:stray-name-recordings:count} arguments, about {stat:stray-name-hour:words}. It lands where one speaker hands over to the next, the way a printed transcript labels who is talking. The other three main engines did not write it once.</p>
+    <p>It comes from the model, not from how we cut up the audio. Few of the names sit near a join between pieces. On the piece of audio we tried, a separate program that runs the same model wrote the name in the same places.</p>
+    <p>Trevor Burrus hosted a podcast, and automatic transcripts of other podcasts on the web carry the same stray name. Our guess is that Parakeet learned it from training transcripts that printed speakers' names. That is a guess. We found no public report of the flaw.</p>
+    <p>We keep it off the example cards, because it is one model's quirk and not a kind of error that speech engines share. It is noted here as a caution. A model can do well on the usual tests and still carry a flaw nobody has found, one that shows only on the audio someone later gives it.</p>
+  </details>
+
+  <h2 class="models-h2" id="engines">Engine by engine</h2>
+  <p class="models-line">Each engine's facts at a glance. Open a card for its specifications and the makers' own words.</p>
+  <div class="model-grid" id="models"></div>
+
+  <section id="conflicts">
+    <h2 class="models-h2">Where the sources disagree</h2>
+    <p class="models-line">The makers' own pages disagree on some facts, such as Parakeet's training hours and Whisper's licence.</p>
+    <details class="more models-intro" id="conflicts-more"><summary>More</summary></details>
+  </section>
+  <p class="source" id="download"></p>
+  <footer><p id="built"></p></footer>
+</div>
+
+<script>
+/*SITEJS*/
+</script>
+<script>
+const D = /*DATA*/{};
+siteNav($("#nav"), D.pages, "models.html");
+const ns = v => v || "not stated";
+const link = (href, text) => href && /^https?:/.test(href) ? el("a", { href, target: "_blank", rel: "noopener" }, text) : text;
+// Quoted markdown from the fact sheet's README, already escaped by tools/models_page.py.
+const trusted = (tag, htmlText) => { const n = el(tag); n.innerHTML = htmlText; return n; };
+const blocks = (root, list) => {
+  for (const b of list) {
+    if (b.p) root.append(trusted("p", b.p));
+    if (b.list) root.append(el("ul", {}, ...b.list.map(i => trusted("li", i))));
+  }
+};
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const dated = s => String(s || "").replace(/(\d{4})-(\d{2})-(\d{2})/g, (_, y, m, d) => `${+d} ${MONTHS[m - 1]} ${y}`);
+const short = s => String(s || "").split(" (")[0];
+const FAMILY = { transducer: "Transducer", encdec: "Encoder-decoder", llm: "Audio encoder + language model" };
+const ranOn = e => e.usedOn.length === 4 && e.usedOn.every(u => !u.includes("(")) ? "all four data sets"
+  : e.usedOn.length > 1 ? e.usedOn.slice(0, -1).join(", ") + " and " + e.usedOn.at(-1) : e.usedOn.join("");
+
+blocks($("#in-short"), D.inShort);
+
+function quote(q) {
+  return el("blockquote", { class: "quote" }, q.label ? el("b", {}, q.label + ": ") : "", `“${q.quote}”`,
+    el("span", { class: "src" }, link(q.source, q.source)));
+}
+function fold(summary, ...kids) {
+  return el("details", { class: "more" }, el("summary", {}, summary), ...kids);
+}
+
+// One card per engine: its name, its maker's idea in one line, the facts, and three folds.
+for (const e of D.engines) {
+  const card = el("section", { class: "model", id: e.id });
+  card.style.setProperty("--c", `var(--${engineKey(e.name)}, var(--muted))`);
+  const facts = [["Maker", e.maker], ["Released", dated(e.released)], ["Size", short(e.size)],
+                 ["Design", el("a", { href: "#design-" + e.family }, FAMILY[e.family])], ["Ran here on", ranOn(e)]];
+  card.append(el("h3", { class: "no-tags" }, e.name), el("p", { class: "idea no-tags" }, e.idea),
+    el("dl", { class: "mfacts" }, ...facts.map(([k, v]) => el("div", {}, el("dt", {}, k), el("dd", {}, v || "not stated")))));
+
+  const words = fold("In the makers' words");
+  words.append(trusted("p", e.ideaBody));
+  [...e.intended, ...e.aims].forEach(q => words.append(quote(q)));
+
+  const rows = [["Design", e.design], ["Size", e.size], ["Text side", e.textSide], ["Audio encoder", e.encoder],
+                ["Trained on", e.training], ["Where its transcripts came from", e.transcriptOrigin], ["Languages", e.languages],
+                ["Longest audio per call", e.audioLength], ["Punctuation and capitals", e.punctuation],
+                ["Transcript style", e.style], ["Timestamps", e.timestamps], ["Licence", e.licence],
+                ["Checkpoint", el("code", {}, e.checkpoint)], ["Released", dated(e.released)]];
+  const specs = fold("Specifications", el("div", { class: "specs", tabindex: "0", role: "region", "aria-label": `${e.name}: specifications` },
+    el("table", {}, el("tbody", {}, ...rows.map(([h, v]) => el("tr", {}, el("th", { scope: "row" }, h), el("td", {}, v || "not stated")))))));
+  if (e.benchmarks.length) {
+    specs.append(el("p", {}, "Benchmarks the makers highlight:"),
+      el("ul", { class: "bench" }, ...e.benchmarks.map(b => el("li", {}, `${b.name}: ${b.value || (b.quote ? `“${b.quote}”` : "not stated")}`,
+        b.by ? ` (reported by ${b.by})` : "", " ", link(b.source, "source")))));
+  }
+
+  // Who is speaking (Noah, 20 Nov 2026): without it the quotes read as the site's own
+  // opinion. Every one is from the maker's model card or the maker's paper.
+  const maker = short(e.maker);
+  const said = q => /huggingface\.co/.test(q.source || "") ? `${maker}'s model card`
+    : /arxiv\.org|\.pdf/.test(q.source || "") ? `${maker}'s paper` : maker;
+  const limits = fold(`Hallucination and limits, per ${maker}`,
+    el("p", {}, e.limits.length ? `Quoted from what ${maker} has published about the model. These are the maker's statements, not findings of this project.`
+      : `${maker} publishes no statement on hallucination. What this project found in its card and report:`));
+  const topic = l => !l ? "" : l.length < 30 ? ", on " + l[0].toLowerCase() + l.slice(1) : ` (${l})`;
+  if (e.limits.length) e.limits.forEach(q => limits.append(quote({ ...q, label: said(q) + topic(q.label) })));
+  else limits.append(el("p", { class: "quote" }, e.limitsNote || `${maker} does not say.`));
+
+  card.append(words, specs, limits);
+  $("#models").append(card);
+}
+
+// Where the sources disagree.
+blocks($("#conflicts-more"), D.conflicts);
+$("#download").append(`Checked ${D.checked}. `, el("a", { href: "data/models.json", download: "" }, "The whole fact sheet, with every quote and link (JSON)"), ".");
+$("#built").textContent = `Built ${D.built}.`;
+</script>

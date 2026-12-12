@@ -40,6 +40,30 @@ from .base import AsrResult, ProgressCallback, Segment, Word
 #: was fine and was thrown away with it. Anywhere earlier it is still an error.
 _TAIL_SECONDS = 2.0
 
+#: How much audio either side of a segment the aligner is given, in seconds. Whisper's
+#: segment times are its own timestamp tokens, good to a fraction of a second; the pad
+#: keeps a first or last word that starts a little outside them. As in the smoke test
+#: that chose this set-up (findings/failures/skips/, 14 Nov 2026).
+_ALIGN_PAD = 0.5
+
+
+def word_times_from_aligner(settings: AsrSettings) -> bool:
+    """Whether this run decodes without Whisper's word timestamps and takes word times
+    from the shared forced aligner (`engine_options: {word_times: aligner}`).
+
+    Why (14 Nov 2026). With `word_timestamps` on, faster-whisper - like OpenAI's own
+    code - starts each next 30 s window at the aligned end of the last word
+    (faster_whisper/transcribe.py 1288-1291 in 1.2.1, `seek = last_word_end`). When
+    that word is stretched, or the model stopped mid-sentence, the next window starts
+    past speech that is then never transcribed: 20 of 23 Supreme Court skips sat at a
+    window edge, and decoding with word timestamps off brought 20 of them back. With
+    them off the window starts at the model's own timestamp. On 15 test recordings this
+    took Whisper's standard error rate from 12.64% to 11.65%, 42 skips to 14, and
+    lowered it on every data set. Word times then come from `aligner.py`, segment by
+    segment, the aligner already used for Qwen3, Canary and Granite.
+    """
+    return settings.engine_options.get("word_times") == "aligner"
+
 
 class FasterWhisperEngine:
     """Runs Whisper over a recording and returns timed words.
@@ -70,6 +94,10 @@ class FasterWhisperEngine:
         self.settings = settings
         self.partial_path = partial_path
         self._model: Any = None
+        self._aligner: Any = None
+        if word_times_from_aligner(settings) and settings.word_timestamps:
+            raise ValueError("word_times: aligner needs word_timestamps: false - with them on, "
+                             "faster-whisper's window jumps (the reason for the aligner) come back.")
 
     @property
     def name(self) -> str:
@@ -95,7 +123,8 @@ class FasterWhisperEngine:
         # A usable card and room on it. No ceiling: faster-whisper keeps its
         # memory through CTranslate2, which PyTorch's cap does not reach. About
         # 4 GB loaded (see the class note); 5 leaves room for beam search.
-        prepare_gpu(self.settings.device, 5.0, f"Whisper {self.settings.model}", cap=False)
+        prepare_gpu(self.settings.device, 6.2 if word_times_from_aligner(self.settings) else 5.0,
+                    f"Whisper {self.settings.model}", cap=False)
 
         from faster_whisper import WhisperModel  # noqa: PLC0415 - deliberately late
 
@@ -115,12 +144,18 @@ class FasterWhisperEngine:
         Both belong in the record, so they are joined here and separated only
         where the library insists.
         """
-        return {
+        used = {
             "model": self.settings.model,
             "device": self.settings.device,
             "compute_type": self.settings.compute_type,
             **self._decode_kwargs(),
         }
+        if word_times_from_aligner(self.settings):
+            from .aligner import ALIGNER_ID, aligner_compute_type  # noqa: PLC0415
+            used.update(word_times="aligner", aligner=ALIGNER_ID,
+                        aligner_compute_type=aligner_compute_type(self.settings),
+                        aligner_pad_seconds=_ALIGN_PAD)
+        return used
 
     def _decode_kwargs(self) -> dict[str, Any]:
         """The decoding options, in the form faster-whisper expects.
@@ -213,6 +248,9 @@ class FasterWhisperEngine:
                     f"{_clock(segment.end)} of {_clock(total_seconds)}",
                 )
 
+        if word_times_from_aligner(self.settings):
+            settings["aligner_spread_segments"] = self._align_words(audio_path, segments)
+
         result = AsrResult(
             docket=docket,
             engine=self.name,
@@ -229,6 +267,73 @@ class FasterWhisperEngine:
             stream_to.unlink(missing_ok=True)
 
         return result
+
+
+    def _align_words(self, audio_path: Path, segments: list[Segment]) -> int:
+        """Give every segment its words, timed by the forced aligner. Changes `segments`.
+
+        Each segment's own text is aligned to its own stretch of audio, with
+        `_ALIGN_PAD` either side: pieces of at most about 31 s, where the aligner is
+        reliable (its times drift late in 280 s pieces - see aligner.py). When the
+        aligner gives a different number of words than the text has, which the
+        smoke test never saw, the segment's words are spread evenly over it so no
+        word is lost; how many segments that happened to is returned and recorded.
+        """
+        import librosa  # noqa: PLC0415 - late, as everywhere
+
+        from .aligner import ForcedAligner, aligner_compute_type  # noqa: PLC0415
+
+        if self._aligner is None:
+            self._aligner = ForcedAligner(device=self.settings.device,
+                                          compute_type=aligner_compute_type(self.settings))
+        rate = 16_000
+        audio, _ = librosa.load(str(audio_path), sr=rate, mono=True)
+        length = len(audio) / rate
+        spread = 0
+        for segment in segments:
+            text = segment.text.strip()
+            if not text:
+                segment.words = []
+                continue
+            lo = max(0.0, segment.start - _ALIGN_PAD)
+            hi = min(length, segment.end + _ALIGN_PAD)
+            words = self._aligner.align(audio[int(lo * rate):int(hi * rate)], text, offset=lo)
+            if len(words) != len(text.split()):
+                spread += 1
+                tokens = text.split()
+                step = (segment.end - segment.start) / len(tokens)
+                words = [Word(f" {t}", segment.start + i * step, segment.start + (i + 1) * step, None)
+                         for i, t in enumerate(tokens)]
+            segment.words = words
+        put_words_in_order(segments)
+        return spread
+
+
+def put_words_in_order(segments: list[Segment]) -> int:
+    """Make no word start before the word before it ends. Changes `segments`.
+
+    The aligner sees each segment with `_ALIGN_PAD` either side, so a segment's first
+    word can land a little before the last word of the segment before it. In the first
+    W1 runs (14-16 Nov 2026) 171,469 first words of a segment started before the word
+    before them did (by 0.2 s typically, 5 s at most), and 293,348 words in all before it
+    ended. A clip cut by time, or a gap measured between words, then reads them out of
+    order. Such a word is moved to start where the word before it ends. Returns how
+    many words were moved.
+    """
+    from dataclasses import replace  # noqa: PLC0415
+
+    moved = 0
+    last_end = None
+    for segment in segments:
+        fixed = []
+        for word in segment.words:
+            if last_end is not None and word.start < last_end:
+                word = replace(word, start=last_end, end=max(word.end, last_end))
+                moved += 1
+            fixed.append(word)
+            last_end = word.end
+        segment.words = fixed
+    return moved
 
 
 def _stop_at_tail_crash(

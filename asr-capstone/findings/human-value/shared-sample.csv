@@ -1,0 +1,401 @@
+id,corpus,part,recording,side,pos,ref_len,hyp_len,length,kind,record_words,other_words,backers,of,speaker,digit,crosses_turn,noise,stutter,keep
+shared|coraal|ATL_se0_ag1_f_01_1|1930|added,coraal,ATL,ATL_se0_ag1_f_01_1,record,1930,1,0,1,added,just,,3,4,ATL_se0_ag1_f_01,False,False,False,False,True
+shared|coraal|ATL_se0_ag1_f_01_1|3314|swap,coraal,ATL,ATL_se0_ag1_f_01_1,record,3314,1,1,1,swap,meanings,memes,3,4,ATL_int_01,False,False,False,False,True
+shared|coraal|ATL_se0_ag1_f_03_1|645|swap,coraal,ATL,ATL_se0_ag1_f_03_1,record,645,1,1,1,swap,this,the,4,4,ATL_se0_ag1_f_03,False,False,False,False,True
+shared|coraal|ATL_se0_ag1_m_01_1|1260|swap,coraal,ATL,ATL_se0_ag1_m_01_1,record,1260,1,1,1,swap,that,and,4,4,ATL_se0_ag1_m_01,False,False,False,False,True
+shared|coraal|ATL_se0_ag1_m_01_1|1653|added,coraal,ATL,ATL_se0_ag1_m_01_1,record,1653,1,0,1,added,what,,3,4,ATL_se0_ag1_m_01,False,False,False,False,True
+shared|coraal|ATL_se0_ag1_m_03_1|685|swap,coraal,ATL,ATL_se0_ag1_m_03_1,record,685,1,1,1,swap,drawl,draw,3,4,ATL_se0_ag1_m_03,False,False,False,False,True
+shared|coraal|ATL_se0_ag1_m_03_1|4700|swap,coraal,ATL,ATL_se0_ag1_m_03_1,record,4700,1,1,1,swap,w,well,3,4,ATL_se0_ag1_m_03,False,False,False,False,True
+shared|coraal|ATL_se0_ag1_m_03_1|9627|added,coraal,ATL,ATL_se0_ag1_m_03_1,record,9627,1,0,1,added,the,,3,4,ATL_se0_ag1_m_03,False,False,False,False,True
+shared|coraal|ATL_se0_ag1_m_03_1|9897|added,coraal,ATL,ATL_se0_ag1_m_03_1,record,9897,1,0,1,added,they,,3,4,ATL_se0_ag1_m_03,False,False,False,False,True
+shared|coraal|ATL_se0_ag2_f_01_1|139|swap,coraal,ATL,ATL_se0_ag2_f_01_1,record,139,1,1,1,swap,a,an,3,4,ATL_se0_ag2_f_01,False,False,False,False,True
+shared|coraal|ATL_se0_ag2_f_01_1|1678|swap,coraal,ATL,ATL_se0_ag2_f_01_1,record,1678,1,1,1,swap,throats,throat,4,4,ATL_se0_ag2_f_01,False,False,False,False,True
+shared|coraal|ATL_se0_ag2_m_03_1|118|omitted,coraal,ATL,ATL_se0_ag2_m_03_1,record,118,0,1,1,omitted,,have,4,4,ATL_se0_ag2_m_03,False,False,False,False,True
+shared|coraal|ATL_se0_ag2_m_03_1|1736|omitted,coraal,ATL,ATL_se0_ag2_m_03_1,record,1736,0,1,1,omitted,,are,3,4,ATL_se0_ag2_m_03,False,False,False,False,True
+shared|coraal|DCA_se1_ag1_f_02_1|303|added,coraal,DCA,DCA_se1_ag1_f_02_1,record,303,1,0,1,added,a,,3,4,DCA_int_04,False,False,False,False,True
+shared|coraal|DCA_se1_ag1_f_03_1|1316|swap,coraal,DCA,DCA_se1_ag1_f_03_1,record,1316,1,1,1,swap,my,our,4,4,DCA_se1_ag1_f_03,False,False,False,False,True
+shared|coraal|DCA_se1_ag1_f_04_1|1662|added,coraal,DCA,DCA_se1_ag1_f_04_1,record,1662,1,0,1,added,it,,3,4,DCA_se1_ag1_f_04,False,False,False,False,True
+shared|coraal|DCA_se1_ag1_m_02_2|169|omitted,coraal,DCA,DCA_se1_ag1_m_02_2,record,169,0,1,1,omitted,,a,3,4,DCA_se1_ag1_m_02,False,False,False,False,True
+shared|coraal|DCA_se1_ag1_m_03_1|3891|swap,coraal,DCA,DCA_se1_ag1_m_03_1,record,3891,1,1,1,swap,em,them,4,4,DCA_se1_ag1_m_03,False,False,False,False,True
+shared|coraal|DCA_se1_ag3_f_02_1|4612|added,coraal,DCA,DCA_se1_ag3_f_02_1,record,4612,1,0,1,added,the,,4,4,DCA_se1_ag3_f_02,False,False,False,False,True
+shared|coraal|DCA_se2_ag1_f_02_1|4017|swap,coraal,DCA,DCA_se2_ag1_f_02_1,record,4017,1,1,1,swap,die,dying,4,4,DCA_se2_ag1_f_02,False,False,False,False,True
+shared|coraal|DCA_se2_ag1_f_04_1|2564|swap,coraal,DCA,DCA_se2_ag1_f_04_1,record,2564,1,1,1,swap,could,can,3,4,DCA_se2_ag1_f_04,False,False,False,False,True
+shared|coraal|DCA_se2_ag1_m_01_1|938|added,coraal,DCA,DCA_se2_ag1_m_01_1,record,938,1,0,1,added,and,,4,4,DCA_se2_ag1_m_01,False,False,False,False,True
+shared|coraal|DCA_se2_ag1_m_03_1|2298|swap,coraal,DCA,DCA_se2_ag1_m_03_1,record,2298,1,1,1,swap,set,sit,4,4,DCA_se2_ag1_m_03,False,False,False,False,True
+shared|coraal|DCA_se2_ag1_m_03_1|4017|added,coraal,DCA,DCA_se2_ag1_m_03_1,record,4017,1,0,1,added,and,,4,4,DCA_se2_ag1_m_03,False,False,False,False,True
+shared|coraal|DCA_se2_ag1_m_04_1|951|added,coraal,DCA,DCA_se2_ag1_m_04_1,record,951,1,0,1,added,and,,3,4,DCA_se2_ag1_m_04,False,False,False,False,True
+shared|coraal|DCA_se2_ag1_m_05_2|1300|added,coraal,DCA,DCA_se2_ag1_m_05_2,record,1300,1,0,1,added,i,,4,4,DCA_se2_ag1_m_05,False,False,False,False,True
+shared|coraal|DCA_se2_ag2_m_03_1|7244|swap,coraal,DCA,DCA_se2_ag2_m_03_1,record,7244,1,1,1,swap,they,there,3,4,DCA_se2_ag2_m_03,False,False,False,False,True
+shared|coraal|DCA_se2_ag3_m_01_1|2068|swap,coraal,DCA,DCA_se2_ag3_m_01_1,record,2068,1,1,1,swap,decide,decided,3,4,DCA_se2_ag3_m_01,False,False,False,False,True
+shared|coraal|DCA_se2_ag3_m_01_1|4610|swap,coraal,DCA,DCA_se2_ag3_m_01_1,record,4610,1,1,1,swap,fashion,fashioned,4,4,DCA_se2_ag3_m_01,False,False,False,False,True
+shared|coraal|DCA_se2_ag3_m_01_1|5203|swap,coraal,DCA,DCA_se2_ag3_m_01_1,record,5203,1,1,1,swap,that,it,4,4,DCA_int_01,False,False,False,False,True
+shared|coraal|DCA_se2_ag3_m_01_1|8240|added,coraal,DCA,DCA_se2_ag3_m_01_1,record,8240,1,0,1,added,a,,3,4,DCA_se2_ag3_m_01,False,False,False,False,True
+shared|coraal|DCA_se3_ag1_f_01_1|2028|omitted,coraal,DCA,DCA_se3_ag1_f_01_1,record,2028,0,1,1,omitted,,what,4,4,DCA_int_03,False,False,False,False,True
+shared|coraal|DCA_se3_ag1_f_01_1|4292|added,coraal,DCA,DCA_se3_ag1_f_01_1,record,4292,1,0,1,added,if,,3,4,DCA_int_03,False,False,False,False,True
+shared|coraal|DCA_se3_ag1_f_04_1|306|swap,coraal,DCA,DCA_se3_ag1_f_04_1,record,306,1,1,1,swap,with,when,4,4,DCA_int_03,False,False,False,False,True
+shared|coraal|DCA_se3_ag1_f_04_1|3261|added,coraal,DCA,DCA_se3_ag1_f_04_1,record,3261,1,0,1,added,do,,3,4,DCA_int_03,False,False,False,False,True
+shared|coraal|DCA_se3_ag1_f_04_1|4731|swap,coraal,DCA,DCA_se3_ag1_f_04_1,record,4731,1,1,1,swap,have,asked,3,4,DCA_se3_ag1_f_04,False,False,False,False,True
+shared|coraal|DCA_se3_ag1_f_05_1|1548|omitted,coraal,DCA,DCA_se3_ag1_f_05_1,record,1548,0,1,1,omitted,,the,4,4,DCA_se3_ag1_f_05,False,False,False,False,True
+shared|coraal|DCA_se3_ag1_f_06_1|4540|swap,coraal,DCA,DCA_se3_ag1_f_06_1,record,4540,1,1,1,swap,in,say,3,4,DCA_int_04,False,False,False,False,True
+shared|coraal|DCA_se3_ag1_m_02_1|4017|swap,coraal,DCA,DCA_se3_ag1_m_02_1,record,4017,1,1,1,swap,em,them,4,4,DCA_se3_ag1_m_02,False,False,False,False,True
+shared|coraal|DCA_se3_ag1_m_02_1|7533|omitted,coraal,DCA,DCA_se3_ag1_m_02_1,record,7533,0,1,1,omitted,,in,3,4,DCA_se3_ag1_m_02,False,False,False,False,True
+shared|coraal|DCA_se3_ag1_m_04_1|3749|added,coraal,DCA,DCA_se3_ag1_m_04_1,record,3749,1,0,1,added,i,,3,4,DCA_se3_ag1_m_04,False,False,False,False,True
+shared|coraal|DCA_se3_ag2_m_01_1|5092|swap,coraal,DCA,DCA_se3_ag2_m_01_1,record,5092,1,1,1,swap,liked,like,4,4,DCA_se3_ag2_m_01,False,False,False,False,True
+shared|coraal|DCA_se3_ag3_f_01_1|2174|swap,coraal,DCA,DCA_se3_ag3_f_01_1,record,2174,1,1,1,swap,could,did,3,4,DCA_int_01,False,False,False,False,True
+shared|coraal|DCA_se3_ag3_m_03_1|1095|swap,coraal,DCA,DCA_se3_ag3_m_03_1,record,1095,1,1,1,swap,want,went,4,4,DCA_se3_ag3_m_03,False,False,False,False,True
+shared|coraal|DCB_se1_ag1_f_01_1|311|added,coraal,DCB,DCB_se1_ag1_f_01_1,record,311,1,0,1,added,kids,,4,4,DCB_se1_ag1_f_01,False,False,False,False,True
+shared|coraal|DCB_se1_ag1_f_03_1|4849|omitted,coraal,DCB,DCB_se1_ag1_f_03_1,record,4849,0,1,1,omitted,,have,4,4,DCB_int_01,False,False,False,False,True
+shared|coraal|DCB_se1_ag1_m_01_1|4322|omitted,coraal,DCB,DCB_se1_ag1_m_01_1,record,4322,0,1,1,omitted,,of,3,4,DCB_se1_ag1_m_01,False,False,False,False,True
+shared|coraal|DCB_se1_ag1_m_01_1|4650|added,coraal,DCB,DCB_se1_ag1_m_01_1,record,4650,1,0,1,added,we,,3,4,DCB_se1_ag1_m_01,False,False,False,False,True
+shared|coraal|DCB_se1_ag1_m_02_1|933|swap,coraal,DCB,DCB_se1_ag1_m_02_1,record,933,1,1,1,swap,they,it,4,4,DCB_se1_ag1_m_02,False,False,False,False,True
+shared|coraal|DCB_se1_ag2_f_02_1|12841|omitted,coraal,DCB,DCB_se1_ag2_f_02_1,record,12841,0,1,1,omitted,,are,3,4,DCB_se1_ag2_f_02,False,False,False,False,True
+shared|coraal|DCB_se1_ag2_f_03_1|9702|swap,coraal,DCB,DCB_se1_ag2_f_03_1,record,9702,1,1,1,swap,til,till,3,4,DCB_se1_ag2_f_03,False,False,False,False,True
+shared|coraal|DCB_se1_ag2_m_01_1|531|added,coraal,DCB,DCB_se1_ag2_m_01_1,record,531,1,0,1,added,a,,4,4,DCB_se1_ag2_m_01,False,False,False,False,True
+shared|coraal|DCB_se1_ag2_m_01_1|6203|swap,coraal,DCB,DCB_se1_ag2_m_01_1,record,6203,1,1,1,swap,no,know,4,4,DCB_se1_ag2_m_01,False,False,False,False,True
+shared|coraal|DCB_se1_ag2_m_01_1|8914|added,coraal,DCB,DCB_se1_ag2_m_01_1,record,8914,1,0,1,added,as,,4,4,DCB_se1_ag2_m_01,False,False,False,False,True
+shared|coraal|DCB_se1_ag2_m_01_1|11852|swap,coraal,DCB,DCB_se1_ag2_m_01_1,record,11852,1,1,1,swap,em,them,4,4,DCB_se1_ag2_m_01,False,False,False,False,True
+shared|coraal|DCB_se1_ag2_m_01_1|17265|swap,coraal,DCB,DCB_se1_ag2_m_01_1,record,17265,1,1,1,swap,again,if,4,4,DCB_se1_ag2_m_01,False,False,False,False,True
+shared|coraal|DCB_se1_ag2_m_02_1|2689|added,coraal,DCB,DCB_se1_ag2_m_02_1,record,2689,1,0,1,added,but,,3,4,DCB_se1_ag2_m_02,False,False,False,False,True
+shared|coraal|DCB_se1_ag2_m_02_1|3011|added,coraal,DCB,DCB_se1_ag2_m_02_1,record,3011,1,0,1,added,a,,3,4,DCB_se1_ag2_m_02,False,False,False,False,True
+shared|coraal|DCB_se1_ag2_m_02_1|3454|added,coraal,DCB,DCB_se1_ag2_m_02_1,record,3454,1,0,1,added,i,,3,4,DCB_se1_ag2_m_02,False,False,False,False,True
+shared|coraal|DCB_se1_ag3_f_01_1|7004|swap,coraal,DCB,DCB_se1_ag3_f_01_1,record,7004,1,1,1,swap,buy,bite,3,4,DCB_se1_ag3_f_01,False,False,False,False,True
+shared|coraal|DCB_se1_ag3_f_03_1|4172|swap,coraal,DCB,DCB_se1_ag3_f_03_1,record,4172,1,1,1,swap,was,is,3,4,DCB_se1_ag3_f_03,False,False,False,False,True
+shared|coraal|DCB_se1_ag3_f_03_1|7940|omitted,coraal,DCB,DCB_se1_ag3_f_03_1,record,7940,0,1,1,omitted,,like,4,4,DCB_se1_ag3_f_03,False,False,False,False,True
+shared|coraal|DCB_se1_ag3_m_03_1|7616|swap,coraal,DCB,DCB_se1_ag3_m_03_1,record,7616,1,1,1,swap,a,an,3,4,DCB_se1_ag3_m_03,False,False,False,False,True
+shared|coraal|DCB_se1_ag4_m_01_1|11946|omitted,coraal,DCB,DCB_se1_ag4_m_01_1,record,11946,0,1,1,omitted,,are,3,4,DCB_se1_ag4_m_01,False,False,False,False,True
+shared|coraal|DCB_se1_ag4_m_01_1|12202|omitted,coraal,DCB,DCB_se1_ag4_m_01_1,record,12202,0,1,1,omitted,,that,4,4,DCB_se1_ag4_m_01,False,False,False,False,True
+shared|coraal|DCB_se1_ag4_m_02_1|3180|added,coraal,DCB,DCB_se1_ag4_m_02_1,record,3180,1,0,1,added,because,,3,4,DCB_se1_ag4_m_02,False,False,False,False,True
+shared|coraal|DCB_se2_ag2_m_01_1|8968|swap,coraal,DCB,DCB_se2_ag2_m_01_1,record,8968,1,1,1,swap,can,could,3,4,DCB_int_01,False,False,False,False,True
+shared|coraal|DCB_se2_ag4_f_02_1|8993|swap,coraal,DCB,DCB_se2_ag4_f_02_1,record,8993,1,1,1,swap,with,for,4,4,DCB_se2_ag4_f_02,False,False,False,False,True
+shared|coraal|DCB_se3_ag1_m_01_1|728|added,coraal,DCB,DCB_se3_ag1_m_01_1,record,728,1,0,1,added,ch,,4,4,DCB_int_01,False,False,False,False,True
+shared|coraal|DCB_se3_ag2_f_01_1|3031|swap,coraal,DCB,DCB_se3_ag2_f_01_1,record,3031,1,1,1,swap,the,their,3,4,DCB_int_01,False,False,False,False,True
+shared|coraal|DCB_se3_ag2_f_01_1|7937|added,coraal,DCB,DCB_se3_ag2_f_01_1,record,7937,1,0,1,added,th,,3,4,DCB_int_01,False,False,False,False,True
+shared|coraal|DCB_se3_ag2_f_01_1|9723|added,coraal,DCB,DCB_se3_ag2_f_01_1,record,9723,1,0,1,added,gr,,3,4,DCB_se3_ag2_f_01,False,False,False,False,True
+shared|coraal|DCB_se3_ag3_f_01_1|4602|added,coraal,DCB,DCB_se3_ag3_f_01_1,record,4602,1,0,1,added,have,,3,4,DCB_int_01,False,False,False,False,True
+shared|coraal|DCB_se3_ag3_m_01_1|4357|swap,coraal,DCB,DCB_se3_ag3_m_01_1,record,4357,1,1,1,swap,that,the,4,4,DCB_se3_ag3_m_01,False,False,False,False,True
+shared|coraal|DCB_se3_ag3_m_01_1|8266|omitted,coraal,DCB,DCB_se3_ag3_m_01_1,record,8266,0,1,1,omitted,,have,4,4,DCB_se3_ag3_m_01,False,False,False,False,True
+shared|coraal|DCB_se3_ag3_m_02_1|1617|swap,coraal,DCB,DCB_se3_ag3_m_02_1,record,1617,1,1,1,swap,skipped,skip,3,4,DCB_se3_ag3_m_02,False,False,False,False,True
+shared|coraal|DCB_se3_ag3_m_02_1|6025|swap,coraal,DCB,DCB_se3_ag3_m_02_1,record,6025,1,1,1,swap,could,can,4,4,DCB_se3_ag3_m_02,False,False,False,False,True
+shared|coraal|DCB_se3_ag3_m_02_1|11217|omitted,coraal,DCB,DCB_se3_ag3_m_02_1,record,11217,0,1,1,omitted,,are,3,4,DCB_se3_ag3_m_02,False,False,False,False,True
+shared|coraal|DCB_se3_ag4_f_01_1|331|swap,coraal,DCB,DCB_se3_ag4_f_01_1,record,331,1,1,1,swap,is,was,4,4,DCB_se3_ag4_f_01,False,False,False,False,True
+shared|coraal|DCB_se3_ag4_f_02_1|3613|added,coraal,DCB,DCB_se3_ag4_f_02_1,record,3613,1,0,1,added,qui,,3,4,DCB_se3_ag4_f_02,False,False,False,False,True
+shared|coraal|DCB_se3_ag4_m_02_1|1075|swap,coraal,DCB,DCB_se3_ag4_m_02_1,record,1075,1,1,1,swap,a,an,4,4,DCB_int_01,False,False,False,False,True
+shared|coraal|DTA_se1_ag1_f_02_1|1862|added,coraal,DTA,DTA_se1_ag1_f_02_1,record,1862,1,0,1,added,the,,3,4,DTA_int_04,False,False,False,False,True
+shared|coraal|DTA_se1_ag1_m_02_1|879|swap,coraal,DTA,DTA_se1_ag1_m_02_1,record,879,1,1,1,swap,smutt,smut,3,4,DTA_se1_ag1_m_02,False,False,False,False,True
+shared|coraal|DTA_se1_ag3_m_02_1|534|swap,coraal,DTA,DTA_se1_ag3_m_02_1,record,534,1,1,1,swap,outdoor,outdoors,4,4,DTA_se1_ag3_m_02,False,False,False,False,True
+shared|coraal|DTA_se1_ag3_m_02_1|1879|added,coraal,DTA,DTA_se1_ag3_m_02_1,record,1879,1,0,1,added,or,,3,4,DTA_se1_ag3_m_02,False,False,False,False,True
+shared|coraal|DTA_se1_ag3_m_02_1|3442|swap,coraal,DTA,DTA_se1_ag3_m_02_1,record,3442,1,1,1,swap,nary,now,3,4,DTA_se1_ag3_m_02,False,False,False,False,True
+shared|coraal|DTA_se1_ag3_m_02_1|6131|swap,coraal,DTA,DTA_se1_ag3_m_02_1,record,6131,1,1,1,swap,di,just,3,4,DTA_se1_ag3_m_02,False,False,False,False,True
+shared|coraal|DTA_se1_ag3_m_02_1|6625|added,coraal,DTA,DTA_se1_ag3_m_02_1,record,6625,1,0,1,added,or,,4,4,DTA_se1_ag3_m_02,False,False,False,False,True
+shared|coraal|DTA_se1_ag4_f_01_1|1431|added,coraal,DTA,DTA_se1_ag4_f_01_1,record,1431,1,0,1,added,i,,3,4,DTA_se1_ag4_f_01,False,False,False,False,True
+shared|coraal|DTA_se2_ag1_f_01_1|938|omitted,coraal,DTA,DTA_se2_ag1_f_01_1,record,938,0,1,1,omitted,,ball,4,4,DTA_se2_ag1_f_01,False,False,False,False,True
+shared|coraal|DTA_se2_ag1_f_01_1|3958|swap,coraal,DTA,DTA_se2_ag1_f_01_1,record,3958,1,1,1,swap,l,it,4,4,DTA_int_04,False,False,False,False,True
+shared|coraal|DTA_se2_ag1_m_01_1|3486|swap,coraal,DTA,DTA_se2_ag1_m_01_1,record,3486,1,1,1,swap,that,the,3,4,DTA_int_07,False,False,False,False,True
+shared|coraal|DTA_se2_ag3_f_02_1|4474|added,coraal,DTA,DTA_se2_ag3_f_02_1,record,4474,1,0,1,added,am,,3,4,DTA_int_09,False,False,False,False,True
+shared|coraal|DTA_se2_ag3_m_01_1|3552|added,coraal,DTA,DTA_se2_ag3_m_01_1,record,3552,1,0,1,added,but,,3,4,DTA_se2_ag3_m_01,False,False,False,False,True
+shared|coraal|DTA_se2_ag3_m_02_1|1656|added,coraal,DTA,DTA_se2_ag3_m_02_1,record,1656,1,0,1,added,and,,3,4,DTA_se2_ag3_m_02,False,False,False,False,True
+shared|coraal|DTA_se2_ag3_m_02_1|2111|added,coraal,DTA,DTA_se2_ag3_m_02_1,record,2111,1,0,1,added,by,,4,4,DTA_se2_ag3_m_02,False,False,False,False,True
+shared|coraal|DTA_se2_ag3_m_02_1|2765|added,coraal,DTA,DTA_se2_ag3_m_02_1,record,2765,1,0,1,added,are,,3,4,DTA_se2_ag3_m_02,False,False,False,False,True
+shared|coraal|DTA_se2_ag4_f_01_1|2159|added,coraal,DTA,DTA_se2_ag4_f_01_1,record,2159,1,0,1,added,to,,4,4,DTA_se2_ag4_f_01,False,False,False,False,True
+shared|coraal|DTA_se2_ag4_f_01_1|2175|swap,coraal,DTA,DTA_se2_ag4_f_01_1,record,2175,1,1,1,swap,taking,taken,4,4,DTA_se2_ag4_f_01,False,False,False,False,True
+shared|coraal|DTA_se2_ag4_f_02_1|621|added,coraal,DTA,DTA_se2_ag4_f_02_1,record,621,1,0,1,added,sh,,3,4,DTA_se2_ag4_f_02,False,False,False,False,True
+shared|coraal|DTA_se2_ag4_f_02_1|7189|added,coraal,DTA,DTA_se2_ag4_f_02_1,record,7189,1,0,1,added,to,,4,4,DTA_se2_ag4_f_02,False,False,False,False,True
+shared|coraal|DTA_se2_ag4_m_02_1|59|added,coraal,DTA,DTA_se2_ag4_m_02_1,record,59,1,0,1,added,the,,4,4,DTA_se2_ag4_m_02,False,False,False,False,True
+shared|coraal|DTA_se2_ag4_m_02_1|1457|added,coraal,DTA,DTA_se2_ag4_m_02_1,record,1457,1,0,1,added,one,,3,4,DTA_se2_ag4_m_02,False,False,False,False,True
+shared|coraal|DTA_se3_ag1_m_03_1|2915|added,coraal,DTA,DTA_se3_ag1_m_03_1,record,2915,1,0,1,added,a,,3,4,DTA_int_01,False,False,False,False,True
+shared|coraal|DTA_se3_ag3_m_02_1|1873|omitted,coraal,DTA,DTA_se3_ag3_m_02_1,record,1873,0,1,1,omitted,,if,3,4,DTA_int_01,False,False,False,False,True
+shared|coraal|DTA_se3_ag4_m_01_1|4517|swap,coraal,DTA,DTA_se3_ag4_m_01_1,record,4517,1,1,1,swap,collection,collections,3,4,DTA_se3_ag4_m_01,False,False,False,False,True
+shared|coraal|LES_se0_ag3_f_01_1|1468|swap,coraal,LES,LES_se0_ag3_f_01_1,record,1468,1,1,1,swap,a,the,3,4,LES_se0_ag3_f_01,False,False,False,False,True
+shared|coraal|LES_se0_ag3_m_01_2|2813|omitted,coraal,LES,LES_se0_ag3_m_01_2,record,2813,0,1,1,omitted,,like,4,4,LES_se0_ag3_m_01,False,False,False,False,True
+shared|coraal|LES_se0_ag3_m_02_1|2637|added,coraal,LES,LES_se0_ag3_m_02_1,record,2637,1,0,1,added,would,,4,4,LES_se0_ag3_m_02,False,False,False,False,True
+shared|coraal|LES_se0_ag3_m_02_1|3552|added,coraal,LES,LES_se0_ag3_m_02_1,record,3552,1,0,1,added,would,,3,4,LES_se0_ag3_m_02,False,False,False,False,True
+shared|coraal|LES_se0_ag3_m_02_1|5745|omitted,coraal,LES,LES_se0_ag3_m_02_1,record,5745,0,1,1,omitted,,i,3,4,LES_int_01,False,False,False,False,True
+shared|coraal|LES_se0_ag3_m_02_1|9880|swap,coraal,LES,LES_se0_ag3_m_02_1,record,9880,1,1,1,swap,a,like,3,4,Misc,False,False,False,False,True
+shared|coraal|LES_se0_ag4_m_02_1|5631|swap,coraal,LES,LES_se0_ag4_m_02_1,record,5631,1,1,1,swap,and,when,3,4,LES_se0_ag4_m_02,False,False,False,False,True
+shared|coraal|PRV_se0_ag1_m_01_1|53|added,coraal,PRV,PRV_se0_ag1_m_01_1,record,53,1,0,1,added,is,,4,4,PRV_int_01,False,False,False,False,True
+shared|coraal|PRV_se0_ag1_m_02_1|128|added,coraal,PRV,PRV_se0_ag1_m_02_1,record,128,1,0,1,added,man,,3,4,PRV_se0_ag1_m_02,False,False,False,False,True
+shared|coraal|PRV_se0_ag2_f_01_2|586|omitted,coraal,PRV,PRV_se0_ag2_f_01_2,record,586,0,1,1,omitted,,and,4,4,PRV_se0_ag2_f_01,False,False,False,False,True
+shared|coraal|PRV_se0_ag2_m_01_1|254|swap,coraal,PRV,PRV_se0_ag2_m_01_1,record,254,1,1,1,swap,for,before,4,4,PRV_int_01,False,False,False,False,True
+shared|coraal|PRV_se0_ag2_m_02_1|2242|omitted,coraal,PRV,PRV_se0_ag2_m_02_1,record,2242,0,1,1,omitted,,yeah,4,4,PRV_se0_ag2_m_02,False,False,False,False,True
+shared|coraal|PRV_se0_ag2_m_02_1|6115|swap,coraal,PRV,PRV_se0_ag2_m_02_1,record,6115,1,1,1,swap,will,well,4,4,PRV_se0_ag2_m_02,False,False,False,False,True
+shared|coraal|PRV_se0_ag2_m_02_1|8004|added,coraal,PRV,PRV_se0_ag2_m_02_1,record,8004,1,0,1,added,will,,3,4,PRV_se0_ag2_m_02,False,False,False,False,True
+shared|coraal|PRV_se0_ag3_f_01_1|1048|swap,coraal,PRV,PRV_se0_ag3_f_01_1,record,1048,1,1,1,swap,dyke,dike,3,4,PRV_se0_ag3_f_01,False,False,False,False,True
+shared|coraal|PRV_se0_ag3_f_02_2|667|swap,coraal,PRV,PRV_se0_ag3_f_02_2,record,667,1,1,1,swap,were,where,4,4,PRV_se0_ag3_f_02,False,False,False,False,True
+shared|coraal|PRV_se0_ag3_f_02_2|5080|swap,coraal,PRV,PRV_se0_ag3_f_02_2,record,5080,1,1,1,swap,start,started,3,4,PRV_se0_ag3_f_02,False,False,False,False,True
+shared|coraal|PRV_se0_ag3_m_01_1|1870|swap,coraal,PRV,PRV_se0_ag3_m_01_1,record,1870,1,1,1,swap,em,them,4,4,PRV_se0_ag3_m_01,False,False,False,False,True
+shared|coraal|ROC_se0_ag1_m_02_1|2894|added,coraal,ROC,ROC_se0_ag1_m_02_1,record,2894,1,0,1,added,then,,4,4,ROC_se0_ag1_m_02,False,False,False,False,True
+shared|coraal|ROC_se0_ag1_m_02_1|5262|added,coraal,ROC,ROC_se0_ag1_m_02_1,record,5262,1,0,1,added,it,,4,4,ROC_se0_ag1_m_02,False,False,False,False,True
+shared|coraal|ROC_se0_ag1_m_02_1|8903|swap,coraal,ROC,ROC_se0_ag1_m_02_1,record,8903,1,1,1,swap,em,them,4,4,ROC_se0_ag1_m_02,False,False,False,False,True
+shared|coraal|ROC_se0_ag2_f_04_1|233|swap,coraal,ROC,ROC_se0_ag2_f_04_1,record,233,1,1,1,swap,there,it,4,4,ROC_se0_ag2_f_04,False,False,False,False,True
+shared|coraal|ROC_se0_ag2_f_04_1|4353|added,coraal,ROC,ROC_se0_ag2_f_04_1,record,4353,1,0,1,added,the,,3,4,ROC_se0_ag2_f_04,False,False,False,False,True
+shared|coraal|ROC_se0_ag2_f_04_1|5999|swap,coraal,ROC,ROC_se0_ag2_f_04_1,record,5999,1,1,1,swap,folk,folks,3,4,ROC_se0_ag2_f_04,False,False,False,False,True
+shared|coraal|VLD_se0_ag2_f_02_1|1173|swap,coraal,VLD,VLD_se0_ag2_f_02_1,record,1173,1,1,1,swap,rusted,rested,3,4,VLD_se0_ag2_f_02,False,False,False,False,True
+shared|coraal|VLD_se0_ag3_f_02_1|6927|swap,coraal,VLD,VLD_se0_ag3_f_02_1,record,6927,1,1,1,swap,from,for,4,4,VLD_se0_ag3_f_02,False,False,False,False,True
+shared|coraal|VLD_se0_ag3_m_01_2|411|swap,coraal,VLD,VLD_se0_ag3_m_01_2,record,411,1,1,1,swap,yup,yep,3,4,VLD_se0_ag3_m_01,False,False,False,False,True
+shared|coraal|VLD_se0_ag3_m_01_2|553|swap,coraal,VLD,VLD_se0_ag3_m_01_2,record,553,1,1,1,swap,umber,number,3,4,VLD_se0_ag3_m_01,False,False,False,False,True
+shared|coraal|VLD_se0_ag3_m_01_2|5371|added,coraal,VLD,VLD_se0_ag3_m_01_2,record,5371,1,0,1,added,will,,3,4,VLD_se0_ag3_m_01,False,False,False,False,True
+shared|coraal|VLD_se0_ag3_m_01_2|6235|swap,coraal,VLD,VLD_se0_ag3_m_01_2,record,6235,1,1,1,swap,they,there,4,4,VLD_int_01,False,False,False,False,True
+shared|coraal|VLD_se0_ag3_m_02_1|2542|added,coraal,VLD,VLD_se0_ag3_m_02_1,record,2542,1,0,1,added,a,,4,4,VLD_se0_ag3_m_02,False,False,False,False,True
+shared|coraal|VLD_se0_ag4_m_02_1|152|added,coraal,VLD,VLD_se0_ag4_m_02_1,record,152,1,0,1,added,have,,4,4,VLD_int_01,False,False,False,False,True
+shared|coraal|VLD_se0_ag4_m_02_1|4145|added,coraal,VLD,VLD_se0_ag4_m_02_1,record,4145,1,0,1,added,and,,4,4,VLD_se0_ag4_m_02,False,False,False,False,True
+shared|coraal|VLD_se0_ag4_m_02_1|5641|added,coraal,VLD,VLD_se0_ag4_m_02_1,record,5641,1,0,1,added,and,,4,4,VLD_se0_ag4_m_02,False,False,False,False,True
+shared|coraal|VLD_se0_ag4_m_02_1|7904|added,coraal,VLD,VLD_se0_ag4_m_02_1,record,7904,1,0,1,added,not,,4,4,VLD_se0_ag4_m_02,False,False,False,False,True
+shared|coraal|VLD_se0_ag4_m_02_1|8046|swap,coraal,VLD,VLD_se0_ag4_m_02_1,record,8046,1,1,1,swap,farm,pond,4,4,VLD_se0_ag4_m_02,False,False,False,False,True
+shared|earnings22|2020-Annual-Results-Call-Recording|4332|added,earnings22,African,2020-Annual-Results-Call-Recording,record,4332,1,0,1,added,a,,3,4,2,False,False,False,False,True
+shared|earnings22|2020-Annual-Results-Call-Recording|8758|added,earnings22,African,2020-Annual-Results-Call-Recording,record,8758,1,0,1,added,a,,4,4,2,False,False,False,False,True
+shared|earnings22|2020-Annual-Results-Call-Recording|8918|swap,earnings22,African,2020-Annual-Results-Call-Recording,record,8918,1,1,1,swap,cedis,cds,4,4,13,False,False,False,False,True
+shared|earnings22|4329526|564|swap,earnings22,Spanish/Portuguese,4329526,record,564,1,1,1,swap,living,leading,3,4,1,False,False,False,False,True
+shared|earnings22|4329526|2552|swap,earnings22,Spanish/Portuguese,4329526,record,2552,1,1,1,swap,covid,quarter,3,4,4,False,False,False,False,True
+shared|earnings22|4329526|4812|added,earnings22,Spanish/Portuguese,4329526,record,4812,1,0,1,added,ve,,4,4,15,False,False,False,False,True
+shared|earnings22|4430051|3781|swap,earnings22,Asian,4430051,record,3781,1,1,1,swap,group,growth,4,4,20,False,False,False,False,True
+shared|earnings22|4450488|1503|swap,earnings22,Slavic,4450488,record,1503,1,1,1,swap,we,i,4,4,3,False,False,False,False,True
+shared|earnings22|4453225|794|swap,earnings22,English,4453225,record,794,1,1,1,swap,ridge,bridge,4,4,0,False,False,False,False,True
+shared|earnings22|4453225|1087|omitted,earnings22,English,4453225,record,1087,0,1,1,omitted,,the,3,4,0,False,False,False,False,True
+shared|earnings22|4453225|1831|swap,earnings22,English,4453225,record,1831,1,1,1,swap,al,or,4,4,0,False,False,False,False,True
+shared|earnings22|4463259|771|swap,earnings22,Spanish/Portuguese,4463259,record,771,1,1,1,swap,oil,global,3,4,2,False,False,False,False,True
+shared|earnings22|4463259|6707|swap,earnings22,Spanish/Portuguese,4463259,record,6707,1,1,1,swap,vision,reason,3,4,9,False,False,False,False,True
+shared|earnings22|4463693|1492|swap,earnings22,Asian,4463693,record,1492,1,1,1,swap,our,your,3,4,2,False,False,False,False,True
+shared|earnings22|4463693|1966|swap,earnings22,Asian,4463693,record,1966,1,1,1,swap,you,we,3,4,4,False,False,False,False,True
+shared|earnings22|4463693|2668|swap,earnings22,Asian,4463693,record,2668,1,1,1,swap,issue,issues,3,4,6,False,False,False,False,True
+shared|earnings22|4466607|437|swap,earnings22,Other Romance,4466607,record,437,1,1,1,swap,of,in,4,4,1,False,False,False,False,True
+shared|earnings22|4466607|7729|swap,earnings22,Other Romance,4466607,record,7729,1,1,1,swap,products,product,3,4,12,False,False,False,False,True
+shared|earnings22|4466718|459|swap,earnings22,Spanish/Portuguese,4466718,record,459,1,1,1,swap,the,a,4,4,1,False,False,False,False,True
+shared|earnings22|4466718|9632|swap,earnings22,Spanish/Portuguese,4466718,record,9632,1,1,1,swap,product,products,4,4,21,False,False,False,False,True
+shared|earnings22|4467071|276|swap,earnings22,Spanish/Portuguese,4467071,record,276,1,1,1,swap,a,any,4,4,1,False,False,False,False,True
+shared|earnings22|4467717|7727|swap,earnings22,Spanish/Portuguese,4467717,record,7727,1,1,1,swap,were,are,3,4,16,False,False,False,False,True
+shared|earnings22|4468639|981|swap,earnings22,Spanish/Portuguese,4468639,record,981,1,1,1,swap,profit,process,4,4,1,False,False,False,False,True
+shared|earnings22|4468639|5468|swap,earnings22,Spanish/Portuguese,4468639,record,5468,1,1,1,swap,option,auction,4,4,17,False,False,False,False,True
+shared|earnings22|4468715|2596|swap,earnings22,Other Romance,4468715,record,2596,1,1,1,swap,end,and,4,4,1,False,False,False,False,True
+shared|earnings22|4468715|3830|added,earnings22,Other Romance,4468715,record,3830,1,0,1,added,that,,3,4,1,False,False,False,False,True
+shared|earnings22|4468715|5762|swap,earnings22,Other Romance,4468715,record,5762,1,1,1,swap,positions,authorizations,4,4,2,False,False,False,False,True
+shared|earnings22|4468715|7335|swap,earnings22,Other Romance,4468715,record,7335,1,1,1,swap,debit,ebitda,4,4,6,False,False,False,False,True
+shared|earnings22|4468715|10046|added,earnings22,Other Romance,4468715,record,10046,1,0,1,added,the,,3,4,9,False,False,False,False,True
+shared|earnings22|4468715|15079|added,earnings22,Other Romance,4468715,record,15079,1,0,1,added,in,,4,4,16,False,False,False,False,True
+shared|earnings22|4469184|1534|added,earnings22,Spanish/Portuguese,4469184,record,1534,1,0,1,added,know,,4,4,2,False,False,False,False,True
+shared|earnings22|4469184|4505|swap,earnings22,Spanish/Portuguese,4469184,record,4505,1,1,1,swap,disposal,disposals,4,4,7,False,False,False,False,True
+shared|earnings22|4469528|2179|swap,earnings22,Spanish/Portuguese,4469528,record,2179,1,1,1,swap,size,side,4,4,3,False,False,False,False,True
+shared|earnings22|4469528|2537|swap,earnings22,Spanish/Portuguese,4469528,record,2537,1,1,1,swap,yuban,urban,4,4,3,False,False,False,False,True
+shared|earnings22|4469836|1872|added,earnings22,Spanish/Portuguese,4469836,record,1872,1,0,1,added,..,,3,4,1,False,False,False,False,True
+shared|earnings22|4469836|2836|swap,earnings22,Spanish/Portuguese,4469836,record,2836,1,1,1,swap,in,on,4,4,2,False,False,False,False,True
+shared|earnings22|4469836|3443|added,earnings22,Spanish/Portuguese,4469836,record,3443,1,0,1,added,..,,4,4,2,False,False,False,False,True
+shared|earnings22|4469836|6816|swap,earnings22,Spanish/Portuguese,4469836,record,6816,1,1,1,swap,but,when,4,4,5,False,False,False,False,True
+shared|earnings22|4470010|2247|omitted,earnings22,Asian,4470010,record,2247,0,1,1,omitted,,booming,3,4,5,False,False,False,False,True
+shared|earnings22|4470253|3303|swap,earnings22,Slavic,4470253,record,3303,1,1,1,swap,the,there,4,4,3,False,False,False,False,True
+shared|earnings22|4470290|782|swap,earnings22,Spanish/Portuguese,4470290,record,782,1,1,1,swap,capitalize,capitalized,4,4,5,False,False,False,False,True
+shared|earnings22|4470595|437|swap,earnings22,Spanish/Portuguese,4470595,record,437,1,1,1,swap,rating,ratio,4,4,1,False,False,False,False,True
+shared|earnings22|4470595|3764|swap,earnings22,Spanish/Portuguese,4470595,record,3764,1,1,1,swap,the,a,4,4,8,False,False,False,False,True
+shared|earnings22|4470595|6118|added,earnings22,Spanish/Portuguese,4470595,record,6118,1,0,1,added,to,,3,4,15,False,False,False,False,True
+shared|earnings22|4470684|5675|added,earnings22,English,4470684,record,5675,1,0,1,added,a,,4,4,0,False,False,False,False,True
+shared|earnings22|4471586|856|omitted,earnings22,Slavic,4471586,record,856,0,1,1,omitted,,debt,3,4,2,False,False,False,False,True
+shared|earnings22|4471606|3330|omitted,earnings22,Asian,4471606,record,3330,0,1,1,omitted,,the,4,4,3,False,False,False,False,True
+shared|earnings22|4471606|5904|swap,earnings22,Asian,4471606,record,5904,1,1,1,swap,say,sell,4,4,7,False,False,False,False,True
+shared|earnings22|4471606|6602|swap,earnings22,Asian,4471606,record,6602,1,1,1,swap,try,tried,3,4,2,False,False,False,False,True
+shared|earnings22|4471606|8240|swap,earnings22,Asian,4471606,record,8240,1,1,1,swap,mix,with,3,4,2,False,False,False,False,True
+shared|earnings22|4471606|8484|swap,earnings22,Asian,4471606,record,8484,1,1,1,swap,players,now,4,4,2,False,False,False,False,True
+shared|earnings22|4471606|8784|added,earnings22,Asian,4471606,record,8784,1,0,1,added,other,,3,4,2,False,False,False,False,True
+shared|earnings22|4471606|9108|omitted,earnings22,Asian,4471606,record,9108,0,1,1,omitted,,the,3,4,2,False,False,False,False,True
+shared|earnings22|4471961|1165|added,earnings22,Slavic,4471961,record,1165,1,0,1,added,have,,3,4,2,False,False,False,False,True
+shared|earnings22|4472895|2219|added,earnings22,Asian,4472895,record,2219,1,0,1,added,a,,3,4,2,False,False,False,False,True
+shared|earnings22|4474506|761|omitted,earnings22,English,4474506,record,761,0,1,1,omitted,,of,3,4,1,False,False,False,False,True
+shared|earnings22|4474506|5115|swap,earnings22,English,4474506,record,5115,1,1,1,swap,a,the,3,4,4,False,False,False,False,True
+shared|earnings22|4475486|1750|added,earnings22,Asian,4475486,record,1750,1,0,1,added,the,,4,4,3,False,False,False,False,True
+shared|earnings22|4480850|1235|swap,earnings22,Germanic,4480850,record,1235,1,1,1,swap,ppe,pp,4,4,1,False,False,False,False,True
+shared|earnings22|4480850|4564|swap,earnings22,Germanic,4480850,record,4564,1,1,1,swap,a,the,3,4,8,False,False,False,False,True
+shared|earnings22|4481552|362|swap,earnings22,Asian,4481552,record,362,1,1,1,swap,yeah,see,3,4,0,False,False,False,False,True
+shared|earnings22|4481552|479|swap,earnings22,Asian,4481552,record,479,1,1,1,swap,and,then,3,4,0,False,False,False,False,True
+shared|earnings22|4481552|4019|swap,earnings22,Asian,4481552,record,4019,1,1,1,swap,of,our,4,4,4,False,False,False,False,True
+shared|earnings22|4481552|8513|added,earnings22,Asian,4481552,record,8513,1,0,1,added,a,,4,4,4,False,False,False,False,True
+shared|earnings22|4481601|1520|added,earnings22,English,4481601,record,1520,1,0,1,added,..,,3,4,1,False,False,False,False,True
+shared|earnings22|4481601|5039|swap,earnings22,English,4481601,record,5039,1,1,1,swap,plan,plans,4,4,6,False,False,False,False,True
+shared|earnings22|4481952|9249|swap,earnings22,English,4481952,record,9249,1,1,1,swap,earlier,early,4,4,16,False,False,False,False,True
+shared|earnings22|4481967|5213|added,earnings22,Asian,4481967,record,5213,1,0,1,added,to,,3,4,8,False,False,False,False,True
+shared|earnings22|4482264|759|swap,earnings22,Spanish/Portuguese,4482264,record,759,1,1,1,swap,ecol,eco,3,4,1,False,False,False,False,True
+shared|earnings22|4482264|2100|swap,earnings22,Spanish/Portuguese,4482264,record,2100,1,1,1,swap,will,would,4,4,1,False,False,False,False,True
+shared|earnings22|4482264|2108|swap,earnings22,Spanish/Portuguese,4482264,record,2108,1,1,1,swap,these,this,3,4,1,False,False,False,False,True
+shared|earnings22|4482311|5212|added,earnings22,Other Romance,4482311,record,5212,1,0,1,added,a,,4,4,1,False,False,False,False,True
+shared|earnings22|4482311|10328|swap,earnings22,Other Romance,4482311,record,10328,1,1,1,swap,th,that,4,4,0,False,False,False,False,True
+shared|earnings22|4482569|1476|omitted,earnings22,Asian,4482569,record,1476,0,1,1,omitted,,base,3,4,3,False,False,False,False,True
+shared|earnings22|4482569|2546|swap,earnings22,Asian,4482569,record,2546,1,1,1,swap,will,would,4,4,5,False,False,False,False,True
+shared|earnings22|4482569|3543|omitted,earnings22,Asian,4482569,record,3543,0,1,1,omitted,,rituximab,3,4,6,False,False,False,False,True
+shared|earnings22|4482609|8137|added,earnings22,Spanish/Portuguese,4482609,record,8137,1,0,1,added,in,,3,4,2,False,False,False,False,True
+shared|earnings22|4482613|6655|swap,earnings22,Asian,4482613,record,6655,1,1,1,swap,were,are,4,4,3,False,False,False,False,True
+shared|earnings22|4482613|7957|added,earnings22,Asian,4482613,record,7957,1,0,1,added,the,,3,4,2,False,False,False,False,True
+shared|earnings22|4482682|1201|added,earnings22,Germanic,4482682,record,1201,1,0,1,added,the,,4,4,2,False,False,False,False,True
+shared|earnings22|4482682|3388|swap,earnings22,Germanic,4482682,record,3388,1,1,1,swap,just,it,4,4,0,False,False,False,False,True
+shared|earnings22|4482682|5452|added,earnings22,Germanic,4482682,record,5452,1,0,1,added,then,,3,4,1,False,False,False,False,True
+shared|earnings22|4482976|5373|swap,earnings22,English,4482976,record,5373,1,1,1,swap,the,a,4,4,9,False,False,False,False,True
+shared|earnings22|4483046|1249|added,earnings22,Asian,4483046,record,1249,1,0,1,added,and,,4,4,0,False,False,False,False,True
+shared|earnings22|4483046|1413|swap,earnings22,Asian,4483046,record,1413,1,1,1,swap,both,booked,4,4,1,False,False,False,False,True
+shared|earnings22|4483046|2441|added,earnings22,Asian,4483046,record,2441,1,0,1,added,of,,4,4,1,False,False,False,False,True
+shared|earnings22|4483046|2595|omitted,earnings22,Asian,4483046,record,2595,0,1,1,omitted,,the,3,4,1,False,False,False,False,True
+shared|earnings22|4483320|4852|swap,earnings22,Germanic,4483320,record,4852,1,1,1,swap,cup,cut,4,4,3,False,False,False,False,True
+shared|earnings22|4483320|5785|omitted,earnings22,Germanic,4483320,record,5785,0,1,1,omitted,,in,4,4,3,False,False,False,False,True
+shared|earnings22|4483338|7538|swap,earnings22,Germanic,4483338,record,7538,1,1,1,swap,wondering,wonder,4,4,8,False,False,False,False,True
+shared|earnings22|4483589|531|swap,earnings22,Germanic,4483589,record,531,1,1,1,swap,share,shares,4,4,2,False,False,False,False,True
+shared|earnings22|4483589|2643|omitted,earnings22,Germanic,4483589,record,2643,0,1,1,omitted,,cmd,3,4,2,False,False,False,False,True
+shared|earnings22|4483589|6271|swap,earnings22,Germanic,4483589,record,6271,1,1,1,swap,basis,base,3,4,4,False,False,False,False,True
+shared|earnings22|4483589|9727|added,earnings22,Germanic,4483589,record,9727,1,0,1,added,a,,4,4,2,False,False,False,False,True
+shared|earnings22|4483589|13434|swap,earnings22,Germanic,4483589,record,13434,1,1,1,swap,you,we,4,4,3,False,False,False,False,True
+shared|earnings22|4483670|154|omitted,earnings22,Other Romance,4483670,record,154,0,1,1,omitted,,re,3,4,0,False,False,False,False,True
+shared|earnings22|4483670|1702|swap,earnings22,Other Romance,4483670,record,1702,1,1,1,swap,cargos,cargoes,4,4,2,False,False,False,False,True
+shared|earnings22|4483670|3164|omitted,earnings22,Other Romance,4483670,record,3164,0,1,1,omitted,,that,3,4,4,False,False,False,False,True
+shared|earnings22|4483678|513|swap,earnings22,English,4483678,record,513,1,1,1,swap,our,a,4,4,2,False,False,False,False,True
+shared|earnings22|4484146|8838|added,earnings22,Other Romance,4484146,record,8838,1,0,1,added,..,,4,4,9,False,False,False,False,True
+shared|earnings22|4484942|92|added,earnings22,Germanic,4484942,record,92,1,0,1,added,we,,4,4,1,False,False,False,False,True
+shared|earnings22|4484942|2795|swap,earnings22,Germanic,4484942,record,2795,1,1,1,swap,segments,segment,4,4,3,False,False,False,False,True
+shared|earnings22|4484942|4591|swap,earnings22,Germanic,4484942,record,4591,1,1,1,swap,costs,cost,4,4,2,False,False,False,False,True
+shared|earnings22|4484942|6809|swap,earnings22,Germanic,4484942,record,6809,1,1,1,swap,although,also,4,4,2,False,False,False,False,True
+shared|earnings22|4485192|5432|omitted,earnings22,English,4485192,record,5432,0,1,1,omitted,,and,4,4,5,False,False,False,False,True
+shared|earnings22|4485206|4946|added,earnings22,English,4485206,record,4946,1,0,1,added,to,,4,4,12,False,False,False,False,True
+shared|earnings22|4485244|6799|swap,earnings22,English,4485244,record,6799,1,1,1,swap,in,and,3,4,1,False,False,False,False,True
+shared|earnings22|MP3-A|4166|swap,earnings22,African,MP3-A,record,4166,1,1,1,swap,the,a,4,4,5,False,False,False,False,True
+shared|earnings22|MP3-A|5149|swap,earnings22,African,MP3-A,record,5149,1,1,1,swap,previous,period,4,4,8,False,False,False,False,True
+shared|earnings22|MP3-A|5717|swap,earnings22,African,MP3-A,record,5717,1,1,1,swap,award,world,4,4,8,False,False,False,False,True
+shared|earnings22|MP3-A|7534|omitted,earnings22,African,MP3-A,record,7534,0,1,1,omitted,,is,3,4,14,False,False,False,False,True
+shared|edacc|EDACC-C05_P0|3219|added,edacc,test,EDACC-C05_P0,record,3219,1,0,1,added,like,,5,6,EDACC-C05-B,False,False,False,False,True
+shared|edacc|EDACC-C16|1031|added,edacc,dev,EDACC-C16,record,1031,1,0,1,added,and,,5,6,EDACC-C16-A,False,False,False,False,True
+shared|edacc|EDACC-C18|1339|omitted,edacc,dev,EDACC-C18,record,1339,0,1,1,omitted,,there,5,6,EDACC-C18-B,False,False,False,False,True
+shared|edacc|EDACC-C18|1429|swap,edacc,dev,EDACC-C18,record,1429,1,1,1,swap,shifts,shift,4,6,EDACC-C18-A,False,False,False,False,True
+shared|edacc|EDACC-C22|2438|swap,edacc,dev,EDACC-C22,record,2438,1,1,1,swap,on,or,5,6,EDACC-C22-B,False,False,False,False,True
+shared|edacc|EDACC-C22|3121|added,edacc,dev,EDACC-C22,record,3121,1,0,1,added,at,,4,6,EDACC-C22-A,False,False,False,False,True
+shared|edacc|EDACC-C23_P2|1104|omitted,edacc,dev,EDACC-C23_P2,record,1104,0,1,1,omitted,,this,4,6,EDACC-C23-B,False,False,False,False,True
+shared|edacc|EDACC-C23_P2|2246|swap,edacc,dev,EDACC-C23_P2,record,2246,1,1,1,swap,is,was,5,6,EDACC-C23-A,False,False,False,False,True
+shared|edacc|EDACC-C29_P2|6813|added,edacc,test,EDACC-C29_P2,record,6813,1,0,1,added,it,,6,6,EDACC-C29-A,False,False,False,False,True
+shared|edacc|EDACC-C31_P2|457|swap,edacc,test,EDACC-C31_P2,record,457,1,1,1,swap,planned,plan,4,6,EDACC-C31-A,False,False,False,False,True
+shared|edacc|EDACC-C33_P1|2656|added,edacc,dev,EDACC-C33_P1,record,2656,1,0,1,added,proc,,5,6,EDACC-C33-B,False,False,False,False,True
+shared|edacc|EDACC-C33_P1|6296|swap,edacc,dev,EDACC-C33_P1,record,6296,1,1,1,swap,motivation,motivated,4,6,EDACC-C33-A,False,False,False,False,True
+shared|edacc|EDACC-C34|1710|swap,edacc,test,EDACC-C34,record,1710,1,1,1,swap,well,so,6,6,EDACC-C34-A,False,False,False,False,True
+shared|edacc|EDACC-C34|1908|swap,edacc,test,EDACC-C34,record,1908,1,1,1,swap,certainly,steadily,6,6,EDACC-C34-A,False,False,False,False,True
+shared|edacc|EDACC-C35_P2|1624|added,edacc,test,EDACC-C35_P2,record,1624,1,0,1,added,will,,6,6,EDACC-C35-B,False,False,False,False,True
+shared|edacc|EDACC-C35_P3|216|swap,edacc,test,EDACC-C35_P3,record,216,1,1,1,swap,were,are,6,6,EDACC-C35-B,False,False,False,False,True
+shared|edacc|EDACC-C38_P1|3419|omitted,edacc,test,EDACC-C38_P1,record,3419,0,1,1,omitted,,nida,4,6,EDACC-C38-A,False,False,False,False,True
+shared|edacc|EDACC-C40_P3|1862|added,edacc,dev,EDACC-C40_P3,record,1862,1,0,1,added,whole,,6,6,EDACC-C40-A,False,False,False,False,True
+shared|edacc|EDACC-C43_P1|1359|swap,edacc,dev,EDACC-C43_P1,record,1359,1,1,1,swap,they,the,4,6,EDACC-C43-A,False,False,False,False,True
+shared|edacc|EDACC-C45|1197|omitted,edacc,test,EDACC-C45,record,1197,0,1,1,omitted,,lot,5,6,EDACC-C45-A,False,False,False,False,True
+shared|edacc|EDACC-C47_P1|989|swap,edacc,test,EDACC-C47_P1,record,989,1,1,1,swap,loved,love,6,6,EDACC-C47-A,False,False,False,False,True
+shared|edacc|EDACC-C53|2580|swap,edacc,dev,EDACC-C53,record,2580,1,1,1,swap,are,have,6,6,EDACC-C53-B,False,False,False,False,True
+shared|edacc|EDACC-C53|4357|omitted,edacc,dev,EDACC-C53,record,4357,0,1,1,omitted,,of,4,6,EDACC-C53-A,False,False,False,False,True
+shared|edacc|EDACC-C54|1459|added,edacc,dev,EDACC-C54,record,1459,1,0,1,added,yeah,,6,6,EDACC-C54-B,False,False,False,False,True
+shared|edacc|EDACC-C60|1793|swap,edacc,test,EDACC-C60,record,1793,1,1,1,swap,worry,worried,4,6,EDACC-C60-B,False,False,False,False,True
+shared|edacc|EDACC-C62|428|added,edacc,dev,EDACC-C62,record,428,1,0,1,added,a,,4,6,EDACC-C62-A,False,False,False,False,True
+shared|edacc|EDACC-C62|1549|omitted,edacc,dev,EDACC-C62,record,1549,0,1,1,omitted,,a,4,6,EDACC-C62-A,False,False,False,False,True
+shared|edacc|EDACC-C67|826|swap,edacc,test,EDACC-C67,record,826,1,1,1,swap,walking,working,5,6,EDACC-C67-A,False,False,False,False,True
+shared|scotus|08-1423|5261|omitted,scotus,OT2010,08-1423,record,5261,0,1,1,omitted,,of,3,4,MR. PANNER,False,False,False,False,True
+shared|scotus|08-1438|4963|added,scotus,OT2010,08-1438,record,4963,1,0,1,added,is,,4,4,JUSTICE BREYER,False,False,False,False,True
+shared|scotus|09-11556|8275|swap,scotus,OT2010,09-11556,record,8275,1,1,1,swap,an,and,4,4,JUSTICE BREYER,False,False,False,False,True
+shared|scotus|09-1163|2911|swap,scotus,OT2010,09-1163,record,2911,1,1,1,swap,circuit,circuits,4,4,JUSTICE GINSBURG,False,False,False,False,True
+shared|scotus|09-1163|5374|added,scotus,OT2010,09-1163,record,5374,1,0,1,added,i,,3,4,MR. YANG,False,False,False,False,True
+shared|scotus|09-1227|4847|added,scotus,OT2010,09-1227,record,4847,1,0,1,added,the,,4,4,JUSTICE KENNEDY,False,False,False,False,True
+shared|scotus|09-1279|4112|swap,scotus,OT2010,09-1279,record,4112,1,1,1,swap,yes,yeah,3,4,JUSTICE SCALIA,False,False,False,False,True
+shared|scotus|09-1403|1216|swap,scotus,OT2010,09-1403,record,1216,1,1,1,swap,matrixx,matrix,4,4,MR. BOIES,False,False,False,False,True
+shared|scotus|09-1403|2726|swap,scotus,OT2010,09-1403,record,2726,1,1,1,swap,a,the,4,4,JUSTICE KENNEDY,False,False,False,False,True
+shared|scotus|09-1454|846|added,scotus,OT2010,09-1454,record,846,1,0,1,added,has,,4,4,JUSTICE GINSBURG,False,False,False,False,True
+shared|scotus|09-1454|9102|swap,scotus,OT2010,09-1454,record,9102,1,1,1,swap,in,of,4,4,MR. KROGER,False,False,False,False,True
+shared|scotus|09-1498|178|swap,scotus,OT2010,09-1498,record,178,1,1,1,swap,bloate,bloat,3,4,MR. ROBERTS,False,False,False,False,True
+shared|scotus|09-479|4388|swap,scotus,OT2010,09-479,record,4388,1,1,1,swap,except,accept,3,4,JUSTICE SOTOMAYOR,False,False,False,False,True
+shared|scotus|09-520|2806|swap,scotus,OT2010,09-520,record,2806,1,1,1,swap,can,could,4,4,MS. SHERRY,False,False,False,False,True
+shared|scotus|09-520|3555|added,scotus,OT2010,09-520,record,3555,1,0,1,added,the,,4,4,MS. SHERRY,False,False,False,False,True
+shared|scotus|09-520|6888|swap,scotus,OT2010,09-520,record,6888,1,1,1,swap,exceptions,exemptions,4,4,CHIEF JUSTICE ROBERTS,False,False,False,False,True
+shared|scotus|09-525|7043|added,scotus,OT2010,09-525,record,7043,1,0,1,added,you,,4,4,MR. FREDERICK,False,False,False,False,True
+shared|scotus|09-529|8300|added,scotus,OT2010,09-529,record,8300,1,0,1,added,that,,4,4,MR. GETCHELL,False,False,False,False,True
+shared|scotus|09-530|1722|omitted,scotus,OT2010,09-530,record,1722,0,1,1,omitted,,that,4,4,GENERAL KATYAL,False,False,False,False,True
+shared|scotus|09-530|4883|swap,scotus,OT2010,09-530,record,4883,1,1,1,swap,case,cases,3,4,MR. STORMER,False,False,False,False,True
+shared|scotus|09-530|9898|omitted,scotus,OT2010,09-530,record,9898,0,1,1,omitted,,and,3,4,GENERAL KATYAL,False,False,False,False,True
+shared|scotus|09-5801|293|added,scotus,OT2010,09-5801,record,293,1,0,1,added,at,,3,4,MR. HUBACHEK,False,False,False,False,True
+shared|scotus|09-5801|412|omitted,scotus,OT2010,09-5801,record,412,0,1,1,omitted,,under,4,4,MR. HUBACHEK,False,False,False,False,True
+shared|scotus|09-5801|5007|added,scotus,OT2010,09-5801,record,5007,1,0,1,added,a,,4,4,MR. KNEEDLER,False,False,False,False,True
+shared|scotus|09-587|7163|swap,scotus,OT2010,09-587,record,7163,1,1,1,swap,gunner,gunnar,4,4,MR. GARDNER,False,False,False,False,True
+shared|scotus|09-587|10254|swap,scotus,OT2010,09-587,record,10254,1,1,1,swap,aedpa,edpa,3,4,MR. COLOMBO,False,False,False,False,True
+shared|scotus|09-6822|3048|added,scotus,OT2010,09-6822,record,3048,1,0,1,added,to,,4,4,JUSTICE BREYER,False,False,False,False,True
+shared|scotus|09-6822|4699|omitted,scotus,OT2010,09-6822,record,4699,0,1,1,omitted,,author,4,4,JUSTICE BREYER,False,False,False,False,True
+shared|scotus|09-6822|5079|swap,scotus,OT2010,09-6822,record,5079,1,1,1,swap,is,does,3,4,JUSTICE ALITO,False,False,False,False,True
+shared|scotus|09-751|551|swap,scotus,OT2010,09-751,record,551,1,1,1,swap,there,it,3,4,MR. SUMMERS,False,False,False,False,True
+shared|scotus|09-834|1033|added,scotus,OT2010,09-834,record,1033,1,0,1,added,failing,,3,4,JUSTICE BREYER,False,False,False,False,True
+shared|scotus|09-834|4170|omitted,scotus,OT2010,09-834,record,4170,0,1,1,omitted,,that,4,4,MR. WALL,False,False,False,False,True
+shared|scotus|09-834|5829|omitted,scotus,OT2010,09-834,record,5829,0,1,1,omitted,,that,4,4,MR. PHILLIPS,False,False,False,False,True
+shared|scotus|09-834|9037|swap,scotus,OT2010,09-834,record,9037,1,1,1,swap,this,the,4,4,MR. KASTER,False,False,False,False,True
+shared|scotus|09-868|4555|swap,scotus,OT2010,09-868,record,4555,1,1,1,swap,kholis,coleys,4,4,MS. MIZNER,False,False,False,False,True
+shared|scotus|09-907|9728|omitted,scotus,OT2010,09-907,record,9728,0,1,1,omitted,,you,4,4,CHIEF JUSTICE ROBERTS,False,False,False,False,True
+shared|scotus|10-114|8919|added,scotus,OT2010,10-114,record,8919,1,0,1,added,where,,4,4,MR. STANCIL,False,False,False,False,True
+shared|scotus|10-114|9235|added,scotus,OT2010,10-114,record,9235,1,0,1,added,in,,4,4,MR. STANCIL,False,False,False,False,True
+shared|scotus|10-235|8032|swap,scotus,OT2010,10-235,record,8032,1,1,1,swap,fela,fila,3,4,MR. FREDERICK,False,False,False,False,True
+shared|scotus|10-235|8679|swap,scotus,OT2010,10-235,record,8679,1,1,1,swap,hylton,hilton,4,4,MR. FREDERICK,False,False,False,False,True
+shared|scotus|10-290|4230|swap,scotus,OT2010,10-290,record,4230,1,1,1,swap,parties,party,4,4,JUSTICE ALITO,False,False,False,False,True
+shared|scotus|10-98|3765|swap,scotus,OT2010,10-98,record,3765,1,1,1,swap,whren,wren,4,4,MR. GELERNT,False,False,False,False,True
+shared|scotus|10-98|5560|swap,scotus,OT2010,10-98,record,5560,1,1,1,swap,you,he,3,4,CHIEF JUSTICE ROBERTS,False,False,False,False,True
+shared|scotus|15-1204_OT2017|5310|swap,scotus,OT2017,15-1204_OT2017,record,5310,1,1,1,swap,here,there,4,4,MR. ARULANANTHAM,False,False,False,False,True
+shared|scotus|15-1439|7831|omitted,scotus,OT2017,15-1439,record,7831,0,1,1,omitted,,but,3,4,JUSTICE GORSUCH,False,False,False,False,True
+shared|scotus|15-1498_OT2017|3450|swap,scotus,OT2017,15-1498_OT2017,record,3450,1,1,1,swap,acca,aca,4,4,JUSTICE BREYER,False,False,False,False,True
+shared|scotus|15-1498_OT2017|4255|added,scotus,OT2017,15-1498_OT2017,record,4255,1,0,1,added,you,,3,4,JUSTICE GORSUCH,False,False,False,False,True
+shared|scotus|15-1498_OT2017|6500|omitted,scotus,OT2017,15-1498_OT2017,record,6500,0,1,1,omitted,,the,3,4,MR. ROSENKRANZ,False,False,False,False,True
+shared|scotus|15-1498_OT2017|8134|swap,scotus,OT2017,15-1498_OT2017,record,8134,1,1,1,swap,aggregated,aggravated,4,4,MR. ROSENKRANZ,False,False,False,False,True
+shared|scotus|15-1498_OT2017|9278|swap,scotus,OT2017,15-1498_OT2017,record,9278,1,1,1,swap,acca,aca,3,4,MR. KNEEDLER,False,False,False,False,True
+shared|scotus|16-1435|4930|swap,scotus,OT2017,16-1435,record,4930,1,1,1,swap,discuss,discussed,4,4,CHIEF JUSTICE ROBERTS,False,False,False,False,True
+shared|scotus|16-1435|8411|added,scotus,OT2017,16-1435,record,8411,1,0,1,added,have,,3,4,JUSTICE ALITO,False,False,False,False,True
+shared|scotus|16-1466|2840|added,scotus,OT2017,16-1466,record,2840,1,0,1,added,if,,3,4,MR. MESSENGER,False,False,False,False,True
+shared|scotus|16-402|9504|swap,scotus,OT2017,16-402,record,9504,1,1,1,swap,that,the,4,4,MR. DREEBEN,False,False,False,False,True
+shared|scotus|16-476|1750|omitted,scotus,OT2017,16-476,record,1750,0,1,1,omitted,,subsection,3,4,MR. OLSON,False,False,False,False,True
+shared|scotus|16-476|1968|added,scotus,OT2017,16-476,record,1968,1,0,1,added,on,,4,4,MR. OLSON,False,False,False,False,True
+shared|scotus|17-155|5676|omitted,scotus,OT2017,17-155,record,5676,0,1,1,omitted,,of,4,4,MS. KOVNER,False,False,False,False,True
+shared|scotus|20-1009|3942|swap,scotus,OT2021,20-1009,record,3942,1,1,1,swap,aedpa,edpa,4,4,MR. ROYSDEN,False,False,False,False,True
+shared|scotus|20-1009|8439|omitted,scotus,OT2021,20-1009,record,8439,0,1,1,omitted,,court,4,4,JUSTICE SOTOMAYOR,False,False,False,False,True
+shared|scotus|20-1034|10092|swap,scotus,OT2021,20-1034,record,10092,1,1,1,swap,it,a,4,4,JUSTICE BREYER,False,False,False,False,True
+shared|scotus|20-1114|10959|swap,scotus,OT2021,20-1114,record,10959,1,1,1,swap,cost,costs,3,4,MR. MICHEL,False,False,False,False,True
+shared|scotus|20-1410|2364|added,scotus,OT2021,20-1410,record,2364,1,0,1,added,provision,,4,4,MR. ROBBINS,False,False,False,False,True
+shared|scotus|20-1530|19339|swap,scotus,OT2021,20-1530,record,19339,1,1,1,swap,in,on,3,4,MS. BRINKMANN,False,False,False,False,True
+shared|scotus|20-1566|7856|swap,scotus,OT2021,20-1566,record,7856,1,1,1,swap,haled,hailed,3,4,MR. STAUBER,False,False,False,False,True
+shared|scotus|20-1641|11211|added,scotus,OT2021,20-1641,record,11211,1,0,1,added,we,,3,4,MR. WAXMAN,False,False,False,False,True
+shared|scotus|20-5279|1197|swap,scotus,OT2021,20-5279,record,1197,1,1,1,swap,used,use,3,4,JUSTICE ALITO,False,False,False,False,True
+shared|scotus|20-5279|6146|swap,scotus,OT2021,20-5279,record,6146,1,1,1,swap,was,is,4,4,MS. ROSS,False,False,False,False,True
+shared|scotus|20-601|3242|added,scotus,OT2021,20-601,record,3242,1,0,1,added,main,,3,4,JUSTICE KAGAN,False,False,False,False,True
+shared|scotus|20-804|1767|added,scotus,OT2021,20-804,record,1767,1,0,1,added,serve,,3,4,MR. MORRIS,False,False,False,False,True
+shared|scotus|20-827|7631|swap,scotus,OT2021,20-827,record,7631,1,1,1,swap,argument,are,3,4,MR. KLEIN,False,False,False,False,True
+shared|scotus|21-12|1378|swap,scotus,OT2021,21-12,record,1378,1,1,1,swap,and,or,4,4,JUSTICE BREYER,False,False,False,False,True
+shared|scotus|21-147|5153|swap,scotus,OT2021,21-147,record,5153,1,1,1,swap,huston,houston,4,4,JUSTICE GORSUCH,False,False,False,False,True
+shared|scotus|21-234|10497|added,scotus,OT2021,21-234,record,10497,1,0,1,added,your,,3,4,MR. YANG,False,False,False,False,True
+shared|scotus|21-234|10987|omitted,scotus,OT2021,21-234,record,10987,0,1,1,omitted,,submit,4,4,MR. YANG,False,False,False,False,True
+shared|scotus|21-401|1599|added,scotus,OT2021,21-401,record,1599,1,0,1,added,a,,4,4,MR. MARTINEZ,False,False,False,False,True
+shared|scotus|21-401|13206|swap,scotus,OT2021,21-401,record,13206,1,1,1,swap,all,also,4,4,JUSTICE GORSUCH,False,False,False,False,True
+shared|scotus|21-404|2218|omitted,scotus,OT2021,21-404,record,2218,0,1,1,omitted,,and,3,4,MR. STEWART,False,False,False,False,True
+shared|scotus|21-439|14123|swap,scotus,OT2021,21-439,record,14123,1,1,1,swap,a,the,4,4,JUSTICE BARRETT,False,False,False,False,True
+shared|scotus|21-441|12755|omitted,scotus,OT2021,21-441,record,12755,0,1,1,omitted,,a,4,4,MR. GANNON,False,False,False,False,True
+shared|scotus|21A240|12000|added,scotus,OT2021,21A240,record,12000,1,0,1,added,main,,4,4,MS. MURRILL,False,False,False,False,True
+shared|scotus|21A244|2294|omitted,scotus,OT2021,21A244,record,2294,0,1,1,omitted,,or,4,4,JUSTICE BREYER,False,False,False,False,True
+shared|scotus|21A244|21945|swap,scotus,OT2021,21A244,record,21945,1,1,1,swap,costs,cost,3,4,MR. KELLER,False,False,False,False,True
+shared|scotus|24-1056|5686|omitted,scotus,OT2025,24-1056,record,5686,0,1,1,omitted,,is,3,4,JUSTICE SOTOMAYOR,False,False,False,False,True
+shared|scotus|24-1056|7923|swap,scotus,OT2025,24-1056,record,7923,1,1,1,swap,are,were,4,4,MR. HANDELL,False,False,False,False,True
+shared|scotus|24-109_OT2025|10659|swap,scotus,OT2025,24-109_OT2025,record,10659,1,1,1,swap,you,we,3,4,MR. AGUIÑAGA,False,False,False,False,True
+shared|scotus|24-109_OT2025|16772|omitted,scotus,OT2025,24-109_OT2025,record,16772,0,1,1,omitted,,the,3,4,MR. MOOPPAN,False,False,False,False,True
+shared|scotus|24-109_OT2025|20423|swap,scotus,OT2025,24-109_OT2025,record,20423,1,1,1,swap,spitting,spinning,4,4,JUSTICE GORSUCH,False,False,False,False,True
+shared|scotus|24-1260|10243|swap,scotus,OT2025,24-1260,record,10243,1,1,1,swap,has,is,3,4,MR. STEWART,False,False,False,False,True
+shared|scotus|24-1260|19364|omitted,scotus,OT2025,24-1260,record,19364,0,1,1,omitted,,individual,3,4,MR. CLEMENT,False,False,False,False,True
+shared|scotus|24-1260|23281|swap,scotus,OT2025,24-1260,record,23281,1,1,1,swap,the,to,4,4,JUSTICE SOTOMAYOR,False,False,False,False,True
+shared|scotus|24-1287|1033|omitted,scotus,OT2025,24-1287,record,1033,0,1,1,omitted,,and,3,4,CHIEF JUSTICE ROBERTS,False,False,False,False,True
+shared|scotus|24-1287|6899|swap,scotus,OT2025,24-1287,record,6899,1,1,1,swap,in,and,3,4,GENERAL SAUER,False,False,False,False,True
+shared|scotus|24-345|4248|added,scotus,OT2025,24-345,record,4248,1,0,1,added,are,,3,4,JUSTICE KAVANAUGH,False,False,False,False,True
+shared|scotus|24-557|7444|swap,scotus,OT2025,24-557,record,7444,1,1,1,swap,a,the,3,4,MR. WARTHEN,False,False,False,False,True
+shared|scotus|24-557|8124|omitted,scotus,OT2025,24-557,record,8124,0,1,1,omitted,,to,4,4,MR. WARTHEN,False,False,False,False,True
+shared|scotus|24-624|2818|swap,scotus,OT2025,24-624,record,2818,1,1,1,swap,wakem,wakeham,3,4,MR. ROWLEY,False,False,False,False,True
+shared|scotus|24-624|12794|swap,scotus,OT2025,24-624,record,12794,1,1,1,swap,payton,peyton,3,4,MR. ROWLEY,False,False,False,False,True
+shared|scotus|24-7351|1241|swap,scotus,OT2025,24-7351,record,1241,1,1,1,swap,venire,veneer,4,4,MR. PERKOVICH,False,False,False,False,True
+shared|scotus|24-7351|9935|added,scotus,OT2025,24-7351,record,9935,1,0,1,added,like,,3,4,JUSTICE KAVANAUGH,False,False,False,False,True
+shared|scotus|24-7351|16871|swap,scotus,OT2025,24-7351,record,16871,1,1,1,swap,venire,veneer,4,4,MS. FERGUSON,False,False,False,False,True
+shared|scotus|24-781|1839|swap,scotus,OT2025,24-781,record,1839,1,1,1,swap,this,the,4,4,JUSTICE BARRETT,False,False,False,False,True
+shared|scotus|24-813|832|added,scotus,OT2025,24-813,record,832,1,0,1,added,and,,4,4,MR. CLEMENT,False,False,False,False,True
+shared|scotus|24-813|3738|omitted,scotus,OT2025,24-813,record,3738,0,1,1,omitted,,to,3,4,JUSTICE KAGAN,False,False,False,False,True
+shared|scotus|25-112|8889|added,scotus,OT2025,25-112,record,8889,1,0,1,added,a,,4,4,JUSTICE KAVANAUGH,False,False,False,False,True
+shared|scotus|25-112|8949|swap,scotus,OT2025,25-112,record,8949,1,1,1,swap,then,and,3,4,JUSTICE KAVANAUGH,False,False,False,False,True
+shared|scotus|25-112|12390|swap,scotus,OT2025,25-112,record,12390,1,1,1,swap,feigin,fagan,4,4,JUSTICE THOMAS,False,False,False,False,True
+shared|scotus|25-332|11105|swap,scotus,OT2025,25-332,record,11105,1,1,1,swap,are,is,4,4,JUSTICE JACKSON,False,False,False,False,True
+shared|scotus|25-332|20427|swap,scotus,OT2025,25-332,record,20427,1,1,1,swap,in,and,4,4,MR. AGARWAL,False,False,False,False,True
+shared|scotus|25-332|24727|omitted,scotus,OT2025,25-332,record,24727,0,1,1,omitted,,you,4,4,JUSTICE BARRETT,False,False,False,False,True
+shared|scotus|25-365|6968|swap,scotus,OT2025,25-365,record,6968,1,1,1,swap,that,the,4,4,GENERAL SAUER,False,False,False,False,True
+shared|scotus|25-365|9802|omitted,scotus,OT2025,25-365,record,9802,0,1,1,omitted,,the,4,4,GENERAL SAUER,False,False,False,False,True
+shared|scotus|25-406|415|omitted,scotus,OT2025,25-406,record,415,0,1,1,omitted,,of,4,4,MR. WALL,False,False,False,False,True
+shared|scotus|25-406|9002|swap,scotus,OT2025,25-406,record,9002,1,1,1,swap,wall,well,3,4,JUSTICE BARRETT,False,False,False,False,True
+shared|scotus|25-406|15657|added,scotus,OT2025,25-406,record,15657,1,0,1,added,is,,4,4,MR. WALL,False,False,False,False,True
+shared|scotus|25-5146|9591|omitted,scotus,OT2025,25-5146,record,9591,0,1,1,omitted,,it,4,4,JUSTICE SOTOMAYOR,False,False,False,False,True
+shared|scotus|25-83|9922|swap,scotus,OT2025,25-83,record,9922,1,1,1,swap,this,the,4,4,MR. GEYSER,False,False,False,False,True
+shared|scotus|25-83|10386|added,scotus,OT2025,25-83,record,10386,1,0,1,added,a,,4,4,MR. UNIKOWSKY,False,False,False,False,True
+shared|scotus|25A312|14367|added,scotus,OT2025,25A312,record,14367,1,0,1,added,this,,3,4,MR. CLEMENT,False,False,False,False,True
+shared|scotus|25A312|17974|added,scotus,OT2025,25A312,record,17974,1,0,1,added,it,,4,4,JUSTICE SOTOMAYOR,False,False,False,False,True

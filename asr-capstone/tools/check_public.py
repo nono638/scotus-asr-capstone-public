@@ -3,15 +3,18 @@
 Two kinds of check:
 
 - On the files: every link and every file a page or its data names is in public/;
-  no claude.ai address is left; every clip in the rating queue exists; nothing is
-  over Cloudflare Pages' limits.
+  no claude.ai address is left; every spot on the rating page has its audio, and
+  nothing in public/ says who wrote which version; nothing is over Cloudflare
+  Pages' limits.
 - In Edge, in the pages' TEST MODE (a pretend backend in the browser; there is no
   Firebase project to talk to): make an account, confirm the email, sign out and
-  in, reset a password; rate a clip with the gate closed (refused), then as an
-  allowlisted tester (saved), change the answer (saved again, still one rating);
-  the judge's labels stay hidden until the answer is saved; the admin page refuses
-  a non-admin and exports a CSV of the right shape; the cards and the data page's
-  serious rows have "Rate this" links; the whole-recording pages load; every link
+  in, reset a password; answer a spot with the gate closed (refused), then as an
+  allowlisted tester (saved), change the answer (saved again, still one); nothing
+  says who wrote what; after a pretend 24 hours the answer locks and the account
+  page reveals who wrote each version and, with four raters, the others' counts;
+  the admin page refuses a non-admin, sets the verified mark, publishes tallies
+  and exports a CSV of the right shape; cards and data-page rows whose case is in a
+  spot have "Rate this" links; the whole-recording pages load; every link
   drawn on each page leads to a file that exists. Clips play (tools/check_page.py's
   player check).
 
@@ -87,9 +90,15 @@ Page.wait_for_function = _wait_for_function   # also used by check_page.play_and
 
 CAPSTONE = Path(__file__).resolve().parent.parent
 PUBLIC = CAPSTONE / "public"
+FINDING_FILES = sorted(p.name for p in PUBLIC.glob("finding-*.html"))   # one page per finding (tools/finding_pages.py)
 TEXT = {".html", ".js", ".json", ".css", ".csv", ".txt"}
-COLUMNS = ["rating_id", "uid", "case", "corpus", "licence", "guidelines", "came_from", "features",
-           "who_right", "record_right", "corrected", "feedback", "played", "created", "updated"]
+#: The admin page's CSV (tools/public_page/admin.js).
+COLUMNS = ["evaluation_id", "uid", "spot", "corpus", "licence", "guidelines", "came_from", "order",
+           *[c for n in range(1, 6) for c in (f"shown_{n}", f"answer_{n}")], "best", "answers_json",
+           "punct", "punct_note", "typed", "played", "seconds", "difference", "interest", "comment", "hearing", "fits", "ambiguous", "created", "updated",
+           "court_reporter", "transcriptionist", "verified", "mine"]
+#: The test accounts' password: 15 characters or more, as the form asks.
+PASSWORD = "a-long-test-password"
 
 
 def target(root: Path, base: str, href: str) -> Path | None:
@@ -234,7 +243,7 @@ class PagesHandler(check_page.RangeHandler):
         if path.endswith(".html") and path != "/404.html":
             return self._redirect(path[:-len(".html")], 308)
         # Pages knows files, not folders: /x is x.html, or x/index.html after a redirect
-        # to /x/. (So /rate is rate.html, though rate/cases.json sits beside it.)
+        # to /x/. (So /rate is rate.html, though rate/spots.json sits beside it.)
         f = self.root / path.lstrip("/")
         page = self.root / (path.strip("/") + ".html")
         if path.endswith("/"):
@@ -359,7 +368,10 @@ def check_hosting(root: Path) -> None:
     extra = [f for f in files if routes_hit(routes, f) and not f.endswith(AUDIO)]
     check(not missed, f"_routes.json: all {len(audio)} audio files go through the worker (so they can jump)" + (f": {missed[:3]}" if missed else ""))
     check(not extra, "_routes.json: nothing but audio goes through it (the rest stays free and unlimited)" + (f": {extra[:3]}" if extra else ""))
-    check(len(files) <= 1000, f"{len(files)} files: fits the dashboard's drag-and-drop upload (1,000)")
+    # Deployed with wrangler (20,000 files, checked below); the dashboard's drag-and-drop
+    # upload takes only 1,000, which every recording's audio (12 Nov) goes past.
+    if len(files) > 1000:
+        print(f"note  {len(files)} files: too many for the dashboard's drag-and-drop upload (1,000); deploy with wrangler")
     check(b"Allow: /" in (root / "robots.txt").read_bytes(), "robots.txt lets search engines in")
     check('<base href="/">' in (root / "404.html").read_text(encoding="utf-8"),
           "404.html takes its links from the top of the site (it is shown at any depth)")
@@ -389,6 +401,13 @@ def check_files(root: Path) -> None:
             left.append(str(p.relative_to(root)))
     check(not left, "no claude.ai addresses left" + (f": {left[:5]}" if left else ""))
     check(not list(root.rglob("local-audio.json")), "the laptop's own audio list is not published")
+    # Pages held back for the preview (build_public.PREVIEW_ONLY): no file and no link.
+    import build_public  # noqa: PLC0415
+    for name in build_public.PREVIEW_ONLY:
+        named = [str(p.relative_to(root)) for p in files
+                 if p.suffix in TEXT and name in p.read_text(encoding="utf-8", errors="replace")]
+        check(not (root / name).exists() and not named,
+              f"{name} is preview-only: not published, and nothing links to it" + (f": {named[:5]}" if named else ""))
 
     # Static src= and href= in the pages.
     missing = []
@@ -402,15 +421,21 @@ def check_files(root: Path) -> None:
                 missing.append(f"{page.relative_to(root)} -> {href}")
     check(not missing, "every static link and script in the pages exists" + (f": {missing[:5]}" if missing else ""))
 
-    # The rating queue's clips, and the whole-recording pages' audio.
-    queue = json.loads((root / "rate" / "cases.json").read_text(encoding="utf-8"))
-    gone = sorted({c["clip"] for c in queue["cases"] if not (root / c["clip"]).exists()})
-    check(not gone, f"all {len(queue['cases'])} clips in the rating queue have their audio" + (f": {gone[:3]}" if gone else ""))
-    check(all(c["c"] in ("scotus", "edacc", "coraal") for c in queue["cases"]), "no Earnings-22 audio in the rating queue")
-    leaked = [k for c in queue["cases"] for k in c if k in ("meaning", "severity", "reason", "sonnet_meaning", "serious")]
-    check(not leaked, "the queue file holds none of the judge's labels (they are in rate/judge.json)")
-    judge = json.loads((root / "rate" / "judge.json").read_text(encoding="utf-8"))
-    check(set(judge) == {c["id"] for c in queue["cases"]}, "rate/judge.json has every queued case")
+    # The rating page's spots, and the whole-recording pages' audio.
+    spots = json.loads((root / "rate" / "spots.json").read_text(encoding="utf-8"))
+    gone = sorted({s["clip"] for s in spots["spots"] if not (root / s["clip"]).exists()})
+    check(not gone, f"all {len(spots['spots'])} spots on the rating page have their audio" + (f": {gone[:3]}" if gone else ""))
+    check(all(s["c"] in ("scotus", "edacc", "coraal") for s in spots["spots"]), "no Earnings-22 audio on the rating page")
+    leaked = sorted({k for s in spots["spots"] for k in s if k not in ("id", "c", "clip", "views", "rows")}
+                    | {k for s in spots["spots"] for r in s["rows"] for k in r if k not in ("v", "w", "u")})
+    check(not leaked, "rate/spots.json says nothing about who wrote which version" + (f": {leaked}" if leaked else ""))
+    # reveals.json: its name until 24 Nov 2026.
+    check(not [q for n in ("transcript-sources.json", "reveals.json") for q in root.rglob(n)],
+          "transcript-sources.json (where each version came from) is not in public/")
+    ids = {s["id"] for s in spots["spots"]}
+    check(set(spots["targeted"]) | set(spots["ordinary"]) | set(spots["checks"]) <= ids, "every spot the pools name is on the page")
+    check(all(2 <= len(s["rows"]) <= 5 and all(len(r["w"]) == len(r["u"]) for r in s["rows"]) for s in spots["spots"]),
+          "each spot has two to five versions, with an underline mark for every word")
     for c in ("scotus", "edacc", "coraal", "earnings22"):
         cat = json.loads((root / "recordings" / c / "catalog.json").read_text(encoding="utf-8"))
         no = [r["audio"] for r in cat if r.get("audio") and not (root / "recordings" / c / r["audio"]).exists()]
@@ -450,32 +475,64 @@ def check_account(page, url: str) -> None:
     page.fill("#up-name", "Tester")
     page.fill("#up-email", "tester@example.com")
     page.fill("#up-password", "short")
-    page.check("#up-adult"); page.check("#up-terms")
+    check(not page.is_visible("#up-tr-box"), "account: the transcriptionist question waits for the first answer")
+    page.check("input[name=up-cr][value=no]")
+    check(page.is_visible("#up-tr-box"), "account: not a court reporter, so it asks about transcription")
+    page.check("input[name=up-tr][value=yes]")
+    page.check("#up-adult"); page.check("#up-agree"); page.check("#up-terms")
     page.evaluate("document.querySelector('#up-password').removeAttribute('minlength')")
     page.click("#signup-form button[type=submit]")
-    page.wait_for_function("document.querySelector('#up-say').textContent.includes('8 characters')", timeout=3000)
-    check(True, "account: a short password is refused")
-    page.fill("#up-password", "a-long-password")
+    page.wait_for_function("document.querySelector('#up-say').textContent.includes('15 characters')", timeout=3000)
+    check(True, "account: a password under 15 characters is refused")
+    page.fill("#up-password", PASSWORD)
     page.click("#signup-form button[type=submit]")
     page.wait_for_selector("#verify", state="visible")
     check(page.is_visible("#verify"), "account: after sign-up it asks to confirm the email")
     try:
-        page.wait_for_function("document.querySelector('#nav').innerText.includes('Account (Tester)')", timeout=5000)
+        page.wait_for_function("document.querySelector('#nav').textContent.includes('Account (Tester)')", timeout=5000)
     except Exception:
         pass
-    check("Account (Tester)" in page.inner_text("#nav"), "account: the bar shows the display name")
+    check("Account (Tester)" in page.locator("#nav").text_content(), "account: the bar shows the display name")
     check("check your address" in page.inner_text("#test-banner"), "account: a (pretend) verification email was sent")
+    prof = list(test_state(page)["profiles"].values())[0]
+    check(prof.get("court_reporter") is False and prof.get("transcriptionist") is True and "background" not in prof,
+          f"account: the two questions are saved and nothing else about the person ({prof})")
     page.click("[data-test=verify]")
     page.click("#verify-done")
     page.wait_for_selector("#verify", state="hidden")
     check(True, "account: after the link is clicked the email counts as confirmed")
+    # A saved profile shows as a sentence with an Edit button, not as the questions again
+    # (Noah, 16 Nov: it "shouldn't be asking me on my login page every time").
+    page.wait_for_selector("#profile-view", state="visible")
+    check(not page.is_visible("#profile-form")
+          and "You're a transcriptionist, not a court reporter." in page.inner_text("#profile-view")
+          and "Tester" in page.inner_text("#me-name-shown"),
+          "account: a saved profile is shown as a sentence, and the questions are not asked again")
+    page.click("#profile-edit")
+    page.wait_for_selector("#profile-form", state="visible")
+    check(page.input_value("#me-name") == "Tester"
+          and page.is_checked("input[name=me-cr][value=no]") and page.is_checked("input[name=me-tr][value=yes]"),
+          "account: Edit opens the questions with the saved answers filled in")
+    page.click("#profile-cancel")
+    check(page.is_visible("#profile-view") and not page.is_visible("#profile-form"), "account: Cancel goes back to the sentence")
+    page.click("#profile-edit")
     page.fill("#me-name", "Tester Two")
+    page.check("input[name=me-cr][value=yes]")
+    check(not page.is_visible("#me-tr-box"), "account: a court reporter isn't asked about transcription")
     page.click("#profile-form button[type=submit]")
     page.wait_for_function("document.querySelector('#me-say').textContent === 'Saved.'")
-    check(test_state(page)["profiles"] and list(test_state(page)["profiles"].values())[0]["displayName"] == "Tester Two",
-          "account: the display name is saved")
+    prof = list(test_state(page)["profiles"].values())[0]
+    check(prof["displayName"] == "Tester Two" and prof["court_reporter"] is True and "transcriptionist" not in prof,
+          f"account: the profile is saved; a court reporter has no transcriptionist answer ({prof})")
+    check(page.is_visible("#profile-view") and not page.is_visible("#profile-form")
+          and "You're a court reporter." in page.inner_text("#profile-view")
+          and page.inner_text("#me-name-shown") == "Tester Two",
+          "account: after saving, the new answer shows as a sentence")
     check("tester@example.com" not in json.dumps(test_state(page)["profiles"]), "account: the profile has no email in it")
-    check(not page.is_visible("#bg-label"), "account: the background question is off")
+    page.reload()
+    page.wait_for_selector("#profile-view", state="visible")
+    check(not page.is_visible("#profile-form") and "You're a court reporter." in page.inner_text("#profile-view"),
+          "account: signing in again shows the saved answer, without asking")
     page.click("#signout")
     page.wait_for_selector("#signin-form", state="visible")
     check(True, "account: sign out")
@@ -483,7 +540,7 @@ def check_account(page, url: str) -> None:
     page.click("#signin-form button[type=submit]")
     page.wait_for_function("document.querySelector('#in-say').textContent.includes(\"don't match\")")
     check(True, "account: a wrong password is refused")
-    page.fill("#in-password", "a-long-password")
+    page.fill("#in-password", PASSWORD)
     page.click("#signin-form button[type=submit]")
     page.wait_for_selector("#signed-in", state="visible")
     check(True, "account: sign in")
@@ -493,87 +550,200 @@ def check_account(page, url: str) -> None:
     page.click("#reset-form button[type=submit]")
     page.wait_for_function("document.querySelector('#reset-say').textContent.includes('on its way')")
     check("reset your password" in page.inner_text("#test-banner"), "account: password reset sends a (pretend) email")
-    page.fill("#in-email", "tester@example.com"); page.fill("#in-password", "a-long-password")
+    page.fill("#in-email", "tester@example.com"); page.fill("#in-password", PASSWORD)
     page.click("#signin-form button[type=submit]")
     page.wait_for_selector("#signed-in", state="visible")
 
 
-def answer_clip(page) -> None:
-    page.check("#features input[value=soundalike]")
-    page.check("#features input[value=small]")
-    page.check("#who input[value=record]")
-    page.check("#record input[value=yes]")
-    page.fill("#feedback", "=1+1 a test, with a comma")
+def answer_spot(page, first: str = "right") -> int:
+    """Answer every version of the spot on screen: the first `first`, the rest
+    "wrong"; star the first; tick punctuation; type a formula-like text."""
+    rows = page.eval_on_selector_all("#versions .version", "vs => vs.map(v => v.dataset.v)")
+    for i, v in enumerate(rows):
+        page.check(f'#versions input[name="ans-{v}"][value="{first if i == 0 else "wrong"}"]')
+    if not page.is_checked(f'#versions input[name="best"][value="{rows[0]}"]'):
+        page.click(f'#versions input[name="best"][value="{rows[0]}"]')
+    page.check("#punct")
+    page.fill("#punct-note", "a question?")
+    page.fill("#typed", "=1+1 a test, with a comma")
+    page.check('#interest input[value="4"]')
+    page.check('#difference input[value="writing"]')
+    page.fill("#comment", "worth a second listen")
+    page.check('#hearing input[value="difficult"]')
+    page.check('#fits input[value="yes"]')
+    return len(rows)
 
 
-def check_rate(page, url: str, judge_requests: list) -> str:
+def check_rate(page, url: str) -> str:
     page.goto(f"{url}/rate.html")
-    page.wait_for_selector("#case .failure-card")
+    page.wait_for_selector("#spot .failure-card")
     page.wait_for_selector("#gate", state="visible", timeout=5000)
     check(page.is_visible("#gate"), "rate: the gate notice shows while the site is closed to the public")
-    case_id = page.evaluate("current.id")
-    check(not page.is_visible("#judge") and not judge_requests, "rate: the judge's labels are hidden and not even fetched before answering")
+    spot = page.evaluate("current.id")
+    check(page.evaluate("cameFrom") == "targeted" or page.evaluate("cameFrom") in ("ordinary", "check"),
+          f"rate: the first clip comes from a pool ({page.evaluate('cameFrom')})")
+    shown = page.inner_text("#spot") + page.inner_text("#versions")
+    named = [w for w in ("Nemotron", "Qwen", "Whisper", "Parakeet", "record", "Sonnet") if w in shown]
+    check(not named, "rate: nothing says who wrote which version" + (f" ({named})" if named else ""))
+    letters = page.eval_on_selector_all("#versions .version-letter", "ls => ls.map(l => l.textContent)")
+    check(letters == list("ABCDE"[:len(letters)]) and 2 <= len(letters) <= 5, f"rate: the versions are lettered A, B, ... ({letters})")
+    check(page.locator("#versions u").count() > 0, "rate: the words that differ are underlined")
+    check(page.locator("#versions .version").first.locator("input[type=radio]").count() == 4,
+          "rate: each version has the three answers and the Best star")
     # Play the clip.
-    button = page.locator("#case .listen-controls button").first
+    button = page.locator("#spot .listen-controls button").first
     check_page.play_and_watch(page, button, "rate: the clip")
-    answer_clip(page)
+    n = answer_spot(page)
     page.click("#save")
     page.wait_for_function("document.querySelector('#say').textContent.includes('invited testers')")
-    check(not test_state(page)["ratings"], "rate: with the gate closed and not on the allowlist, nothing is saved")
-    check(not page.is_visible("#judge"), "rate: still blind after a refused save")
+    check(not test_state(page).get("evaluations"), "rate: with the gate closed and not on the allowlist, nothing is saved")
     page.check("[data-test=allowlist]")
-    page.wait_for_timeout(200)
-    answer_clip(page)
+    page.wait_for_timeout(300)
+    # The research agreement (22 Nov 2026): an account without it is asked, and nothing is saved until it is ticked.
+    check(all(p.get("agreed") == "1.0" for p in test_state(page).get("profiles", {}).values()) and not page.is_visible("#agree"),
+          "rate: an account that ticked the research agreement at sign-up is not asked again")
+    page.uncheck("[data-test=agreed]")
+    page.wait_for_selector("#agree", state="visible")
+    page.wait_for_selector("#spot .failure-card")
+    answer_spot(page)
+    page.click("#save")
+    page.wait_for_function("document.querySelector('#say').textContent.includes('research agreement')")
+    check(not test_state(page).get("evaluations"), "rate: without the research agreement, nothing is saved")
+    page.click("#agree-go")
+    page.wait_for_function("document.querySelector('#agree-say').textContent.includes('tick the box')")
+    page.check("#agree-tick")
+    page.click("#agree-go")
+    page.wait_for_selector("#agree", state="hidden")
+    check(all(p.get("agreed") == "1.0" for p in test_state(page).get("profiles", {}).values()), "rate: ticking the research agreement is recorded on the profile")
+    # A version left without an answer is pointed out.
+    page.wait_for_selector("#spot .failure-card")
+    first_v = page.eval_on_selector("#versions .version", "v => v.dataset.v")
+    page.evaluate(f"document.querySelectorAll('#versions input[name=\"ans-{first_v}\"]').forEach(i => i.checked = false)")
+    page.click("#save")
+    page.wait_for_function("document.querySelector('#say').textContent.includes('Please choose an answer for A')")
+    check(True, "rate: a version without an answer is pointed out, by its letter")
+    # The two questions asked once for the clip (24 Nov 2026).
+    page.evaluate("document.querySelectorAll('#hearing input').forEach(i => { i.checked = false; })")
+    page.click("#save")
+    page.wait_for_function("document.querySelector('#say').textContent.includes('how clearly')")
+    answer_spot(page)
+    page.evaluate("document.querySelectorAll('#fits input').forEach(i => { i.checked = false; })")
+    page.click("#save")
+    page.wait_for_function("document.querySelector('#say').textContent.includes('fit more than one')")
+    check(not test_state(page).get("evaluations"), "rate: how clearly, and could it fit more than one, must both be answered")
+    for bad in ({"hearing": "clear", "fits": "no", "answers": {}}, {"fits": "no"}, {"hearing": "clear"},
+                {"hearing": "cant", "answers": {first_v: "cant_hear"}}):
+        got = page.evaluate("b => Backend.saveEvaluation(current.id, current.c, { ...answer(), hearing: undefined, fits: undefined, ...b })"
+                            ".then(() => 'saved', e => e.code)", bad)
+        check(got == "invalid", f"rate: the backend refuses an answer with {bad} ({got})")
+    n = answer_spot(page)
     page.click("#save")
     page.wait_for_function("document.querySelector('#say').textContent.includes('Saved')")
+    check("Sonnet" not in page.inner_text("#spot") + page.inner_text("#versions") and "who wrote" not in page.inner_text("#say"),
+          "rate: nothing is revealed on saving")
     s = test_state(page)
-    r = list(s["ratings"].values())
-    check(len(r) == 1 and r[0]["case"] == case_id, "rate: on the allowlist, the rating is saved, one per person per case")
-    check(r and r[0]["features"] == ["soundalike", "small"] and r[0]["who_right"] == "record" and r[0]["played"],
-          f"rate: the answer is stored as given ({r[0] if r else None})")
-    check(s["counts"].get(case_id) == 1, "rate: the case's rating count is 1")
-    page.wait_for_selector("#judge", state="visible")
-    check(bool(judge_requests) and "AI judge" in page.inner_text("#judge"), "rate: the judge's labels show after answering")
-    first = r[0]
+    r = list(s["evaluations"].values())
+    check(len(r) == 1 and r[0]["spot"] == spot, "rate: on the allowlist, the answer is saved, one per person per spot")
+    e = r[0] if r else {}
+    check(len(e.get("order", [])) == n and len(e.get("answers", {})) == n and e.get("best") == e["order"][0]
+          and e["answers"][e["order"][0]] == "right" and e.get("punct") is True and e.get("played")
+          and isinstance(e.get("seconds"), int) and e.get("licence") and e.get("guidelines") == "1.3",
+          f"rate: the answer is stored as given ({e})")
+    check(e.get("interest") == 4 and e.get("difference") == "writing" and e.get("comment") == "worth a second listen",
+          f"rate: how interesting, real difference or writing, and the comment are stored ({e.get('interest')}, {e.get('difference')})")
+    check(e.get("hearing") == "difficult" and e.get("fits") == "yes" and "ambiguous" not in e,
+          f"rate: how clearly, and could it fit more than one, are stored ({e.get('hearing')}, {e.get('fits')})")
+    check(not s.get("coverage") and not s.get("tallies"), "rate: saving writes nothing shared (no counter)")
+    first = e
     # Change the answer.
     page.wait_for_timeout(50)
-    page.check("#who input[value=engine]")
-    page.fill("#corrected", "what I heard")
+    page.check(f'#versions input[name="ans-{e["order"][0]}"][value="harmless"]')
+    page.fill("#typed", "what I heard")
     page.click("#save")
     page.wait_for_function("document.querySelector('#say').textContent.includes('changes are saved')")
-    s = test_state(page)
-    r = list(s["ratings"].values())
-    check(len(r) == 1 and r[0]["who_right"] == "engine" and r[0]["corrected"] == "what I heard"
-          and r[0]["created"] == first["created"] and r[0]["updated"] >= first["updated"],
-          "rate: changing the answer updates the same rating")
-    check(s["counts"].get(case_id) == 1, "rate: and the count stays at 1")
-    check(case_id in page.inner_text("#mine"), "rate: the clip is listed under Your ratings")
-    # Save and next moves on; coming back fills the form in.
+    r = list(test_state(page)["evaluations"].values())
+    check(len(r) == 1 and r[0]["answers"][r[0]["order"][0]] == "harmless" and r[0]["typed"] == "what I heard"
+          and r[0]["created"] == first["created"] and r[0]["order"] == first["order"],
+          "rate: changing the answer updates the same one, in the same order")
+    check(spot in page.inner_text("#mine"), "rate: the clip is listed under Your answers")
+    # Save and next moves on; coming back fills the form in, in the same order.
     page.click("#save-next")
-    page.wait_for_function(f"current && current.id !== '{case_id}'")
-    check(True, "rate: Save and go to the next clip moves on")
-    page.click(f"#mine a[href*='{case_id}']")
-    page.wait_for_function(f"current && current.id === '{case_id}'")
-    check(page.is_checked("#who input[value=engine]") and page.input_value("#corrected") == "what I heard",
-          "rate: going back to a rated clip shows the saved answer")
-    # The queues.
-    for mode in ("random", "fewest", "serious"):
-        page.click(f"#modes button[data-mode={mode}]")
+    page.wait_for_function(f"current && current.id !== '{spot}'")
+    check(page.evaluate("!mine.has(current.id)"), "rate: Save and next moves on to a clip not yet answered")
+    page.click(f"#mine a[href*='{spot}']")
+    page.wait_for_function(f"current && current.id === '{spot}'")
+    check(page.is_checked(f'#versions input[name="ans-{e["order"][0]}"][value="harmless"]') and page.input_value("#typed") == "what I heard"
+          and page.evaluate("order") == first["order"], "rate: going back to an answered clip shows the saved answer")
+    check(page.is_checked('#interest input[value="4"]') and page.is_checked('#difference input[value="writing"]')
+          and page.input_value("#comment") == "worth a second listen" and page.is_checked('#hearing input[value="difficult"]')
+          and page.is_checked('#fits input[value="yes"]'),
+          "rate: the optional answers are filled in again too")
+    # After 24 hours the answer locks, on the page and in the backend.
+    page.check("[data-test=later]")
+    page.wait_for_function("document.querySelector('#say').textContent.includes('locked')", timeout=5000)
+    check(page.is_disabled("#save") and page.is_disabled("#typed"), "rate: after 24 hours the answer is locked on the page")
+    got = page.evaluate(f"""Backend.saveEvaluation('{spot}', current.c, {{order: {json.dumps(first['order'])}, answers: {{}}, hearing: 'cant', fits: '', best: '',
+        punct: false, punct_note: '', typed: '', played: [], seconds: 1, came_from: 'mine'}}).then(() => 'saved', e => e.code)""")
+    check(got == "locked", f"rate: after 24 hours the backend refuses a change ({got})")
+    page.uncheck("[data-test=later]")
+    page.wait_for_timeout(200)
+    # The pools.
+    ok = page.evaluate("Array.from({length: 20}, () => (next(), !!current && !mine.has(current.id) && !!poolOf[current.id])).every(Boolean)")
+    check(ok, "rate: twenty times, the next clip is one not yet answered, from a pool")
+    pools = page.evaluate("[data.targeted.length, data.ordinary.length, data.checks.length]")
+    check(pools[0] > 0 and pools[1] > 0, f"rate: targeted and ordinary pools are there ({pools})")
+    # Someone who can't make the words out saves without judging the versions; then this pretend
+    # answer is taken out again, so the checks that follow still count one.
+    before = test_state(page)["evaluations"]
+    page.evaluate("next()")
+    unheard = page.evaluate("current.id")
+    page.check('#hearing input[value="cant"]')
+    check(page.is_visible("#cant-note"), "rate: \"I can't make them out\" says the versions can be left")
+    page.click("#save")
+    page.wait_for_function("document.querySelector('#say').textContent.includes('Saved')")
+    e = [x for x in test_state(page)["evaluations"].values() if x["spot"] == unheard]
+    check(len(e) == 1 and e[0]["hearing"] == "cant" and e[0]["answers"] == {} and e[0]["fits"] == "",
+          f"rate: an answer of \"I can't make them out\" is saved without the versions ({e})")
+    page.evaluate("""kept => { const db = JSON.parse(localStorage.getItem('site.testBackend')); db.evaluations = kept;
+        localStorage.setItem('site.testBackend', JSON.stringify(db)); }""", before)
+    # Skip does not come back to a skipped clip, and Enter in the note does not save.
+    page.evaluate("next()")
+    seen = [page.evaluate("current.id")]
+    for _ in range(3):
+        page.click("#skip")
         page.wait_for_timeout(100)
-        check(page.evaluate("!!current") and page.evaluate("!mine.has(current.id)"), f"rate: the {mode} queue offers a clip not yet rated")
-    page.select_option("#corpus", "coraal")
+        seen.append(page.evaluate("current.id"))
+    check(len(set(seen)) == 4, f"rate: Skip moves on each time and does not come back ({seen})")
+    saved = len(test_state(page)["evaluations"])
+    page.focus("#punct-note")
+    page.keyboard.press("Enter")
+    page.wait_for_timeout(300)
+    check(page.evaluate("current.id") == seen[-1] and len(test_state(page)["evaluations"]) == saved,
+          "rate: Enter in the note box does not save the clip or move on")
+    check(page.locator("#guide details").count() == 1 and "who is speaking" in page.inner_text("#guide"),
+          "rate: the note on what to judge is under the form, with a fold for more")
+    # A half-done answer survives a reload.
+    v0 = page.eval_on_selector("#versions .version", "v => v.dataset.v")
+    page.check(f'#versions input[name="ans-{v0}"][value="wrong"]')
     page.wait_for_timeout(100)
-    check(page.evaluate("current.c") == "coraal", "rate: choosing a data set limits the queue to it")
-    check("bleeps" in page.inner_text("#correct-hint"), "rate: on CORAAL, it asks not to fill in bleeped names")
+    page.reload()
+    page.wait_for_function(f"current && current.id === '{seen[-1]}'")
+    page.wait_for_timeout(500)
+    check(page.is_checked(f'#versions input[name="ans-{v0}"][value="wrong"]'), "rate: a half-done answer is still there after a reload")
+    coraal = page.evaluate("data.spots.find(s => s.c === 'coraal').id")
+    page.goto(f"{url}/rate.html#spot={coraal}&from=link")
+    page.wait_for_function(f"current && current.id === '{coraal}'")
+    check("bleeps" in page.inner_text("#typed-hint"), "rate: on CORAAL, it asks not to fill in bleeped names")
+    check(page.evaluate("cameFrom") == "link", "rate: a link opens that clip, marked as from a link")
     links_on(page, PUBLIC, "rate")
-    return case_id
+    return spot
 
 
 def check_signed_out_rate(page, url: str) -> None:
     page.click("[data-test=wipe]") if page.is_visible("[data-test=wipe]") else None
-    page.goto(f"{url}/rate.html#case=nope")
-    page.wait_for_selector("#case .notice")
-    check("isn't in the rating queue" in page.inner_text("#case"), "rate: an unknown case says so")
+    page.goto(f"{url}/rate.html#spot=nope")
+    page.wait_for_selector("#spot .notice")
+    check("isn't on the rating page" in page.inner_text("#spot"), "rate: an unknown clip says so")
 
 
 def check_admin(page, url: str, out: Path) -> None:
@@ -582,36 +752,105 @@ def check_admin(page, url: str, out: Path) -> None:
     check("isn't one" in page.inner_text("#not-admin"), "admin: a non-admin is turned away")
     page.check("[data-test=admin]")
     page.wait_for_selector("#admin", state="visible")
-    page.wait_for_function("document.querySelector('#summary').textContent.includes('rating')")
+    # The dashboard: totals, one row per account, day by day; names, never emails.
+    page.click("#dash-go")
+    page.wait_for_selector("#dash .dash-tile")
+    tiles = page.locator("#dash .dash-tile b").all_inner_texts()
+    check(len(tiles) == 4 and all(t.replace(",", "").isdigit() for t in tiles), f"admin: the dashboard's four totals ({tiles})")
+    dash = page.inner_text("#dash")
+    check("Tester Two" in dash and "@" not in dash, "admin: the dashboard lists accounts by display name, with no email")
+    check(page.locator("#dash table").count() == 2, "admin: the dashboard has the accounts table and the day-by-day table")
+    # The verified mark.
+    page.click("#people-go")
+    page.wait_for_selector("#people table")
+    check("Tester Two" in page.inner_text("#people"), "admin: the raters' list shows display names")
+    check("@" not in page.inner_text("#people"), "admin: and no email address")
+    page.check("#people table input[type=checkbox]")
+    page.fill("#people table input[type=text]", "checked by phone")
+    page.click("#people table button")
+    page.wait_for_function("document.querySelector('#people-say').textContent.includes('Saved')")
+    v = list(test_state(page).get("verified", {}).values())
+    check(len(v) == 1 and v[0]["verified"] is True and v[0]["note"] == "checked by phone", "admin: the verified mark is saved")
     with page.expect_download() as got:
-        page.click("#dl-all")
-    path = out / "ratings-test.csv"
+        page.click("#admin button[data-licence='']")
+    path = out / "answers-test.csv"
     got.value.save_as(path)
     text = path.read_text(encoding="utf-8")
     rows = list(csv.reader(io.StringIO(text)))
     check(rows[0] == COLUMNS, f"admin: the CSV has the expected columns ({rows[0]})")
-    check(len(rows) == 2, f"admin: one row per rating ({len(rows) - 1})")
+    check(len(rows) == 2, f"admin: one row per answer ({len(rows) - 1})")
     check("@" not in text, "admin: no email address anywhere in the CSV")
-    check(rows[1][1].startswith("test") and rows[1][4] in ("CC BY 4.0", "CC BY-SA 4.0", "CC BY-NC-SA 4.0"),
+    row = dict(zip(rows[0], rows[1])) if len(rows) > 1 else {}
+    check(row.get("uid", "").startswith("test") and row.get("licence") in ("CC BY 4.0", "CC BY-SA 4.0", "CC BY-NC-SA 4.0"),
           "admin: each row has the uid and the licence of its recording")
-    check(rows[1][11].startswith("'="), "admin: a cell that looks like a formula is defused")
+    check(row.get("answer_1") in ("right", "harmless", "wrong") and row.get("shown_1", "").startswith("v"),
+          "admin: the answers are spread out one column per position shown")
+    check(row.get("court_reporter") == "true" and row.get("verified") == "true", "admin: the profile answers and verified mark are joined in")
     import read_ratings
     t = read_ratings.load(path)
-    check(len(t) == 1 and t.feedback.iloc[0].startswith("=1+1") and bool(t.f_soundalike.iloc[0]),
+    check(len(t) == 1 and t.typed.iloc[0] == "what I heard" and bool(t.court_reporter.iloc[0]),
           "admin: tools/read_ratings.py reads the CSV back")
+    check(t.hearing.iloc[0] == "difficult" and t.fits.iloc[0] == "yes" and bool(t.ambiguous.iloc[0]),
+          "admin: and how clearly, and could it fit more than one")
+    lng = read_ratings.long(t)
+    check(len(lng) == len(t.order.iloc[0]) and lng.is_record.sum() == 1, "admin: read_ratings.long gives one row per version, one of them the record's")
     page.uncheck("[data-test=admin]")
+
+
+def check_dashboard(page, url: str, spot: str) -> None:
+    """The reveal waits 24 hours; then the account page shows who wrote what, and
+    the tallies once four people have answered."""
+    reveals = json.loads((CAPSTONE / "findings" / "spots" / "transcript-sources.json").read_text(encoding="utf-8"))
+    page.goto(f"{url}/account.html")
+    page.wait_for_selector("#signed-in", state="visible")
+    page.check("[data-test=admin]")
+    page.wait_for_timeout(200)
+    page.evaluate("r => Backend.uploadReveals(r)", {spot: reveals[spot]})
+    page.uncheck("[data-test=admin]")
+    page.wait_for_timeout(200)
+    check(page.evaluate(f"Backend.getReveal('{spot}')") is None, "dashboard: before 24 hours, the reveal can't be read")
+    page.reload()
+    page.wait_for_function("document.querySelector('#dash-summary').textContent.includes('waiting')")
+    check(page.locator("#dash .reveal").count() == 0, "dashboard: before 24 hours, it says the answer is waiting")
+    # Three more raters on the same spot, then the admin publishes the tallies.
+    page.evaluate("""spot => {
+        const db = JSON.parse(localStorage.getItem('site.testBackend'));
+        const mine = Object.values(db.evaluations)[0];
+        ['testother1', 'testother2', 'testother3'].forEach(uid => {
+          db.evaluations[uid + '__' + spot] = { ...mine, uid, answers: Object.fromEntries(mine.order.map(v => [v, 'wrong'])), best: '' };
+        });
+        localStorage.setItem('site.testBackend', JSON.stringify(db));
+      }""", spot)
+    page.check("[data-test=admin]")
+    page.wait_for_timeout(200)
+    got = page.evaluate("Backend.publishTallies()")
+    check(got == {"spots": 1, "tallies": 1}, f"admin: publishing tallies counts the spot's four raters ({got})")
+    check(test_state(page)["coverage"].get(spot) == 4, "admin: and writes how many raters the spot has")
+    page.uncheck("[data-test=admin]")
+    page.check("[data-test=later]")
+    page.reload()
+    page.wait_for_selector("#dash .reveal table", timeout=10000)
+    text = page.inner_text("#dash .reveal")
+    check("the official record" in text and "Who wrote it" in text, "dashboard: after 24 hours, it shows who wrote each version")
+    check("How clearly you could hear" in text and "fit more than one version" in text,
+          "dashboard: and the rater's own two answers about the clip")
+    check("Claude Sonnet said" in text, "dashboard: and what the AI judge said")
+    check("wrong, and the meaning changes 3" in text, "dashboard: and what the three other raters said, as counts")
+    page.uncheck("[data-test=later]")
+    page.wait_for_timeout(200)
 
 
 def check_delete(page, url: str) -> None:
     page.goto(f"{url}/account.html")
     page.wait_for_selector("#delete-form", state="visible")
-    page.fill("#del-password", "a-long-password")
+    uid = test_state(page)["session"]
+    page.fill("#del-password", PASSWORD)
     page.check("#del-sure")
     page.click("#delete-form button[type=submit]")
     page.wait_for_selector("#signup-form", state="visible")
     s = test_state(page)
-    check(not s["ratings"] and not s["users"] and not s["profiles"] and not any(s["counts"].values()),
-          "account: deleting removes the account, profile and every rating")
+    check(not any(e["uid"] == uid for e in s["evaluations"].values()) and not s["users"] and not s["profiles"],
+          "account: deleting removes the account, profile and every answer")
 
 
 def check_pages(page, url: str) -> None:
@@ -620,13 +859,13 @@ def check_pages(page, url: str) -> None:
     rate = page.locator(".failure-card a.rate-link")
     check(rate.count() > 0, f"scotus: cards have a Rate this link ({rate.count()} shown)")
     href = rate.first.get_attribute("href")
-    check(bool(re.fullmatch(r"rate\.html#case=[a-z]\d+&from=card", href or "")), f"scotus: the link names a case ({href})")
+    check(bool(re.fullmatch(r"rate\.html#spot=s[0-9a-f]{9}&from=link", href or "")), f"scotus: the link names a spot ({href})")
     check("Credits and licences" in page.inner_text("footer"), "scotus: the footer has the licence line")
     links_on(page, PUBLIC, "scotus")
     page.click(".failure-card a.rate-link >> nth=0")
-    page.wait_for_selector("#case .failure-card")
-    check(page.evaluate("cameFrom") == "card", "rate: a card's link opens that case, marked as from a card")
-    for name in ("index.html", "edacc.html", "coraal.html", "earnings22.html", "compare.html", "ai.html",
+    page.wait_for_selector("#spot .failure-card")
+    check(page.evaluate("cameFrom") == "link" and page.evaluate("current.id") in href, "rate: a card's link opens that spot, marked as from a link")
+    for name in ("index.html", "basics.html", "explore.html", "how.html", *FINDING_FILES, "edacc.html", "coraal.html", "earnings22.html", "compare.html", "smoothing.html", "findings.html", "models.html", "ai.html", "about.html",
                  "privacy.html", "terms.html", "licences.html", "404.html"):
         page.goto(f"{url}/{name}")
         page.wait_for_load_state("networkidle")
@@ -638,23 +877,25 @@ def check_pages(page, url: str) -> None:
     page.wait_for_selector("#viewer-errors table", timeout=60000)
     page.wait_for_timeout(500)
     n = page.locator("#viewer-errors a.rate-link").count()
-    check(n > 0, f"data: rows in the rating queue have a Rate this link ({n} on this page of rows)")
+    linked = page.evaluate("Object.keys(RATE_SPOT).length")
+    hrefs = page.eval_on_selector_all("#viewer-errors a.rate-link", "as => as.map(a => a.getAttribute('href'))")
+    check(linked > 0 and all(re.fullmatch(r"rate\.html#spot=s[0-9a-f]{9}&from=link", h) for h in hrefs),
+          f"data: rows whose case is in a spot get a Rate this link ({linked} cases; {n} on this page of rows)")
     links_on(page, PUBLIC, "data")
     for c in ("scotus", "edacc", "coraal", "earnings22"):
         page.goto(f"{url}/recordings/{c}/")
         page.wait_for_selector("#view a, #view button", timeout=20000)
-        nav = page.inner_text("#nav")
-        check("Rate clips" in nav, f"recordings/{c}: the bar links to the rating page")
+        check(page.locator("#nav a[href$='rate.html']").count() >= 1, f"recordings/{c}: the bar links to the rating page")
         links_on(page, PUBLIC, f"recordings/{c}")
     # A card's moment in the whole recording.
     page.goto(f"{url}/scotus.html")
     page.wait_for_selector(".failure-card")
-    whole = page.locator(".failure-card a", has_text="Open it in the whole recording").first
+    whole = page.locator(".failure-card a", has_text="See this in context of the full audio").first
     if whole.count():
         href = whole.get_attribute("href")
         page.goto(urljoin(f"{url}/scotus.html", href))
-        page.wait_for_timeout(1500)
-        check("recordings/scotus/#r-scotus-" in page.url, f"scotus: a card opens its moment in the whole recording ({href})")
+        page.wait_for_selector(".word.m-here", timeout=20000)
+        check("recordings/scotus/#r-scotus-" in page.url, f"scotus: a card opens its moment in the whole recording, the error ringed ({href})")
 
 
 # ---------------------------------------------------------------------------
@@ -717,17 +958,17 @@ def check_worker(page, url: str, clip: str) -> None:
     check(f["status"] == 206 and f["len"] == n - 7 and f["same"], "worker: a range running past the end is cut at the end")
 
 
-def check_seeking(page, url: str, queue: dict) -> None:
-    """Through the worker, a clip starts where its view starts, not at 0: a rating
-    case far into a whole recording, and a card."""
-    far = next((c for c in queue["cases"] if c["clip"].startswith("recordings/") and c["views"][0]["from"] > 120), None)
+def check_seeking(page, url: str, spots: dict) -> None:
+    """Through the worker, a clip starts where its view starts, not at 0: a spot far
+    into a whole recording, and a card."""
+    far = next((s for s in spots["spots"] if s["views"][0]["from"] > 120), None)
     if far is None:
-        check(False, "rate: no case far into a whole recording, to check jumping")
+        check(False, "rate: no spot far into a whole recording, to check jumping")
     else:
-        page.goto(f"{url}/rate.html#case={far['id']}")
-        page.wait_for_selector("#case .failure-card")
+        page.goto(f"{url}/rate.html#spot={far['id']}")
+        page.wait_for_selector("#spot .failure-card")
         v = far["views"][0]
-        check_page.play_and_watch(page, page.locator(f'#case [data-play="{v["key"]}"]').first,
+        check_page.play_and_watch(page, page.locator(f'#spot [data-play="{v["key"]}"]').first,
                                   f"rate, {v['from']:.0f} s into {far['clip'].rsplit('/', 1)[-1]}, through the worker", (v["from"], v["to"]))
         page.evaluate("Listen.stop()")
     page.goto(f"{url}/scotus.html")
@@ -743,8 +984,8 @@ def check_seeking(page, url: str, queue: dict) -> None:
         page.evaluate("Listen.stop()")
 
 
-ALL_PAGES = ["index.html", "scotus.html", "edacc.html", "coraal.html", "earnings22.html", "compare.html", "data.html",
-             "ai.html", "rate.html", "account.html", "admin.html", "privacy.html", "terms.html", "licences.html",
+ALL_PAGES = ["index.html", "basics.html", "explore.html", "how.html", *FINDING_FILES, "scotus.html", "edacc.html", "coraal.html", "earnings22.html", "compare.html", "smoothing.html", "normalizer.html", "severity.html", "audio.html", "findings.html", "models.html", "data.html",
+             "ai.html", "about.html", "rate.html", "account.html", "admin.html", "privacy.html", "terms.html", "licences.html",
              "recordings/scotus/", "recordings/edacc/", "recordings/coraal/", "recordings/earnings22/"]
 
 BASICS = """() => {
@@ -824,7 +1065,7 @@ def check_basics(page, url: str) -> None:
     check(page.locator("#signup-form a[href='privacy.html']").count() == 1, "account: the sign-up form links the privacy notice")
     # Keyboard: Tab reaches the rating page's play button and Save.
     page.goto(f"{url}/rate.html")
-    page.wait_for_selector("#case .failure-card")
+    page.wait_for_selector("#spot .failure-card")
     reached = set()
     for _ in range(80):
         page.keyboard.press("Tab")
@@ -851,7 +1092,7 @@ def stand_in_config() -> tuple[str, str]:
     domain = real.group(1) if real else "csp-check.firebaseapp.com"
     cfg = {"apiKey": "check-public-stand-in", "authDomain": domain, "projectId": "csp-check",
            "storageBucket": "", "messagingSenderId": "0", "appId": "1:0:web:0"}
-    return f"window.SITE_CONFIG = {{ firebase: {json.dumps(cfg)}, contactEmail: '', askBackground: false }};", domain
+    return f"window.SITE_CONFIG = {{ firebase: {json.dumps(cfg)}, contactEmail: '' }};", domain
 
 
 def check_firebase_mode(browser, url: str, phone: bool) -> None:
@@ -884,7 +1125,11 @@ def check_firebase_mode(browser, url: str, phone: bool) -> None:
     ctx.route(f"https://{domain}/**", lambda r: (seen.append(r.request.url),
                                                 r.fulfill(content_type="text/html", body="<!doctype html><title>stand-in</title>")))
     page = ctx.new_page()
-    page.on("console", lambda m: refused.append(f"{page.url}: {m.text[:160]}") if "Content Security Policy" in m.text else None)
+    # Google's sign-in script now and then sends a usage ping to apis.google.com/js/gen_204.
+    # The policy refusing it is wanted (sign-in works without it), so it is not a failure
+    # (18 Nov 2026: it failed one run in three, and the runs between passed).
+    page.on("console", lambda m: refused.append(f"{page.url}: {m.text[:160]}")
+            if "Content Security Policy" in m.text and "apis.google.com/js/gen_204" not in m.text else None)
     page.goto(f"{url}/account.html")
     page.wait_for_selector("#signin-form", state="visible", timeout=30000)
     check(page.evaluate("Backend.mode") == "firebase", f"{label}: the pages talk to (stand-in) Firebase")
@@ -932,7 +1177,7 @@ def check_live(base: str) -> int:
 
     want = headers_for(read_headers(PUBLIC / "_headers"), "/")
     status, h, body = get("/")
-    check(status == 200 and b"Where Speech Recognition Goes Wrong" in body, f"live /: the home page ({status})")
+    check(status == 200 and b"Writing Down Speech Is Harder Than It Sounds" in body, f"live /: the home page ({status})")
     for name in ("content-security-policy", "strict-transport-security", "x-content-type-options", "referrer-policy",
                  "permissions-policy", "x-frame-options"):
         check(h.get(name) == want.get(name), f"live /: {name} as in _headers" + ("" if h.get(name) == want.get(name) else f" (got {h.get(name)!r:.120})"))
@@ -947,9 +1192,9 @@ def check_live(base: str) -> int:
         check(status == 404 or b"That page isn" in body, f"live: {hidden} is not served ({status})")
     status, h, _ = get("/favicon.ico")
     check(status in (301, 302, 308) and h.get("location", "").endswith("/favicon.svg"), f"live: /favicon.ico goes to the icon ({status})")
-    queue = json.loads((PUBLIC / "rate" / "cases.json").read_text(encoding="utf-8"))
-    mp3 = next(c["clip"] for c in queue["cases"] if c["clip"].startswith("clips/") and c["clip"].endswith(".mp3"))
-    whole = next(c["clip"] for c in queue["cases"] if c["clip"].startswith("recordings/"))
+    rows = json.loads((PUBLIC / "data" / "row-clips.json").read_text(encoding="utf-8"))
+    mp3 = next(f for f in rows["files"] if f.startswith("clips/") and f.endswith(AUDIO))
+    whole = json.loads((PUBLIC / "rate" / "spots.json").read_text(encoding="utf-8"))["spots"][0]["clip"]
     for path in (mp3, whole):
         size = (PUBLIC / path).stat().st_size
         status, h, body = get("/" + path, {"Range": f"bytes={size // 2}-{size // 2 + 99}"})
@@ -992,19 +1237,27 @@ def main() -> int:
                                     args=["--autoplay-policy=no-user-gesture-required"])
         context = browser.new_context(viewport={"width": 1280, "height": 900}, accept_downloads=True)
         page = context.new_page()
-        errors, judge_requests, refused = [], [], []
+        errors, refused = [], []
         page.on("pageerror", lambda e: errors.append(f"{page.url}: {e}"))
-        page.on("request", lambda r: judge_requests.append(r.url) if r.url.endswith("rate/judge.json") else None)
-        page.on("console", lambda m: refused.append(f"{page.url}: {m.text[:160]}") if "Content Security Policy" in m.text else None)
-        queue = json.loads((PUBLIC / "rate" / "cases.json").read_text(encoding="utf-8"))
-        clip = next(c["clip"] for c in queue["cases"] if c["clip"].startswith("clips/"))
+        # Google's sign-in script now and then sends a usage ping to apis.google.com/js/gen_204.
+        # The policy refusing it is wanted (sign-in works without it), so it is not a failure
+        # (18 Nov 2026: it failed one run in three, and the runs between passed).
+        page.on("console", lambda m: refused.append(f"{page.url}: {m.text[:160]}")
+                if "Content Security Policy" in m.text and "apis.google.com/js/gen_204" not in m.text else None)
+        spots = json.loads((PUBLIC / "rate" / "spots.json").read_text(encoding="utf-8"))
+        clip = next(f for f in json.loads((PUBLIC / "data" / "row-clips.json").read_text(encoding="utf-8"))["files"]
+                    if f.startswith("clips/"))
+        rated = {}
         page.goto(f"{url}/account.html")
-        page.evaluate("localStorage.clear(); sessionStorage.clear()")
+        # Test mode even though the real Firebase config is filled in: the backend switches
+        # to it on localhost when asked (?test), and remembers that for the tab.
+        page.evaluate("localStorage.clear(); sessionStorage.clear(); sessionStorage.setItem('site.test', '1')")
         for name, step in [("worker", lambda: start_worker(page, url) and check_worker(page, url, clip)),
-                           ("seeking", lambda: check_seeking(page, url, queue)),
+                           ("seeking", lambda: check_seeking(page, url, spots)),
                            ("account", lambda: check_account(page, url)),
-                           ("rate", lambda: check_rate(page, url, judge_requests)),
+                           ("rate", lambda: rated.update(spot=check_rate(page, url))),
                            ("admin", lambda: check_admin(page, url, out)),
+                           ("dashboard", lambda: check_dashboard(page, url, rated["spot"])),
                            ("delete", lambda: check_delete(page, url)),
                            ("signed-out rate", lambda: check_signed_out_rate(page, url)),
                            ("pages", lambda: check_pages(page, url)),
@@ -1015,7 +1268,7 @@ def main() -> int:
                 check(False, f"{name}: stopped with {type(e).__name__}: {str(e).splitlines()[0][:200]}")
         page.set_viewport_size({"width": 390, "height": 844})
         page.goto(f"{url}/rate.html")
-        page.wait_for_selector("#case .failure-card")
+        page.wait_for_selector("#spot .failure-card")
         check_page.no_sideways_scroll(page, "rate (phone)")
         page.screenshot(path=str(out / "public-rate-phone.png"), full_page=False)
         page.goto(f"{url}/account.html")
@@ -1030,6 +1283,23 @@ def main() -> int:
                 check(False, f"firebase mode{' (iPhone)' if phone else ''}: stopped with {type(e).__name__}: {str(e).splitlines()[0][:200]}")
         browser.close()
     server.shutdown()
+    # Claims (14 Nov 2026): a warning, not a failure, so a typo fix never blocks a
+    # deploy. New sentences go through a claims fact-check (findings/audit/claims-*.csv).
+    import site_text
+    notes = site_text.warnings(site_text.rows(PUBLIC))
+    for n in notes[:60]:
+        print("warn  " + n)
+    print(f"warn  {len(notes)} sentences to fact-check (tools/site_text.py)" if notes else "ok    every sentence has been fact-checked")
+    # The numbers (23 Nov 2026): made from the current transcripts, scoring and judgements, or the
+    # site would publish stale ones. tools/rebuild.py keeps the record; without the corpus drive
+    # (the other laptop) it cannot tell, and says so.
+    import rebuild
+    problems = rebuild.status()
+    if problems and problems[0].startswith("cannot tell"):
+        print("warn  " + problems[0])
+    else:
+        check(not problems, "the numbers are from the current transcripts, scoring and judgements"
+              + (": " + "; ".join(problems) if problems else ""))
     print(f"\n{len(check_page.failures)} failed")
     return 1 if check_page.failures else 0
 

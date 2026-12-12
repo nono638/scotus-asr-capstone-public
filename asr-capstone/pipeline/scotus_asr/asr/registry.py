@@ -163,3 +163,17 @@ def _build_granite_plus(settings: AsrSettings, partial: Path | None) -> AsrEngin
 
 
 register("granite-plus", _build_granite_plus)
+
+
+def _build_nemotron(settings: AsrSettings, partial: Path | None) -> AsrEngine:
+    """Build the Nemotron 3.5 Transcribe engine, which only names files.
+
+    The model runs on a rented RunPod card (`scotus_asr.remote`); this lets the score
+    stage and the settings record name it like any other engine.
+    """
+    from .nemotron_engine import NemotronEngine
+
+    return NemotronEngine(settings, partial_path=partial)
+
+
+register("nemotron", _build_nemotron)

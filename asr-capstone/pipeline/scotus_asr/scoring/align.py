@@ -114,6 +114,7 @@ def align_words(
     normalizer: str = "standard",
     harmonise: bool = False,
     vocabulary: set[str] | None = None,
+    spacing_report: list | None = None,
 ) -> Alignment:
     """Compare the official record against a machine transcription.
 
@@ -127,10 +128,12 @@ def align_words(
         normalizer: Which way of comparing. See `normalize`.
         harmonise: Stop the comparison inventing differences nobody could hear.
             See `harmonise`. Off by default, so old figures can be reproduced.
-        vocabulary: The words that decide which neighbouring tokens are joined
-            ("e mails" -> "emails"). Defaults to the words of these two texts.
-            Pass a shared one when several machine texts are compared against
-            the same reference, so the reference is joined the same way each time.
+        vocabulary: Not used since 21 Nov 2026. It decided which neighbouring
+            words the old `join_compounds` joined; `harmonise.respace` decides at
+            each spot instead. Still accepted so older callers run.
+        spacing_report: With harmonise, a list that every same-letters stretch
+            found is appended to, as (record, engine, why); see `harmonise.respace`.
+            tools/spacing_pairs.py uses it to list the pairs for Noah to mark.
 
     Returns:
         The alignment and its counts. An empty reference gives an alignment with
@@ -140,15 +143,24 @@ def align_words(
     reference = normalize_tokens(reference_words, normalizer, harmonise)
     hypothesis = normalize_tokens(hypothesis_words, normalizer, harmonise)
 
-    if harmonise:
-        # "e mails" and "emails": join on both sides the same way, so a word
-        # written open, hyphenated or closed counts as one word.
-        from .harmonise import join_compounds
+    if harmonise and reference.tokens and hypothesis.tokens:
+        # Noah's common-sense rules, the part that needs both texts: a stretch that
+        # differs from the record only in spacing ("red nosed" / "rednosed",
+        # "170 70" / "170.70") is rewritten in the record's spacing, when the
+        # spacing is a writing choice and not two different words.
+        from .harmonise import join_cannot, respace, settle_contractions
 
-        if vocabulary is None:
-            vocabulary = set(reference.tokens) | set(hypothesis.tokens)
-        reference = TokenizedText(*join_compounds(reference.tokens, reference.source_index, vocabulary))
-        hypothesis = TokenizedText(*join_compounds(hypothesis.tokens, hypothesis.source_index, vocabulary))
+        if normalizer != "verbatim":
+            reference = TokenizedText(*join_cannot(reference.tokens, reference.source_index))
+            hypothesis = TokenizedText(*join_cannot(hypothesis.tokens, hypothesis.source_index))
+        first = jiwer.process_words(reference.text, hypothesis.text)
+        if normalizer != "verbatim":
+            # "I'd" against "I had": the contraction does not say which word it is.
+            hypothesis = settle_contractions(reference, hypothesis, first.alignments[0],
+                                             reference_words, hypothesis_words)
+        hypothesis = respace(reference, hypothesis, first.alignments[0], reference_words,
+                             hypothesis_words, verbatim=(normalizer == "verbatim"),
+                             report=spacing_report)
 
     if not reference.tokens:
         return Alignment(

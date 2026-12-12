@@ -29,14 +29,14 @@ const hashNow = () => readHash(decodeURIComponent(location.hash.slice(1)));
 // On the laptop (tools/explore_local.py) every recording plays from its own file.
 // "?web" makes the laptop behave like the published page, for tools/check_explorer.py.
 const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname) && !location.search.includes("web");
-const ENGINE_ORDER = ["Qwen3", "Whisper", "Parakeet", "Canary", "Granite"];
-const COLOUR = { Record: "--record", Qwen3: "--qwen3", Whisper: "--whisper", Parakeet: "--parakeet",
+const ENGINE_ORDER = ["Qwen3", "Whisper", "Parakeet", "Nemotron", "Canary", "Granite"];
+const COLOUR = { Record: "--record", Qwen3: "--qwen3", Whisper: "--whisper", Parakeet: "--parakeet", Nemotron: "--nemotron",
                  Canary: "--canary", Granite: "--granite" };
-const KIND = { meaning: ["Meaning change", "--k-misheard"], invented: ["Invented words", "--k-notreal"],
-               edits: ["Edits the speaker", "--k-disfluency"], skips: ["Silent skip", "--k-leftout"] };
+const KIND = { meaning: ["Semantic error", "--k-misheard"], invented: ["Insertion in a pause", "--k-notreal"],
+               edits: ["Non-verbatim transcription", "--k-disfluency"], skips: ["Run of deletions", "--k-leftout"] };
 // The website's sections, in its words, each with a colour; "minor" is a plain
 // mishearing, marked more quietly.
-const SECTION = Object.fromEntries([...META.sections, ["minor", "Another word (a plain mishearing)"]]
+const SECTION = Object.fromEntries([...META.sections, ["minor", "Substitution (a plain mishearing)"]]
   .map(([k, t]) => [k, { label: t, colour: { opposite: "--e-meaning", fact: "--e-fact", invented: "--e-invented",
     skips: "--e-skips", edits: "--e-edits", minor: "--mark" }[k] }]));
 const BLOCK = 30;          // seconds of recording in one block of transcript
@@ -55,6 +55,15 @@ const clock = s => {
 };
 const pct = v => (v === null || v === undefined) ? "–" : Number(v).toFixed(2) + "%";
 const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+// "Show normalized text": what the box's hover text says, and the part of normalizing
+// the page does itself (lower case, punctuation dropped). Each recording lists the
+// words that need more than that (tools/build_explorer.py, usual_forms).
+const NORMALIZED_TIP = "Normalized text is what the word error rate is computed on. Before scoring, the record and " +
+  "every engine's transcript go through the same text normalizer (the one from the Whisper paper, also used by the " +
+  "Open ASR Leaderboard): lower case, no punctuation, no speaker labels, fillers such as “uh” and “um” removed, " +
+  "contractions spelled out (“don't” becomes “do not”), numbers written as digits, American spellings. A difference " +
+  "that normalization removes is not counted as an error. A faint shade marks the characters normalization wrote in. Untick to see the orthographic text: each transcript as it was written.";
+const simpleForm = w => w.toLowerCase().replace(/[^a-z0-9']/g, "");
 const store = {
   get(k, d) { try { const v = localStorage.getItem("explorer." + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem("explorer." + k, JSON.stringify(v)); } catch { /* private window */ } },
@@ -83,22 +92,17 @@ const NAME = META.names[META.corpus];
 
 // --- the bar across the top, the footer, and back to the top ----------------------------
 
-// The website and the other recording pages are separate pages, so they open in a
-// new tab; #go-data, say, asks the website's home page to open one of its own pages.
+// The site's own menu (web/widget/menu.js); under it, the other data sets' recordings. The
+// artifact copies have no site around them, so there the menu leads to the live site.
+const BASE = META.siteUrl.endsWith("index.html") ? META.siteUrl.slice(0, -"index.html".length) : "https://asrproject2026.pages.dev/";
 function nav(current) {
   const bar = $("#nav");
-  const out = (href, text) => el("a", { href, target: "_blank", rel: "noopener" }, text);
-  const site = el("span", { class: "links" }, out(META.siteUrl, "Home"));
-  Object.entries(META.pages).forEach(([c, file]) => site.append(out(`${META.siteUrl}#go-${file.replace(".html", "")}`, META.names[c])));
-  site.append(out(`${META.siteUrl}#go-compare`, "Big picture"), out(`${META.siteUrl}#go-data`, "Search the data"),
-    out(`${META.siteUrl}#go-ai`, "How AI was used"));
-  const rec = el("span", { class: "recordings" }, "Whole recordings:");
-  Object.entries(META.explorers).forEach(([c, url]) => rec.append(c === META.corpus
+  Menu.draw(bar, { current: `recordings/${META.corpus}/`, base: BASE });
+  const rec = el("p", { class: "rec-sets" }, "Whole recordings:");
+  Object.entries(META.explorers).forEach(([c, url]) => rec.append(" ", c === META.corpus
     ? el("a", { href: "#", "aria-current": current === "picker" ? "page" : "true" }, META.names[c])
-    : out(url, META.names[c])));
-  bar.replaceChildren(out(META.siteUrl, "Where speech recognition goes wrong"), site, rec,
-    el("span", { class: "own" }, out(META.home[1], `${NAME}: the data set's own site`)));
-  bar.firstChild.classList.add("home");
+    : el("a", { href: url }, META.names[c])));
+  bar.append(rec);
 }
 
 function footer() {
@@ -138,6 +142,14 @@ function showPicker() {
   const save = () => store.set("picker." + META.corpus, st);
   const withAudio = catalog.filter(r => audioOf(r));
   const hours = withAudio.reduce((n, r) => n + r.min, 0) / 60;
+  // What a recording marks: the cases of the four failure searches (build_explorer.py,
+  // failure_cases), named only where this data set has some. Restart deletions,
+  // breakdowns and spots where every engine differs are counted on the site, not
+  // marked here (claims fact-check, 14 November 2026).
+  const MARKED = { meaning: "possible meaning change", invented: "insertion", edits: "standardized grammar feature",
+                   skips: "left-out stretch" };
+  const marked = Object.keys(MARKED).filter(k => catalog.some(r => r.k?.[k] > 0)).map(k => MARKED[k]);
+  const listed = marked.length > 1 ? `${marked.slice(0, -1).join(", ")} and ${marked.at(-1)}` : marked[0] || "error";
   const part = el("select", { id: "pick-part" });
   const kind = el("select", { id: "pick-kind" },
     el("option", { value: "any" }, "Any"),
@@ -166,7 +178,7 @@ function showPicker() {
         el("span", { class: "id" }, [r.row.id, r.row.sub].filter(Boolean).join(" · "))) },
     { key: "set", label: "Part" },
     { key: "min", label: "Minutes", num: true, fmt: v => v.toFixed(0) },
-    ...["Qwen3", "Whisper", "Parakeet"].map(e => ({ key: e, label: e, num: true, fmt: pct })),
+    ...["Qwen3", "Whisper", "Parakeet", "Nemotron"].map(e => ({ key: e, label: e, num: true, fmt: pct })),
     { key: "cases", label: "Errors found", num: true },
     { key: "cards", label: "On the website", num: true, fmt: v => v ? String(v) : "" },
     { key: "audio", label: "Audio", fmt: v => v ? el("span", { class: "pill full" }, "full") : el("span", { class: "pill" }, "text only") },
@@ -200,7 +212,8 @@ function showPicker() {
   view.replaceChildren(
     el("h1", {}, `Every ${NAME} recording`),
     el("p", { class: "lede" }, `All ${catalog.length} recordings, each transcribed by ${catalog[0]?.engines.length || 3} speech engines. ` +
-      "Open one to read the reference and every engine's words side by side, with every error the searches found highlighted before you reach it. " +
+      `Open one to read the reference and every engine's words side by side, with each ${listed} the searches found highlighted` +
+      (withAudio.length ? " before you reach it" : "") + " (restart deletions are counted, not marked). " +
       (withAudio.length ? `The audio is here for ${withAudio.length} of them (${hours.toFixed(0)} hours): tick “Full audio only” to list just those.`
                         : "None of the audio is on this page: " + (META.corpus === "earnings22" ? "the calls have no stated licence." : "it would not fit."))),
     el("p", {}, el("a", { class: "source-button", href: META.home[1], target: "_blank", rel: "noopener" }, `Go to the data set: ${META.home[0]}`)),
@@ -241,7 +254,7 @@ async function showRecording(c, id, at, ticket) {
   drawRecording(row, rec, at);
 }
 
-function decodeLine(line, last) {
+function decodeLine(line, last, usual) {
   const words = line.t.split(" ");
   const n = words.length;
   const s = new Float64Array(n), e = new Float64Array(n);
@@ -251,7 +264,10 @@ function decodeLine(line, last) {
     // The reference has no ends of its own: a word lasts until the next begins.
     e[i] = line.d ? s[i] + line.d[i] / 100 : (i + 1 < n ? Math.max(s[i] + 0.05, s[i + 1]) : Math.min(s[i] + 0.4, last));
   }
-  return { words, s, e, off: line.off || "", missed: line.missed || "" };
+  // norm: the normalized forms the page can't work out itself: `usual` by the word as
+  // written, `at` by place where a word's form is not its usual one. Absent in
+  // transcripts built before 12 November 2026.
+  return { words, s, e, off: line.off || "", missed: line.missed || "", norm: line.n && usual ? { at: line.n, usual } : null };
 }
 
 // The record's speakers. The transcripts name them by code (CORAAL's
@@ -293,8 +309,8 @@ function speakersOf(ref, recording) {
 function drawRecording(row, rec, at) {
   const duration = row.min * 60;
   const engines = ENGINE_ORDER.filter(e => rec.engines[e]);
-  const lines = [{ who: "Record", ...decodeLine(rec.ref, duration) },
-                 ...engines.map(e => ({ who: e, ...decodeLine(rec.engines[e], duration) }))];
+  const lines = [{ who: "Record", ...decodeLine(rec.ref, duration, rec.nw) },
+                 ...engines.map(e => ({ who: e, ...decodeLine(rec.engines[e], duration, rec.nw) }))];
   const voices = speakersOf(rec.ref, row.id);
   const nBlocks = Math.max(1, Math.ceil(duration / BLOCK),
     ...lines.map(l => l.s.length ? Math.floor(l.s[l.s.length - 1] / BLOCK) + 1 : 1));
@@ -302,13 +318,15 @@ function drawRecording(row, rec, at) {
     l.buckets = Array.from({ length: nBlocks }, () => []);
     for (let i = 0; i < l.s.length; i++) l.buckets[Math.min(nBlocks - 1, Math.floor(l.s[i] / BLOCK))].push(i);
   }
-  const hidden = new Set(store.get("hidden", []));
+  // Granite starts hidden (17 Nov 2026, Noah: its errors are unlike the others' and may be ours;
+  // under investigation). A new key, so a choice saved before this starts from the new default.
+  const hidden = new Set(store.get("hiddenEngines", ["Granite"]));
   const src = audioOf(row);
 
   // ---- the head: what it is, and how each engine scored
-  const scoreCols = [{ key: "engine", label: "Engine" }, { key: "benchmark", label: "Error rate", num: true, fmt: pct },
-    { key: "swapped", label: "Words swapped", num: true, fmt: pct }, { key: "dropped", label: "Words dropped", num: true, fmt: pct },
-    { key: "added", label: "Words added", num: true, fmt: pct }];
+  const scoreCols = [{ key: "engine", label: "Engine" }, { key: "benchmark", label: "Word error rate", num: true, fmt: pct },
+    { key: "swapped", label: "Substitutions", num: true, fmt: pct }, { key: "dropped", label: "Deletions", num: true, fmt: pct },
+    { key: "added", label: "Insertions", num: true, fmt: pct }];
   const scoreBox = el("div", { class: "rec-scores" });
   Table.sortable(scoreBox, { columns: scoreCols, rows: engines.map(e => ({ engine: e, ...(row.sc[e] || {}) })),
                              sort: { key: "benchmark", dir: 1 }, caption: "Error rates" });
@@ -337,13 +355,33 @@ function drawRecording(row, rec, at) {
       box.checked = !hidden.has(e);
       box.addEventListener("change", () => {
         box.checked ? hidden.delete(e) : hidden.add(e);
-        store.set("hidden", [...hidden]);
+        store.set("hiddenEngines", [...hidden]);
         transcript.querySelectorAll(`[data-who="${e}"]`).forEach(n => { n.hidden = hidden.has(e); });
       });
       const label = el("label", { for: `show-${e}` }, box, el("b", {}, e));
       label.style.setProperty("--who", `var(${COLOUR[e]})`);
       return label;
     }));
+  // "Show normalized text": unticked unless the reader ticked it before (as written by default,
+  // 14 Nov 2026). Transcripts built before the normalized forms were added can only be shown as written.
+  const canNormalize = lines.every(l => l.norm);
+  let normOn = canNormalize && store.get("normalized", false);
+  const normBox = el("input", { type: "checkbox", id: "show-normalized", disabled: !canNormalize && "" });
+  normBox.checked = normOn;
+  normBox.addEventListener("change", () => {
+    normOn = normBox.checked;
+    store.set("normalized", normOn);
+    redraw();
+  });
+  const normPick = el("label", { for: "show-normalized", class: "norm-toggle",
+    title: canNormalize ? NORMALIZED_TIP : "This recording's transcripts were built before normalized text was added, so they are shown as written. " + NORMALIZED_TIP },
+    normBox, "Show normalized text");
+  const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  const shownWord = (l, i) => {
+    const w = l.words[i];
+    if (!normOn) return w;
+    return has(l.norm.at, i) ? l.norm.at[i] : has(l.norm.usual, w) ? l.norm.usual[w] : simpleForm(w);
+  };
   const player = el("div", { class: "player" });
   const errRow = el("div", { class: "player-row" }, prevErr, nextErr, el("label", { for: "err-which" }, "Step through", errWhich));
   if (src) {
@@ -352,10 +390,10 @@ function drawRecording(row, rec, at) {
       el("div", { class: "player-row" },
         el("label", { for: "speed" }, "Speed", speed),
         el("label", { for: "follow" }, follow, "Keep the words in view"),
-        linesPick),
+        normPick, linesPick),
       el("p", { class: "note keys" }, "Keys: Space play or pause, ← and → ten seconds, J and K the previous and next error."));
   } else {
-    player.append(el("p", { class: "note" }, noAudioNote(row)), errRow, el("div", { class: "player-row" }, linesPick));
+    player.append(el("p", { class: "note" }, noAudioNote(row)), errRow, el("div", { class: "player-row" }, normPick, linesPick));
   }
   backBtn.addEventListener("click", () => jump((audio.currentTime || pos) - 10, !audio.paused));
   fwdBtn.addEventListener("click", () => jump((audio.currentTime || pos) + 10, !audio.paused));
@@ -366,7 +404,8 @@ function drawRecording(row, rec, at) {
   player.append(status);
   function playFailed(e) { if (e.name !== "AbortError") status.textContent = `The audio didn't play (${e.name}: ${e.message}).`; }
   audio.addEventListener("error", () => { status.textContent = "The audio didn't load from " + audio.src + "."; });
-  audio.addEventListener("play", () => { playBtn.textContent = "Pause"; playBtn.setAttribute("aria-pressed", "true"); frame(); });
+  // One frame loop at a time: a pause and play within one frame would start a second.
+  audio.addEventListener("play", () => { playBtn.textContent = "Pause"; playBtn.setAttribute("aria-pressed", "true"); if (!raf) frame(); });
   audio.addEventListener("pause", () => { playBtn.textContent = "Play"; playBtn.setAttribute("aria-pressed", "false"); });
   seek.addEventListener("input", () => { jump(Number(seek.value), false); });
   // The slider follows the audio unless the reader is holding it. Having been touched
@@ -448,7 +487,7 @@ function drawRecording(row, rec, at) {
       const n = rec.cases.filter(c => c.sec === k).length;
       return n ? el("span", { class: `case case-${k}` }, `${v.label} (${n})`) : null;
     }).filter(Boolean),
-    el("span", { class: "case case-minor" }, "Differs from the record"),
+    el("span", { class: "case case-minor" }, "Differs from the record (substitution or insertion)"),
     el("span", { class: "case case-all" }, "Every engine differs"));
 
   // ---- the failure cases, in time order
@@ -508,21 +547,30 @@ function drawRecording(row, rec, at) {
         // A new speaker starts a new line, as in a transcript.
         if (li === 0 && voices.at.has(i)) {
           const code = voices.at.get(i);
-          text.append(n ? el("br") : "", el("span", { class: "spk", title: voices.title(code) }, voices.name.get(code)));
+          // Speaker labels are not scored, so normalized text has none; the new line stays.
+          text.append(n ? el("br") : "", normOn ? "" : el("span", { class: "spk", title: voices.title(code) }, voices.name.get(code)));
         }
-        // Whisper splits a hyphenated word ("dope", "-themed"): no space between the pieces.
-        else if (n && !(l.who === "Whisper" && /^-[\w$]/.test(l.words[i]))) text.append(" ");
+        // Whisper splits a hyphenated word ("dope", "-themed"): no space between the pieces
+        // as written. Normalized, the hyphen is gone and they are two words.
+        else if (n && (normOn || !(l.who === "Whisper" && /^-[\w$]/.test(l.words[i])))) text.append(" ");
         let cls = "word";
         if (li > 0 && l.off[i] === "1") cls += " off";
         if (li === 0 && l.missed[i] && l.missed[i] !== "0") cls += Number(l.missed[i]) >= engines.length ? " miss-all" : " miss";
         const mark = marks[li].get(i);
         if (mark) cls += ` case case-${mark.sec}`;
-        const span = el("span", { class: cls, "data-l": String(li), "data-i": String(i), title: mark ? labelOf(mark) : null }, l.words[i]);
+        const word = shownWord(l, i);
+        // A word with nothing left once normalized ("uh") keeps its place, hidden.
+        if (!word) cls += " norm-gone";
+        const span = el("span", { class: cls, "data-l": String(li), "data-i": String(i), title: mark ? labelOf(mark) : null });
+        // Normalized, the characters normalization wrote in get a faint shade, as on the
+        // cards (Compare.shaded in web/widget/compare.js); the error highlights cover it.
+        if (normOn && word) span.append(...Compare.shaded(l.words[i], word)); else span.textContent = word;
         text.append(span);
         mine.push([span, l.s[i], l.e[i]]);
       });
       if (!l.buckets[k].length) text.append(el("span", { class: "spk" }, "(nothing)"));
-      const who = el("div", { class: "compare-who" }, l.who);
+      // The reference line is labelled as such; data-who stays "Record" for the checks.
+      const who = el("div", { class: "compare-who", title: l.who === "Record" ? "The human reference transcript (“ground truth”) every engine is scored against" : null }, l.who === "Record" ? "Reference" : l.who);
       who.style.setProperty("--who", `var(${COLOUR[l.who]})`);
       const lineEl = el("div", { class: "compare-line", "data-who": l.who }, who, text);
       if (hidden.has(l.who)) lineEl.hidden = true;
@@ -534,6 +582,16 @@ function drawRecording(row, rec, at) {
     drawn.set(k, spans);
     return spans;
   }
+  // Draw again every block already drawn, after "Show normalized text" changes.
+  function redraw() {
+    for (const k of [...drawn.keys()]) {
+      blocks[k].querySelector(".compare").remove();
+      drawn.delete(k);
+      drawBlock(k);
+    }
+    lit = [];
+    show(src ? audio.currentTime : pos);
+  }
   const keepClear = new ResizeObserver(() => transcript.style.setProperty("--player-h", `${player.offsetHeight}px`));
   keepClear.observe(player);
   const seen = new IntersectionObserver(entries => {
@@ -544,7 +602,9 @@ function drawRecording(row, rec, at) {
     const w = ev.target.closest(".word");
     if (!w || !src) return;
     const l = lines[Number(w.dataset.l)], i = Number(w.dataset.i);
-    jump(l.s[i], true);
+    // From now on the screen follows the line that was clicked.
+    anchor = Number(w.dataset.l);
+    jump(l.s[i], true, w);
   });
 
   // ---- moving about, and the word being spoken
@@ -553,15 +613,20 @@ function drawRecording(row, rec, at) {
     b.addEventListener("click", () => jump(t, Boolean(src)));
     return b;
   }
-  function jump(t, play) {
+  // `from`: the word that was clicked. When it is already on screen the page stays
+  // put; snapping to the top of its 30-second block threw the reader's place away
+  // (12 Nov: on a phone a block is taller than the screen, so the page jumped up).
+  function jump(t, play, from = null) {
     t = Math.max(0, Math.min(duration, t));
     pos = t;
     const k = Math.min(nBlocks - 1, Math.floor(t / BLOCK));
     // Draw the blocks around it first: a block grows when it is drawn, and blocks
     // drawn above it after the jump would push it down out of view.
     for (let j = Math.max(0, k - 3); j <= Math.min(nBlocks - 1, k + 2); j++) drawBlock(j);
-    blocks[k].scrollIntoView({ block: "start", behavior: "auto" });
-    setTimeout(() => { if (audio.paused || !follow.checked) blocks[k].scrollIntoView({ block: "start", behavior: "auto" }); }, 350);
+    if (!(from && onScreen(from))) {
+      blocks[k].scrollIntoView({ block: "start", behavior: "auto" });
+      setTimeout(() => { if (audio.paused || !follow.checked) blocks[k].scrollIntoView({ block: "start", behavior: "auto" }); }, 350);
+    }
     if (src) {
       audio.currentTime = t;
       if (play) audio.play().catch(playFailed);
@@ -571,8 +636,40 @@ function drawRecording(row, rec, at) {
   // Bring something to the middle of the screen that's left below the sticky player.
   // The player can cover half of a phone, so the screen's own middle may be behind it.
   function centre(node, behavior = "auto") {
+    if (!node.getClientRects().length) return;   // not drawn: it has no place to scroll to
     const r = node.getBoundingClientRect(), top = Math.max(0, player.getBoundingClientRect().bottom);
     window.scrollBy({ top: (r.top + r.bottom) / 2 - (top + innerHeight) / 2, behavior });
+  }
+  const drawnWord = span => !span.classList.contains("norm-gone") && span.getClientRects().length > 0;
+  // Whether a node is wholly on the part of the screen the sticky player leaves free.
+  function onScreen(node) {
+    const r = node.getBoundingClientRect(), top = Math.max(0, player.getBoundingClientRect().bottom);
+    return r.top >= top && r.bottom <= innerHeight;
+  }
+  // The line the screen follows: the record, until the reader clicks a word on another
+  // line or steps to another engine's error. Following whichever line happened to have a
+  // lit word made the page bounce between the record at the top of a block and an
+  // engine's line far below it, every time one of them paused (12 Nov).
+  let anchor = 0;
+  // The word to keep in view at time t: the followed line's word being spoken, or in a
+  // pause the last one it spoke, so a pause holds the page still. A hidden line, or one
+  // with no words in this block, hands over to the next line shown; before the block's
+  // first word, its heading.
+  //
+  // Only words that are drawn count. With "Show normalized text" on, a filler ("uh",
+  // "um") is kept as an empty, undrawn span; the browser puts an undrawn span at the
+  // top of the screen, so following it scrolled the page up half a screen at every
+  // filler and back down at the next word (found 12 Nov, from a reader's report).
+  function followTarget(spans, k, t) {
+    const order = [anchor, ...lines.keys()].filter((li, n, all) => all.indexOf(li) === n);
+    for (const li of order) {
+      if (hidden.has(lines[li].who) || !spans[li] || !spans[li].length) continue;
+      let best = null, bestS = -Infinity;
+      for (const [span, s] of spans[li]) if (s <= t && s > bestS && drawnWord(span)) { best = span; bestS = s; }
+      transcript.dataset.follow = String(li);   // which line is followed, for tools/check_explorer.py
+      return best || blocks[k].querySelector(".block-time");
+    }
+    return blocks[k].querySelector(".block-time");
   }
   let lit = [], raf = null, lastScroll = 0, lastStrip = 0, litBlock = -1;
   let pos = 0;   // where the reader is, for a recording with no audio here
@@ -590,10 +687,14 @@ function drawRecording(row, rec, at) {
     if (!dragging) seek.value = String(Math.floor(t));
     const now = performance.now();
     if (now - lastStrip > 250) { drawStrip(t); lastStrip = now; }
-    if (follow.checked && !audio.paused && now - lastScroll > 800) {
-      const target = lit.find(n => !n.closest("[hidden]")) || blocks[k];
+    // Scroll only when the followed word nears the top or bottom of the free screen,
+    // and then bring it to the middle: like turning a page, not a constant drift. At
+    // most once every 0.8 s, except on crossing into the next block, which may be far
+    // below. Crossing into a block already on screen does not scroll.
+    if (follow.checked && !audio.paused && (now - lastScroll > 800 || k !== litBlock)) {
+      const target = followTarget(spans, k, t);
       const r = target.getBoundingClientRect(), top = player.getBoundingClientRect().bottom;
-      if (r.top < top + 8 || r.bottom > innerHeight - 40 || k !== litBlock) {
+      if (r.top < top + 8 || r.bottom > innerHeight - 40) {
         centre(target, matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
         lastScroll = now;
       }
@@ -619,6 +720,8 @@ function drawRecording(row, rec, at) {
     const k = Math.min(nBlocks - 1, Math.floor(c.s / BLOCK));
     drawBlock(k);
     const li = lineOf[c.engine];
+    // Follow the line the error is on, so the page does not pull back to the record.
+    if (li !== undefined && !hidden.has(c.engine)) anchor = li;
     const n = [...blocks[k].querySelectorAll(`.word.case[data-l="${li}"]`)]
       .find(x => lines[li].s[Number(x.dataset.i)] >= c.s - 0.05);
     if (n) {
@@ -661,20 +764,46 @@ function drawRecording(row, rec, at) {
       el("div", {}, el("b", {}, String(engines.length)), "engines"),
       el("div", {}, el("b", {}, String(cases.length)), "failure cases found")),
     scoreBox,
-    el("p", { class: "source" }, "Error rates on the benchmark rule (case, punctuation and fillers ignored), as a share of the reference's words; from the website's recordings table."),
+    el("p", { class: "source" }, "Word error rate (WER) and its three parts, substitutions (a word written as another), deletions (a word left out) and insertions (a word added), scored on normalized text (the benchmark rule: case, punctuation and fillers ignored), as a share of the reference's words; from the website's recordings table."),
     player,
     el("div", { class: "strip-box" }, strip, stripKey),
     casesPanel, filesPanel,
     el("h2", {}, "The transcripts"),
     legend,
     el("p", { class: "legend" }, "The record first, then each engine, 30 seconds at a time. The bold solid colours are the errors the searches found, on the engine's words and on the record's; hover over one to see what it is. " +
-      "Yellow on an engine's line is any other word that differs from the record. Yellow on the record's line is a word at least one engine got wrong, and bright yellow is one that every engine did. " +
-      "A word an engine left out has nothing to highlight on that engine's line, so it shows on the record's line only. " +
+      "Yellow on an engine's line is any other word that differs from the record once both are normalized. Yellow on the record's line is a word at least one engine got wrong, and bright yellow is one that every engine did. " +
+      "A deletion (a word an engine left out) has nothing to highlight on that engine's line, so it shows on the record's line only. " +
+      "“Show normalized text”, in the bar above, switches every line between the text as scored and the text as written; in the text as scored, a faint shade marks the characters normalization wrote in (“iste” in “mister” for “Mr.”). " +
       (src ? "Click any word to play from it; the word being spoken lights up." : "") +
       (row.c === "scotus" ? " The record has no times of its own: each of its words takes the time of the engine word it lines up with." : "")),
     transcript);
   requestAnimationFrame(() => drawStrip(0));
-  if (at !== undefined && !isNaN(at)) requestAnimationFrame(() => jump(at, false));
+  if (at !== undefined && !isNaN(at)) requestAnimationFrame(() => { jump(at, false); arrive(at); });
+
+  // A link from a card starts 5 seconds before its error (site.js, recordingHash): ring the error
+  // it was about, on the reference's line and on the line of every engine that made one there.
+  function arrive(at) {
+    const close = casesSorted.filter(c => c.s >= at + (at > 0 ? 4.5 : 0) && c.s <= at + 6.5);
+    const near = close.some(serious) ? close.filter(serious) : close;   // a few cards' errors are filed as minor here
+    const main = near.sort((a, b) => Math.abs(a.s - at - 5) - Math.abs(b.s - at - 5))[0];
+    if (!main) {   // a link to a moment that is no case: ring the reference's words spoken then
+      const k = Math.min(nBlocks - 1, Math.floor((at + 5) / BLOCK));
+      const there = [...blocks[k].querySelectorAll('.word[data-l="0"]')].filter(w => { const s = lines[0].s[Number(w.dataset.i)]; return s >= at + 5 && s < at + 6.2; });
+      there.forEach(w => w.classList.add("m-here"));
+      if (there[0]) { centre(there[0]); setTimeout(() => centre(there[0]), 400); status.textContent = `The moment is ringed below, at ${clock(at + 5)}. ${src ? "Press play: it starts 5 seconds before." : ""}`; }
+      return;
+    }
+    flash(main);
+    casesSorted.filter(c => (serious(c) || c === main) && c.s < main.e + 0.3 && c.e > main.s - 0.3).forEach(c => {
+      const k = Math.min(nBlocks - 1, Math.floor(c.s / BLOCK)), li = lineOf[c.engine];
+      const [from, to] = li === undefined ? [0, 0] : wordsOfCase(lines[li], c);
+      blocks[k].querySelectorAll(".word").forEach(w => {
+        const l = Number(w.dataset.l), i = Number(w.dataset.i);
+        if ((l === li && i >= from && i < to) || (l === 0 && c.ri && i >= c.ri[0] && i < c.ri[1])) w.classList.add("m-here");
+      });
+    });
+    status.textContent = `The error is ringed below, at ${clock(main.s)}. ${src ? `Press play: it starts ${Math.max(1, Math.round(main.s - at))} seconds before.` : ""}`;
+  }
 }
 
 // The first index of a sorted array whose value is at least v.

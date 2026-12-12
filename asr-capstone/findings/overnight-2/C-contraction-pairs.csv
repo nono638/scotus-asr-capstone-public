@@ -1,0 +1,1287 @@
+corpus,rule,scored,reference_wrote,engine_wrote,times_all_four_engines
+coraal,'d,counted as an error,i'd,,740
+coraal,'d,counted as an error,we'd,,477
+coraal,'d,counted as an error,,i'd,275
+coraal,'d,counted as an error,you'd,,250
+coraal,'d,counted as an error,how'd,did,222
+coraal,'d,counted as an error,,it'd,144
+coraal,'d,counted as an error,what'd,did,135
+coraal,'d,counted as an error,,they'd,121
+coraal,'d,counted as an error,they'd,,118
+coraal,'d,counted as an error,where'd,did,109
+coraal,'d,scored the same,i would,i'd,76
+coraal,'d,scored the same,i had,i'd,63
+coraal,'d,scored the same,we would,we'd,39
+coraal,'d,scored the same,i,i'd,32
+coraal,'d,scored the same,he would,he'd,32
+coraal,'d,scored the same,you would,you'd,26
+coraal,'d,scored the same,it'd,it would,22
+coraal,'d,scored the same,we'd,we would,21
+coraal,'d,scored the same,i'd,i would,20
+coraal,'d,scored the same,she would,she'd,17
+coraal,'em,counted as an error,them,em,13
+coraal,'em,counted as an error,him,em,8
+coraal,'em,counted as an error,em,them,4
+coraal,'em,counted as an error,em,m,4
+coraal,'em,counted as an error,em,,4
+coraal,'em,counted as an error,,em,4
+coraal,'em,counted as an error,tha em,,2
+coraal,'em,counted as an error,her,em,2
+coraal,'em,counted as an error,you know,get em,1
+coraal,'em,counted as an error,were niggas em were the folks embarrassing you,,1
+coraal,'em,scored the same,of'em,of em,48
+coraal,'em,scored the same,for'em,for em,10
+coraal,'em,scored the same,see'em,see em,8
+coraal,'em,scored the same,hit'em,hit em,8
+coraal,'em,scored the same,to'em,to em,7
+coraal,'em,scored the same,at'em,at em,6
+coraal,'em,scored the same,get'em,get em,5
+coraal,'em,scored the same,about'em,about em,5
+coraal,'em,scored the same,throw'em,throw em,4
+coraal,'em,scored the same,like'em,like em,4
+coraal,'ll,counted as an error,i'll,,495
+coraal,'ll,counted as an error,,i'll,218
+coraal,'ll,counted as an error,we'll,,130
+coraal,'ll,counted as an error,you'll,,105
+coraal,'ll,counted as an error,they'll,,86
+coraal,'ll,counted as an error,would,i'll,68
+coraal,'ll,counted as an error,i'll,i'd,46
+coraal,'ll,counted as an error,would,it'll,32
+coraal,'ll,counted as an error,i'll,would,31
+coraal,'ll,counted as an error,would,we'll,30
+coraal,'ll,scored the same,i,i'll,33
+coraal,'ll,scored the same,i will,i'll,19
+coraal,'ll,scored the same,you will,you'll,12
+coraal,'ll,scored the same,it'll,it will,12
+coraal,'ll,scored the same,this'll,this will,9
+coraal,'ll,scored the same,it,it'll,9
+coraal,'ll,scored the same,i'll,i will,9
+coraal,'ll,scored the same,i'll,i,9
+coraal,'ll,scored the same,person'll,person will,8
+coraal,'ll,scored the same,you'll,you will,7
+coraal,'m,counted as an error,i'm,,802
+coraal,'m,counted as an error,,i'm,374
+coraal,'m,counted as an error,was,i'm,117
+coraal,'m,counted as an error,i'm i,,79
+coraal,'m,counted as an error,i'm,was,62
+coraal,'m,counted as an error,what i'm,,52
+coraal,'m,counted as an error,i'm,i've,37
+coraal,'m,counted as an error,you know what i'm saying,,33
+coraal,'m,counted as an error,and,i'm,29
+coraal,'m,counted as an error,i'm,and,28
+coraal,'m,scored the same,i,i'm,269
+coraal,'m,scored the same,i'm,i am,95
+coraal,'m,scored the same,i am,i'm,77
+coraal,'m,scored the same,i'm'a,i'm a,62
+coraal,'m,scored the same,i'm,i,57
+coraal,'m,scored the same,am,i'm,3
+coraal,'m,scored the same,i'm-i'm-i'm,i'm i'm i'm,2
+coraal,'m,scored the same,me i'm,me—i'm,1
+coraal,'m,scored the same,i'm gonna,i'ma,1
+coraal,'m,scored the same,i'm,i'ma,1
+coraal,'re,counted as an error,,you're,1599
+coraal,'re,counted as an error,,they're,819
+coraal,'re,counted as an error,,we're,504
+coraal,'re,counted as an error,you're,,347
+coraal,'re,counted as an error,they're,,234
+coraal,'re,counted as an error,were,you're,194
+coraal,'re,counted as an error,we're,,126
+coraal,'re,counted as an error,were,we're,87
+coraal,'re,counted as an error,your,you're,67
+coraal,'re,counted as an error,there,they're,64
+coraal,'re,scored the same,they are,they're,84
+coraal,'re,scored the same,you,you're,57
+coraal,'re,scored the same,what're,what are,47
+coraal,'re,scored the same,you are,you're,46
+coraal,'re,scored the same,we're,we are,44
+coraal,'re,scored the same,they,they're,38
+coraal,'re,scored the same,they're,they are,35
+coraal,'re,scored the same,we are,we're,26
+coraal,'re,scored the same,you're,you are,19
+coraal,'re,scored the same,you're,you,19
+coraal,"'s on a pronoun (it's, that's, he's)",counted as an error,it's,,2316
+coraal,"'s on a pronoun (it's, that's, he's)",counted as an error,,it's,939
+coraal,"'s on a pronoun (it's, that's, he's)",counted as an error,that's,,687
+coraal,"'s on a pronoun (it's, that's, he's)",counted as an error,was,it's,462
+coraal,"'s on a pronoun (it's, that's, he's)",counted as an error,,that's,409
+coraal,"'s on a pronoun (it's, that's, he's)",counted as an error,it's,there's,390
+coraal,"'s on a pronoun (it's, that's, he's)",counted as an error,,he's,349
+coraal,"'s on a pronoun (it's, that's, he's)",counted as an error,it's,that's,314
+coraal,"'s on a pronoun (it's, that's, he's)",counted as an error,,she's,274
+coraal,"'s on a pronoun (it's, that's, he's)",counted as an error,that's,it's,217
+coraal,"'s on a pronoun (it's, that's, he's)",counted as an error; the NCRA rule counts none,he's,he's uh,1
+coraal,"'s on a pronoun (it's, that's, he's)",scored the same,it,it's,361
+coraal,"'s on a pronoun (it's, that's, he's)",scored the same,that,that's,208
+coraal,"'s on a pronoun (it's, that's, he's)",scored the same,it is,it's,87
+coraal,"'s on a pronoun (it's, that's, he's)",scored the same,what,what's,83
+coraal,"'s on a pronoun (it's, that's, he's)",scored the same,he,he's,72
+coraal,"'s on a pronoun (it's, that's, he's)",scored the same,there is,there's,61
+coraal,"'s on a pronoun (it's, that's, he's)",scored the same,who is,who's,49
+coraal,"'s on a pronoun (it's, that's, he's)",scored the same,that's,that,48
+coraal,"'s on a pronoun (it's, that's, he's)",scored the same,where is,where's,43
+coraal,"'s on a pronoun (it's, that's, he's)",scored the same,it's,it is,43
+coraal,'s on any other word (court's),counted as an error,people,people's,51
+coraal,'s on any other word (court's),counted as an error,whatever is,whatever's,45
+coraal,'s on any other word (court's),counted as an error,grandmother,grandmother's,37
+coraal,'s on any other word (court's),counted as an error,else,else's,29
+coraal,'s on any other word (court's),counted as an error,mom,mom's,26
+coraal,'s on any other word (court's),counted as an error,whatever's,whatever is,25
+coraal,'s on any other word (court's),counted as an error,hecht's,hex,23
+coraal,'s on any other word (court's),counted as an error,mother,mother's,22
+coraal,'s on any other word (court's),counted as an error,lennie's,lenny's,22
+coraal,'s on any other word (court's),counted as an error,brother,brother's,21
+coraal,'s on any other word (court's),scored the same,boy's,boys,58
+coraal,'s on any other word (court's),scored the same,go gos,go-go's,52
+coraal,'s on any other word (court's),scored the same,boy's,boys',38
+coraal,'s on any other word (court's),scored the same,moms,mom's,34
+coraal,'s on any other word (court's),scored the same,peoples,people's,30
+coraal,'s on any other word (court's),scored the same,as,a's,23
+coraal,'s on any other word (court's),scored the same,girl's,girls',22
+coraal,'s on any other word (court's),scored the same,years,year's,21
+coraal,'s on any other word (court's),scored the same,girl's,girls,19
+coraal,'s on any other word (court's),scored the same,elk's,elks,18
+coraal,'ve,counted as an error,,i've,627
+coraal,'ve,counted as an error,i've,,477
+coraal,'ve,counted as an error,you've,,202
+coraal,'ve,counted as an error,,you've,196
+coraal,'ve,counted as an error,,we've,134
+coraal,'ve,counted as an error,,they've,90
+coraal,'ve,counted as an error,we've,,48
+coraal,'ve,counted as an error,they've,,39
+coraal,'ve,counted as an error,had,i've,23
+coraal,'ve,counted as an error,i've,i'm,18
+coraal,'ve,scored the same,would've,would have,160
+coraal,'ve,scored the same,i,i've,97
+coraal,'ve,scored the same,could've,could have,68
+coraal,'ve,scored the same,should've,should have,63
+coraal,'ve,scored the same,i have,i've,58
+coraal,'ve,scored the same,might've,might have,47
+coraal,'ve,scored the same,i've,i have,37
+coraal,'ve,scored the same,must've,must have,29
+coraal,'ve,scored the same,would have,would've,28
+coraal,'ve,scored the same,you,you've,27
+coraal,-in' (dropped g),counted as an error,slipping,slippin',4
+coraal,-in' (dropped g),counted as an error,saying,sayin',3
+coraal,-in' (dropped g),counted as an error,popping,poppin',3
+coraal,-in' (dropped g),counted as an error,paying,payin',3
+coraal,-in' (dropped g),counted as an error,going,goin',3
+coraal,-in' (dropped g),counted as an error,wilin,wildin',2
+coraal,-in' (dropped g),counted as an error,lunching,lunchin',2
+coraal,-in' (dropped g),counted as an error,fucking,fuckin',2
+coraal,-in' (dropped g),counted as an error,doing,doin',2
+coraal,-in' (dropped g),counted as an error,coming,comin',2
+coraal,-in' (dropped g),scored the same,dunkin,dunkin',7
+coraal,-in' (dropped g),scored the same,rollin,rollin',2
+coraal,-in' (dropped g),scored the same,calvin,calvin',2
+coraal,-in' (dropped g),scored the same,youngin,youngin',1
+coraal,-in' (dropped g),scored the same,bustin,bustin',1
+coraal,I'ma / imma,counted as an error,i'm'a,i'ma,91
+coraal,I'ma / imma,counted as an error,i'm'a,i'mma,5
+coraal,I'ma / imma,counted as an error,i'm'a,imma,4
+coraal,I'ma / imma,counted as an error,mean,i'ma,3
+coraal,I'ma / imma,counted as an error,i'm'a i'm'a,i'ma,2
+coraal,I'ma / imma,counted as an error,buying,i'ma buy,2
+coraal,I'ma / imma,counted as an error,will,i'ma,1
+coraal,I'ma / imma,counted as an error,i'm'a f i'm'a,i'ma take him on,1
+coraal,I'ma / imma,counted as an error,i'm'a f,i'ma,1
+coraal,I'ma / imma,counted as an error,i'm'a do it,i'ma you're,1
+coraal,ain't,counted as an error,ain't,,217
+coraal,ain't,counted as an error,ain't,didn't,121
+coraal,ain't,counted as an error,,ain't,18
+coraal,ain't,counted as an error,it ain't,,13
+coraal,ain't,counted as an error,i ain't,,11
+coraal,ain't,counted as an error,had,ain't,9
+coraal,ain't,counted as an error,ain't,i'm,9
+coraal,ain't,counted as an error,you ain't,,7
+coraal,ain't,counted as an error,ain't,they,7
+coraal,ain't,counted as an error,,i ain't,7
+coraal,can't,counted as an error,can,can't,83
+coraal,can't,counted as an error,can't,can,48
+coraal,can't,counted as an error,i can't,,20
+coraal,can't,counted as an error,can't,,18
+coraal,can't,counted as an error,ca,can't,15
+coraal,can't,counted as an error,,can't,11
+coraal,can't,counted as an error,can't i,,6
+coraal,can't,counted as an error,came,can't,6
+coraal,can't,counted as an error,you can't,,5
+coraal,can't,counted as an error,i can't,okay,5
+coraal,can't,scored the same,cannot,can't,2
+coraal,can't,scored the same,can't,cannot,2
+coraal,can't,scored the same,to can't,to—can't,1
+coraal,can't,scored the same,can't don't,can't—don't,1
+coraal,cause (no apostrophe),counted as an error,cause,,551
+coraal,cause (no apostrophe),counted as an error,cause,so,72
+coraal,cause (no apostrophe),counted as an error,cause,cuz,72
+coraal,cause (no apostrophe),counted as an error,cause,but,35
+coraal,cause (no apostrophe),counted as an error,cause,and,31
+coraal,cause (no apostrophe),counted as an error,,cause,27
+coraal,cause (no apostrophe),counted as an error,mm-hm cause,,23
+coraal,cause (no apostrophe),counted as an error,yeah cause,,17
+coraal,cause (no apostrophe),counted as an error,but,cause,15
+coraal,cause (no apostrophe),counted as an error,cause,as,11
+coraal,cause (no apostrophe),scored the same,cause,because,9720
+coraal,cause (no apostrophe),scored the same,because,cause,90
+coraal,cause (no apostrophe),scored the same,know cause,"know,'cause",22
+coraal,cause (no apostrophe),scored the same,like cause,like'cause,12
+coraal,cause (no apostrophe),scored the same,cause,uh'cause,12
+coraal,cause (no apostrophe),scored the same,yeah cause,"yeah,'cause",10
+coraal,cause (no apostrophe),scored the same,me cause,me'cause,10
+coraal,cause (no apostrophe),scored the same,just cause,just'cause,10
+coraal,cause (no apostrophe),scored the same,up cause,up'cause,9
+coraal,cause (no apostrophe),scored the same,that cause,that'cause,9
+coraal,dunno,counted as an error,until the last few years yeah,yeah i dunno,1
+coraal,finna / tryna / lemme / gimme,counted as an error,tryna,trying to,752
+coraal,finna / tryna / lemme / gimme,counted as an error,lemme,let me,97
+coraal,finna / tryna / lemme / gimme,counted as an error,finna,gonna,26
+coraal,finna / tryna / lemme / gimme,counted as an error,tryna,try to,20
+coraal,finna / tryna / lemme / gimme,counted as an error,tryna,you're trying to,16
+coraal,finna / tryna / lemme / gimme,counted as an error,tryna,,15
+coraal,finna / tryna / lemme / gimme,counted as an error,gimme,give me,12
+coraal,finna / tryna / lemme / gimme,counted as an error,tryna,they're trying to,9
+coraal,finna / tryna / lemme / gimme,counted as an error,mm-hm lemme,let me,8
+coraal,finna / tryna / lemme / gimme,counted as an error,fixing to,finna,6
+coraal,gonna,counted as an error,i'm'a,gonna,839
+coraal,gonna,counted as an error,gonna,,95
+coraal,gonna,counted as an error,,gonna,40
+coraal,gonna,counted as an error,gonna,go,34
+coraal,gonna,counted as an error,gon,gonna,33
+coraal,gonna,counted as an error,gonna,don't,30
+coraal,gonna,counted as an error,gonna,won't,29
+coraal,gonna,counted as an error,gonna,can,26
+coraal,gonna,counted as an error,gonna,want,24
+coraal,gonna,counted as an error,gonna,gotta,17
+coraal,gonna,scored the same,gonna,going to,3089
+coraal,gonna,scored the same,going to,gonna,269
+coraal,gonna,scored the same,gonna,going,3
+coraal,gonna,scored the same,gonna,to,1
+coraal,gonna,scored the same,gonna,i'ma,1
+coraal,gotta,counted as an error,gotta,,32
+coraal,gotta,counted as an error,gotta,a,23
+coraal,gotta,counted as an error,a,gotta,20
+coraal,gotta,counted as an error,,gotta,17
+coraal,gotta,counted as an error,gotta,it,13
+coraal,gotta,counted as an error,have,gotta,9
+coraal,gotta,counted as an error,gotta,have,8
+coraal,gotta,counted as an error,gotta,guys,5
+coraal,gotta,counted as an error,can,gotta,5
+coraal,gotta,counted as an error,why you gotta do it like that,,4
+coraal,gotta,scored the same,gotta,got to,572
+coraal,gotta,scored the same,got to,gotta,324
+coraal,gotta,scored the same,got,gotta,3
+coraal,gotta,scored the same,to,gotta,2
+coraal,kinda / sorta,counted as an error,,kinda,8
+coraal,kinda / sorta,counted as an error,sorta,sir,2
+coraal,kinda / sorta,counted as an error,sorta,,2
+coraal,kinda / sorta,counted as an error,you know,kinda,1
+coraal,kinda / sorta,counted as an error,whatever,kinda funny,1
+coraal,kinda / sorta,counted as an error,were,kinda,1
+coraal,kinda / sorta,counted as an error,time to,kinda,1
+coraal,kinda / sorta,counted as an error,the rain comes down it,it rains it kinda,1
+coraal,kinda / sorta,counted as an error,sorta dressed,dressed up,1
+coraal,kinda / sorta,counted as an error,sorta,sorry,1
+coraal,kinda / sorta,scored the same,kind of,kinda,1068
+coraal,kinda / sorta,scored the same,sort of,sorta,27
+coraal,kinda / sorta,scored the same,kinda,kind of,15
+coraal,kinda / sorta,scored the same,sorta,sort of,11
+coraal,let's,counted as an error,let's,,80
+coraal,let's,counted as an error,let's see,,71
+coraal,let's,counted as an error,me,let's,43
+coraal,let's,counted as an error,let's,me,28
+coraal,let's,counted as an error,,let's,25
+coraal,let's,counted as an error,let's,i,20
+coraal,let's,counted as an error,let's,lets,12
+coraal,let's,counted as an error,just,let's,10
+coraal,let's,counted as an error,let's,you,9
+coraal,let's,counted as an error,let's,just,9
+coraal,let's,scored the same,let,let's,3
+coraal,let's,scored the same,let us,let's,2
+coraal,let's,scored the same,let's,let,1
+coraal,ma'am,counted as an error,ma'am,man,18
+coraal,ma'am,counted as an error,ma'am,,10
+coraal,ma'am,counted as an error,no ma'am,oh man,4
+coraal,ma'am,counted as an error,ma'am,no,4
+coraal,ma'am,counted as an error,yes ma'am mm-hm,,3
+coraal,ma'am,counted as an error,yes m'am,ma'am,3
+coraal,ma'am,counted as an error,ma'am is it,,3
+coraal,ma'am,counted as an error,now,ma'am,2
+coraal,ma'am,counted as an error,no ma'am,,2
+coraal,ma'am,counted as an error,ma'am,now,2
+coraal,n't (others),counted as an error,don't,,289
+coraal,n't (others),counted as an error,didn't,,175
+coraal,n't (others),counted as an error,i don't,,159
+coraal,n't (others),counted as an error,wasn't,,130
+coraal,n't (others),counted as an error,i don't know,,106
+coraal,n't (others),counted as an error,,didn't,100
+coraal,n't (others),counted as an error,,don't,92
+coraal,n't (others),counted as an error,wouldn't,,75
+coraal,n't (others),counted as an error,didn't,don't,61
+coraal,n't (others),counted as an error,,wouldn't,42
+coraal,n't (others),scored the same,was,wasn't,22
+coraal,n't (others),scored the same,did not,didn't,17
+coraal,n't (others),scored the same,did,didn't,13
+coraal,n't (others),scored the same,didn't,did not,12
+coraal,n't (others),scored the same,wasn't,was,8
+coraal,n't (others),scored the same,don't,do not,8
+coraal,n't (others),scored the same,did't,didn't,8
+coraal,n't (others),scored the same,would not,wouldn't,7
+coraal,n't (others),scored the same,would,wouldn't,7
+coraal,n't (others),scored the same,do,don't,7
+coraal,s' (plural possessive),counted as an error,teenagers',teenage,3
+coraal,s' (plural possessive),counted as an error,barnabus,barnabas',3
+coraal,s' (plural possessive),counted as an error,its',it's,2
+coraal,s' (plural possessive),counted as an error,guess lets',that's let's,2
+coraal,s' (plural possessive),counted as an error,cvs',cvses,2
+coraal,s' (plural possessive),counted as an error,the teenagers',teenage,1
+coraal,s' (plural possessive),counted as an error,sister,sisters',1
+coraal,s' (plural possessive),counted as an error,residence,residents',1
+coraal,s' (plural possessive),counted as an error,reaches out touches you and,in jesus' name and touch the,1
+coraal,s' (plural possessive),counted as an error,nursing,nurses',1
+coraal,s' (plural possessive),scored the same,parents',parents,30
+coraal,s' (plural possessive),scored the same,kids,kids',28
+coraal,s' (plural possessive),scored the same,parents,parents',20
+coraal,s' (plural possessive),scored the same,girls,girls',18
+coraal,s' (plural possessive),scored the same,kids',kids,13
+coraal,s' (plural possessive),scored the same,boys,boys',12
+coraal,s' (plural possessive),scored the same,boys',boys,8
+coraal,s' (plural possessive),scored the same,twins',twins,6
+coraal,s' (plural possessive),scored the same,friends',friends,5
+coraal,s' (plural possessive),scored the same,tigers',tigers,4
+coraal,wanna,counted as an error,wanna,,82
+coraal,wanna,counted as an error,wanna,wanted,45
+coraal,wanna,counted as an error,wanted,wanna,35
+coraal,wanna,counted as an error,wanna,i'm gonna,27
+coraal,wanna,counted as an error,wanna,won't,24
+coraal,wanna,counted as an error,wanna,gonna,17
+coraal,wanna,counted as an error,wanna,a,17
+coraal,wanna,counted as an error,wanna,i'm going,13
+coraal,wanna,counted as an error,wanna,wouldn't,10
+coraal,wanna,counted as an error,,wanna,9
+coraal,wanna,scored the same,wanna,want to,5197
+coraal,wanna,scored the same,want to,wanna,178
+coraal,wanna,scored the same,wanna,want,6
+coraal,wanna,scored the same,wanna,to,6
+coraal,wanna,scored the same,to,wanna,2
+coraal,wanna,scored the same,want,wanna,1
+coraal,won't / shan't,counted as an error,won't,don't,42
+coraal,won't / shan't,counted as an error,wont,won't,35
+coraal,won't / shan't,counted as an error,won't,wouldn't,13
+coraal,won't / shan't,counted as an error,won't,,13
+coraal,won't / shan't,counted as an error,won't,want to,12
+coraal,won't / shan't,counted as an error,want,won't,7
+coraal,won't / shan't,counted as an error,want to,won't,6
+coraal,won't / shan't,counted as an error,won't,gonna,5
+coraal,won't / shan't,counted as an error,i'm'a,won't,5
+coraal,won't / shan't,counted as an error,,won't,5
+coraal,woulda / coulda / shoulda,counted as an error,woulda,,26
+coraal,woulda / coulda / shoulda,counted as an error,coulda,,14
+coraal,woulda / coulda / shoulda,counted as an error,woulda made,make,6
+coraal,woulda / coulda / shoulda,counted as an error,we coulda,,4
+coraal,woulda / coulda / shoulda,counted as an error,woulda i i,,3
+coraal,woulda / coulda / shoulda,counted as an error,woulda did,do,3
+coraal,woulda / coulda / shoulda,counted as an error,woulda,what it,3
+coraal,woulda / coulda / shoulda,counted as an error,coulda happened,happen,3
+coraal,woulda / coulda / shoulda,counted as an error,yup okay cool mm-hm who woulda known,,2
+coraal,woulda / coulda / shoulda,counted as an error,yeah you coulda,,2
+coraal,woulda / coulda / shoulda,scored the same,woulda,would have,319
+coraal,woulda / coulda / shoulda,scored the same,coulda,could have,200
+coraal,woulda / coulda / shoulda,scored the same,shoulda,should have,90
+coraal,woulda / coulda / shoulda,scored the same,woulda,would've,63
+coraal,woulda / coulda / shoulda,scored the same,coulda,could've,27
+coraal,woulda / coulda / shoulda,scored the same,i woulda,i'd have,8
+coraal,woulda / coulda / shoulda,scored the same,woulda,have,6
+coraal,woulda / coulda / shoulda,scored the same,we woulda,we'd have,6
+coraal,woulda / coulda / shoulda,scored the same,shoulda,should've,6
+coraal,woulda / coulda / shoulda,scored the same,you woulda,you'd have,5
+coraal,y'all,counted as an error,y'all,,41
+coraal,y'all,counted as an error,,y'all,25
+coraal,y'all,counted as an error,y'all,i,18
+coraal,y'all,counted as an error,y'all,your,17
+coraal,y'all,counted as an error,yard,y'all,7
+coraal,y'all,counted as an error,your,y'all,5
+coraal,y'all,counted as an error,yo,y'all,4
+coraal,y'all,counted as an error,yeah,y'all,4
+coraal,y'all,counted as an error,y'all got close mm-hm,,4
+coraal,y'all,counted as an error,did y'all,,4
+coraal,y'all,scored the same,you all,y'all,127
+coraal,y'all,scored the same,y'all,you all,24
+coraal,y'all,scored the same,you,y'all,5
+coraal,y'all,scored the same,y'all have,y'all've,1
+coraal,y'all,scored the same,y'all,you,1
+earnings22,'d,counted as an error,i'd,,86
+earnings22,'d,counted as an error,,i'd,34
+earnings22,'d,counted as an error,we'd,,32
+earnings22,'d,counted as an error,,we'd,32
+earnings22,'d,counted as an error,you'd,,16
+earnings22,'d,counted as an error,,you'd,12
+earnings22,'d,counted as an error,we'd,i,10
+earnings22,'d,counted as an error,i'd,i'll,7
+earnings22,'d,counted as an error,they'd,,5
+earnings22,'d,counted as an error,we'd have,bit of,4
+earnings22,'d,scored the same,i'd,i would,83
+earnings22,'d,scored the same,i would,i'd,49
+earnings22,'d,scored the same,you'd,you would,17
+earnings22,'d,scored the same,you would,you'd,15
+earnings22,'d,scored the same,we'd,we would,15
+earnings22,'d,scored the same,i,i'd,14
+earnings22,'d,scored the same,it'd,it would,13
+earnings22,'d,scored the same,we would,we'd,8
+earnings22,'d,scored the same,that'd,that would,5
+earnings22,'d,scored the same,that would,that'd,5
+earnings22,'em,counted as an error,em,,58
+earnings22,'em,counted as an error,em,and,7
+earnings22,'em,counted as an error,em situations,situation,4
+earnings22,'em,counted as an error,bottleneck em,bottlenecks,4
+earnings22,'em,counted as an error,until em,,3
+earnings22,'em,counted as an error,probably em,,3
+earnings22,'em,counted as an error,em em win,the,3
+earnings22,'em,counted as an error,em,piedra buena,3
+earnings22,'em,counted as an error,this em this,these these,2
+earnings22,'em,counted as an error,em to,,2
+earnings22,'ll,counted as an error,we'll,,290
+earnings22,'ll,counted as an error,i'll,,231
+earnings22,'ll,counted as an error,,we'll,175
+earnings22,'ll,counted as an error,,i'll,74
+earnings22,'ll,counted as an error,you'll,,44
+earnings22,'ll,counted as an error,,you'll,20
+earnings22,'ll,counted as an error,i'll,we'll,19
+earnings22,'ll,counted as an error,we'll,would,14
+earnings22,'ll,counted as an error,we'll,it,11
+earnings22,'ll,counted as an error,i'll,would,11
+earnings22,'ll,counted as an error; the NCRA rule counts none,i'll,i'll,1
+earnings22,'ll,scored the same,we'll,we will,226
+earnings22,'ll,scored the same,we will,we'll,121
+earnings22,'ll,scored the same,i will,i'll,79
+earnings22,'ll,scored the same,i'll,i will,61
+earnings22,'ll,scored the same,it'll,it will,59
+earnings22,'ll,scored the same,i,i'll,37
+earnings22,'ll,scored the same,you'll,you will,35
+earnings22,'ll,scored the same,you will,you'll,29
+earnings22,'ll,scored the same,it will,it'll,22
+earnings22,'ll,scored the same,that'll,that will,20
+earnings22,'m,counted as an error,i'm,,175
+earnings22,'m,counted as an error,,i'm,84
+earnings22,'m,counted as an error,i'm,and,28
+earnings22,'m,counted as an error,and,i'm,27
+earnings22,'m,counted as an error,was,i'm,8
+earnings22,'m,counted as an error,i'm,was,8
+earnings22,'m,counted as an error,mean,i'm,4
+earnings22,'m,counted as an error,im,i'm,4
+earnings22,'m,counted as an error,i'm sure,onshore,4
+earnings22,'m,counted as an error,i'm looking,unlocking,4
+earnings22,'m,scored the same,i'm,i am,65
+earnings22,'m,scored the same,i am,i'm,56
+earnings22,'m,scored the same,i,i'm,53
+earnings22,'m,scored the same,i'm,i,19
+earnings22,'m,scored the same,i'm i'm,i'm—i'm,1
+earnings22,'re,counted as an error,we're,,246
+earnings22,'re,counted as an error,,we're,230
+earnings22,'re,counted as an error,you're,,151
+earnings22,'re,counted as an error,were,we're,89
+earnings22,'re,counted as an error,,you're,75
+earnings22,'re,counted as an error,we're,were,51
+earnings22,'re,counted as an error,they're,,39
+earnings22,'re,counted as an error,your,you're,31
+earnings22,'re,counted as an error,there,they're,29
+earnings22,'re,counted as an error,were,you're,24
+earnings22,'re,scored the same,we are,we're,605
+earnings22,'re,scored the same,we're,we are,430
+earnings22,'re,scored the same,you are,you're,223
+earnings22,'re,scored the same,you're,you are,100
+earnings22,'re,scored the same,they're,they are,84
+earnings22,'re,scored the same,we,we're,61
+earnings22,'re,scored the same,you,you're,49
+earnings22,'re,scored the same,they are,they're,34
+earnings22,'re,scored the same,are,we're,14
+earnings22,'re,scored the same,you're,you,10
+earnings22,"'s on a pronoun (it's, that's, he's)",counted as an error,it's,,1002
+earnings22,"'s on a pronoun (it's, that's, he's)",counted as an error,,it's,587
+earnings22,"'s on a pronoun (it's, that's, he's)",counted as an error,that's,,365
+earnings22,"'s on a pronoun (it's, that's, he's)",counted as an error,,that's,255
+earnings22,"'s on a pronoun (it's, that's, he's)",counted as an error,it's,its,120
+earnings22,"'s on a pronoun (it's, that's, he's)",counted as an error,there's,,102
+earnings22,"'s on a pronoun (it's, that's, he's)",counted as an error,what's,,45
+earnings22,"'s on a pronoun (it's, that's, he's)",counted as an error,it's,that's,44
+earnings22,"'s on a pronoun (it's, that's, he's)",counted as an error,its,it's,41
+earnings22,"'s on a pronoun (it's, that's, he's)",counted as an error,,there's,36
+earnings22,"'s on a pronoun (it's, that's, he's)",scored the same,it is,it's,181
+earnings22,"'s on a pronoun (it's, that's, he's)",scored the same,there's,there is,167
+earnings22,"'s on a pronoun (it's, that's, he's)",scored the same,there is,there's,126
+earnings22,"'s on a pronoun (it's, that's, he's)",scored the same,it,it's,112
+earnings22,"'s on a pronoun (it's, that's, he's)",scored the same,it's,it is,107
+earnings22,"'s on a pronoun (it's, that's, he's)",scored the same,that,that's,98
+earnings22,"'s on a pronoun (it's, that's, he's)",scored the same,that is,that's,57
+earnings22,"'s on a pronoun (it's, that's, he's)",scored the same,that's,that,41
+earnings22,"'s on a pronoun (it's, that's, he's)",scored the same,that's,that is,38
+earnings22,"'s on a pronoun (it's, that's, he's)",scored the same,there,there's,35
+earnings22,'s on any other word (court's),counted as an error,company's,company is,25
+earnings22,'s on any other word (court's),counted as an error,isas,esa's,23
+earnings22,'s on any other word (court's),counted as an error,year's,year,18
+earnings22,'s on any other word (court's),counted as an error,product's,product,13
+earnings22,'s on any other word (court's),counted as an error,this,today's,12
+earnings22,'s on any other word (court's),counted as an error,line's,line is,12
+earnings22,'s on any other word (court's),counted as an error,company's,company,12
+earnings22,'s on any other word (court's),counted as an error,arqit's,arkit's,12
+earnings22,'s on any other word (court's),counted as an error,year,year's,11
+earnings22,'s on any other word (court's),counted as an error,trip.com,trip.com's,10
+earnings22,'s on any other word (court's),counted as an error; the NCRA rule counts none,sonae's,sonae's,2
+earnings22,'s on any other word (court's),counted as an error; the NCRA rule counts none,logic's,logic's,2
+earnings22,'s on any other word (court's),scored the same,line's,lines,25
+earnings22,'s on any other word (court's),scored the same,cgis,cgi's,24
+earnings22,'s on any other word (court's),scored the same,years,year's,21
+earnings22,'s on any other word (court's),scored the same,customer's,customers',19
+earnings22,'s on any other word (court's),scored the same,partnerships,partnership's,16
+earnings22,'s on any other word (court's),scored the same,tv's,tvs,14
+earnings22,'s on any other word (court's),scored the same,hmo's,hmos,13
+earnings22,'s on any other word (court's),scored the same,soc's,socs,12
+earnings22,'s on any other word (court's),scored the same,pc's,pcs,12
+earnings22,'s on any other word (court's),scored the same,id's,ids,12
+earnings22,'ve,counted as an error,we've,,275
+earnings22,'ve,counted as an error,,we've,162
+earnings22,'ve,counted as an error,you've,,112
+earnings22,'ve,counted as an error,,you've,74
+earnings22,'ve,counted as an error,i've,,56
+earnings22,'ve,counted as an error,,i've,25
+earnings22,'ve,counted as an error,we've,we'd,13
+earnings22,'ve,counted as an error,we've,you've,11
+earnings22,'ve,counted as an error,with,we've,10
+earnings22,'ve,counted as an error,we've,with,10
+earnings22,'ve,scored the same,would've,would have,122
+earnings22,'ve,scored the same,we've,we have,122
+earnings22,'ve,scored the same,we have,we've,109
+earnings22,'ve,scored the same,we,we've,33
+earnings22,'ve,scored the same,you,you've,26
+earnings22,'ve,scored the same,i have,i've,21
+earnings22,'ve,scored the same,i,i've,12
+earnings22,'ve,scored the same,i've,i have,11
+earnings22,'ve,scored the same,you've,you have,10
+earnings22,'ve,scored the same,you have,you've,10
+earnings22,-in' (dropped g),counted as an error,,and nothin',1
+earnings22,can't,counted as an error,can't,can,15
+earnings22,can't,counted as an error,can't,,5
+earnings22,can't,counted as an error,can't,don't,4
+earnings22,can't,counted as an error,be can't prove the thesis only human,,4
+earnings22,can't,counted as an error,or we can,we can't and,3
+earnings22,can't,counted as an error,cap,can't,3
+earnings22,can't,counted as an error,can,can't,3
+earnings22,can't,counted as an error,can't i,,2
+earnings22,can't,counted as an error,can't,have,2
+earnings22,can't,counted as an error,we can't okay,be cast,1
+earnings22,can't,scored the same,cannot,can't,3
+earnings22,can't,scored the same,can't,cannot,2
+earnings22,cause (no apostrophe),counted as an error,cause,cost,5
+earnings22,cause (no apostrophe),counted as an error,cause,,5
+earnings22,cause (no apostrophe),counted as an error,mention has,mentioned cause,4
+earnings22,cause (no apostrophe),counted as an error,cause,caused,4
+earnings22,cause (no apostrophe),counted as an error,cause,calls,4
+earnings22,cause (no apostrophe),counted as an error,cha cause,of course,3
+earnings22,cause (no apostrophe),counted as an error,cause is,quarter still had,3
+earnings22,cause (no apostrophe),counted as an error,cause,we're,2
+earnings22,cause (no apostrophe),counted as an error,tight flows,cause outflows,1
+earnings22,cause (no apostrophe),counted as an error,some cost,cause,1
+earnings22,cause (no apostrophe),scored the same,cause,because,20
+earnings22,dunno,counted as an error,i dunno if,,1
+earnings22,dunno,scored the same,dunno,don't know,18
+earnings22,dunno,scored the same,dunno,know,1
+earnings22,dunno,scored the same,dunno,don't,1
+earnings22,finna / tryna / lemme / gimme,counted as an error,lemme,let me,6
+earnings22,finna / tryna / lemme / gimme,counted as an error,lemme,me,3
+earnings22,finna / tryna / lemme / gimme,counted as an error,hna lemme,hne let me,1
+earnings22,finna / tryna / lemme / gimme,counted as an error,hna lemme,ha let me,1
+earnings22,finna / tryna / lemme / gimme,counted as an error,hna lemme,h&a let me,1
+earnings22,gonna,counted as an error,gonna,,9
+earnings22,gonna,counted as an error,,gonna,5
+earnings22,gonna,counted as an error,gonna,be able,4
+earnings22,gonna,counted as an error,we are gonna,,2
+earnings22,gonna,counted as an error,that,gonna,2
+earnings22,gonna,counted as an error,gonna,we'll,2
+earnings22,gonna,counted as an error,we gonna you know,,1
+earnings22,gonna,counted as an error,kind of to,gonna the,1
+earnings22,gonna,counted as an error,kind of,gonna,1
+earnings22,gonna,counted as an error,is gonna beha,,1
+earnings22,gonna,scored the same,gonna,going to,1390
+earnings22,gonna,scored the same,going to,gonna,170
+earnings22,gonna,scored the same,to,gonna,1
+earnings22,gonna,scored the same,going,gonna,1
+earnings22,gotta,counted as an error,gotta,a,2
+earnings22,gotta,counted as an error,want,gotta,1
+earnings22,gotta,scored the same,gotta,got to,60
+earnings22,gotta,scored the same,got to,gotta,1
+earnings22,kinda / sorta,counted as an error,kinda,trying to,3
+earnings22,kinda / sorta,counted as an error,kinda,,3
+earnings22,kinda / sorta,counted as an error,kinda been,gonna be,1
+earnings22,kinda / sorta,scored the same,kinda,kind of,117
+earnings22,kinda / sorta,scored the same,sorta,sort of,28
+earnings22,kinda / sorta,scored the same,kind of,kinda,1
+earnings22,let's,counted as an error,let's,,54
+earnings22,let's,counted as an error,let's say,,29
+earnings22,let's,counted as an error,,let's,27
+earnings22,let's,counted as an error,lets,let's,11
+earnings22,let's,counted as an error,,let's say,10
+earnings22,let's,counted as an error,what they,let's say,4
+earnings22,let's,counted as an error,the,structurally let's say our,4
+earnings22,let's,counted as an error,the,let's,4
+earnings22,let's,counted as an error,like,let's,4
+earnings22,let's,counted as an error,let's say,less,4
+earnings22,let's,scored the same,let,let's,14
+earnings22,let's,scored the same,let's,let us,3
+earnings22,ma'am,counted as an error,ma'am,well,4
+earnings22,ma'am,counted as an error,so,ma'am,1
+earnings22,ma'am,counted as an error,please ma'am,,1
+earnings22,ma'am,counted as an error,eh eh hi yeah,yes ma'am yes,1
+earnings22,n't (others),counted as an error,don't,,24
+earnings22,n't (others),counted as an error,,don't,19
+earnings22,n't (others),counted as an error,i don't,,18
+earnings22,n't (others),counted as an error,wouldn't,,13
+earnings22,n't (others),counted as an error,,i don't,9
+earnings22,n't (others),counted as an error,you,don't,5
+earnings22,n't (others),counted as an error,haven't,an,5
+earnings22,n't (others),counted as an error,haven't,,5
+earnings22,n't (others),counted as an error,hasn't,,5
+earnings22,n't (others),counted as an error,didn't,,5
+earnings22,n't (others),scored the same,don't,do not,33
+earnings22,n't (others),scored the same,do not,don't,22
+earnings22,n't (others),scored the same,shouldn't,should not,5
+earnings22,n't (others),scored the same,do,don't,5
+earnings22,n't (others),scored the same,have not,haven't,4
+earnings22,n't (others),scored the same,has not,hasn't,4
+earnings22,n't (others),scored the same,couldn't,could not,4
+earnings22,n't (others),scored the same,haven't,have not,3
+earnings22,n't (others),scored the same,was,wasn't,2
+earnings22,n't (others),scored the same,shouldn't,should,2
+earnings22,s' (plural possessive),counted as an error,business',business's,6
+earnings22,s' (plural possessive),counted as an error,retailers',retail,4
+earnings22,s' (plural possessive),counted as an error,patients',patient,4
+earnings22,s' (plural possessive),counted as an error,customer,customers',4
+earnings22,s' (plural possessive),counted as an error,companies',company's,4
+earnings22,s' (plural possessive),counted as an error,business',businesses',4
+earnings22,s' (plural possessive),counted as an error,,developers' efforts,4
+earnings22,s' (plural possessive),counted as an error,,developers' bonuses,4
+earnings22,s' (plural possessive),counted as an error,nets',net,3
+earnings22,s' (plural possessive),counted as an error,hanas',hannah's,3
+earnings22,s' (plural possessive),counted as an error; the NCRA rule counts none,business',business,1
+earnings22,s' (plural possessive),scored the same,customers,customers',50
+earnings22,s' (plural possessive),scored the same,years,years',33
+earnings22,s' (plural possessive),scored the same,shareholders',shareholders,26
+earnings22,s' (plural possessive),scored the same,shareholders,shareholders',23
+earnings22,s' (plural possessive),scored the same,speakers',speaker's,18
+earnings22,s' (plural possessive),scored the same,products',products,12
+earnings22,s' (plural possessive),scored the same,years',years,11
+earnings22,s' (plural possessive),scored the same,months',months,11
+earnings22,s' (plural possessive),scored the same,months,months',11
+earnings22,s' (plural possessive),scored the same,partners,partners',8
+earnings22,wanna,counted as an error,wanna,have got,4
+earnings22,wanna,counted as an error,wanna,,3
+earnings22,wanna,counted as an error,wanna we,,2
+earnings22,wanna,counted as an error,wanna,it,2
+earnings22,wanna,counted as an error,we wanna,,1
+earnings22,wanna,counted as an error,wanna add,join out,1
+earnings22,wanna,counted as an error,wanna,wanted,1
+earnings22,wanna,counted as an error,i wanna say thank you,,1
+earnings22,wanna,counted as an error,i wanna say,murat bey,1
+earnings22,wanna,counted as an error,i wanna say,lastly,1
+earnings22,wanna,scored the same,wanna,want to,466
+earnings22,wanna,scored the same,want to,wanna,5
+earnings22,won't / shan't,counted as an error,won't,,11
+earnings22,won't / shan't,counted as an error,won't,want to,5
+earnings22,won't / shan't,counted as an error,won't,don't,5
+earnings22,won't / shan't,counted as an error,won't,even,4
+earnings22,won't / shan't,counted as an error,we,won't,4
+earnings22,won't / shan't,counted as an error,want to live,won't deliver,4
+earnings22,won't / shan't,counted as an error,,won't,4
+earnings22,won't / shan't,counted as an error,,i won't,4
+earnings22,won't / shan't,counted as an error,i won't,,3
+earnings22,won't / shan't,counted as an error,won't ask the suppliers,want us to surprise,2
+earnings22,won't / shan't,scored the same,will not,won't,1
+earnings22,y'all,counted as an error,y'all,,4
+edacc,'d,counted as an error,i'd,,85
+edacc,'d,counted as an error,you'd,,35
+edacc,'d,counted as an error,,i'd,32
+edacc,'d,counted as an error,we'd,,24
+edacc,'d,counted as an error,,you'd,13
+edacc,'d,counted as an error,they'd,,10
+edacc,'d,counted as an error,i'd,i'll,10
+edacc,'d,counted as an error,he'd,,7
+edacc,'d,counted as an error,it'd,,6
+edacc,'d,counted as an error,you'd,you'll,5
+edacc,'d,scored the same,i'd,i would,22
+edacc,'d,scored the same,i would,i'd,12
+edacc,'d,scored the same,you'd,you would,5
+edacc,'d,scored the same,they'd,they had,5
+edacc,'d,scored the same,it would,it'd,5
+edacc,'d,scored the same,i'd,i,5
+edacc,'d,scored the same,who would,who'd,4
+edacc,'d,scored the same,they had,they'd,4
+edacc,'d,scored the same,that'd,that,4
+edacc,'d,scored the same,she'd,she had,4
+edacc,'ll,counted as an error,i'll,,87
+edacc,'ll,counted as an error,you'll,,55
+edacc,'ll,counted as an error,we'll,,24
+edacc,'ll,counted as an error,,i'll,19
+edacc,'ll,counted as an error,it'll,would,17
+edacc,'ll,counted as an error,would,i'll,12
+edacc,'ll,counted as an error,,we'll,12
+edacc,'ll,counted as an error,,you'll,11
+edacc,'ll,counted as an error,that'll,would,10
+edacc,'ll,counted as an error,would,it'll,7
+edacc,'ll,scored the same,it'll,it will,33
+edacc,'ll,scored the same,i will,i'll,19
+edacc,'ll,scored the same,we'll,we will,17
+edacc,'ll,scored the same,you will,you'll,15
+edacc,'ll,scored the same,it will,it'll,14
+edacc,'ll,scored the same,they'll,they will,11
+edacc,'ll,scored the same,i'll,i will,9
+edacc,'ll,scored the same,you'll,you will,8
+edacc,'ll,scored the same,we will,we'll,8
+edacc,'ll,scored the same,i,i'll,8
+edacc,'m,counted as an error,i'm,,274
+edacc,'m,counted as an error,,i'm,111
+edacc,'m,counted as an error,and,i'm,20
+edacc,'m,counted as an error,i'm,and,16
+edacc,'m,counted as an error,i'm not,,14
+edacc,'m,counted as an error,i'm i,,14
+edacc,'m,counted as an error,,i'm i,11
+edacc,'m,counted as an error,proud i'm,program,8
+edacc,'m,counted as an error,was,i'm,7
+edacc,'m,counted as an error,mean,i'm in,7
+edacc,'m,scored the same,i,i'm,89
+edacc,'m,scored the same,i am,i'm,71
+edacc,'m,scored the same,i'm,i am,50
+edacc,'m,scored the same,i'm,i,16
+edacc,'m,scored the same,am,i'm,4
+edacc,'re,counted as an error,you're,,75
+edacc,'re,counted as an error,they're,,64
+edacc,'re,counted as an error,were,you're,46
+edacc,'re,counted as an error,we're,,35
+edacc,'re,counted as an error,were,we're,31
+edacc,'re,counted as an error,,you're,29
+edacc,'re,counted as an error,we're,were,23
+edacc,'re,counted as an error,,we're,22
+edacc,'re,counted as an error,were,they're,18
+edacc,'re,counted as an error,they're,there,15
+edacc,'re,scored the same,they're,they are,228
+edacc,'re,scored the same,you're,you are,147
+edacc,'re,scored the same,you are,you're,83
+edacc,'re,scored the same,we're,we are,55
+edacc,'re,scored the same,we are,we're,49
+edacc,'re,scored the same,they are,they're,41
+edacc,'re,scored the same,you,you're,21
+edacc,'re,scored the same,there're,there are,8
+edacc,'re,scored the same,they,they're,6
+edacc,'re,scored the same,are,you're,3
+edacc,"'s on a pronoun (it's, that's, he's)",counted as an error,it's,,607
+edacc,"'s on a pronoun (it's, that's, he's)",counted as an error,,it's,557
+edacc,"'s on a pronoun (it's, that's, he's)",counted as an error,that's,,163
+edacc,"'s on a pronoun (it's, that's, he's)",counted as an error,,that's,104
+edacc,"'s on a pronoun (it's, that's, he's)",counted as an error,was,it's,92
+edacc,"'s on a pronoun (it's, that's, he's)",counted as an error,he's,,72
+edacc,"'s on a pronoun (it's, that's, he's)",counted as an error,there's,,71
+edacc,"'s on a pronoun (it's, that's, he's)",counted as an error,that's,it's,67
+edacc,"'s on a pronoun (it's, that's, he's)",counted as an error,it's,that's,64
+edacc,"'s on a pronoun (it's, that's, he's)",counted as an error,he's,it's,60
+edacc,"'s on a pronoun (it's, that's, he's)",counted as an error; the NCRA rule counts none,there's,there's,1
+edacc,"'s on a pronoun (it's, that's, he's)",scored the same,it,it's,125
+edacc,"'s on a pronoun (it's, that's, he's)",scored the same,it is,it's,119
+edacc,"'s on a pronoun (it's, that's, he's)",scored the same,there's,there is,76
+edacc,"'s on a pronoun (it's, that's, he's)",scored the same,he is,he's,71
+edacc,"'s on a pronoun (it's, that's, he's)",scored the same,there is,there's,68
+edacc,"'s on a pronoun (it's, that's, he's)",scored the same,that,that's,55
+edacc,"'s on a pronoun (it's, that's, he's)",scored the same,it's,it is,31
+edacc,"'s on a pronoun (it's, that's, he's)",scored the same,that is,that's,26
+edacc,"'s on a pronoun (it's, that's, he's)",scored the same,what is,what's,22
+edacc,"'s on a pronoun (it's, that's, he's)",scored the same,it's,it,22
+edacc,'s on any other word (court's),counted as an error,participant's,,8
+edacc,'s on any other word (court's),counted as an error,mother's,mothers,8
+edacc,'s on any other word (court's),counted as an error,erickas,erika's,8
+edacc,'s on any other word (court's),counted as an error,popeye's,papayas,6
+edacc,'s on any other word (court's),counted as an error,year,year's,4
+edacc,'s on any other word (court's),counted as an error,verstappen is,verstappen's,4
+edacc,'s on any other word (court's),counted as an error,tomorrow is,tomorrow's,4
+edacc,'s on any other word (court's),counted as an error,popeye's,popeyes,4
+edacc,'s on any other word (court's),counted as an error,looks,lake's,4
+edacc,'s on any other word (court's),counted as an error,ferrari is,ferrari's,4
+edacc,'s on any other word (court's),counted as an error; the NCRA rule counts none,children's,children's,29
+edacc,'s on any other word (court's),counted as an error; the NCRA rule counts none,people's,people's,28
+edacc,'s on any other word (court's),counted as an error; the NCRA rule counts none,master's,master's,21
+edacc,'s on any other word (court's),counted as an error; the NCRA rule counts none,friend's,friend's,20
+edacc,'s on any other word (court's),counted as an error; the NCRA rule counts none,dad's,dad's,18
+edacc,'s on any other word (court's),counted as an error; the NCRA rule counts none,mom's,mom's,17
+edacc,'s on any other word (court's),counted as an error; the NCRA rule counts none,other's,other's,14
+edacc,'s on any other word (court's),counted as an error; the NCRA rule counts none,america's,america's,13
+edacc,'s on any other word (court's),counted as an error; the NCRA rule counts none,sister's,sister's,12
+edacc,'s on any other word (court's),counted as an error; the NCRA rule counts none,person's,person's,12
+edacc,'s on any other word (court's),scored the same,kings,king's,9
+edacc,'s on any other word (court's),scored the same,others,other's,7
+edacc,'s on any other word (court's),scored the same,teams,team's,5
+edacc,'s on any other word (court's),scored the same,time's,time is,4
+edacc,'s on any other word (court's),scored the same,kenya's,kenya is,4
+edacc,'s on any other word (court's),scored the same,guy's,guy is,4
+edacc,'s on any other word (court's),scored the same,baby sitters,babysitter's,4
+edacc,'s on any other word (court's),scored the same,weather's,weather is,3
+edacc,'s on any other word (court's),scored the same,season's,season is,3
+edacc,'s on any other word (court's),scored the same,rs,r's,3
+edacc,'ve,counted as an error,i've,,144
+edacc,'ve,counted as an error,,i've,63
+edacc,'ve,counted as an error,you've,,36
+edacc,'ve,counted as an error,we've,,21
+edacc,'ve,counted as an error,i've,i'm,14
+edacc,'ve,counted as an error,,you've,12
+edacc,'ve,counted as an error,i've,i'd,7
+edacc,'ve,counted as an error,,they've,6
+edacc,'ve,counted as an error,you've,you're,4
+edacc,'ve,counted as an error,when you've,,4
+edacc,'ve,scored the same,would've,would have,122
+edacc,'ve,scored the same,i have,i've,48
+edacc,'ve,scored the same,i,i've,40
+edacc,'ve,scored the same,i've,i have,28
+edacc,'ve,scored the same,should've,should have,12
+edacc,'ve,scored the same,i've,i,9
+edacc,'ve,scored the same,we,we've,8
+edacc,'ve,scored the same,could've,could have,8
+edacc,'ve,scored the same,you've,you have,6
+edacc,'ve,scored the same,have,i've,6
+edacc,-in' (dropped g),counted as an error,feckin',fucking,5
+edacc,-in' (dropped g),counted as an error,feckin',fecking,2
+edacc,-in' (dropped g),counted as an error,god fekin',good fecking,1
+edacc,-in' (dropped g),counted as an error,god fekin',god's sake and,1
+edacc,-in' (dropped g),counted as an error,fekin',fucking,1
+edacc,-in' (dropped g),counted as an error,fekin',,1
+edacc,-in' (dropped g),scored the same,feckin',feckin,1
+edacc,ain't,counted as an error,then kicked,ain't keep,1
+edacc,ain't,counted as an error,no say these people then kicked me from,said the people ain't kick my friend on,1
+edacc,ain't,counted as an error,is,ain't,1
+edacc,can't,counted as an error,can't,can,40
+edacc,can't,counted as an error,can,can't,32
+edacc,can't,counted as an error,i can't,,5
+edacc,can't,counted as an error,can't,,5
+edacc,can't,counted as an error,,can't,5
+edacc,can't,counted as an error,yeah can't,can,4
+edacc,can't,counted as an error,kind,can't,4
+edacc,can't,counted as an error,can't,yeah we can,4
+edacc,can't,counted as an error,can't,tend to,4
+edacc,can't,counted as an error,can't,gotta,4
+edacc,can't,scored the same,cannot,can't,3
+edacc,can't,scored the same,can't,cannot,1
+edacc,cause (no apostrophe),counted as an error,,cause,7
+edacc,cause (no apostrophe),counted as an error,cuz,cause,6
+edacc,cause (no apostrophe),counted as an error,cause,causes,2
+edacc,cause (no apostrophe),counted as an error,yeah i ca,cause okay,1
+edacc,cause (no apostrophe),counted as an error,yeah cause,i don't know my butt itself,1
+edacc,cause (no apostrophe),counted as an error,yeah because,cause all,1
+edacc,cause (no apostrophe),counted as an error,what no'cause,cause like,1
+edacc,cause (no apostrophe),counted as an error,this is,cause of,1
+edacc,cause (no apostrophe),counted as an error,quite ambiguous because,cucumber cause cucumber,1
+edacc,cause (no apostrophe),counted as an error,pfft like,cause,1
+edacc,cause (no apostrophe),scored the same,because,cause,94
+edacc,cause (no apostrophe),scored the same,cause,because,43
+edacc,cause (no apostrophe),scored the same,yeah'cause,yeah cause,14
+edacc,cause (no apostrophe),scored the same,it'cause,it cause,5
+edacc,cause (no apostrophe),scored the same,why'cause,why cause,3
+edacc,cause (no apostrophe),scored the same,really'cause,really cause,3
+edacc,cause (no apostrophe),scored the same,just'cause,just cause,3
+edacc,cause (no apostrophe),scored the same,job'cause,job cause,3
+edacc,cause (no apostrophe),scored the same,go'cause,go cause,3
+edacc,cause (no apostrophe),scored the same,yes'cause,yes cause,2
+edacc,dunno,counted as an error,i dunno,,2
+edacc,dunno,counted as an error,i dunno i dunno,,1
+edacc,dunno,counted as an error,dunno,,1
+edacc,dunno,scored the same,dunno,don't know,165
+edacc,dunno,scored the same,dunno,know,1
+edacc,dunno,scored the same,dunno,don't,1
+edacc,finna / tryna / lemme / gimme,counted as an error,tryna,trying to,16
+edacc,finna / tryna / lemme / gimme,counted as an error,lemme,i,3
+edacc,finna / tryna / lemme / gimme,counted as an error,gimme,give me,3
+edacc,finna / tryna / lemme / gimme,counted as an error,much fini,actually i finna,1
+edacc,finna / tryna / lemme / gimme,counted as an error,lemme,i don't,1
+edacc,finna / tryna / lemme / gimme,counted as an error,gimme,me,1
+edacc,gonna,counted as an error,gonna,,7
+edacc,gonna,counted as an error,never been,gonna be,4
+edacc,gonna,counted as an error,gonna way,away,4
+edacc,gonna,counted as an error,gonna be,,4
+edacc,gonna,counted as an error,gonna,even,4
+edacc,gonna,counted as an error,am gonna take,never check,4
+edacc,gonna,counted as an error,we gonna,will,3
+edacc,gonna,counted as an error,older,gonna,3
+edacc,gonna,counted as an error,gonna,go,3
+edacc,gonna,counted as an error,,said she was gonna buy chicken,3
+edacc,gonna,scored the same,gonna,going to,133
+edacc,gonna,scored the same,going to,gonna,120
+edacc,gotta,counted as an error,gotta,gonna,5
+edacc,gotta,counted as an error,have,gotta,2
+edacc,gotta,counted as an error,used,gotta use it,1
+edacc,gotta,counted as an error,afraid of,gotta find,1
+edacc,gotta,scored the same,gotta,got to,5
+edacc,gotta,scored the same,got to,gotta,5
+edacc,kinda / sorta,counted as an error,kinda,,10
+edacc,kinda / sorta,counted as an error,kinda,can,5
+edacc,kinda / sorta,counted as an error,kinda it's,that's,4
+edacc,kinda / sorta,counted as an error,kinda,quite,3
+edacc,kinda / sorta,counted as an error,kinda like he,,2
+edacc,kinda / sorta,counted as an error,kinda,and,2
+edacc,kinda / sorta,counted as an error,this kinda di,these gang these,1
+edacc,kinda / sorta,counted as an error,this kinda di,he's gonna these,1
+edacc,kinda / sorta,counted as an error,kinda way,anyway,1
+edacc,kinda / sorta,counted as an error,kinda like it's,,1
+edacc,kinda / sorta,scored the same,kinda,kind of,335
+edacc,kinda / sorta,scored the same,kind of,kinda,28
+edacc,kinda / sorta,scored the same,sorta,sort of,4
+edacc,kinda / sorta,scored the same,sort of,sorta,1
+edacc,kinda / sorta,scored the same,of,kinda,1
+edacc,kinda / sorta,scored the same,kinda,of,1
+edacc,kinda / sorta,scored the same,kinda,kind,1
+edacc,kinda / sorta,scored the same,kind,kinda,1
+edacc,let's,counted as an error,,let's,9
+edacc,let's,counted as an error,let's,,8
+edacc,let's,counted as an error,let's,i,5
+edacc,let's,counted as an error,i think,let's say,4
+edacc,let's,counted as an error,then next day,let's say,3
+edacc,let's,counted as an error,me,let's,3
+edacc,let's,counted as an error,let's say,okay,3
+edacc,let's,counted as an error,let's say,,3
+edacc,let's,counted as an error,,see let's,3
+edacc,let's,counted as an error,will i,let's,2
+edacc,let's,scored the same,let,let's,5
+edacc,let's,scored the same,let us,let's,3
+edacc,let's,scored the same,let's,let us,1
+edacc,n't (others),counted as an error,,don't,68
+edacc,n't (others),counted as an error,don't,,45
+edacc,n't (others),counted as an error,i don't know,,42
+edacc,n't (others),counted as an error,didn't,don't,31
+edacc,n't (others),counted as an error,i don't,,27
+edacc,n't (others),counted as an error,wouldn't,won't,23
+edacc,n't (others),counted as an error,don't,didn't,17
+edacc,n't (others),counted as an error,,i don't know,16
+edacc,n't (others),counted as an error,didn't,,15
+edacc,n't (others),counted as an error,,didn't,15
+edacc,n't (others),scored the same,do not,don't,8
+edacc,n't (others),scored the same,didn't,did not,6
+edacc,n't (others),scored the same,don't,do not,5
+edacc,n't (others),scored the same,do,don't,5
+edacc,n't (others),scored the same,have't,haven't,4
+edacc,n't (others),scored the same,did not,didn't,4
+edacc,n't (others),scored the same,i haven't,i've not,3
+edacc,n't (others),scored the same,has,hasn't,2
+edacc,n't (others),scored the same,doesn't,does not,2
+edacc,n't (others),scored the same,couldn't,could not,2
+edacc,s' (plural possessive),counted as an error,eritas' girlfriend's,ritas's girlfriend's,3
+edacc,s' (plural possessive),counted as an error,eritas',ritas's,3
+edacc,s' (plural possessive),counted as an error,twenty years',twenty's,2
+edacc,s' (plural possessive),counted as an error,twenty years',twenties,1
+edacc,s' (plural possessive),counted as an error,twenty years',20s,1
+edacc,s' (plural possessive),counted as an error,the teachers',to teach us,1
+edacc,s' (plural possessive),counted as an error,loggins',logan,1
+edacc,s' (plural possessive),counted as an error,katniss',catniss's,1
+edacc,s' (plural possessive),counted as an error,katniss',cactuses,1
+edacc,s' (plural possessive),counted as an error,jägers eritas',of jageris ritas's,1
+edacc,s' (plural possessive),scored the same,years',years,6
+edacc,s' (plural possessive),scored the same,weeks',weeks,5
+edacc,s' (plural possessive),scored the same,kids,kids',5
+edacc,s' (plural possessive),scored the same,loggins',loggins,3
+edacc,s' (plural possessive),scored the same,teachers',teachers,2
+edacc,s' (plural possessive),scored the same,students',students,2
+edacc,s' (plural possessive),scored the same,parents',parents,2
+edacc,s' (plural possessive),scored the same,kids',kids,2
+edacc,s' (plural possessive),scored the same,katniss',katniss's,2
+edacc,s' (plural possessive),scored the same,girls,girls',2
+edacc,wanna,counted as an error,wanna,will,32
+edacc,wanna,counted as an error,wanna,,7
+edacc,wanna,counted as an error,wanna,will not,5
+edacc,wanna,counted as an error,just wanna,i'm sure they'll,4
+edacc,wanna,counted as an error,i just wanna,in the sun,4
+edacc,wanna,counted as an error,wanna see,were seeing,3
+edacc,wanna,counted as an error,wanna clear on,a clearer one,3
+edacc,wanna,counted as an error,wanna,gonna,3
+edacc,wanna,counted as an error,we wanna,i'm gonna,2
+edacc,wanna,counted as an error,wanna say,what i said,2
+edacc,wanna,scored the same,wanna,want to,423
+edacc,wanna,scored the same,want to,wanna,52
+edacc,won't / shan't,counted as an error,won't,,4
+edacc,won't / shan't,counted as an error,yeah you,you won't,3
+edacc,won't / shan't,counted as an error,won't,would,3
+edacc,won't / shan't,counted as an error,won't,want to,3
+edacc,won't / shan't,counted as an error,once preserved there are there are,won't preserve their their,3
+edacc,won't / shan't,counted as an error,won't be tall as you,understand,2
+edacc,won't / shan't,counted as an error,won't,want,2
+edacc,won't / shan't,counted as an error,i i won't,would,2
+edacc,won't / shan't,counted as an error,,won't,2
+edacc,won't / shan't,counted as an error,you won't be able to,,1
+edacc,won't / shan't,scored the same,will not,won't,2
+scotus,'d,counted as an error,i'd,,397
+scotus,'d,counted as an error,you'd,,136
+scotus,'d,counted as an error,,i'd,116
+scotus,'d,counted as an error,we'd,,79
+scotus,'d,counted as an error,,you'd,65
+scotus,'d,counted as an error,,we'd,46
+scotus,'d,counted as an error,they'd,,35
+scotus,'d,counted as an error,i i'd,,19
+scotus,'d,counted as an error,,they'd,12
+scotus,'d,counted as an error,i,i'd,11
+scotus,'d,scored the same,i'd,i would,340
+scotus,'d,scored the same,i would,i'd,268
+scotus,'d,scored the same,you'd,you would,134
+scotus,'d,scored the same,there would,there'd,129
+scotus,'d,scored the same,you would,you'd,125
+scotus,'d,scored the same,we'd,we would,111
+scotus,'d,scored the same,i,i'd,101
+scotus,'d,scored the same,it would,it'd,79
+scotus,'d,scored the same,we would,we'd,50
+scotus,'d,scored the same,that would,that'd,49
+scotus,'em,counted as an error,them,em,3
+scotus,'em,counted as an error,,em,2
+scotus,'em,counted as an error,you,em,1
+scotus,'em,counted as an error,,em an,1
+scotus,'em,counted as an error,,e em,1
+scotus,'ll,counted as an error,i'll,,239
+scotus,'ll,counted as an error,we'll,,120
+scotus,'ll,counted as an error,,i'll,49
+scotus,'ll,counted as an error,,we'll,37
+scotus,'ll,counted as an error,you'll,,24
+scotus,'ll,counted as an error,we'll hear,your,18
+scotus,'ll,counted as an error,we'll,you'll,15
+scotus,'ll,counted as an error,,you'll,13
+scotus,'ll,counted as an error,we'll hear,,10
+scotus,'ll,counted as an error,i'll i'll,,10
+scotus,'ll,counted as an error; the NCRA rule counts none,i'll,i'll,1
+scotus,'ll,scored the same,we'll,we will,206
+scotus,'ll,scored the same,we will,we'll,112
+scotus,'ll,scored the same,i'll,i will,97
+scotus,'ll,scored the same,there will,there'll,85
+scotus,'ll,scored the same,i will,i'll,69
+scotus,'ll,scored the same,i,i'll,64
+scotus,'ll,scored the same,it'll,it will,51
+scotus,'ll,scored the same,they will,they'll,47
+scotus,'ll,scored the same,it will,it'll,47
+scotus,'ll,scored the same,you'll,you will,37
+scotus,'m,counted as an error,i'm,,1290
+scotus,'m,counted as an error,,i'm,555
+scotus,'m,counted as an error,i'm sorry,,176
+scotus,'m,counted as an error,i i'm,,89
+scotus,'m,counted as an error,i'm not,,45
+scotus,'m,counted as an error,i'm i,,44
+scotus,'m,counted as an error,i i i'm,,35
+scotus,'m,counted as an error,i'm i'm,,32
+scotus,'m,counted as an error,i'm sorry i,,25
+scotus,'m,counted as an error,was,i'm,22
+scotus,'m,scored the same,i'm,i am,2457
+scotus,'m,scored the same,i,i'm,771
+scotus,'m,scored the same,i am,i'm,326
+scotus,'m,scored the same,i'm,i,220
+scotus,'m,scored the same,i'm,am,28
+scotus,'m,scored the same,am,i'm,14
+scotus,'m,scored the same,i'm-just-curious,i'm just curious,4
+scotus,'m,scored the same,policy i'm,policy—i'm,2
+scotus,'m,scored the same,true i'm,true—i'm,1
+scotus,'m,scored the same,to i'm,to—i'm,1
+scotus,'re,counted as an error,you're,,511
+scotus,'re,counted as an error,we're,,303
+scotus,'re,counted as an error,they're,,201
+scotus,'re,counted as an error,,you're,198
+scotus,'re,counted as an error,there,they're,189
+scotus,'re,counted as an error,they're,there,121
+scotus,'re,counted as an error,,we're,92
+scotus,'re,counted as an error,your,you're,87
+scotus,'re,counted as an error,were,we're,72
+scotus,'re,counted as an error,,they're,59
+scotus,'re,scored the same,you're,you are,2937
+scotus,'re,scored the same,they're,they are,1229
+scotus,'re,scored the same,we're,we are,1000
+scotus,'re,scored the same,you are,you're,813
+scotus,'re,scored the same,they are,they're,692
+scotus,'re,scored the same,we are,we're,623
+scotus,'re,scored the same,you,you're,92
+scotus,'re,scored the same,you're,you,42
+scotus,'re,scored the same,we,we're,33
+scotus,'re,scored the same,we're,we,19
+scotus,"'s on a pronoun (it's, that's, he's)",counted as an error,it's,,2125
+scotus,"'s on a pronoun (it's, that's, he's)",counted as an error,that's,,1681
+scotus,"'s on a pronoun (it's, that's, he's)",counted as an error,,it's,1248
+scotus,"'s on a pronoun (it's, that's, he's)",counted as an error,,that's,699
+scotus,"'s on a pronoun (it's, that's, he's)",counted as an error,there's,,502
+scotus,"'s on a pronoun (it's, that's, he's)",counted as an error,it's,that's,177
+scotus,"'s on a pronoun (it's, that's, he's)",counted as an error,what's,,174
+scotus,"'s on a pronoun (it's, that's, he's)",counted as an error,that's,it's,142
+scotus,"'s on a pronoun (it's, that's, he's)",counted as an error,,there's,135
+scotus,"'s on a pronoun (it's, that's, he's)",counted as an error,are,there's,125
+scotus,"'s on a pronoun (it's, that's, he's)",counted as an error; the NCRA rule counts none,it's,it's,3
+scotus,"'s on a pronoun (it's, that's, he's)",counted as an error; the NCRA rule counts none,that's,that's,1
+scotus,"'s on a pronoun (it's, that's, he's)",scored the same,it's,it is,4357
+scotus,"'s on a pronoun (it's, that's, he's)",scored the same,that's,that is,3246
+scotus,"'s on a pronoun (it's, that's, he's)",scored the same,there's,there is,3105
+scotus,"'s on a pronoun (it's, that's, he's)",scored the same,there is,there's,1370
+scotus,"'s on a pronoun (it's, that's, he's)",scored the same,that,that's,817
+scotus,"'s on a pronoun (it's, that's, he's)",scored the same,that is,that's,557
+scotus,"'s on a pronoun (it's, that's, he's)",scored the same,what's,what is,508
+scotus,"'s on a pronoun (it's, that's, he's)",scored the same,it,it's,478
+scotus,"'s on a pronoun (it's, that's, he's)",scored the same,he's,he is,430
+scotus,"'s on a pronoun (it's, that's, he's)",scored the same,it is,it's,388
+scotus,'s on any other word (court's),counted as an error,government's,government,74
+scotus,'s on any other word (court's),counted as an error,court's,court,61
+scotus,'s on any other word (court's),counted as an error,woman's,women's,55
+scotus,'s on any other word (court's),counted as an error,patchak's,patrick's,39
+scotus,'s on any other word (court's),counted as an error,government's,government is,38
+scotus,'s on any other word (court's),counted as an error,statute's,statute is,35
+scotus,'s on any other word (court's),counted as an error,court has,court's,35
+scotus,'s on any other word (court's),counted as an error,hikma's,hicma's,33
+scotus,'s on any other word (court's),counted as an error,circuit's,circuit,33
+scotus,'s on any other word (court's),counted as an error,answer's,answer is,33
+scotus,'s on any other word (court's),counted as an error; the NCRA rule counts none,kavanaugh's,kavanaugh's,1
+scotus,'s on any other word (court's),counted as an error; the NCRA rule counts none,dickerson's,dickerson's,1
+scotus,'s on any other word (court's),counted as an error; the NCRA rule counts none,agency's,agency's,1
+scotus,'s on any other word (court's),scored the same,respondent's,respondents',202
+scotus,'s on any other word (court's),scored the same,petitioner's,petitioners',156
+scotus,'s on any other word (court's),scored the same,humphrey's,humphreys,127
+scotus,'s on any other word (court's),scored the same,respondent's,respondents,112
+scotus,'s on any other word (court's),scored the same,petitioner's,petitioners,107
+scotus,'s on any other word (court's),scored the same,court's,courts,85
+scotus,'s on any other word (court's),scored the same,attorney's,attorneys',74
+scotus,'s on any other word (court's),scored the same,state's,states,41
+scotus,'s on any other word (court's),scored the same,courts,court's,41
+scotus,'s on any other word (court's),scored the same,thomas's,thomas',36
+scotus,'ve,counted as an error,you've,,404
+scotus,'ve,counted as an error,we've,,207
+scotus,'ve,counted as an error,i've,,183
+scotus,'ve,counted as an error,,you've,171
+scotus,'ve,counted as an error,,we've,136
+scotus,'ve,counted as an error,,i've,110
+scotus,'ve,counted as an error,,they've,107
+scotus,'ve,counted as an error,they've,,103
+scotus,'ve,counted as an error,you you've,,11
+scotus,'ve,counted as an error,you've got to,,10
+scotus,'ve,scored the same,you've,you have,608
+scotus,'ve,scored the same,we've,we have,562
+scotus,'ve,scored the same,they've,they have,240
+scotus,'ve,scored the same,i've,i have,215
+scotus,'ve,scored the same,we have,we've,139
+scotus,'ve,scored the same,you have,you've,120
+scotus,'ve,scored the same,they have,they've,113
+scotus,'ve,scored the same,i have,i've,113
+scotus,'ve,scored the same,i,i've,79
+scotus,'ve,scored the same,you,you've,61
+scotus,-in' (dropped g),counted as an error,dunkin',dunk a,2
+scotus,-in' (dropped g),scored the same,maybe in,maybe'in',1
+scotus,-in' (dropped g),scored the same,dunkin',dunkin,1
+scotus,can't,counted as an error,can,can't,73
+scotus,can't,counted as an error,can't,can,59
+scotus,can't,counted as an error,can't,,19
+scotus,can't,counted as an error,you can't,,14
+scotus,can't,counted as an error,,can't,12
+scotus,can't,counted as an error,they can't,,9
+scotus,can't,counted as an error,we can't,,5
+scotus,can't,counted as an error,it can't,,4
+scotus,can't,counted as an error,i can't,,4
+scotus,can't,counted as an error,can't ever,can never,4
+scotus,can't,scored the same,can't,cannot,14
+scotus,can't,scored the same,cannot,can't,13
+scotus,can't,scored the same,can't,can not,8
+scotus,can't,scored the same,you can't show,you-can't-show,1
+scotus,can't,scored the same,that can't,that—can't,1
+scotus,can't,scored the same,can't how,can't—how,1
+scotus,cause (no apostrophe),counted as an error,clause,cause,16
+scotus,cause (no apostrophe),counted as an error,cause,clause,13
+scotus,cause (no apostrophe),counted as an error,causes,cause,9
+scotus,cause (no apostrophe),counted as an error,caused,cause,6
+scotus,cause (no apostrophe),counted as an error,for cause,forecause,4
+scotus,cause (no apostrophe),counted as an error,cause is,causes,4
+scotus,cause (no apostrophe),counted as an error,cause,cost,4
+scotus,cause (no apostrophe),counted as an error,cause,caused,4
+scotus,cause (no apostrophe),counted as an error,cause,case,4
+scotus,cause (no apostrophe),counted as an error,or cause,are caused,3
+scotus,cause (no apostrophe),scored the same,for-cause,for cause,40
+scotus,cause (no apostrophe),scored the same,because,cause,28
+scotus,cause (no apostrophe),scored the same,show-cause,show cause,10
+scotus,cause (no apostrophe),scored the same,good-cause,good cause,4
+scotus,cause (no apostrophe),scored the same,cause-of-action,cause of action,4
+scotus,cause (no apostrophe),scored the same,cause',cause,4
+scotus,cause (no apostrophe),scored the same,probable-cause-based,probable cause based,3
+scotus,cause (no apostrophe),scored the same,for cause,for-cause,2
+scotus,cause (no apostrophe),scored the same,but-for cause,but-for-cause,2
+scotus,cause (no apostrophe),scored the same,single cause,single-cause,1
+scotus,gonna,counted as an error,,gonna,5
+scotus,gonna,counted as an error,get,gonna,2
+scotus,gonna,counted as an error,giving,gonna,1
+scotus,gonna,counted as an error,can,gonna,1
+scotus,gonna,scored the same,going to,gonna,795
+scotus,gonna,scored the same,to,gonna,1
+scotus,gonna,scored the same,going,gonna,1
+scotus,gotta,scored the same,got to,gotta,70
+scotus,kinda / sorta,counted as an error,,kinda,1
+scotus,kinda / sorta,scored the same,kind of,kinda,5
+scotus,let's,counted as an error,let's,,153
+scotus,let's,counted as an error,,let's,35
+scotus,let's,counted as an error,let's say,,11
+scotus,let's,counted as an error,let let's,,11
+scotus,let's,counted as an error,let's,but,5
+scotus,let's,counted as an error,lets,let's,4
+scotus,let's,counted as an error,let's say you had,,4
+scotus,let's,counted as an error,let's go,,4
+scotus,let's,counted as an error,let let's say,,4
+scotus,let's,counted as an error,well let let's,,3
+scotus,let's,scored the same,let,let's,60
+scotus,let's,scored the same,let's,let us,8
+scotus,let's,scored the same,let's,let,5
+scotus,ma'am,counted as an error,yes ma'am,,4
+scotus,ma'am,counted as an error,your honor,ma'am,3
+scotus,ma'am,counted as an error,ma'am,your honor,3
+scotus,ma'am,counted as an error,ma'am,,2
+scotus,ma'am,counted as an error,your honor okay,ma'am,1
+scotus,ma'am,counted as an error,ma'am,sir,1
+scotus,ma'am,counted as an error,ma'am,in,1
+scotus,ma'am,counted as an error,ma'am,and,1
+scotus,ma'am,counted as an error,factual matter,factor ma'am,1
+scotus,n't (others),counted as an error,i don't,,245
+scotus,n't (others),counted as an error,don't,,137
+scotus,n't (others),counted as an error,isn't,,128
+scotus,n't (others),counted as an error,doesn't,,81
+scotus,n't (others),counted as an error,wouldn't,,69
+scotus,n't (others),counted as an error,we don't,,66
+scotus,n't (others),counted as an error,didn't,,66
+scotus,n't (others),counted as an error,,isn't,54
+scotus,n't (others),counted as an error,,don't,54
+scotus,n't (others),counted as an error,you don't,,43
+scotus,n't (others),scored the same,don't,do not,195
+scotus,n't (others),scored the same,doesn't,does not,65
+scotus,n't (others),scored the same,do not,don't,65
+scotus,n't (others),scored the same,did not,didn't,40
+scotus,n't (others),scored the same,is not,isn't,29
+scotus,n't (others),scored the same,didn't,did not,22
+scotus,n't (others),scored the same,isn't,is not,16
+scotus,n't (others),scored the same,isn't,is,13
+scotus,n't (others),scored the same,wouldn't,would not,11
+scotus,n't (others),scored the same,was not,wasn't,11
+scotus,s' (plural possessive),counted as an error,parties',party's,117
+scotus,s' (plural possessive),counted as an error,states',state,10
+scotus,s' (plural possessive),counted as an error,scientists',scientist,10
+scotus,s' (plural possessive),counted as an error,petitioners',petitioner,10
+scotus,s' (plural possessive),counted as an error,individuals',individual,8
+scotus,s' (plural possessive),counted as an error,congress',congress's,8
+scotus,s' (plural possessive),counted as an error,residents',residence,6
+scotus,s' (plural possessive),counted as an error,beneficiaries',beneficiary's,6
+scotus,s' (plural possessive),counted as an error,veterans',veteran,5
+scotus,s' (plural possessive),counted as an error,courts',court,5
+scotus,s' (plural possessive),counted as an error; the NCRA rule counts none,'outrageousness',outrageousness,4
+scotus,s' (plural possessive),scored the same,petitioners',petitioner's,356
+scotus,s' (plural possessive),scored the same,respondents',respondent's,147
+scotus,s' (plural possessive),scored the same,states',states,141
+scotus,s' (plural possessive),scored the same,attorneys',attorney's,132
+scotus,s' (plural possessive),scored the same,appeals',appeals,130
+scotus,s' (plural possessive),scored the same,states',state's,101
+scotus,s' (plural possessive),scored the same,plaintiffs',plaintiff's,95
+scotus,s' (plural possessive),scored the same,courts',court's,92
+scotus,s' (plural possessive),scored the same,respondents',respondents,58
+scotus,s' (plural possessive),scored the same,veterans',veterans,45
+scotus,wanna,counted as an error,understand,wanna say,1
+scotus,wanna,counted as an error,let me,wanna,1
+scotus,wanna,scored the same,want to,wanna,28
+scotus,won't / shan't,counted as an error,won't,,6
+scotus,won't / shan't,counted as an error,,won't,4
+scotus,won't / shan't,counted as an error,won't i,,3
+scotus,won't / shan't,counted as an error,we won't let that go,,3
+scotus,won't / shan't,counted as an error,they won't,,3
+scotus,won't / shan't,counted as an error,won't,would,2
+scotus,won't / shan't,counted as an error,won't,don't,2
+scotus,won't / shan't,counted as an error,it won't resolve the,,2
+scotus,won't / shan't,counted as an error,won't resolve the no,it's,1
+scotus,won't / shan't,counted as an error,won't it,wanted,1
+scotus,won't / shan't,scored the same,will,won't,2
+scotus,won't / shan't,scored the same,declaration won't,declaration—won't,1
+scotus,woulda / coulda / shoulda,scored the same,could have,coulda,1
+scotus,y'all,scored the same,you all,y'all,1

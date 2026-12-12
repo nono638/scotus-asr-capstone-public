@@ -1,0 +1,129 @@
+Made by tools/small_sample_stats.py (seed 2026). Severity: Sonnet's levels on sample sentences-v1; serious = levels 3 and 4.
+
+== Severity sample: serious (levels 3-4) share of error sentences, per data set and engine
+     data set   engine  rated  serious rated  plug-in %  Jeffreys median % 95% Jeffreys 95% uniform prior    serious per hour
+Supreme Court    Qwen3    188              5       0.33               1.83   0.6 to 5.2        1.5 to 7.6   4.3 (1.5 to 12.1)
+Supreme Court  Whisper    188             10       1.05               2.54   1.1 to 5.9        2.0 to 8.4   6.9 (3.1 to 16.1)
+Supreme Court Parakeet    188             10       2.02               3.50   1.5 to 7.5        2.5 to 9.8   9.9 (4.2 to 21.4)
+Supreme Court Nemotron    188              6       1.57               3.11   1.3 to 6.6        2.3 to 8.9   7.6 (3.2 to 16.1)
+       CORAAL    Qwen3    188             11       1.30               3.13   1.3 to 6.6        2.5 to 9.1  22.6 (9.5 to 47.7)
+       CORAAL  Whisper    188             17       3.13               4.91   2.5 to 9.0       3.7 to 11.4 41.3 (20.7 to 75.9)
+       CORAAL Parakeet    188             12       2.28               4.10   2.0 to 7.5        3.2 to 9.9 30.1 (14.7 to 54.9)
+       CORAAL Nemotron    188              5       1.46               3.24   1.3 to 6.5        2.5 to 8.8  22.6 (9.3 to 45.2)
+        EdAcc    Qwen3    188             15       2.69               4.21   2.1 to 8.1       3.2 to 10.2  14.5 (7.3 to 27.9)
+        EdAcc  Whisper    188             10       1.77               3.46   1.5 to 7.1        2.6 to 9.3  13.0 (5.8 to 26.4)
+        EdAcc Parakeet    188             10       0.88               2.55   1.2 to 5.4        2.2 to 7.9   9.5 (4.5 to 20.3)
+        EdAcc Nemotron    188              7       1.72               3.21   1.5 to 6.5        2.5 to 8.7  11.7 (5.4 to 23.6)
+  Earnings-22    Qwen3    188             14       4.17               5.39   3.1 to 9.7       4.0 to 11.7  14.4 (8.1 to 25.9)
+  Earnings-22  Whisper    188             15       2.73               4.07   2.4 to 7.6        3.2 to 9.8  11.8 (6.9 to 21.9)
+  Earnings-22 Parakeet    188             17       4.67               5.91  3.5 to 10.2       4.4 to 12.1 16.9 (10.1 to 29.1)
+  Earnings-22 Nemotron    188             11       2.41               3.78   2.0 to 7.1        2.9 to 9.3  10.2 (5.5 to 19.1)
+
+== Pairs within a data set (difference in points; 95% interval; P(first > second))
+     data set                pair  diff         95%  P(first>second)  excludes 0
+Supreme Court     Qwen3 - Whisper -0.68 -4.2 to 2.8             0.32       False
+Supreme Court    Qwen3 - Parakeet -1.57 -5.9 to 2.2             0.18       False
+Supreme Court    Qwen3 - Nemotron -1.19 -4.9 to 2.4             0.22       False
+Supreme Court  Whisper - Parakeet -0.89 -5.2 to 2.9             0.30       False
+Supreme Court  Whisper - Nemotron -0.51 -4.2 to 3.2             0.37       False
+Supreme Court Parakeet - Nemotron  0.39 -3.6 to 4.8             0.58       False
+       CORAAL     Qwen3 - Whisper -1.73 -6.3 to 2.4             0.20       False
+       CORAAL    Qwen3 - Parakeet -0.93 -4.8 to 3.0             0.31       False
+       CORAAL    Qwen3 - Nemotron -0.09 -3.8 to 3.8             0.48       False
+       CORAAL  Whisper - Parakeet  0.81 -3.3 to 5.4             0.65       False
+       CORAAL  Whisper - Nemotron  1.66 -2.4 to 6.2             0.79       False
+       CORAAL Parakeet - Nemotron  0.85 -3.0 to 4.7             0.68       False
+        EdAcc     Qwen3 - Whisper  0.75 -3.4 to 5.1             0.65       False
+        EdAcc    Qwen3 - Parakeet  1.61 -1.9 to 5.7             0.83       False
+        EdAcc    Qwen3 - Nemotron  0.99 -2.8 to 5.2             0.70       False
+        EdAcc  Whisper - Parakeet  0.85 -2.5 to 4.7             0.70       False
+        EdAcc  Whisper - Nemotron  0.23 -3.5 to 4.2             0.55       False
+        EdAcc Parakeet - Nemotron -0.62 -4.1 to 2.6             0.34       False
+  Earnings-22     Qwen3 - Whisper  1.29 -2.8 to 5.9             0.75       False
+  Earnings-22    Qwen3 - Parakeet -0.51 -5.4 to 4.4             0.41       False
+  Earnings-22    Qwen3 - Nemotron  1.57 -2.4 to 6.2             0.79       False
+  Earnings-22  Whisper - Parakeet -1.81 -6.4 to 2.3             0.17       False
+  Earnings-22  Whisper - Nemotron  0.30 -3.4 to 4.1             0.57       False
+  Earnings-22 Parakeet - Nemotron  2.10 -2.0 to 6.7             0.86       False
+pairs whose interval excludes 0: 0 of 24
+
+== All four data sets: serious errors per hour, and rate ratios
+  Qwen3      12.0 per hour (95% 7.5 to 19.4)
+  Whisper    17.6 per hour (95% 11.2 to 27.3)
+  Parakeet   17.0 per hour (95% 11.3 to 25.2)
+  Nemotron   12.6 per hour (95% 7.9 to 19.5)
+  Qwen3/Whisper: 0.68 (95% 0.36 to 1.32)
+  Qwen3/Parakeet: 0.71 (95% 0.38 to 1.32)
+  Qwen3/Nemotron: 0.96 (95% 0.51 to 1.85)
+  Whisper/Parakeet: 1.04 (95% 0.57 to 1.88)
+  Whisper/Nemotron: 1.39 (95% 0.74 to 2.66)
+  Parakeet/Nemotron: 1.35 (95% 0.74 to 2.47)
+
+== Where the serious errors are (plug-in estimate of each group's share of all serious error sentences)
+  share of serious: {'A': 0.33, 'B': 0.13, 'C': 0.39, 'D': 0.14}
+  share of error sentences: {'A': 0.037, 'B': 0.196, 'C': 0.189, 'D': 0.579}
+  rated: {'A': 704, 'B': 480, 'C': 800, 'D': 1024}  rated serious: {'A': 126, 'B': 10, 'C': 33, 'D': 6}
+
+== Smallest gap between two engines (points) detectable with 80% power
+                          ratings      data set        mix  one test  Holm, 6 pairs
+now (188 per engine per data set) Supreme Court   same mix      2.89           3.59
+now (188 per engine per data set) Supreme Court Neyman mix      2.67           3.32
+now (188 per engine per data set)        CORAAL   same mix      3.67           4.56
+now (188 per engine per data set)        CORAAL Neyman mix      3.30           4.10
+now (188 per engine per data set)         EdAcc   same mix      3.45           4.29
+now (188 per engine per data set)         EdAcc Neyman mix      3.31           4.11
+now (188 per engine per data set)   Earnings-22   same mix      4.37           5.43
+now (188 per engine per data set)   Earnings-22 Neyman mix      4.11           5.11
+                     +6,000 (563) Supreme Court   same mix      1.67           2.08
+                     +6,000 (563) Supreme Court Neyman mix      1.54           1.92
+                     +6,000 (563)        CORAAL   same mix      2.12           2.64
+                     +6,000 (563)        CORAAL Neyman mix      1.91           2.37
+                     +6,000 (563)         EdAcc   same mix      2.00           2.48
+                     +6,000 (563)         EdAcc Neyman mix      1.91           2.37
+                     +6,000 (563)   Earnings-22   same mix      2.53           3.14
+                     +6,000 (563)   Earnings-22 Neyman mix      2.38           2.95
+                  +18,000 (1,313) Supreme Court   same mix      1.10           1.36
+                  +18,000 (1,313) Supreme Court Neyman mix      1.01           1.26
+                  +18,000 (1,313)        CORAAL   same mix      1.39           1.73
+                  +18,000 (1,313)        CORAAL Neyman mix      1.25           1.55
+                  +18,000 (1,313)         EdAcc   same mix      1.31           1.62
+                  +18,000 (1,313)         EdAcc Neyman mix      1.25           1.55
+                  +18,000 (1,313)   Earnings-22   same mix      1.66           2.06
+                  +18,000 (1,313)   Earnings-22 Neyman mix      1.56           1.93
+
+  Averaged over the four data sets (one test / Holm):
+   now (188 per engine per data set)    same mix   1.82 / 2.26 points
+   now (188 per engine per data set)    Neyman mix 1.69 / 2.1 points
+   +6,000 (563)                         same mix   1.05 / 1.31 points
+   +6,000 (563)                         Neyman mix 0.98 / 1.22 points
+   +18,000 (1,313)                      same mix   0.69 / 0.85 points
+   +18,000 (1,313)                      Neyman mix 0.64 / 0.8 points
+
+  Neyman mix by group (share of a cell's ratings):
+    Supreme Court {'A': 0.09, 'B': 0.21, 'C': 0.21, 'D': 0.49}  now: {'A': 0.23, 'B': 0.16, 'C': 0.27, 'D': 0.34}
+    CORAAL {'A': 0.1, 'B': 0.22, 'C': 0.44, 'D': 0.24}  now: {'A': 0.23, 'B': 0.16, 'C': 0.27, 'D': 0.34}
+    EdAcc {'A': 0.14, 'B': 0.13, 'C': 0.27, 'D': 0.46}  now: {'A': 0.23, 'B': 0.16, 'C': 0.27, 'D': 0.34}
+    Earnings-22 {'A': 0.25, 'B': 0.04, 'C': 0.26, 'D': 0.45}  now: {'A': 0.23, 'B': 0.16, 'C': 0.27, 'D': 0.34}
+  Observed engine averages over the four data sets (plug-in, %): {'Qwen3': 2.12, 'Whisper': 2.17, 'Parakeet': 2.46, 'Nemotron': 1.79}
+
+== Paired design: sentences per engine pair for 80% power
+  2% vs 4%: {'phi=0': 1144, 'phi=0.2': 929, 'phi=0.4': 713}
+  2% vs 3%: {'phi=0': 3828, 'phi=0.2': 3079, 'phi=0.4': 2329}
+  15% vs 25%: {'phi=0': 253, 'phi=0.2': 205, 'phi=0.4': 156}
+
+== Screening-score slices: ratings needed relative to plain stratification
+  AUC 0.75: x0.87
+  AUC 0.85: x0.71
+  AUC 0.9: x0.60
+
+== Reversals ('opposite of the record'), Supreme Court, each engine's own cases
+  totals: {'Parakeet': 125, 'Qwen3': 91, 'Nemotron': 87, 'Whisper': 81}  arguments: 258
+  variance/mean per argument (1 = Poisson): {'Parakeet': 1.11, 'Qwen3': 1.14, 'Nemotron': 1.08, 'Whisper': 1.09}
+                pair    counts paired bootstrap 95% of diff rate ratio (cluster 95%)  p exact binomial (ignores pairing)  p sign-flip (paired)  p Holm
+   Parakeet vs Qwen3 125 vs 91                     10 to 59      1.37 (1.09 to 1.72)                              0.0245                0.0081  0.0324
+Parakeet vs Nemotron 125 vs 87                     14 to 62      1.44 (1.14 to 1.81)                              0.0109                0.0026  0.0130
+ Parakeet vs Whisper 125 vs 81                     19 to 69      1.54 (1.20 to 1.98)                              0.0026                0.0010  0.0060
+   Qwen3 vs Nemotron  91 vs 87                    -20 to 28      1.05 (0.80 to 1.37)                              0.8222                0.8075  1.0000
+    Qwen3 vs Whisper  91 vs 81                    -13 to 34      1.12 (0.85 to 1.49)                              0.4927                0.4602  1.0000
+ Nemotron vs Whisper  87 vs 81                    -19 to 31      1.07 (0.80 to 1.45)                              0.6998                0.6986  1.0000
+  Poisson GEE by argument, rate ratio against Whisper: {'Nemotron': '1.07 (0.80 to 1.45)', 'Qwen3': '1.12 (0.85 to 1.48)', 'Parakeet': '1.54 (1.20 to 1.98)'}  within-argument correlation: 0.26

@@ -1,0 +1,87 @@
+<meta charset="utf-8">
+<title>/*TITLE*/</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+<style>
+/*TOKENS*/
+/*SITECSS*/
+.solo .share-link { display: none; }
+.solo h1 { font-size: clamp(1.5rem, 3vw, 2.1rem); margin-bottom: 4px; }
+.solo #how h2 { margin-top: 48px; font-size: clamp(1.3rem, 2.2vw, 1.6rem); }
+/* How to read it: a key drawn with the card's own marks (20 Nov 2026), the same as on the
+   data-set pages. */
+.card-key { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 8px; font-size: 15px; color: var(--muted); }
+.card-key li { display: grid; grid-template-columns: 6.6rem minmax(0, 1fr); gap: 10px; align-items: baseline; }
+.card-key .sw { justify-self: start; white-space: nowrap; color: var(--ink); font-family: var(--font-transcript); font-size: 16px; }
+.card-key .sw.ref { display: inline-block; background: var(--bg); border-left: 3px solid var(--record); padding: 0 8px; font-family: var(--font-ui); font-size: 13px; font-weight: 700; }
+.card-key .soft { background: var(--mark-soft); padding: 0 4px; border-radius: 2px; }
+.card-key .sw.btn { font-family: var(--font-ui); font-size: 13px; padding: 2px 10px; min-height: 0; line-height: 1.4; pointer-events: none; }
+</style>
+
+<!-- One card on a page of its own, so it can be shared (18 Nov 2026). Filled by
+     tools/build_site.py, card_pages(); the address stays the same from build to build
+     (findings/site/card-ids.csv), and a card no longer shown keeps its page with a note. -->
+<div class="wrap solo">
+  <nav class="site-nav" id="nav" aria-label="Pages"></nav>
+  <h1 id="head" style="margin-top: 18px"></h1>
+  <p class="about" id="from"></p>
+  <details class="more column" id="about-more"><summary>About this project</summary>
+    <p>A capstone on speech recognition (CUNY SPS, DATA 698, fall 2026). It compares AI speech engines with the transcripts people made for the same recordings.</p></details>
+  <div class="cards single" id="card"></div>
+
+  <section class="column" id="how">
+    <h2>How to read it</h2>
+    <ul class="card-key" id="card-key">
+      <li><span class="sw ref">Reference</span><span>The human transcript that came with the recording, with the words in question highlighted.</span></li>
+      <li><span class="sw"><span class="proof-ring">word</span></span><span>The engine's error the card is about.</span></li>
+      <li><span class="sw"><span class="proof-gap" role="img" aria-label="a small red circle"></span></span><span>Where the engine left words out.</span></li>
+      <li><span class="sw"><span class="soft">word</span></span><span>Other words that differ from the human transcript.</span></li>
+      <li id="key-play"><span class="sw btn" aria-hidden="true">▶ 16 seconds</span><span>Plays the clip. The words light up as they are spoken.</span></li>
+    </ul>
+    <details class="more"><summary>More</summary><p id="how-text"></p></details>
+    <p id="more"></p>
+  </section>
+
+  <footer><p id="credit"></p><p id="built"></p></footer>
+</div>
+
+<script>
+/*LISTEN*/
+</script>
+<script>
+/*COMPARE*/
+</script>
+<script>
+/*CARDS*/
+</script>
+<script>
+/*SITEJS*/
+</script>
+<script>
+const D = /*DATA*/{};
+siteNav($("#nav"), D.pages, "");
+// A fresh link each time it is used: one element can sit in only one place.
+const page = () => el("a", { href: D.dataset.file }, `the ${D.dataset.name} page`);
+if (D.card) {
+  const c = D.card;
+  $("#head").textContent = `One error, from the ${D.dataset.name} recordings`;
+  $("#from").append("One of the ", el("a", { href: `${D.dataset.file}#${D.section.kind}` }, D.section.title.toLowerCase()), " shown on ", page(), ".");
+  Cards.failure($("#card"), { ...c, hear: hearLink(c) });
+  if (!c.clip) $("#key-play").remove();
+  $("#how-text").textContent = (c.clip ? "" : "There is no audio for this data set, only the transcripts. ") +
+    "Another engine's version is a click away, under “For comparison”. The foot of the card says " +
+    (c.notes && c.notes.length ? "how the case was found and " : "") + "whether anyone has checked it by ear yet.";
+} else {
+  const r = D.retired;
+  $("#head").textContent = "This card is no longer shown";
+  $("#from").append(`The card “${r.title}” was on ${D.dataset.name}'s page from ${r.first} to ${r.last}. `,
+    "The cards are chosen and checked again as the work goes on, and this one is no longer among them. ",
+    "The cards shown now are on ", page(), ".");
+  $("#how").hidden = true;
+}
+$("#more").append("Every card from ", page(), ", and the front page: ", el("a", { href: "index.html" }, "Writing Down Speech Is Harder Than It Sounds"), ".");
+$("#credit").textContent = D.credit;
+$("#credit").append(" ", el("a", { href: "licences.html" }, "Full credits and licences."));
+$("#built").textContent = `Built ${D.built} by tools/build_site.py from the files in findings/.`;
+</script>

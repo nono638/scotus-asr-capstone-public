@@ -1,0 +1,566 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>/*TITLE*/</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+<style>
+/*TOKENS*/
+/*SITECSS*/
+.plain-list { max-width: var(--measure); padding-left: 1.2em; }
+.plain-list li { margin-top: 8px; }
+.small-table { max-width: 40rem; margin-top: 14px; }
+.wide-table { max-width: 62rem; margin-top: 14px; overflow-x: auto; }
+.wide-table table { min-width: 40rem; }
+.wide-table td { vertical-align: top; }
+details.more { max-width: var(--measure); }
+details.more.wide { max-width: 62rem; }
+details.more h3 { font-size: 1.05rem; margin-top: 22px; color: var(--ink); }
+details.more ul { margin: 8px 0 0; padding-left: 1.2em; }
+details.more li { margin-top: 6px; }
+.proof-gap-text { white-space: nowrap; }
+.pair-type { font-size: 13px; font-weight: 600; color: var(--diff); margin: 0; }
+.failure-card .card-where { overflow-wrap: anywhere; }
+.failure-card .compare-line:not(.compare-ref) { grid-template-columns: 6.5rem 1fr; }
+@media (max-width: 520px) { .failure-card .compare-line:not(.compare-ref) { grid-template-columns: 1fr; } }
+section > h2:first-child { margin-top: 72px; }
+
+/* The opening figure: one example of each direction, the spot lined up down the middle. */
+.strips { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr)); gap: 18px; margin: 28px 0 0; }
+.strip { background: var(--card); border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px 14px; min-width: 0; }
+.strip h3 { margin: 0; font-size: 1.15rem; }
+.strip-sub { font-size: 15px; color: var(--muted); margin: 4px 0 6px; }
+.strip-row { padding: 9px 0 7px; border-top: 1px solid var(--rule); }
+.strip-row.ref { border-top: 0; background: var(--bg); border-left: 3px solid var(--record); padding-left: 10px; border-radius: 0 6px 6px 0; margin-bottom: 4px; }
+.strip-who { font-size: 13.5px; font-weight: 700; color: var(--ink); display: flex; flex-wrap: wrap; gap: 0 8px; align-items: baseline; }
+.strip-who .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--who); margin-right: 5px; }
+.strip-who .verdict { font-weight: 400; color: var(--muted); }
+.strip-words { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 6px; align-items: center;
+  font-family: var(--font-transcript); font-size: 17px; line-height: 1.5; margin-top: 2px; overflow-wrap: normal; }
+.strip-words .before { display: flex; justify-content: flex-end; overflow: hidden; white-space: nowrap; color: var(--muted);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 2.2em); mask-image: linear-gradient(to right, transparent, #000 2.2em); }
+.strip-words .after { overflow: hidden; white-space: nowrap; color: var(--muted);
+  -webkit-mask-image: linear-gradient(to left, transparent, #000 2.2em); mask-image: linear-gradient(to left, transparent, #000 2.2em); }
+.strip-words .spot { padding: 1px 8px; border-radius: 6px; white-space: nowrap; border: 2px solid transparent; }
+.spot.is-ref { border-color: var(--record); font-weight: 600; }
+.spot.is-same { background: var(--done-soft); border-color: var(--done); }
+.spot.is-off { background: var(--mark); color: var(--mark-ink); border-color: var(--proof); }
+.spot.is-gone { border: 2px dashed var(--proof); color: var(--muted); }
+.spot.is-gone s { text-decoration-thickness: 2px; text-decoration-color: var(--proof); }
+.strip-where { font-size: 13.5px; color: var(--muted); margin: 8px 0 0; }
+.strip-key { font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 12px 0 0; padding: 0; list-style: none; }
+.strip-key .spot { font-family: var(--font-transcript); font-size: 14px; padding: 0 6px; margin-right: 4px; }
+
+/* The caution, kept short and near the top. */
+.caution { margin-top: 32px; background: var(--card); border: 1px solid var(--rule); border-left: 4px solid var(--diff); border-radius: 12px; padding: 14px 20px 16px; max-width: 52rem; }
+.caution p:first-child { margin-top: 0; font-weight: 600; }
+.caution ul { padding-left: 1.2em; }
+
+/* The examples: a contents list, then a few cards per group with the rest folded. */
+.jump { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.jump a { display: inline-block; border: 1.5px solid var(--control); border-radius: 999px; padding: 7px 14px; font-size: 15px; text-decoration: none; color: var(--ink); background: var(--card); }
+.jump a:hover { border-color: var(--accent); }
+.jump small { color: var(--muted); margin-left: 6px; font-variant-numeric: tabular-nums; }
+.example-group { scroll-margin-top: 16px; margin-top: 44px; }
+.example-group > h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); margin-top: 0; }
+.example-group > p { max-width: var(--measure); color: var(--muted); margin-top: 6px; }
+.example-group details.rest { margin-top: 18px; }
+.example-group details.rest > summary { cursor: pointer; font: inherit; font-size: 16px; color: var(--accent); width: max-content; max-width: 100%;
+  border: 1.5px solid var(--control); border-radius: 999px; padding: 8px 16px; background: var(--card); list-style-position: inside; }
+.example-group details.rest h4 { font: 600 15px/1.4 var(--font-ui); margin: 26px 0 0; }
+
+/* Bar charts drawn in HTML: a row per bar, the label above it on a phone. */
+.chart { margin: 22px 0 0; max-width: 46rem; }
+#by-engine.chart { margin-top: 0; max-width: none; }
+figure.chart:has(#by-engine) { max-width: 58rem; }
+.chart figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; }
+.hbar { display: grid; grid-template-columns: minmax(8rem, 15rem) minmax(0, 1fr) 3.4rem; gap: 4px 12px; align-items: center; margin-top: 8px; font-size: 15px; }
+.hbar .label { color: var(--ink); }
+.hbar .label small { display: block; color: var(--muted); font-size: 13px; }
+.hbar .track { display: block; height: 18px; background: var(--rule); border-radius: 4px; overflow: hidden; }
+.hbar .fill { display: block; height: 100%; border-radius: 4px; background: var(--fill, var(--accent)); }
+.hbar .fill.hatched { background: repeating-linear-gradient(135deg, var(--fill) 0 5px, transparent 5px 8px); border: 1.5px solid var(--fill); box-sizing: border-box; }
+/* On the log scale of sizes a bar's length would mean nothing, so each size is a dot on a line. */
+.dots .hbar .track { height: 16px; background: linear-gradient(var(--rule), var(--rule)) center / 100% 2px no-repeat; overflow: visible; border-radius: 0; }
+.dots .hbar .fill { background: none; position: relative; }
+.dots .hbar .fill::after { content: ""; position: absolute; right: -8px; top: 50%; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--fill); transform: translateY(-50%); box-shadow: 0 0 0 2px var(--bg); }
+.hbar .value { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink); }
+.axis { display: grid; grid-template-columns: minmax(8rem, 15rem) minmax(0, 1fr) 3.4rem; gap: 0 12px; font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+.axis .ticks { position: relative; height: 1.4em; border-top: 1px solid var(--rule); }
+.axis .ticks span { position: absolute; top: 2px; transform: translateX(-50%); white-space: nowrap; }
+.axis .ticks span:first-child { transform: none; }
+@media (max-width: 560px) {
+  .hbar, .axis { grid-template-columns: minmax(0, 1fr) 3.4rem; }
+  .hbar .label { grid-column: 1 / -1; margin-top: 6px; }
+  .axis > :first-child { display: none; }
+}
+/* The two stacked bars: what the judge called each version. */
+.stack-legend { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; color: var(--muted); }
+.stack-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; background: var(--fill); }
+.stack-row { margin-top: 14px; }
+.stack-row p { margin: 0 0 4px; font-size: 15px; color: var(--ink); }
+.stack-row p small { color: var(--muted); font-size: 13.5px; }
+.stack { display: flex; gap: 2px; height: 30px; border-radius: 5px; overflow: hidden; }
+.stack span { background: var(--fill); color: var(--e-ink); font-size: 13.5px; font-weight: 700; display: flex; align-items: center; padding-left: 7px;
+  min-width: 0; overflow: hidden; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.k-smoothed { --fill: var(--e-edits); }
+.k-literal { --fill: var(--k-overlap); }
+.k-other { --fill: var(--muted); }
+.k-matches { --fill: var(--gap); }
+
+/* How the check works: four steps in a row, a column on a phone. */
+.steps { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px; counter-reset: step; max-width: 64rem; }
+.steps > li { position: relative; background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; font-size: 15px; color: var(--muted); counter-increment: step; }
+.steps > li b { display: block; color: var(--ink); font-size: 15.5px; margin-bottom: 3px; }
+.steps > li b::before { content: counter(step) ". "; color: var(--accent); }
+.steps > li:not(:last-child)::after { content: ""; position: absolute; top: 50%; right: -20px; width: 14px; height: 14px;
+  border-top: 2.5px solid var(--faint); border-right: 2.5px solid var(--faint); transform: translateY(-50%) rotate(45deg); }
+.steps .dirs { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 5px; }
+.steps .dirs li { border-left: 3px solid var(--fill); padding-left: 7px; font-size: 13.5px; line-height: 1.35; }
+.steps .dirs b { display: inline; font-size: 13.5px; margin: 0; }
+.steps .dirs b::before { content: none; }
+.d-recovered { --fill: var(--done); } .d-overrode { --fill: var(--e-edits); } .d-alone { --fill: var(--parakeet); }
+@media (max-width: 760px) {
+  .steps { grid-template-columns: 1fr; gap: 24px; max-width: 30rem; }
+  .steps > li:not(:last-child)::after { top: auto; bottom: -19px; right: auto; left: 50%; transform: translateX(-50%) rotate(135deg); }
+}
+@media (forced-colors: active) { .stack span, .hbar .fill { border: 1px solid CanvasText; } }
+</style>
+
+<!-- Language-model smoothing: does an engine with a strong language model write what was
+     said, or what people usually say? The numbers, charts, tables and example pairs are
+     filled by tools/build_site.py from tools/smoothing_page.py; the wording is written
+     here, except the sentences that state a number, which smoothing_page.sentences()
+     writes (D.text). Redesigned 20 Nov 2026: one line per idea with the detail folded
+     under "More", pictures in place of paragraphs, and the examples near the top. -->
+<div class="wrap">
+  <nav class="site-nav" id="nav" aria-label="Pages"></nav>
+  <h1>Language-model smoothing</h1>
+  <p class="lede" id="lede"></p>
+  <details class="more"><summary>More</summary><p id="lede-more"></p></details>
+
+  <figure class="strips-figure" aria-labelledby="strips-cap" style="margin: 0">
+    <div class="strips" id="strips"></div>
+    <ul class="strip-key" aria-label="Key">
+      <li><span class="spot is-ref">word</span>the spot in the human transcript</li>
+      <li><span class="spot is-same">word</span>the same as the human transcript</li>
+      <li><span class="spot is-off">word</span>differs from it</li>
+      <li><span class="spot is-gone"><s>word</s></span>left out</li>
+    </ul>
+    <figcaption id="strips-cap" class="hint">Two real pairs from the sample, one each way. The language model can rescue a word that Parakeet spelled by its sound, and it can tidy away a word that the human transcript keeps.</figcaption>
+  </figure>
+
+  <aside class="caution" id="confound" aria-label="A caution">
+    <p>One caution: these engines differ in design and in how they were trained to write, and this data can't pull the two apart.</p>
+    <p class="small" style="margin-top: 4px">So every result here is worded “consistent with” the design. None of them shows that the design is the cause.</p>
+    <details class="more"><summary>Why not</summary>
+      <ul>
+        <li>Only one engine here has a weak language model, and that is Parakeet. Anything special about how Parakeet was trained looks the same as something special about its design.</li>
+        <li id="restart-fact"></li>
+        <li id="nemotron-fact"></li>
+      </ul>
+    </details>
+  </aside>
+
+  <section id="examples-section">
+    <h2 class="column">Examples</h2>
+    <p class="column">Clear cases, picked by a rule in the code, not typical ones. Play one and judge for yourself: none has been checked by ear yet.</p>
+    <details class="more"><summary>How they were picked</summary><p id="examples-intro"></p><p>Earnings-22 has no stated licence for its audio, so its examples are text only.</p></details>
+    <ul class="jump" id="jump" aria-label="Jump to a group"></ul>
+    <div id="examples"></div>
+  </section>
+
+  <section>
+    <h2 class="column">What the judge found</h2>
+    <div id="filters" style="display: contents"></div>
+    <p class="column">An AI judge, Claude Sonnet, read <span id="cases-n"></span> sampled pairs as text, with the engines' names hidden, and labelled each version.</p>
+    <details class="more"><summary>More</summary><p id="judge-intro"></p><p id="weights"></p></details>
+
+    <h3 class="column">Parakeet's slips follow the sound; the other engines' read tidier</h3>
+    <figure class="chart" aria-labelledby="stack-cap">
+      <ul class="stack-legend" id="stack-legend"></ul>
+      <div id="stack"></div>
+      <figcaption id="stack-cap">What the judge called the version that differs, as a share of the sampled pairs. The full numbers are under “More”.</figcaption>
+    </figure>
+    <p class="column">That fits a language model recovering unclear words and tidying what was said, though text alone can't prove it.</p>
+    <details class="more wide"><summary>More</summary>
+      <h3>Parakeet differs, the other engine matches the human transcript</h3>
+      <p id="a-text"></p>
+      <div id="a-table" class="small-table"></div>
+      <h3>Parakeet matches, the other engine differs</h3>
+      <p id="b-text"></p>
+      <div id="b-table" class="small-table"></div>
+      <h3>Parakeet alone against the human transcript</h3>
+      <p id="c-text"></p>
+      <div id="c-table" class="small-table"></div>
+    </details>
+
+    <h3 class="column" id="kinds-head"></h3>
+    <figure class="chart" aria-labelledby="kinds-cap">
+      <div id="kinds"></div>
+      <figcaption id="kinds-cap"></figcaption>
+    </figure>
+    <details class="more wide"><summary>What the kinds mean</summary>
+      <p>A disfluency is a break in fluent speech. A restart is one kind: the speaker begins a phrase, stops and begins it again (“I, I think”). A filler is a small spoken word such as “you know”. Leaving these out is non-verbatim transcription: the text is tidier than the speech.</p>
+      <p>The table counts the kind the judge named over every pair where Parakeet matches and the other engine differs, smoothed or not.</p>
+      <div id="b-types" class="small-table"></div>
+    </details>
+
+    <h3 class="column">Which engine tidies most</h3>
+    <p class="column" id="by-engine-text"></p>
+    <figure class="chart" aria-labelledby="engines-cap">
+      <div id="by-engine" class="no-tags"></div>
+      <figcaption id="engines-cap">Share of each engine's pairs that the judge called smoothed, where Parakeet matches the human transcript and that engine differs. Canary and Granite were judged on EdAcc only.</figcaption>
+    </figure>
+    <details class="more wide"><summary>More</summary>
+      <p id="by-engine-more"></p>
+      <div id="b-engines" class="small-table"></div>
+    </details>
+  </section>
+
+  <section>
+    <h2 class="column">The engines</h2>
+    <p class="column">Every engine has a part that listens and a part that writes words. Parakeet's word-writing part is tiny next to the others'.</p>
+    <figure class="chart" aria-labelledby="sizes-cap">
+      <div id="sizes" class="dots"></div>
+      <div class="axis" id="sizes-axis" aria-hidden="true"></div>
+      <figcaption id="sizes-cap">The size of each engine's text side, the part that writes words, in parameters (the numbers a model learns in training). Each step on the scale is ten times the last.</figcaption>
+    </figure>
+    <details class="more wide"><summary>More about the engines</summary>
+      <p>This page calls the word-writing part the text side. Parakeet is a transducer: a design in which a small network picks each next piece of a word from the sound and the pieces written so far. Its text side is tiny. The other engines write with a decoder or a full text language model that is many times larger.</p>
+      <div id="engines-table" class="wide-table"></div>
+      <p class="source">Sizes are counts of parameters, the numbers a model learns in training. From <code>findings/smoothing/README.md</code>. Canary and Granite were run on EdAcc only.</p>
+    </details>
+  </section>
+
+  <section>
+    <h2 class="column">How the check works</h2>
+    <ol class="steps" aria-label="The four steps">
+      <li><b>Line up</b>Each engine's text is lined up word by word with the human transcript: <span id="words-n"></span> words in all.</li>
+      <li><b>Find the splits</b>Keep the short spots, up to three words, where Parakeet and another engine come out differently.</li>
+      <li><b>Sort them</b>Three kinds of spot are kept.
+        <ul class="dirs">
+          <li class="d-recovered"><b>Recovered:</b> Parakeet differs, the other engine matches.</li>
+          <li class="d-overrode"><b>Overrode:</b> Parakeet matches, the other engine differs.</li>
+          <li class="d-alone"><b>Parakeet alone:</b> only Parakeet differs, with a word a transcriber would tidy away.</li>
+        </ul></li>
+      <li><b>Judge a sample</b>Claude Sonnet reads a sample of pairs as text and labels each version: matches, literal, smoothed or another error.</li>
+    </ol>
+    <details class="more wide"><summary>More about the method</summary>
+      <p>The engines were lined up word by word against the reference, the human transcript of each recording. A spot is a short place, up to three words, where at least one engine differs from the reference. A difference can be a substitution (a different word), a deletion (a word left out) or an insertion (a word put in). Each spot has a direction:</p>
+      <ul>
+        <li><b>The language model recovered it.</b> Parakeet differs from the reference, and the engine named in the row wrote the reference's words.</li>
+        <li><b>The language model overrode it.</b> Parakeet wrote the reference's words, and the engine named in the row differs.</li>
+        <li><b>Parakeet alone.</b> Only Parakeet differs, in a way a transcriber would tidy away, such as a repeated word. This is a list of places to listen to, not a finding.</li>
+      </ul>
+      <h3>Recovered: Parakeet differs, this engine matches the reference (spots per 1,000 reference words)</h3>
+      <div id="rates-a" class="small-table"></div>
+      <h3>Overrode: Parakeet matches the reference, this engine differs (spots per 1,000 reference words)</h3>
+      <div id="rates-b" class="small-table"></div>
+      <p>These counts say how often, not what kind. A spot in the second table can be any difference from the reference, not only smoothing. The judge's results say what kind.</p>
+      <p class="source" id="rates-source"></p>
+      <h3>Does the judge's answer depend on which engine it saw first?</h3>
+      <p id="swap-text"></p>
+      <p class="source">From <code>findings/smoothing/judge-sample-v2.csv</code> and <code>answers-claude-sonnet-5-5-smoothing-v2.csv</code>. <code>python tools/judge_smoothing.py --summary</code> prints the same tables.</p>
+    </details>
+  </section>
+
+  <section>
+    <h2 class="column">Limits</h2>
+    <p class="column">Everything here is text only, judged by an AI from a sample, and nobody has checked these cards by ear yet.</p>
+    <details class="more"><summary>More</summary>
+      <p>The judge is an AI, Claude Sonnet, and it can be wrong. Its results come from a sample of pairs and are not weighted back up to the full counts, so a share here is a share of the sample. Only short spots of up to three words were counted, so this page says nothing about long passages.</p>
+      <p>The reference is itself a human's transcript, and a transcriber may tidy what was said. So “matches the reference” does not always mean “matches the audio”, above all for restarts and fillers.</p>
+      <p id="asymmetry"></p>
+      <p>And the caution at the top applies to every result: one weak-language-model engine cannot separate design from training style.</p>
+    </details>
+  </section>
+
+  <section>
+    <h2 class="column">How AI was used on this page</h2>
+    <p class="column">Claude Sonnet, an AI model, is the judge. Claude Code, Anthropic's AI coding assistant, wrote the code and drafted this page.</p>
+    <details class="more"><summary>More</summary><p id="ai-text"></p></details>
+  </section>
+
+  <footer><p id="built"></p></footer>
+</div>
+
+<script>
+/*LISTEN*/
+</script>
+<script>
+/*COMPARE*/
+</script>
+<script>
+/*CHART*/
+</script>
+<script>
+/*TABLE*/
+</script>
+<script>
+/*SITEJS*/
+</script>
+<script>
+const D = /*DATA*/{};
+siteNav($("#nav"), D.pages, "smoothing.html");
+
+const J = D.judge;
+const num = v => Number(v).toLocaleString("en-US");
+const rate = v => (v === null || v === undefined) ? "–" : v.toFixed(2);
+const fixed = (root, columns, rows) => Table.sortable(root, { columns: columns.map(c => ({ ...c, sort: false })), rows });
+const shareColumns = first => [{ key: "what", label: first }, { key: "n", label: "Pairs", num: true, fmt: num },
+                               { key: "pct", label: "Share", num: true, fmt: pct }];
+const colourOf = name => `var(--${name.toLowerCase()}, var(--accent))`;
+
+// The sentences that state a number, written by smoothing_page.sentences(); a [[...]] in
+// them is drawn as a statistic with its hover box by site.js.
+$("#lede").textContent = D.text.lede;
+$("#lede-more").textContent = D.text.ledeMore;
+$("#restart-fact").textContent = D.text.restartFact;
+$("#nemotron-fact").textContent = D.text.nemotronFact;
+$("#weights").textContent = D.text.weights;
+$("#kinds-head").textContent = D.text.kinds;
+$("#by-engine-text").textContent = D.text.byEngine;
+$("#by-engine-more").textContent = D.text.byEngineMore;
+$("#asymmetry").textContent = D.text.asymmetry;
+$("#cases-n").textContent = num(J.cases);
+$("#words-n").textContent = `about ${(D.rates.recordingsWords / 1e6).toFixed(1)} million`;
+
+// ---- The opening figure: one pair each way, the spot lined up down the middle --------
+const VERDICT = { matches: "the same as the human transcript", literal: "literal: close to the sound",
+                  smoothed: "smoothed: tidier", other_error: "another kind of error" };
+function stripWords(part, cls, gone) {
+  const spot = el("span", { class: "spot " + cls });
+  if (part.mark) spot.textContent = part.mark;
+  else spot.append(el("s", {}, gone || "–"), el("span", { class: "sr-only" }, " (left out)"));
+  return el("div", { class: "strip-words compare-text" },
+    el("span", { class: "before" }, el("span", {}, part.before || "")), spot, el("span", { class: "after" }, part.after || ""));
+}
+function strip(e, title, sub) {
+  const ref = el("div", { class: "strip-row ref" },
+    el("div", { class: "strip-who" }, el("span", { class: "compare-ref-title" }, "Reference transcript ([[“ground truth”|…according to a fallible human.]])")),
+    stripWords(e.reference, "is-ref"));
+  const row = (who, part, label) => el("div", { class: "strip-row" },
+    el("div", { class: "strip-who no-tags" }, el("span", {}, el("span", { class: "dot", style: `--who: ${colourOf(who)}` }), who),
+      el("span", { class: "verdict" }, VERDICT[label] || "")),
+    stripWords(part, label === "matches" ? "is-same" : part.mark ? "is-off" : "is-gone", e.reference.mark));
+  const box = el("div", { class: "strip" });
+  const A = e.audio;
+  const player = A && A.clip && Listen.create(box, { clip: A.clip, views: A.views.slice(0, 1), view: A.views[0].key });
+  box.append(el("h3", {}, title), el("p", { class: "strip-sub" }, sub), player ? player.controls("") : "", ref,
+    row("Parakeet", e.parakeet, e.labels.parakeet), row(e.other, e.otherLine, e.labels.other),
+    el("p", { class: "strip-where" }, `${e.dataset}, ${e.recording}, at ${e.at}. Labels by Claude Sonnet, from the text.`));
+  return box;
+}
+const S = D.examples.strips;
+if (S.A) $("#strips").append(strip(S.A, "The language model recovered a word", "Parakeet wrote what the word sounds like; the other engine wrote the word."));
+if (S.B) $("#strips").append(strip(S.B, "The language model overrode it", "Parakeet kept what the human transcript has; the other engine tidied it."));
+
+// ---- The examples: a contents list, two cards a group, the rest folded ------------------
+const excluded = D.examples.excluded;
+$("#examples-intro").textContent = `These are chosen by a rule in the code, so the page rebuilds the same way${excluded ? `; ${excluded} that the rule picked ${excluded === 1 ? "was" : "were"} taken out, with a reason` : ""}. They were not picked for interest. The rule: the judge's confidence is ${D.minConfidence.A} out of 4 for “recovered” and at least ${D.minConfidence.B} for “overrode”, the judge did not doubt the reference, its labels agree with the heading, and each example in a list comes from a different recording. For “overrode” the kinds of smoothing are taken in turn, with one deleted restart at most for each data set.${D.examples.short ? ` Some data sets have fewer than ${D.examples.perDataset} that pass.` : ""} The marked words are the spot.`;
+
+function line(who, part, colour) {
+  const text = el("div", { class: "compare-text" });
+  if (part.before) text.append(el("span", { class: "ctx" }, part.before + " "));
+  text.append(el("mark", {}, part.mark));
+  if (part.after) text.append(el("span", { class: "ctx" }, " " + part.after));
+  return el("div", { class: "compare-line" }, el("div", { class: "compare-who", style: `--who: ${colour}` }, who), text);
+}
+// The reference line, drawn as on the data-set pages' cards (web/widget/compare.js).
+function refLine(part, by) {
+  const text = el("div", { class: "compare-text" });
+  if (part.before) text.append(el("span", { class: "ctx" }, part.before + " "));
+  text.append(el("mark", {}, part.mark));
+  if (part.after) text.append(el("span", { class: "ctx" }, " " + part.after));
+  const head = el("div", { class: "compare-ref-head" }, el("span", { class: "compare-ref-title" }, "Reference transcript ([[“ground truth”|…according to a fallible human.]])"));
+  if (by) head.append(el("span", { class: "compare-ref-by" }, by));
+  return el("div", { class: "compare-line compare-ref" }, head, text);
+}
+// Each pair plays its clip (Noah, 24 Nov 2026), at the cards' two lengths, with the words of all
+// three lines lighting up as they are spoken. Both engines stay side by side (13 Nov: here the
+// comparison is the finding). Where a line has nothing at the spot, "nothing here" stands there.
+function timedLine(player, row) {
+  const line = Compare.line(player, row);
+  if (row.gap !== undefined) {
+    const words = [...line.querySelectorAll(".word[data-s]")];
+    const after = words.filter(w => Number(w.dataset.s) < row.gap).pop();
+    const none = el("mark", { class: "proof-gap-text" });
+    if (after) after.after(" ", none); else line.querySelector(".compare-text").prepend(none, " ");
+  }
+  return line;
+}
+const hearOf = e => hearLink({ corpus: e.corpus, recording: e.recording, start: e.start });
+function pairCard(e) {
+  const card = el("article", { class: "failure-card" });
+  if (e.smoothing) card.append(el("p", { class: "pair-type" }, e.smoothing));
+  if (e.letter === "C" && e.referenceDoubt) card.append(el("p", { class: "pair-type" }, "The judge thought the reference looked tidied"));
+  card.append(el("p", { class: "card-where" }, `${e.dataset}, ${e.recording}, at ${e.at}`));
+  const A = e.audio;
+  if (A) {
+    const player = Listen.create(card, { clip: A.clip, views: A.views, view: A.view });
+    const box = el("div", { class: "compare" });
+    A.lines.forEach((row, i) => {
+      box.append(timedLine(player, row));
+      if (!i) box.append(el("p", { class: "compare-engines-head" }, "What the engines wrote"));
+    });
+    card.append(player.controls(A.clip ? "" : "Show"), box);
+    player.fit();
+  } else {
+    card.append(el("div", { class: "compare" },
+      refLine(e.reference, e.referenceBy),
+      el("p", { class: "compare-engines-head" }, "What the engines wrote"),
+      line("Parakeet", e.parakeet, "var(--parakeet)"),
+      line(e.other, e.otherLine, colourOf(e.other))));
+  }
+  card.append(el("p", { class: "card-note" }, el("b", {}, "Claude Sonnet's reason: "), e.reason));
+  const foot = el("p", { class: "card-heard" }, "Judged from the text. Not yet checked by ear.");
+  const h = hearOf(e);
+  if (h) foot.append(" ", el("a", { href: h, target: "_blank", rel: "noopener" }, A && A.clip ? "Open it in the whole recording" : "Read it in the whole transcript"));
+  card.append(foot);
+  return card;
+}
+const grid = list => { const g = el("div", { class: "cards" }); list.forEach(e => g.append(pairCard(e))); return g; };
+const SHOWN = 2;
+// One group: its first cards taken one per data set in turn, so the two on show come from
+// different data sets; the rest folded, under a heading per data set.
+function group(id, title, blurb, perSet, extra) {
+  const box = el("div", { class: "example-group", id });
+  box.append(el("h3", {}, title), el("p", {}, blurb));
+  if (extra) box.append(extra);
+  const order = [];
+  for (let i = 0; perSet.some(d => d.list[i]); i++) perSet.forEach(d => d.list[i] && order.push(d.list[i]));
+  if (!order.length) { box.append(el("p", { class: "kind-empty" }, "No pair passed the rule here.")); return { box, n: 0 }; }
+  const first = order.slice(0, SHOWN);
+  box.append(grid(first));
+  const rest = perSet.map(d => ({ name: d.name, list: d.list.filter(e => !first.includes(e)) })).filter(d => d.list.length);
+  const left = rest.reduce((n, d) => n + d.list.length, 0);
+  if (left) {
+    const fold = el("details", { class: "rest" }, el("summary", {}, `Show ${left} more`));
+    rest.forEach(d => { if (rest.length > 1 || perSet.length > 1) fold.append(el("h4", {}, d.name)); fold.append(grid(d.list)); });
+    box.append(fold);
+  }
+  return { box, n: order.length };
+}
+const sets = D.examples.datasets;
+const groups = [
+  group("overrode", "The language model overrode it", "Parakeet wrote what the human transcript has; the other engine wrote something tidier.",
+        sets.map(d => ({ name: d.name, list: d.B }))),
+  group("recovered", "The language model recovered it", "Parakeet wrote a non-word or a sound-alike; the other engine wrote what the human transcript has.",
+        sets.map(d => ({ name: d.name, list: d.A }))),
+  group("alone", "Parakeet alone: places to listen to", "Parakeet wrote a repeated or extra word that the human transcript and the other engine don't have.",
+        [{ name: "", list: D.examples.C }],
+        el("details", { class: "more" }, el("summary", {}, "More"),
+          el("p", {}, "Pairs where the judge thought the reference looked tidied are shown first, and here the judge's confidence may be 3 out of 4. It may be a restart the transcriber left out. It may be Parakeet repeating a word by mistake. Only listening can say."))),
+];
+groups.forEach(g => {
+  $("#examples").append(g.box);
+  $("#jump").append(el("li", {}, el("a", { href: "#" + g.box.id }, g.box.querySelector("h3").textContent.split(":")[0], el("small", {}, String(g.n)))));
+});
+
+// ---- The judge: two stacked bars, what each version was called ------------------------
+const KINDS = [["smoothed", "Smoothed (tidier)"], ["literal", "Literal (close to the sound)"], ["other", "Another error"], ["matches", "Matches"]];
+KINDS.forEach(([k, label]) => $("#stack-legend").append(el("li", { class: "k-" + k }, el("i"), label)));
+function stack(title, n, by) {
+  if (!n) return el("div", { class: "stack-row" }, el("p", {}, title, " ", el("small", {}, "(no pairs for this choice)")));
+  const bar = el("div", { class: "stack", role: "img",
+    "aria-label": title + ": " + KINDS.filter(([k]) => by[k]).map(([k, l]) => `${l} ${Math.round(by[k])}%`).join(", ") });
+  KINDS.forEach(([k]) => { if (by[k]) bar.append(el("span", { class: "k-" + k, style: `flex: ${by[k]} 1 0`, title: `${Math.round(by[k])}%` }, by[k] >= 9 ? `${Math.round(by[k])}%` : "")); });
+  return el("div", { class: "stack-row" }, el("p", {}, title, " ", el("small", {}, `(${num(n)} pairs)`)), bar);
+}
+// The charts add up the sampled pairs for the chosen engines and data sets (24 Nov 2026).
+const DS = D.datasets.map(d => ({ key: d.key, name: d.name }));
+const LM = J.B.byEngine.map(r => r.engine);
+const filters = Chart.filterBar($("#filters"), { engines: LM, datasets: DS, colour: colourOf, view: "dots",
+  note: "“Engines” here means the engine set beside Parakeet. The filters change the charts below; the sentences and tables use every pair." });
+const LABEL_KIND = { smoothed: "smoothed", literal: "literal", other_error: "other", matches: "matches" };
+function chosenPairs(letter) {
+  return D.counts.filter(c => c.letter === letter && filters.engines.has(c.engine) && filters.datasets.has(c.corpus));
+}
+function shareRows(rows, field) {
+  const n = rows.reduce((t, r) => t + r.n, 0), by = {};
+  rows.forEach(r => { const k = LABEL_KIND[r[field]] || "other"; by[k] = (by[k] || 0) + r.n; });
+  return { n, by: Object.fromEntries(Object.entries(by).map(([k, v]) => [k, 100 * v / n])) };
+}
+filters.on(() => drawStack());
+function drawStack() {
+  const root = $("#stack");
+  root.textContent = "";
+  const a = shareRows(chosenPairs("A"), "parakeet"), b = shareRows(chosenPairs("B"), "other");
+  root.append(stack("Parakeet's version, where it differs and the other engine matches", a.n, a.by),
+              stack("The other engine's version, where it differs and Parakeet matches", b.n, b.by));
+}
+
+// Horizontal bars, one row each: {label, sub, value (0-1 of the track), text, colour, hatched}.
+function hbars(root, rows) {
+  rows.forEach(r => root.append(el("div", { class: "hbar no-tags" },
+    el("span", { class: "label" }, r.label, r.sub ? el("small", {}, r.sub) : ""),
+    el("span", { class: "track", "aria-hidden": "true" }, el("span", { class: "fill" + (r.hatched ? " hatched" : ""), style: `width: ${Math.max(1, 100 * r.value)}%; --fill: ${r.colour}` })),
+    el("span", { class: "value" }, r.text))));
+}
+
+function drawKinds() {
+  const root = $("#kinds"), rows = chosenPairs("B").filter(r => r.other === "smoothed");
+  const n = rows.reduce((t, r) => t + r.n, 0), by = {};
+  rows.forEach(r => { by[r.type] = (by[r.type] || 0) + r.n; });
+  root.textContent = "";
+  hbars(root, Object.entries(D.types).filter(([k]) => k !== "none" && by[k]).sort((x, y) => by[y[0]] - by[x[0]])
+    .map(([k, what]) => ({ label: what, value: by[k] / n, text: `${Math.round(100 * by[k] / n)}%`, colour: "var(--e-edits)" })));
+  $("#kinds-cap").textContent = `The kind of tidying the judge named, as a share of the ${num(n)} pairs it called smoothed.`;
+}
+filters.on(() => drawKinds());
+
+// How often each engine is called smoothed, with every data set together first.
+const smoothedCells = [];
+[{ key: "every" }, ...DS].forEach(d => LM.forEach(e => {
+  const rows = D.counts.filter(c => c.letter === "B" && c.engine === e && (d.key === "every" || c.corpus === d.key));
+  const n = rows.reduce((t, r) => t + r.n, 0), k = rows.filter(r => r.other === "smoothed").reduce((t, r) => t + r.n, 0);
+  if (n) smoothedCells.push({ dataset: d.key, engine: e, values: { smoothed: 100 * k / n }, tip: [`${num(k)} of ${num(n)} pairs`] });
+}));
+Chart.facets($("#by-engine"), {
+  cells: smoothedCells, datasets: [{ key: "every", name: "Every data set", always: true }, ...DS], engines: LM, colour: colourOf, filters,
+  measures: [{ key: "smoothed", label: "Smoothed", fmt: v => Math.round(v) + "%", tick: t => t + "%" }],
+});
+drawStack();
+drawKinds();
+
+// The text sides, on a scale where each step is ten times the last.
+const LO = 6, HI = 11;   // a million to a hundred billion parameters
+const logPos = v => (Math.log10(v) - LO) / (HI - LO);
+hbars($("#sizes"), D.engines.slice().sort((a, b) => a.size - b.size).map(e => ({
+  label: e.engine, sub: e.design, value: logPos(e.size), colour: colourOf(e.engine),
+  text: e.size >= 1e9 ? `${+(e.size / 1e9).toFixed(1)}B` : `${Math.round(e.size / 1e6)}M` })));
+const ticks = el("span", { class: "ticks" });
+[[1e6, "1M"], [1e7, "10M"], [1e8, "100M"], [1e9, "1B"], [1e10, "10B"], [1e11, "100B"]].forEach(([v, t]) => ticks.append(el("span", { style: `left: ${100 * logPos(v)}%` }, t)));
+$("#sizes-axis").append(el("span"), ticks, el("span"));
+
+// ---- The tables, under the folds ------------------------------------------------------
+fixed($("#engines-table"), [{ key: "model", label: "Engine" }, { key: "design", label: "Design" },
+  { key: "text", label: "Text side (the part that writes words)" }, { key: "style", label: "Style it was trained or told to write" }],
+  D.engines);
+const rateColumns = [{ key: "engine", label: "Engine" }, ...D.datasets.map(d => ({ key: d.key, label: d.name, num: true, fmt: rate }))];
+Table.sortable($("#rates-a"), { columns: rateColumns, rows: D.rates.A });
+Table.sortable($("#rates-b"), { columns: rateColumns, rows: D.rates.B });
+$("#rates-source").textContent = `From findings/smoothing/counts.csv, over about ${(D.rates.recordingsWords / 1e6).toFixed(1)} million reference words. Fillers such as “uh” and “um” are removed before the engines are lined up, so they are not counted.`;
+
+$("#judge-intro").textContent = `Counting cannot tell a sound-alike from a tidy-up, so an AI judge read a sample. Claude Sonnet, an AI model made by Anthropic, read ${num(J.cases)} sampled pairs as text. For each pair it saw the reference with the spot marked, then the two engines' versions as “Engine 1” and “Engine 2”, with no names and in random order. One was Parakeet's. It labelled each version as matching the reference, literal (close to the sound), smoothed (tidier or more usual than the reference) or another kind of error.`;
+
+$("#a-text").textContent = `In ${num(J.A.n)} pairs where Parakeet differs and the other engine matches the reference, the judge called Parakeet's version literal in ${pct(J.A.literal)}: a non-word, or a sound-alike that makes no sense there. It said the meaning changed in ${pct(J.A.meaningChanged)}. This is consistent with a language model recovering a word that the sound alone left unclear. It is also consistent with Parakeet simply knowing fewer words. Text cannot tell these apart.`;
+fixed($("#a-table"), shareColumns("Parakeet's version, as the judge labelled it"), J.A.parakeet);
+
+$("#b-text").textContent = `In ${num(J.B.n)} pairs where Parakeet matches the reference and the other engine differs, the judge called the other engine's version smoothed in ${pct(J.B.smoothed)}. It said the meaning changed in ${pct(J.B.meaningChanged)} of the pairs. This is consistent with a language model writing tidier text than the reference. In ${pct(J.B.referenceDoubt)} of these pairs the judge thought the reference itself looked tidied or wrong.`;
+fixed($("#b-table"), shareColumns("The other engine's version, as the judge labelled it"), J.B.other);
+fixed($("#b-types"), shareColumns("Kind of smoothing"), J.B.types);
+fixed($("#b-engines"), [{ key: "engine", label: "Engine" }, { key: "n", label: "Pairs", num: true, fmt: num },
+  { key: "smoothed", label: "Smoothed", num: true, fmt: pct }, { key: "literal", label: "Literal", num: true, fmt: pct },
+  { key: "other_error", label: "Another error", num: true, fmt: pct }], J.B.byEngine);
+
+$("#c-text").textContent = `In ${num(J.C.n)} pairs where only Parakeet differs, mostly by a repeated or extra small word, the judge thought the reference looked tidied or wrong in ${pct(J.C.referenceDoubt)}. Those are the places where Parakeet may have written speech that the transcriber left out. The judge cannot hear them and neither can this page, so they are a list to listen to.`;
+fixed($("#c-table"), shareColumns("Parakeet's version, as the judge labelled it"), J.C.parakeet);
+
+$("#swap-text").textContent = `${num(J.swap.n)} pairs were asked a second time with the two engines swapped. In ${num(J.swap.same)} (${pct(J.swap.samePct)}) the judge gave each engine the same label both times. In ${num(J.swap.followed)} the labels stayed with the position (“Engine 1” or “Engine 2”) and not with the engine. The other ${num(J.swap.otherwise)} changed in some other way. So the answers follow the text, not the order it was shown in.`;
+
+$("#ai-text").textContent = `The judge is Claude Sonnet, an AI model. Claude Code, Anthropic's AI coding assistant, wrote the code that found the spots, drew the sample and chose the examples by rule, and it drafted the text of this page. Claude also read every chosen example and took out ${excluded} that did not show what its heading says. The list of those, with a reason for each, is in tools/smoothing_page.py. None of these cards has been checked by ear yet.`;
+$("#built").textContent = `Built ${D.built} by tools/build_site.py from the files in findings/smoothing/.`;
+</script>

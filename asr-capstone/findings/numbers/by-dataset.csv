@@ -1,0 +1,28 @@
+dataset,engine,recordings,standard,standard_numbers,change
+scotus,Qwen3,258,4.88,4.67,-0.21
+scotus,Whisper,258,6.26,6.24,-0.02
+scotus,Parakeet,258,6.16,6.15,-0.01
+scotus,Nemotron,258,9.7,8.91,-0.79
+scotus,Nemotron (whole recordings),258,9.31,8.29,-1.02
+scotus,"Nemotron (whole, with fallback)",258,7.27,6.26,-1.01
+earnings22,Whisper,125,13.52,13.39,-0.13
+earnings22,Qwen3,125,12.6,12.05,-0.55
+earnings22,Parakeet,125,13.39,12.71,-0.68
+earnings22,Nemotron,125,18.06,14.33,-3.73
+earnings22,Nemotron (whole recordings),125,22.27,17.97,-4.3
+earnings22,"Nemotron (whole, with fallback)",125,16.33,11.98,-4.35
+earnings22,Nemotron (clean prompt),125,18.77,15.82,-2.95
+coraal,Whisper,271,17.93,17.81,-0.12
+coraal,Qwen3,271,14.28,14.23,-0.05
+coraal,Parakeet,271,14.48,14.41,-0.07
+coraal,Nemotron,271,17.75,17.74,-0.01
+coraal,Nemotron (whole recordings),271,16.08,16.05,-0.03
+coraal,"Nemotron (whole, with fallback)",271,13.5,13.47,-0.03
+edacc,Whisper,76,14.0,13.85,-0.15
+edacc,Qwen3,76,11.0,10.94,-0.06
+edacc,Parakeet,76,12.89,12.78,-0.11
+edacc,Canary,76,15.7,15.6,-0.1
+edacc,Granite,76,17.75,17.61,-0.14
+edacc,Nemotron,76,15.56,15.63,0.07
+edacc,Nemotron (whole recordings),75,17.15,17.23,0.08
+edacc,"Nemotron (whole, with fallback)",76,14.98,15.06,0.08

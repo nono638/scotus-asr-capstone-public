@@ -1,0 +1,78 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>/*TITLE*/</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+<style>
+/*TOKENS*/
+/*SITECSS*/
+/* The tool's roadmap as a track (20 Nov 2026): a filled dot is a step done, an open dot
+   one to do, joined by a line. */
+.track { list-style: none; padding: 0; margin: 18px 0 0; position: relative; }
+.track::before { content: ""; position: absolute; left: 8px; top: 12px; bottom: 12px; width: 2px; background: var(--rule); }
+.track li { position: relative; padding: 4px 0 4px 32px; font-size: 16px; }
+.track li::before { content: ""; position: absolute; left: 2px; top: 50%; width: 14px; height: 14px; margin-top: -8px; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--control); }
+.track li.done::before { background: var(--done); border-color: var(--done); }
+.track li.done { color: var(--ink); font-weight: 600; }
+.track li:not(.done) { color: var(--muted); }
+.track-key { font-size: 14px; color: var(--muted); margin-top: 10px; }
+.track-key i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; margin: 0 5px 0 0; border: 2px solid var(--control); }
+.track-key i.done { background: var(--done); border-color: var(--done); }
+.track-key i + i, .track-key span + i { margin-left: 14px; }
+</style>
+
+<!-- About the project: where the work stands and what is planned. Moved off the front
+     page on 14 Nov 2026 (site-decisions.md). Filled by tools/build_site.py (about()). -->
+<div class="wrap">
+  <nav class="site-nav" id="nav" aria-label="Pages"></nav>
+  <h1>About this project</h1>
+  <p class="lede">A capstone on speech recognition and the court record (CUNY SPS, DATA 698, fall 2026), still in progress.</p>
+  <p class="column">See also <a href="ai.html">how AI was used</a> and <a href="licences.html">the credits and licences</a>.</p>
+
+  <section class="column">
+    <h2>How much is done</h2>
+    <p id="queue-lede"></p>
+    <div id="queue" style="margin-top: 14px"></div>
+    <details class="more"><summary>Where this comes from</summary><p>From <code>pipeline/overnight-queue.csv</code> and each run's ledger.</p></details>
+  </section>
+
+  <section class="column">
+    <h2>The tool</h2>
+    <p>Planned: the same bench, made for anyone to use on their own recordings.</p>
+    <details class="more"><summary>More</summary>
+      <p>Bring your own recordings and a transcript you trust, choose engines, and get the same scores and the same kinds of failure. Models will run on your own machine; the site will only show finished results.</p>
+      <p>The steps come from <code>app-roadmap.md</code>.</p>
+    </details>
+    <ol class="track" id="roadmap" aria-label="The tool's steps; done ones are marked done"></ol>
+    <p class="track-key" aria-hidden="true"><i class="done"></i><span>done</span><i></i><span>to do</span></p>
+  </section>
+
+  <footer><p id="built"></p></footer>
+</div>
+
+<script>
+/*TABLE*/
+</script>
+<script>
+/*SITEJS*/
+</script>
+<script>
+const D = /*DATA*/{};
+siteNav($("#nav"), D.pages, "about.html");
+const q = D.queue;
+$("#queue-lede").textContent = q.todo
+  ? `${q.done} runs done and ${q.todo} waiting: about ${q.hours} hours of GPU time, roughly ${Math.round(q.hours / 12)} nights.`
+  : `${q.done} runs done; nothing is waiting in the queue right now.`;
+if (q.rows.length) Table.sortable($("#queue"), {
+  columns: [{ key: "engine", label: "Next up" }, { key: "terms", label: "Term" },
+    { key: "done", label: "Done", num: true, fmt: (v, r) => `${v} of ${r.total}` },
+    { key: "hours", label: "Hours left", num: true, fmt: v => v === null ? "–" : v.toFixed(1) }],
+  rows: q.rows,
+});
+// Done or to do shows as a filled or open dot; screen readers hear it as text.
+D.roadmap.forEach(r => $("#roadmap").append(el("li", { class: r.done ? "done" : "" },
+  r.title, el("span", { class: "sr-only" }, r.done ? " (done)" : " (to do)"))));
+$("#built").textContent = `Built ${D.built} by tools/build_site.py from the files in findings/.`;
+</script>

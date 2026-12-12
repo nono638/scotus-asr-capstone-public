@@ -80,7 +80,7 @@ from scotus_asr.scoring.normalize import normalize_tokens  # noqa: E402
 from scotus_asr.scoring.pairs import _clock  # noqa: E402
 from scotus_asr.scoring.speech import SAMPLE_RATE, load_audio, speech_regions  # noqa: E402
 
-OUT = crowd.CAPSTONE / "findings" / "failures" / "breakdown"
+OUT = lineup.FINDINGS / "failures" / "breakdown"
 
 MIN_BLACKOUT = 30.0     # seconds with (almost) no engine word
 GAP = 10.0              # a pause this long between two engine words starts an empty stretch

@@ -1,0 +1,73 @@
+model,factor,level_0,level_1,level_2,level_3,level_4,serious_minus_rest
+"first draw, explore half (frozen)",distance,-2.11411,0.29999,1.17217,0.66806,-0.02611,0.53496
+"first draw, explore half (frozen)",passage_distance,-0.81,-0.3059,0.45587,0.71845,-0.05842,0.55003
+"first draw, explore half (frozen)",negation,-0.64195,-0.11327,-0.24703,0.49593,0.50632,0.83521
+"first draw, explore half (frozen)",contradiction,-0.59066,-0.16333,0.15296,-0.37037,0.9714,0.50085
+"first draw, explore half (frozen)",number,-0.181,-0.22373,0.01136,0.42292,-0.02955,0.32781
+"first draw, explore half (frozen)",name,-0.16885,-0.00721,0.26774,0.14622,-0.2379,-0.0764
+"first draw, explore half (frozen)",n_sub,-1.09935,0.33405,0.39396,0.71314,-0.34181,0.30944
+"first draw, explore half (frozen)",n_del,0.00086,0.06952,0.11197,0.03081,-0.21316,-0.15196
+"first draw, explore half (frozen)",n_ins,-0.58479,0.06956,0.49694,-0.0606,0.07889,0.01524
+"first draw, explore half (frozen)",c_sub,-0.15935,-0.28384,0.29194,0.00938,0.14186,0.12604
+"first draw, explore half (frozen)",c_del,-0.63566,-0.15509,0.24864,0.50813,0.03398,0.45176
+"first draw, explore half (frozen)",c_ins,-1.17131,0.51648,0.04374,0.6372,-0.02611,0.50924
+"first draw, explore half (frozen)",ref_words,-0.1337,-0.14842,-0.02254,0.07301,0.23165,0.25388
+"first draw, explore half (frozen)",left_out,2.59772,0.1147,-1.23672,-1.49178,0.01609,-1.22975
+"first draw, explore half (frozen)",mostly_left_out,0.03799,0.08777,-0.03683,0.00682,-0.09575,-0.07411
+"first draw, explore half (frozen)",short,0.6929,0.09506,0.02062,-0.82723,0.01866,-0.67382
+"first draw, explore half (frozen)",f_invented,-0.10067,0.09595,0.07609,-0.06952,-0.00185,-0.05948
+"first draw, explore half (frozen)",f_skips,0.00422,-0.03521,0.01037,0.01963,0.00099,0.01718
+"first draw, explore half (frozen)",f_edits,-0.04015,0.12167,-0.0177,-0.05679,-0.00703,-0.05318
+"first draw, explore half (frozen)",f_breakdown,-0.13498,0.19318,0.03627,-0.10477,0.0103,-0.07872
+"first draw, explore half (frozen)",is_scotus,-0.15265,0.03902,0.06393,-0.05177,0.10146,0.04141
+"first draw, explore half (frozen)",is_coraal,-0.04303,-0.07315,-0.10702,0.18145,0.04175,0.18601
+"first draw, explore half (frozen)",is_edacc,-0.00062,0.07436,0.13094,-0.15518,-0.0495,-0.17057
+"first draw, explore half (frozen)",is_earnings22,0.1963,-0.04023,-0.08785,0.0255,-0.09372,-0.05685
+"both draws, explore half",distance,-3.3107,-0.09035,1.29339,1.81281,0.29484,1.75638
+"both draws, explore half",passage_distance,-0.00754,-0.12118,0.09425,0.18729,-0.15284,0.02872
+"both draws, explore half",negation,-0.69481,-0.05683,-0.15967,0.60463,0.30669,0.75943
+"both draws, explore half",contradiction,-0.2793,-0.36135,-0.09681,-0.37849,1.11595,0.61455
+"both draws, explore half",number,-0.15863,-0.28007,-0.02151,0.49046,-0.03025,0.38351
+"both draws, explore half",name,-0.13333,0.0987,0.2413,0.08381,-0.29048,-0.17223
+"both draws, explore half",n_sub,-1.47237,0.25891,0.51748,0.56886,0.12712,0.57998
+"both draws, explore half",n_del,-0.09159,0.01411,0.09058,0.10358,-0.11668,-0.01092
+"both draws, explore half",n_ins,-0.77112,-0.10243,0.51178,-0.16049,0.52226,0.30147
+"both draws, explore half",c_sub,-0.09851,-0.32074,0.11099,-0.0438,0.35206,0.25689
+"both draws, explore half",c_del,-0.43312,0.10775,0.20725,0.44059,-0.32248,0.09843
+"both draws, explore half",c_ins,-1.53761,0.50338,0.1676,0.54961,0.31702,0.72219
+"both draws, explore half",ref_words,0.03202,-0.03671,-0.13438,0.03385,0.10523,0.11589
+"both draws, explore half",left_out,3.03419,0.21606,-1.04224,-2.33638,0.12838,-1.84
+"both draws, explore half",mostly_left_out,0.11585,0.18492,0.06844,-0.058,-0.31121,-0.30767
+"both draws, explore half",short,0.87286,0.33922,-0.07055,-0.76178,-0.37976,-0.95128
+"both draws, explore half",f_invented,-0.04767,0.0648,0.0754,-0.10322,0.01069,-0.07711
+"both draws, explore half",f_skips,-0.0229,-0.04344,0.03329,0.02042,0.01263,0.02755
+"both draws, explore half",f_edits,0.05831,0.04588,0.07846,-0.05459,-0.12806,-0.15221
+"both draws, explore half",f_breakdown,-0.1297,0.04857,0.03106,-0.04843,0.0985,0.04172
+"both draws, explore half",is_scotus,-0.18694,-0.01187,0.07106,0.05258,0.07517,0.10646
+"both draws, explore half",is_coraal,0.01305,-0.06919,0.00907,-0.0149,0.06197,0.03923
+"both draws, explore half",is_edacc,-0.01445,0.08407,0.09633,-0.03282,-0.13313,-0.13829
+"both draws, explore half",is_earnings22,0.18856,-0.00304,-0.17665,-0.00487,-0.00399,-0.00739
+"both draws, all",distance,-3.61373,-0.21736,1.54979,1.9983,0.283,1.90109
+"both draws, all",passage_distance,-0.00933,-0.02563,-0.01164,0.06237,-0.01578,0.03883
+"both draws, all",negation,-0.53032,-0.05009,-0.10348,0.42426,0.25963,0.56991
+"both draws, all",contradiction,-0.27184,-0.38681,-0.14119,-0.19701,0.99685,0.66653
+"both draws, all",number,-0.16878,-0.25745,-0.00647,0.40202,0.03068,0.36058
+"both draws, all",name,-0.13309,0.07297,0.19244,0.12288,-0.25519,-0.11026
+"both draws, all",n_sub,-1.37229,0.27169,0.39321,0.49495,0.21245,0.5895
+"both draws, all",n_del,-0.05674,-0.00868,0.02589,0.1257,-0.08616,0.03294
+"both draws, all",n_ins,-0.39208,-0.13799,0.22889,-0.0357,0.33688,0.25098
+"both draws, all",c_sub,-0.14631,-0.33911,0.15174,0.08625,0.24743,0.27807
+"both draws, all",c_del,-0.53106,0.0392,0.17881,0.34917,-0.03612,0.26088
+"both draws, all",c_ins,-1.30824,0.4432,0.24923,0.3706,0.24521,0.51318
+"both draws, all",ref_words,0.0246,-0.01734,-0.06942,-0.00178,0.06394,0.0518
+"both draws, all",left_out,3.29265,0.20431,-1.33314,-2.15207,-0.01174,-1.80318
+"both draws, all",mostly_left_out,0.15546,0.22943,0.06329,-0.09696,-0.35121,-0.37347
+"both draws, all",short,0.87544,0.38997,-0.19356,-0.57437,-0.49747,-0.8932
+"both draws, all",f_invented,0.00411,0.0678,0.04826,-0.13067,0.01049,-0.10014
+"both draws, all",f_skips,-0.06179,-0.03872,0.0486,0.00777,0.04413,0.04326
+"both draws, all",f_edits,0.00558,-0.01214,0.00126,0.02243,-0.01713,0.00442
+"both draws, all",f_breakdown,-0.10294,-0.0415,-0.04926,-0.02405,0.21775,0.16141
+"both draws, all",is_scotus,-0.17064,-0.00856,0.04423,0.02275,0.11221,0.11247
+"both draws, all",is_coraal,-0.01009,-0.11,0.00801,-0.00587,0.11795,0.0934
+"both draws, all",is_edacc,-0.00616,0.08789,0.08146,-0.05226,-0.11094,-0.136
+"both draws, all",is_earnings22,0.18711,0.03066,-0.134,0.03552,-0.11929,-0.06981

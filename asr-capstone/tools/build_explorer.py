@@ -13,6 +13,8 @@ Writes asr-capstone/explorer/<data set>/ (ignored by git apart from index.html):
     catalog.json          one row per recording, for the picker
     rec/<shard>.txt       the transcripts, three recordings to a file (gzip, as base64)
     audio/<id>.ogg        full audio, Opus at 14 kbps, for as many recordings as fit
+    audio-public/<id>.ogg the rest, for the public website only (PUBLIC_MAX_AUDIO_MB)
+    catalog-public.json   catalog.json with those too; tools/build_public.py uses it
     local-audio.json      where each recording's audio is on this laptop; read by
                           tools/explore_local.py, never published
 
@@ -62,7 +64,8 @@ PAGE = CAPSTONE / "tools" / "explorer_page"
 WIDGETS = CAPSTONE / "web" / "widget"
 SITE_PAGE = CAPSTONE / "tools" / "site_page"
 
-NAMES = {"scotus": "Supreme Court", "edacc": "EdAcc", "coraal": "CORAAL", "earnings22": "Earnings-22"}
+import catalog  # noqa: E402
+NAMES = catalog.NAMES
 PART_LABELS = {"test": "Test", "dev": "Dev", "ROC": "Rochester", "PRV": "Princeville",
                "DCB": "Washington DC", "DCA": "Washington DC 1968", "DTA": "Detroit",
                "ATL": "Atlanta", "VLD": "Valdosta", "LES": "Lower East Side"}
@@ -70,6 +73,16 @@ PART_LABELS = {"test": "Test", "dev": "Dev", "ROC": "Rochester", "PRV": "Princev
 PUBLISHABLE = {"scotus", "edacc", "coraal"}
 #: Megabytes of audio and transcripts on one page; the host takes 256.
 BUDGET_MB = 245
+#: The most one audio file may be: the host takes binary files up to 15 MB.
+MAX_AUDIO_MB = 14.5
+#: The public website (Cloudflare Pages, tools/build_public.py) has no total size limit,
+#: only 20,000 files and 25 MiB a file (developers.cloudflare.com/pages/platform/limits,
+#: read 12 Nov 2026). So it gets every publishable recording's audio: the ones above in
+#: audio/, the rest in audio-public/, all listed in catalog-public.json. The claude.ai
+#: artifacts keep catalog.json and audio/ within their 256 MB.
+PUBLIC_MAX_AUDIO_MB = 24.0
+#: Recordings encoded at once; each is one processor core. The laptop has 20.
+ENCODE_WORKERS = 14
 OPUS_KBPS = 14
 PER_SHARD = 3
 KINDS = ["meaning", "invented", "edits", "skips"]
@@ -171,7 +184,11 @@ def transcripts(job: dict) -> tuple[dict, list[str], list[float]]:
 
     Engine words carry their own times. The reference's words borrow theirs
     (lineup.reference_times): the Supreme Court's record has no times of its own.
+
+    For the page's "Show normalized text" box there is also "nw" and, on each line,
+    "n" (see usual_forms): each word's normalized form, from the tokens the line-up scored.
     """
+    from build_site import plain, word_forms
     lined = lineup.load(job)
     names = list(lined)
     transcript, ref_words, _, _ = lined[names[0]]
@@ -197,15 +214,22 @@ def transcripts(job: dict) -> tuple[dict, list[str], list[float]]:
         for k in scored - got:
             missed[k] += 1
         starts = [round((w.start or 0) * 100) for w in words]
+        shown = [one_word(w.text) for w in words]
         engines[name] = {
-            "t": " ".join(one_word(w.text) for w in words),
+            "t": " ".join(shown),
+            "n": word_forms(shown, al.hypothesis.tokens, hs),
+            "shown": shown,
             "s": gaps(starts),
             "d": [max(0, round((w.end or 0) * 100) - s) for w, s in zip(words, starts)],
             "off": "".join(map(str, off)),
         }
     turn_of = lineup.word_turns(transcript)
+    ref_shown = [one_word(w) for w in ref_words]
+    ref_al = lined[names[0]][2]     # every engine is lined up against the same reference tokens
     data = {
-        "ref": {"t": " ".join(one_word(w) for w in ref_words), "s": gaps([round(x * 100) for x in ref_time]),
+        "ref": {"t": " ".join(ref_shown), "s": gaps([round(x * 100) for x in ref_time]),
+                "n": word_forms(ref_shown, ref_al.reference.tokens, ref_al.reference.source_index),
+                "shown": ref_shown,
                 # [word, turn] wherever a new turn starts, so a turn with no
                 # words in it does not shift the speaker names after it.
                 "turns": [[i, turn_of[i]] for i in range(len(turn_of)) if i == 0 or turn_of[i] != turn_of[i - 1]],
@@ -213,7 +237,35 @@ def transcripts(job: dict) -> tuple[dict, list[str], list[float]]:
                 "missed": "".join(map(str, missed))},
         "engines": engines,
     }
+    lines = [data["ref"], *engines.values()]
+    data["nw"] = usual_forms([(line["shown"], line["n"]) for line in lines])
+    for line in lines:
+        # Only the places where a word's form is not its usual one (mostly words joined
+        # with a neighbour, "health care" scored as "healthcare").
+        line["n"] = {str(i): form for i, (word, form) in enumerate(zip(line.pop("shown"), line["n"]))
+                     if form != data["nw"].get(word, plain(word))}
     return data, ref_words, ref_time
+
+
+def usual_forms(lines: list[tuple[list[str], list[str]]]) -> dict[str, str]:
+    """{word as written: its normalized form}, for one recording's (words, forms) lines.
+
+    Stored once per word, not once per place: "don't" is "do not" every time. Only the
+    words the page cannot work out itself are kept. The page lower-cases a word and
+    drops its punctuation on its own (build_site.plain, written again in explorer.js),
+    so this holds the rest: fillers that normalize to nothing, contractions, numbers.
+    A word with a letter outside plain ASCII is always kept, so the page's rule and
+    Python's never have to agree on one. Where a word has more than one form, the most
+    common is its usual one, and each line's "n" lists the places that differ.
+    """
+    from collections import Counter
+    from build_site import plain
+    counts: dict[str, Counter] = {}
+    for words, forms in lines:
+        for word, form in zip(words, forms):
+            counts.setdefault(word, Counter())[form] += 1
+    usual = {word: c.most_common(1)[0][0] for word, c in counts.items()}
+    return {word: form for word, form in usual.items() if not word.isascii() or form != plain(word)}
 
 
 def files_of(job: dict, entry: dict | None) -> list[dict]:
@@ -273,6 +325,21 @@ def encode(source: Path, out: Path) -> None:
     part.replace(out)
 
 
+def encode_all(pairs: list[tuple[Path, Path]], workers: int = ENCODE_WORKERS) -> None:
+    """Encode many recordings at once, one per core; a failure is reported, not fatal."""
+    from concurrent.futures import ProcessPoolExecutor, as_completed
+    if not pairs:
+        return
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        jobs = {pool.submit(encode, src, out): out for src, out in pairs}
+        for n, done in enumerate(as_completed(jobs), 1):
+            try:
+                done.result()
+                print(f"  encoded {jobs[done].name} ({n} of {len(jobs)})", flush=True)
+            except Exception as err:   # noqa: BLE001
+                print(f"  FAILED {jobs[done].name}: {err}", flush=True)
+
+
 def card_recordings(corpus: str) -> dict[str, int]:
     """How many of the website's cards come from each recording of a data set: the ones on
     its page, since the file of cut clips also holds cards that have since been retired."""
@@ -307,6 +374,10 @@ def pick_audio(rows: list[dict], room_mb: float, cards: dict[str, int]) -> list[
                 turns.append(by_part[part].pop(0))
     chosen, used = [], 0.0
     for r in first + turns:
+        # The host refuses a binary file over 15 MB (10 Nov 2026: 25-332, 2.5 hours,
+        # came to 16 MB), so a recording that long stays text only.
+        if size(r) > MAX_AUDIO_MB:
+            continue
         if used + size(r) <= room_mb:
             chosen.append(r)
             used += size(r)
@@ -317,7 +388,7 @@ def pick_audio(rows: list[dict], room_mb: float, cards: dict[str, int]) -> list[
 
 def page(data: dict) -> str:
     html = (PAGE / "explorer.html").read_text(encoding="utf-8")
-    for name in ["table", "credits"]:
+    for name in ["menu", "table", "credits", "compare"]:
         html = html.replace(f"/*{name.upper()}*/", (WIDGETS / f"{name}.js").read_text(encoding="utf-8"))
     return (html.replace("/*TOKENS*/", (WIDGETS / "tokens.css").read_text(encoding="utf-8"))
                 .replace("/*TITLE*/", f"{NAMES[data['corpus']]} Recordings")
@@ -382,13 +453,33 @@ def build(corpus: str, no_audio: bool) -> None:
         for old in (out / "audio").iterdir():
             if old.name not in keep:
                 old.unlink()
-    for n, r in enumerate(chosen, 1):
+    todo = [(Path(local_audio[r["id"]]), out / "audio" / f"{r['id']}.ogg") for r in chosen]
+    if not no_audio:
+        encode_all([(a, b) for a, b in todo if not b.exists()])
+    for r in chosen:
         path = out / "audio" / f"{r['id']}.ogg"
-        if not no_audio and not path.exists():
-            print(f"encoding {corpus}/{r['id']} ({r['min']} min, {n} of {len(chosen)})", flush=True)
-            encode(Path(local_audio[r["id"]]), path)
         if path.exists():
             r["audio"] = path.relative_to(out).as_posix()
+
+    # The public website: every other publishable recording too (PUBLIC_MAX_AUDIO_MB).
+    public = [dict(r) for r in catalog]
+    if corpus in PUBLISHABLE:
+        size = lambda r: r["min"] * 60 * OPUS_KBPS * 1000 / 8 / 1e6 * 1.03
+        extra = [r for r in public if not r.get("audio") and size(r) <= PUBLIC_MAX_AUDIO_MB]
+        keep = {f"{r['id']}.ogg" for r in extra}
+        if (out / "audio-public").exists():
+            for old in (out / "audio-public").iterdir():
+                if old.name not in keep:
+                    old.unlink()
+        todo = [(Path(local_audio[r["id"]]), out / "audio-public" / f"{r['id']}.ogg") for r in extra]
+        if not no_audio:
+            print(f"{corpus}: encoding {sum(not b.exists() for _, b in todo)} more recordings for the public site", flush=True)
+            encode_all([(a, b) for a, b in todo if not b.exists()])
+        for r in extra:
+            path = out / "audio-public" / f"{r['id']}.ogg"
+            if path.exists():
+                r["audio"] = path.relative_to(out).as_posix()
+    (out / "catalog-public.json").write_text(json.dumps(public, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     (out / "catalog.json").write_text(json.dumps(catalog, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (out / "local-audio.json").write_text(json.dumps(local_audio, indent=0), encoding="utf-8")
@@ -399,7 +490,7 @@ def build(corpus: str, no_audio: bool) -> None:
             "pages": {c: d["file"] for c, d in build_site.DATASETS.items()},
             "speakers": speaker_names(corpus), "interviewer": interviewers(corpus),
             "home": build_site.SOURCES[corpus]["home"], "credits": [build_site.CREDITS[corpus]],
-            "sections": [[k, t] for k, t, _ in build_site.SECTIONS]}
+            "sections": [[s[0], s[1]] for s in build_site.SECTIONS]}
     (out / "meta.json").write_text(json.dumps(meta), encoding="utf-8")
     (out / "index.html").write_text(page(meta), encoding="utf-8")
     audio = list((out / "audio").glob("*.ogg")) if (out / "audio").exists() else []
@@ -423,6 +514,7 @@ def main() -> int:
             import build_site
             meta = json.loads((EXPLORER / corpus / "meta.json").read_text(encoding="utf-8"))
             meta.update(explorers=build_site.EXPLORER_URLS,
+                        sections=[[s[0], s[1]] for s in build_site.SECTIONS],
                         pages={c: d["file"] for c, d in build_site.DATASETS.items()},
                         speakers=speaker_names(corpus), credits=[build_site.CREDITS[corpus]],
                         interviewer=interviewers(corpus))

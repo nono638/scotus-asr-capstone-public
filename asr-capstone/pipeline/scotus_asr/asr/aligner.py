@@ -29,6 +29,11 @@ if it is the same aligner, so there is one of these and all four engines that ne
 which is why every engine depending on it cuts the recording into pieces smaller
 than that.
 
+**Well under five minutes is safer.** On 280 s pieces the times go wrong late in the
+piece (runs of words on one instant, found 12 November 2026); on Canary's 40 s and
+Granite's 60 s pieces this is rare. tools/retime_aligned.py repairs saved runs, and
+findings/word-times/README.md has the measurements.
+
 **It strips punctuation, and `align` puts it back.** The aligner returns bare
 words. Kept that way, an engine routed through it is scored as though it wrote no
 commas and no full stops - which on the verbatim measure, the one this project

@@ -1,0 +1,11 @@
+sample,corpus,sentences,"severity 3 or 4, per hour","severity 3 or 4, per hour lo","severity 3 or 4, per hour hi","serious, the site's rule, per hour","serious, the site's rule, per hour lo","serious, the site's rule, per hour hi"
+first draw,all,3008,7.8727,5.7199,10.2669,5.9582,4.1459,8.0339
+first draw,edacc,752,6.3625,3.4432,9.675,4.6772,2.1365,7.8352
+first draw,coraal,752,15.674,9.0106,23.8169,10.0986,4.6222,17.3491
+first draw,scotus,752,3.2877,1.5675,5.3749,2.8947,1.2397,4.9033
+first draw,earnings22,752,9.7098,6.6952,13.0574,8.7048,6.0363,11.843
+both draws,all,15893,7.4911,6.4979,8.5057,5.0503,4.2949,5.8576
+both draws,edacc,3989,6.978,5.3091,8.8157,4.9875,3.6847,6.3942
+both draws,coraal,3981,14.6812,11.4944,17.8505,8.1444,5.9327,10.5002
+both draws,scotus,3968,3.4889,2.6719,4.4513,2.6103,1.8689,3.5359
+both draws,earnings22,3955,8.3449,6.7005,10.0514,7.2269,5.8102,8.7818

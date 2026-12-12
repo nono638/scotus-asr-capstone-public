@@ -1,0 +1,49 @@
+corpus,engine,rule,rule_label,recordings,reference_words,errors,wer_pooled,wer_mean_of_recordings,rank_in_data_set
+coraal,Whisper,benchmark,"Benchmark rule (OpenAI's normalizer, then the project's rules)",271,1636245,267189,16.329,17.052,4
+coraal,Whisper,openai,"OpenAI's normalizer alone, whole text (as leaderboards)",271,1639631,274878,16.765,17.503,4
+coraal,Whisper,ncra,"NCRA rule (court reporters' grading guide, words only)",271,1569517,279814,17.828,18.482,4
+coraal,Qwen3,benchmark,"Benchmark rule (OpenAI's normalizer, then the project's rules)",271,1636245,208619,12.75,13.349,2
+coraal,Qwen3,openai,"OpenAI's normalizer alone, whole text (as leaderboards)",271,1639631,215931,13.169,13.757,2
+coraal,Qwen3,ncra,"NCRA rule (court reporters' grading guide, words only)",271,1569517,219268,13.97,14.496,2
+coraal,Parakeet,benchmark,"Benchmark rule (OpenAI's normalizer, then the project's rules)",271,1636245,213598,13.054,13.59,3
+coraal,Parakeet,openai,"OpenAI's normalizer alone, whole text (as leaderboards)",271,1639631,221520,13.51,14.088,3
+coraal,Parakeet,ncra,"NCRA rule (court reporters' grading guide, words only)",271,1569517,222643,14.185,14.667,3
+coraal,Nemotron,benchmark,"Benchmark rule (OpenAI's normalizer, then the project's rules)",271,1636245,198991,12.161,12.677,1
+coraal,Nemotron,openai,"OpenAI's normalizer alone, whole text (as leaderboards)",271,1639631,205497,12.533,12.95,1
+coraal,Nemotron,ncra,"NCRA rule (court reporters' grading guide, words only)",271,1569517,203897,12.991,13.519,1
+edacc,Whisper,benchmark,"Benchmark rule (OpenAI's normalizer, then the project's rules)",76,305000,40376,13.238,13.124,4
+edacc,Whisper,openai,"OpenAI's normalizer alone, whole text (as leaderboards)",76,305218,40956,13.419,13.298,3
+edacc,Whisper,ncra,"NCRA rule (court reporters' grading guide, words only)",76,292748,42796,14.619,14.469,4
+edacc,Qwen3,benchmark,"Benchmark rule (OpenAI's normalizer, then the project's rules)",76,305000,33092,10.85,10.794,1
+edacc,Qwen3,openai,"OpenAI's normalizer alone, whole text (as leaderboards)",76,305218,33411,10.947,10.886,1
+edacc,Qwen3,ncra,"NCRA rule (court reporters' grading guide, words only)",76,292748,35942,12.277,12.173,1
+edacc,Parakeet,benchmark,"Benchmark rule (OpenAI's normalizer, then the project's rules)",76,305000,38364,12.578,12.583,2
+edacc,Parakeet,openai,"OpenAI's normalizer alone, whole text (as leaderboards)",76,305218,38750,12.696,12.693,2
+edacc,Parakeet,ncra,"NCRA rule (court reporters' grading guide, words only)",76,292748,40947,13.987,13.943,3
+edacc,Nemotron,benchmark,"Benchmark rule (OpenAI's normalizer, then the project's rules)",76,305000,38826,12.73,12.512,3
+edacc,Nemotron,openai,"OpenAI's normalizer alone, whole text (as leaderboards)",76,305218,40992,13.43,13.196,4
+edacc,Nemotron,ncra,"NCRA rule (court reporters' grading guide, words only)",76,292748,40782,13.931,13.659,2
+earnings22,Whisper,benchmark,"Benchmark rule (OpenAI's normalizer, then the project's rules)",125,981945,120090,12.23,12.723,4
+earnings22,Whisper,openai,"OpenAI's normalizer alone, whole text (as leaderboards)",125,982389,124294,12.652,13.151,4
+earnings22,Whisper,ncra,"NCRA rule (court reporters' grading guide, words only)",125,959031,130384,13.595,14.05,4
+earnings22,Qwen3,benchmark,"Benchmark rule (OpenAI's normalizer, then the project's rules)",125,981945,105813,10.776,11.66,2
+earnings22,Qwen3,openai,"OpenAI's normalizer alone, whole text (as leaderboards)",125,982389,109330,11.129,12.022,2
+earnings22,Qwen3,ncra,"NCRA rule (court reporters' grading guide, words only)",125,959031,114798,11.97,12.836,2
+earnings22,Parakeet,benchmark,"Benchmark rule (OpenAI's normalizer, then the project's rules)",125,981945,112155,11.422,12.284,3
+earnings22,Parakeet,openai,"OpenAI's normalizer alone, whole text (as leaderboards)",125,982389,116134,11.822,12.675,3
+earnings22,Parakeet,ncra,"NCRA rule (court reporters' grading guide, words only)",125,959031,120546,12.57,13.429,3
+earnings22,Nemotron,benchmark,"Benchmark rule (OpenAI's normalizer, then the project's rules)",125,981945,102943,10.484,11.11,1
+earnings22,Nemotron,openai,"OpenAI's normalizer alone, whole text (as leaderboards)",125,982389,107581,10.951,11.588,1
+earnings22,Nemotron,ncra,"NCRA rule (court reporters' grading guide, words only)",125,959031,113539,11.839,12.495,1
+scotus,Qwen3,benchmark,"Benchmark rule (OpenAI's normalizer, then the project's rules)",258,3272196,134691,4.116,4.204,1
+scotus,Qwen3,openai,"OpenAI's normalizer alone, whole text (as leaderboards)",258,3280062,149018,4.543,4.654,1
+scotus,Qwen3,ncra,"NCRA rule (court reporters' grading guide, words only)",258,3157053,163512,5.179,5.288,1
+scotus,Whisper,benchmark,"Benchmark rule (OpenAI's normalizer, then the project's rules)",258,3272196,180491,5.516,5.534,4
+scotus,Whisper,openai,"OpenAI's normalizer alone, whole text (as leaderboards)",258,3280062,193538,5.9,5.938,3
+scotus,Whisper,ncra,"NCRA rule (court reporters' grading guide, words only)",258,3157053,193734,6.137,6.187,2
+scotus,Parakeet,benchmark,"Benchmark rule (OpenAI's normalizer, then the project's rules)",258,3272196,179072,5.473,5.536,3
+scotus,Parakeet,openai,"OpenAI's normalizer alone, whole text (as leaderboards)",258,3280062,193898,5.911,6.001,4
+scotus,Parakeet,ncra,"NCRA rule (court reporters' grading guide, words only)",258,3157053,237242,7.515,7.61,4
+scotus,Nemotron,benchmark,"Benchmark rule (OpenAI's normalizer, then the project's rules)",258,3272196,159405,4.871,4.94,2
+scotus,Nemotron,openai,"OpenAI's normalizer alone, whole text (as leaderboards)",258,3280062,174407,5.317,5.406,2
+scotus,Nemotron,ncra,"NCRA rule (court reporters' grading guide, words only)",258,3157053,195998,6.208,6.297,3

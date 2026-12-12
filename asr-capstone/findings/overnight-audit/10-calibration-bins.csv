@@ -1,0 +1,97 @@
+what,trained_on,tested_on,model_chance_from,model_chance_to,sentences,serious_judged_count,share_of_error_sentences_weighted,model_mean_chance_weighted,judged_serious_share_weighted
+frozen model (model.joblib),"first draw, explore half (1,504)","first draw, confirm half (the reported check)",0.0,0.005,607,3,0.5485,0.00158,0.00079
+frozen model (model.joblib),"first draw, explore half (1,504)","first draw, confirm half (the reported check)",0.005,0.01,141,2,0.13002,0.0073,0.00344
+frozen model (model.joblib),"first draw, explore half (1,504)","first draw, confirm half (the reported check)",0.01,0.02,151,7,0.10607,0.01396,0.02916
+frozen model (model.joblib),"first draw, explore half (1,504)","first draw, confirm half (the reported check)",0.02,0.05,215,9,0.12631,0.03159,0.01025
+frozen model (model.joblib),"first draw, explore half (1,504)","first draw, confirm half (the reported check)",0.05,0.1,133,10,0.03989,0.06906,0.06358
+frozen model (model.joblib),"first draw, explore half (1,504)","first draw, confirm half (the reported check)",0.1,0.2,129,20,0.02652,0.13826,0.10367
+frozen model (model.joblib),"first draw, explore half (1,504)","first draw, confirm half (the reported check)",0.2,0.4,93,30,0.01621,0.27495,0.32916
+frozen model (model.joblib),"first draw, explore half (1,504)","first draw, confirm half (the reported check)",0.4,1.0,35,7,0.00648,0.54426,0.1177
+my refit of it,"first draw, explore half (1,504)","first draw, confirm half (the reported check)",0.0,0.005,607,3,0.5485,0.00158,0.00079
+my refit of it,"first draw, explore half (1,504)","first draw, confirm half (the reported check)",0.005,0.01,141,2,0.13002,0.0073,0.00344
+my refit of it,"first draw, explore half (1,504)","first draw, confirm half (the reported check)",0.01,0.02,151,7,0.10607,0.01396,0.02916
+my refit of it,"first draw, explore half (1,504)","first draw, confirm half (the reported check)",0.02,0.05,215,9,0.12631,0.0316,0.01025
+my refit of it,"first draw, explore half (1,504)","first draw, confirm half (the reported check)",0.05,0.1,133,10,0.03989,0.06906,0.06358
+my refit of it,"first draw, explore half (1,504)","first draw, confirm half (the reported check)",0.1,0.2,129,20,0.02652,0.13826,0.10367
+my refit of it,"first draw, explore half (1,504)","first draw, confirm half (the reported check)",0.2,0.4,93,30,0.01621,0.27498,0.32916
+my refit of it,"first draw, explore half (1,504)","first draw, confirm half (the reported check)",0.4,1.0,35,7,0.00648,0.54427,0.1177
+frozen model (model.joblib),"first draw, explore half (1,504)","second draw, confirm half (recordings never trained on)",0.0,0.005,2509,15,0.52664,0.00152,0.00405
+frozen model (model.joblib),"first draw, explore half (1,504)","second draw, confirm half (recordings never trained on)",0.005,0.01,720,5,0.1582,0.00712,0.00482
+frozen model (model.joblib),"first draw, explore half (1,504)","second draw, confirm half (recordings never trained on)",0.01,0.02,674,12,0.10363,0.01419,0.00904
+frozen model (model.joblib),"first draw, explore half (1,504)","second draw, confirm half (recordings never trained on)",0.02,0.05,869,35,0.09972,0.03186,0.02471
+frozen model (model.joblib),"first draw, explore half (1,504)","second draw, confirm half (recordings never trained on)",0.05,0.1,544,54,0.05131,0.07029,0.06672
+frozen model (model.joblib),"first draw, explore half (1,504)","second draw, confirm half (recordings never trained on)",0.1,0.2,582,102,0.03815,0.14043,0.12287
+frozen model (model.joblib),"first draw, explore half (1,504)","second draw, confirm half (recordings never trained on)",0.2,0.4,432,135,0.01747,0.26947,0.26539
+frozen model (model.joblib),"first draw, explore half (1,504)","second draw, confirm half (recordings never trained on)",0.4,1.0,105,34,0.00489,0.55927,0.33904
+frozen model (model.joblib),"first draw, explore half (1,504)","second draw, explore half (new sentences, same recordings)",0.0,0.005,2513,5,0.52242,0.00162,0.00101
+frozen model (model.joblib),"first draw, explore half (1,504)","second draw, explore half (new sentences, same recordings)",0.005,0.01,748,6,0.1654,0.00695,0.00302
+frozen model (model.joblib),"first draw, explore half (1,504)","second draw, explore half (new sentences, same recordings)",0.01,0.02,680,9,0.11127,0.01407,0.00865
+frozen model (model.joblib),"first draw, explore half (1,504)","second draw, explore half (new sentences, same recordings)",0.02,0.05,819,40,0.09046,0.03132,0.02403
+frozen model (model.joblib),"first draw, explore half (1,504)","second draw, explore half (new sentences, same recordings)",0.05,0.1,533,36,0.04811,0.06995,0.04744
+frozen model (model.joblib),"first draw, explore half (1,504)","second draw, explore half (new sentences, same recordings)",0.1,0.2,594,105,0.03521,0.13899,0.08955
+frozen model (model.joblib),"first draw, explore half (1,504)","second draw, explore half (new sentences, same recordings)",0.2,0.4,415,120,0.01983,0.27831,0.2367
+frozen model (model.joblib),"first draw, explore half (1,504)","second draw, explore half (new sentences, same recordings)",0.4,1.0,148,45,0.0073,0.58477,0.34966
+frozen model (model.joblib),"first draw, explore half (1,504)","second draw, all 12,885",0.0,0.005,5022,20,0.52455,0.00157,0.00255
+frozen model (model.joblib),"first draw, explore half (1,504)","second draw, all 12,885",0.005,0.01,1468,11,0.16176,0.00703,0.00391
+frozen model (model.joblib),"first draw, explore half (1,504)","second draw, all 12,885",0.01,0.02,1354,21,0.10741,0.01413,0.00884
+frozen model (model.joblib),"first draw, explore half (1,504)","second draw, all 12,885",0.02,0.05,1688,75,0.09513,0.0316,0.02439
+frozen model (model.joblib),"first draw, explore half (1,504)","second draw, all 12,885",0.05,0.1,1077,90,0.04972,0.07013,0.05749
+frozen model (model.joblib),"first draw, explore half (1,504)","second draw, all 12,885",0.1,0.2,1176,207,0.0367,0.13974,0.10704
+frozen model (model.joblib),"first draw, explore half (1,504)","second draw, all 12,885",0.2,0.4,847,255,0.01864,0.27413,0.25027
+frozen model (model.joblib),"first draw, explore half (1,504)","second draw, all 12,885",0.4,1.0,253,79,0.00608,0.57441,0.34535
+frozen model (model.joblib),"first draw, explore half (1,504)","both draws, confirm half",0.0,0.005,3116,18,0.53078,0.00153,0.00342
+frozen model (model.joblib),"first draw, explore half (1,504)","both draws, confirm half",0.005,0.01,861,7,0.15279,0.00715,0.00458
+frozen model (model.joblib),"first draw, explore half (1,504)","both draws, confirm half",0.01,0.02,825,19,0.10407,0.01414,0.01289
+frozen model (model.joblib),"first draw, explore half (1,504)","both draws, confirm half",0.02,0.05,1084,44,0.10483,0.0318,0.02145
+frozen model (model.joblib),"first draw, explore half (1,504)","both draws, confirm half",0.05,0.1,677,64,0.04916,0.0701,0.06626
+frozen model (model.joblib),"first draw, explore half (1,504)","both draws, confirm half",0.1,0.2,711,122,0.03595,0.14012,0.12024
+frozen model (model.joblib),"first draw, explore half (1,504)","both draws, confirm half",0.2,0.4,525,165,0.01721,0.27049,0.27662
+frozen model (model.joblib),"first draw, explore half (1,504)","both draws, confirm half",0.4,1.0,140,41,0.0052,0.55575,0.28734
+"same recipe, all of the first draw","first draw, both halves (3,008)","second draw, all 12,885 (same recordings)",0.0,0.005,5001,9,0.55529,0.00167,0.00212
+"same recipe, all of the first draw","first draw, both halves (3,008)","second draw, all 12,885 (same recordings)",0.005,0.01,1363,12,0.1372,0.00706,0.00469
+"same recipe, all of the first draw","first draw, both halves (3,008)","second draw, all 12,885 (same recordings)",0.01,0.02,1575,22,0.11344,0.0138,0.00638
+"same recipe, all of the first draw","first draw, both halves (3,008)","second draw, all 12,885 (same recordings)",0.02,0.05,1815,86,0.09946,0.03144,0.02919
+"same recipe, all of the first draw","first draw, both halves (3,008)","second draw, all 12,885 (same recordings)",0.05,0.1,1092,96,0.05086,0.07117,0.07177
+"same recipe, all of the first draw","first draw, both halves (3,008)","second draw, all 12,885 (same recordings)",0.1,0.2,918,153,0.02447,0.13565,0.13511
+"same recipe, all of the first draw","first draw, both halves (3,008)","second draw, all 12,885 (same recordings)",0.2,0.4,846,263,0.01434,0.28835,0.27128
+"same recipe, all of the first draw","first draw, both halves (3,008)","second draw, all 12,885 (same recordings)",0.4,1.0,275,117,0.00494,0.53617,0.50501
+"same recipe, both draws","both draws, explore half","both draws, confirm half",0.0,0.005,3298,11,0.61415,0.00152,0.00286
+"same recipe, both draws","both draws, explore half","both draws, confirm half",0.005,0.01,770,7,0.12552,0.00701,0.00746
+"same recipe, both draws","both draws, explore half","both draws, confirm half",0.01,0.02,850,14,0.10085,0.01412,0.00691
+"same recipe, both draws","both draws, explore half","both draws, confirm half",0.02,0.05,1094,67,0.08495,0.0318,0.05388
+"same recipe, both draws","both draws, explore half","both draws, confirm half",0.05,0.1,646,53,0.03529,0.06835,0.08984
+"same recipe, both draws","both draws, explore half","both draws, confirm half",0.1,0.2,565,68,0.02068,0.14019,0.11631
+"same recipe, both draws","both draws, explore half","both draws, confirm half",0.2,0.4,506,173,0.01219,0.28792,0.29894
+"same recipe, both draws","both draws, explore half","both draws, confirm half",0.4,1.0,210,87,0.00636,0.52149,0.43291
+"same recipe, both draws","both draws, explore half","first draw, confirm half (the reported check)",0.0,0.005,621,1,0.60651,0.00146,0.00012
+"same recipe, both draws","both draws, explore half","first draw, confirm half (the reported check)",0.005,0.01,145,3,0.13154,0.00699,0.0164
+"same recipe, both draws","both draws, explore half","first draw, confirm half (the reported check)",0.01,0.02,163,6,0.11257,0.01413,0.01899
+"same recipe, both draws","both draws, explore half","first draw, confirm half (the reported check)",0.02,0.05,219,13,0.0816,0.03032,0.03199
+"same recipe, both draws","both draws, explore half","first draw, confirm half (the reported check)",0.05,0.1,115,6,0.02818,0.06556,0.06056
+"same recipe, both draws","both draws, explore half","first draw, confirm half (the reported check)",0.1,0.2,100,12,0.02037,0.13591,0.0744
+"same recipe, both draws","both draws, explore half","first draw, confirm half (the reported check)",0.2,0.4,98,27,0.01278,0.29376,0.22444
+"same recipe, both draws","both draws, explore half","first draw, confirm half (the reported check)",0.4,1.0,43,20,0.00645,0.55086,0.55577
+"same recipe, both draws","both draws, explore half","second draw, confirm half (recordings never trained on)",0.0,0.005,2677,10,0.61594,0.00154,0.00348
+"same recipe, both draws","both draws, explore half","second draw, confirm half (recordings never trained on)",0.005,0.01,625,4,0.12423,0.00701,0.00525
+"same recipe, both draws","both draws, explore half","second draw, confirm half (recordings never trained on)",0.01,0.02,687,8,0.09808,0.01411,0.00371
+"same recipe, both draws","both draws, explore half","second draw, confirm half (recordings never trained on)",0.02,0.05,875,54,0.08568,0.03213,0.05869
+"same recipe, both draws","both draws, explore half","second draw, confirm half (recordings never trained on)",0.05,0.1,531,47,0.03691,0.06884,0.09506
+"same recipe, both draws","both draws, explore half","second draw, confirm half (recordings never trained on)",0.1,0.2,465,56,0.02076,0.14121,0.12571
+"same recipe, both draws","both draws, explore half","second draw, confirm half (recordings never trained on)",0.2,0.4,408,146,0.01206,0.28655,0.31745
+"same recipe, both draws","both draws, explore half","second draw, confirm half (recordings never trained on)",0.4,1.0,167,67,0.00635,0.51443,0.40403
+"same recipe, grouped cross-validation","first draw, all 3,008: the other four folds","first draw, all 3,008: each fold in turn (5 folds by recording x 5 seeds, chances averaged)",0.0,0.005,1173,1,0.56619,0.00165,7e-05
+"same recipe, grouped cross-validation","first draw, all 3,008: the other four folds","first draw, all 3,008: each fold in turn (5 folds by recording x 5 seeds, chances averaged)",0.005,0.01,314,5,0.13238,0.00715,0.0092
+"same recipe, grouped cross-validation","first draw, all 3,008: the other four folds","first draw, all 3,008: each fold in turn (5 folds by recording x 5 seeds, chances averaged)",0.01,0.02,368,13,0.11866,0.01408,0.02385
+"same recipe, grouped cross-validation","first draw, all 3,008: the other four folds","first draw, all 3,008: each fold in turn (5 folds by recording x 5 seeds, chances averaged)",0.02,0.05,428,23,0.10163,0.03126,0.04617
+"same recipe, grouped cross-validation","first draw, all 3,008: the other four folds","first draw, all 3,008: each fold in turn (5 folds by recording x 5 seeds, chances averaged)",0.05,0.1,246,20,0.03772,0.06948,0.0752
+"same recipe, grouped cross-validation","first draw, all 3,008: the other four folds","first draw, all 3,008: each fold in turn (5 folds by recording x 5 seeds, chances averaged)",0.1,0.2,229,35,0.02387,0.13074,0.13866
+"same recipe, grouped cross-validation","first draw, all 3,008: the other four folds","first draw, all 3,008: each fold in turn (5 folds by recording x 5 seeds, chances averaged)",0.2,0.4,179,55,0.01266,0.27734,0.23597
+"same recipe, grouped cross-validation","first draw, all 3,008: the other four folds","first draw, all 3,008: each fold in turn (5 folds by recording x 5 seeds, chances averaged)",0.4,1.0,71,23,0.00689,0.53288,0.30074
+"same recipe, grouped cross-validation","both draws, all 15,893: the other four folds","both draws, all 15,893: each fold in turn (5 folds by recording x 5 seeds, chances averaged)",0.0,0.005,6246,10,0.59124,0.00161,0.00172
+"same recipe, grouped cross-validation","both draws, all 15,893: the other four folds","both draws, all 15,893: each fold in turn (5 folds by recording x 5 seeds, chances averaged)",0.005,0.01,1608,15,0.12971,0.00719,0.00596
+"same recipe, grouped cross-validation","both draws, all 15,893: the other four folds","both draws, all 15,893: each fold in turn (5 folds by recording x 5 seeds, chances averaged)",0.01,0.02,1806,28,0.09997,0.0143,0.00785
+"same recipe, grouped cross-validation","both draws, all 15,893: the other four folds","both draws, all 15,893: each fold in turn (5 folds by recording x 5 seeds, chances averaged)",0.02,0.05,2257,96,0.09479,0.03136,0.03235
+"same recipe, grouped cross-validation","both draws, all 15,893: the other four folds","both draws, all 15,893: each fold in turn (5 folds by recording x 5 seeds, chances averaged)",0.05,0.1,1394,127,0.04233,0.06909,0.09703
+"same recipe, grouped cross-validation","both draws, all 15,893: the other four folds","both draws, all 15,893: each fold in turn (5 folds by recording x 5 seeds, chances averaged)",0.1,0.2,1153,167,0.02444,0.13907,0.13161
+"same recipe, grouped cross-validation","both draws, all 15,893: the other four folds","both draws, all 15,893: each fold in turn (5 folds by recording x 5 seeds, chances averaged)",0.2,0.4,996,323,0.01168,0.28635,0.30222
+"same recipe, grouped cross-validation","both draws, all 15,893: the other four folds","both draws, all 15,893: each fold in turn (5 folds by recording x 5 seeds, chances averaged)",0.4,1.0,433,167,0.00586,0.52601,0.43007

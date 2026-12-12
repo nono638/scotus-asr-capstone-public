@@ -1,0 +1,13 @@
+terms,engine,wer_all,wer_one_speaker,wer_speaker_change,wer_overlap,raw_overlap_ratio,overlap_share_of_tokens_pct
+original 258,Whisper,5.52,4.52,16.19,34.2,7.57,1.51
+original 258,Qwen3,4.12,3.12,14.27,35.44,11.35,1.46
+original 258,Parakeet,5.47,4.23,19.38,47.64,11.27,1.33
+original 258,Nemotron,4.87,3.81,17.47,36.75,9.66,1.36
+original 258,4 engines,4.99,3.92,16.78,38.3,9.77,1.42
+original 258,"3 engines, no Nemotron",5.03,3.96,16.56,38.78,9.8,1.43
+held out 135,Whisper,5.68,4.65,15.92,34.75,7.48,1.69
+held out 135,Qwen3,4.19,3.22,13.53,34.47,10.69,1.61
+held out 135,Parakeet,5.67,4.36,19.81,48.83,11.2,1.47
+held out 135,Nemotron,6.22,4.93,21.3,42.43,8.6,1.49
+held out 135,4 engines,5.44,4.29,17.58,39.81,9.27,1.57
+held out 135,"3 engines, no Nemotron",5.18,4.08,16.35,38.98,9.56,1.59

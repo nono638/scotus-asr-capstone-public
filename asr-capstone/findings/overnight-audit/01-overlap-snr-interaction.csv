@@ -1,0 +1,46 @@
+corpus,what,term,rate_ratio,lo,hi,ref_tokens,recordings,raw_wer
+scotus,model with a low-SNR term per turn-taking state,speaker change only (at ordinary SNR),4.018,3.924,4.113,,,
+scotus,model with a low-SNR term per turn-taking state,overlap only (at ordinary SNR),9.338,9.046,9.64,,,
+scotus,model with a low-SNR term per turn-taking state,overlap and speaker change (at ordinary SNR),8.783,8.521,9.052,,,
+scotus,model with a low-SNR term per turn-taking state,"low SNR within: one speaker, no change",4.525,4.209,4.865,,,
+scotus,model with a low-SNR term per turn-taking state,low SNR within: speaker change only,1.733,1.624,1.849,,,
+scotus,model with a low-SNR term per turn-taking state,low SNR within: overlap only,1.088,1.029,1.15,,,
+scotus,model with a low-SNR term per turn-taking state,low SNR within: overlap and speaker change,1.106,1.064,1.151,,,
+scotus,raw,"one speaker, no change; ordinary SNR",,,,12260860.0,258.0,3.87
+scotus,raw,"one speaker, no change; low or very low SNR",,,,43503.0,258.0,18.71
+scotus,raw,speaker change only; ordinary SNR,,,,582646.0,258.0,16.43
+scotus,raw,speaker change only; low or very low SNR,,,,16138.0,239.0,29.38
+scotus,raw,overlap only; ordinary SNR,,,,51161.0,254.0,38.27
+scotus,raw,overlap only; low or very low SNR,,,,18710.0,210.0,41.75
+scotus,raw,overlap and speaker change; ordinary SNR,,,,93312.0,258.0,36.9
+scotus,raw,overlap and speaker change; low or very low SNR,,,,22237.0,222.0,41.11
+coraal,model with a low-SNR term per turn-taking state,speaker change only (at ordinary SNR),1.77,1.708,1.835,,,
+coraal,model with a low-SNR term per turn-taking state,overlap only (at ordinary SNR),2.855,2.649,3.077,,,
+coraal,model with a low-SNR term per turn-taking state,overlap and speaker change (at ordinary SNR),2.852,2.685,3.03,,,
+coraal,model with a low-SNR term per turn-taking state,"low SNR within: one speaker, no change",1.319,1.236,1.407,,,
+coraal,model with a low-SNR term per turn-taking state,low SNR within: speaker change only,1.165,1.11,1.224,,,
+coraal,model with a low-SNR term per turn-taking state,low SNR within: overlap only,1.071,0.995,1.153,,,
+coraal,model with a low-SNR term per turn-taking state,low SNR within: overlap and speaker change,1.074,1.024,1.126,,,
+coraal,raw,"one speaker, no change; ordinary SNR",,,,5317643.0,271.0,11.31
+coraal,raw,"one speaker, no change; low or very low SNR",,,,473756.0,267.0,17.68
+coraal,raw,speaker change only; ordinary SNR,,,,494407.0,269.0,23.11
+coraal,raw,speaker change only; low or very low SNR,,,,116780.0,262.0,28.67
+coraal,raw,overlap only; ordinary SNR,,,,29976.0,219.0,35.71
+coraal,raw,overlap only; low or very low SNR,,,,22342.0,189.0,40.21
+coraal,raw,overlap and speaker change; ordinary SNR,,,,56897.0,240.0,37.85
+coraal,raw,overlap and speaker change; low or very low SNR,,,,32264.0,224.0,41.77
+edacc,model with a low-SNR term per turn-taking state,speaker change only (at ordinary SNR),2.128,1.975,2.293,,,
+edacc,model with a low-SNR term per turn-taking state,overlap only (at ordinary SNR),3.681,3.349,4.045,,,
+edacc,model with a low-SNR term per turn-taking state,overlap and speaker change (at ordinary SNR),3.747,3.436,4.086,,,
+edacc,model with a low-SNR term per turn-taking state,"low SNR within: one speaker, no change",2.215,1.893,2.592,,,
+edacc,model with a low-SNR term per turn-taking state,low SNR within: speaker change only,1.51,1.405,1.622,,,
+edacc,model with a low-SNR term per turn-taking state,low SNR within: overlap only,1.024,0.942,1.113,,,
+edacc,model with a low-SNR term per turn-taking state,low SNR within: overlap and speaker change,1.167,1.079,1.262,,,
+edacc,raw,"one speaker, no change; ordinary SNR",,,,1035562.0,76.0,9.94
+edacc,raw,"one speaker, no change; low or very low SNR",,,,24681.0,74.0,22.6
+edacc,raw,speaker change only; ordinary SNR,,,,107699.0,76.0,21.1
+edacc,raw,speaker change only; low or very low SNR,,,,13380.0,70.0,32.44
+edacc,raw,overlap only; ordinary SNR,,,,9877.0,71.0,36.8
+edacc,raw,overlap only; low or very low SNR,,,,5656.0,60.0,39.02
+edacc,raw,overlap and speaker change; ordinary SNR,,,,14126.0,72.0,36.9
+edacc,raw,overlap and speaker change; low or very low SNR,,,,8963.0,69.0,43.71

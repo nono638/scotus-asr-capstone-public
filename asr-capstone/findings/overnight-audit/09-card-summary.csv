@@ -1,0 +1,5 @@
+run,metric,forest,forest_sd_folds,logistic,logistic_sd_folds,forest_minus_logistic,difference_sd_folds,difference_lowest_seed,difference_highest_seed,folds_forest_better,folds
+"card models, 5 folds by recording x 20 seeds",auc,0.74493,0.04716,0.70455,0.05109,0.04038,0.03784,0.02422,0.0582,87,100
+"card models, 5 folds by recording x 20 seeds",auc_within_data_set,0.72031,0.05128,0.6826,0.05559,0.03771,0.04489,0.01145,0.05455,79,100
+"card models, 5 folds by recording x 20 seeds",average_precision,0.67351,0.06125,0.61794,0.06246,0.05557,0.05601,0.02966,0.09507,86,100
+"card models, 5 folds by recording x 20 seeds",brier,0.19393,0.01166,0.20841,0.01931,-0.01447,0.01401,-0.02394,-0.00961,87,100

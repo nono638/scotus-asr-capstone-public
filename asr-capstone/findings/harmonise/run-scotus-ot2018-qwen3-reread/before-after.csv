@@ -1,0 +1,2 @@
+model,term,cases,leaderboard,standard_before,standard_after,standard_change,lowercase_nopunct_before,lowercase_nopunct_after,lowercase_nopunct_change,verbatim_before,verbatim_after,verbatim_change
+Qwen3-ASR-1.7B-hf,OT2018,71,4.451,4.47,4.044,-0.426,5.043,4.671,-0.372,15.598,15.195,-0.403

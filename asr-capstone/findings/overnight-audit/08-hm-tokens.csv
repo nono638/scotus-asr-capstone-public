@@ -1,0 +1,17 @@
+corpus,engine,files,hm_type_words,dropped_only_by_project_rule,as_points_of_wer_if_all_were_insertions
+coraal,Nemotron,271,21836,18373,1.12
+coraal,Parakeet,271,6060,11,0.0
+coraal,Qwen3,271,4299,4,0.0
+coraal,Whisper,271,1577,7,0.0
+earnings22,Nemotron,125,65,27,0.0
+earnings22,Parakeet,125,45,5,0.0
+earnings22,Qwen3,125,4,0,0.0
+earnings22,Whisper,125,3,1,0.0
+edacc,Nemotron,76,2217,1893,0.62
+edacc,Parakeet,76,171,1,0.0
+edacc,Qwen3,76,382,0,0.0
+edacc,Whisper,76,11,0,0.0
+scotus,Nemotron,258,68,37,0.0
+scotus,Parakeet,258,70,13,0.0
+scotus,Qwen3,258,15,0,0.0
+scotus,Whisper,258,17,1,0.0

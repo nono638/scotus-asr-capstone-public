@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Error profiles</title>
+<meta name="claude:search" content="Interactive charts of how serious speech recognition engines' errors are, from a judged random sample of error sentences. Filter by judge, data set and engine; see each engine's severity profile from 0 to 4, its share of serious errors with ranges, and how often the judge thinks the human transcript itself looks wrong. Hover for figures; a table holds every number.">
+<style>
+  /* VOICE: a newspaper graphics desk; plain and exact.
+     IDEA: a court reporter's error sheet, one row per engine and data set.
+     PICTURE: three aligned row charts sharing the same row labels.
+     COLOUR and TYPE: white or near-black ground; the site's engine colours; one blue ramp for the
+       ordered levels; system sans.
+     LAYOUT: filters in one row above; title states the finding; charts stacked; table last. */
+  :root { color-scheme: light dark;
+    --bg: light-dark(#ffffff, #141414); --plane: light-dark(#f7f7f5, #0b0b0b); --ink: light-dark(#191919, #efefef);
+    --soft: light-dark(#5f5f5f, #a0a0a0); --grid: light-dark(#e7e7e7, #303030); --axis: light-dark(#c2c2c2, #474747);
+    --chip: light-dark(#f1f1ef, #222); --pick: light-dark(#14213d, #e7ebf3); --pick-ink: light-dark(#fff, #111);
+    --qwen3: light-dark(#0e7c74, #3cc7b9); --whisper: light-dark(#b5650d, #f0a64a);
+    --parakeet: light-dark(#6550c8, #a797f7); --nemotron: light-dark(#3f7d1c, #8fd16a); --all: light-dark(#444, #cfcfcf);
+    --l0: light-dark(#84b9f3, #1757ac); --l1: light-dark(#338ced, #2370cd); --l2: light-dark(#2370cd, #519ced);
+    --l3: light-dark(#1757ac, #9dc8f7); --l4: light-dark(#0b2a57, #e3effd); }
+  :root[data-theme=light] { color-scheme: light; } :root[data-theme=dark] { color-scheme: dark; }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--plane); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; overflow-x: clip; }
+  main { max-width: 1120px; margin: 0 auto; padding: clamp(18px, 3vw, 40px) max(4vw, 14px) 60px; }
+  h1 { font-size: clamp(26px, 3.4vw, 38px); line-height: 1.1; margin: 0 0 10px; text-wrap: balance; max-width: 30ch; }
+  .lede { max-width: 72ch; margin: 0 0 18px; color: var(--soft); }
+  .filters { position: sticky; top: 0; z-index: 2; background: var(--plane); padding: 10px 0; border-bottom: 1px solid var(--grid);
+             display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; }
+  .group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .group > span { font-size: 13px; color: var(--soft); margin-right: 2px; }
+  .chip { min-height: 36px; padding: 4px 12px; border-radius: 18px; border: 1px solid var(--grid); background: var(--chip);
+          color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+  .chip[aria-pressed=true] { background: var(--pick); color: var(--pick-ink); border-color: var(--pick); }
+  .chip:focus-visible { outline: 2px solid var(--l2); outline-offset: 2px; }
+  .sw { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  section.card { background: var(--bg); border: 1px solid var(--grid); border-radius: 10px; padding: 18px clamp(12px, 2vw, 22px) 16px; margin-top: 18px; }
+  h2 { font-size: 19px; margin: 0 0 4px; line-height: 1.25; }
+  .sub { font-size: 14px; color: var(--soft); margin: 0 0 12px; max-width: 78ch; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--soft); margin: 0 0 10px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 5px; }
+  .rows { display: grid; grid-template-columns: minmax(140px, 250px) minmax(0, 1fr); column-gap: 14px; }
+  .grp { grid-column: 1 / -1; font-size: 13px; font-weight: 600; color: var(--soft); margin: 10px 0 2px; border-top: 1px solid var(--grid); padding-top: 8px; }
+  .grp:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
+  .grp small { font-weight: 400; margin-left: 8px; }
+  .grp[tabindex] small { text-decoration: underline dotted; text-underline-offset: 3px; }
+  .lab small.n { text-decoration: underline dotted; text-underline-offset: 3px; }
+  .grp:focus-visible, .lab:focus-visible { outline: 2px solid var(--l2); outline-offset: 2px; }
+  .lab { font-size: 14px; display: flex; align-items: center; gap: 7px; min-height: 30px; }
+  .lab.all { font-weight: 600; }
+  .lab small { color: var(--soft); font-size: 12px; white-space: nowrap; }
+  .stack { display: flex; gap: 2px; height: 22px; align-self: center; border-radius: 4px; overflow: hidden; }
+  .stack div { height: 100%; }
+  .track { position: relative; height: 30px; }
+  .track .rng { position: absolute; top: 14px; height: 2px; border-radius: 1px; }
+  .track .dot { position: absolute; top: 9px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; box-shadow: 0 0 0 2px var(--bg); }
+  .track .val { position: absolute; top: 5px; font-size: 12px; color: var(--soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .axis { position: relative; height: 22px; margin-top: 2px; }
+  .axis span { position: absolute; transform: translateX(-50%); font-size: 12px; color: var(--soft); font-variant-numeric: tabular-nums; }
+  .gridlines { position: absolute; inset: 0; pointer-events: none; }
+  .gridlines b { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--grid); }
+  .plot { position: relative; }
+  .hit { cursor: default; }
+  #tip { position: fixed; z-index: 9; pointer-events: none; background: var(--ink); color: var(--bg); font-size: 13px; line-height: 1.4;
+         padding: 7px 10px; border-radius: 6px; max-width: 280px; display: none; }
+  .switch { font-size: 14px; display: inline-flex; gap: 8px; align-items: center; margin: 0 0 10px; min-height: 36px; }
+  .switch input { width: 18px; height: 18px; }
+  .note { font-size: 14px; color: var(--soft); margin: 10px 0 0; max-width: 80ch; }
+  .empty { color: var(--soft); font-size: 14px; padding: 12px 0; }
+  details { margin-top: 18px; }
+  summary { cursor: pointer; font-weight: 600; min-height: 32px; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; font-size: 13px; margin-top: 10px; width: 100%; }
+  th, td { padding: 5px 8px; border-bottom: 1px solid var(--grid); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+  ul.cautions { margin: 6px 0 0; padding-left: 20px; max-width: 80ch; }
+  ul.cautions li { margin: 4px 0; }
+  @media (max-width: 600px) {
+    .rows { grid-template-columns: minmax(0, 1fr); }
+    .lab { min-height: 22px; margin-top: 4px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Most machine errors barely matter, a few change the facts, and some may be the record's</h1>
+  <p class="lede">An <b>error sentence</b> is one sentence of the human transcript where an engine's text
+    differs from it. A language model (the judge) read a random sample of them, <span id="n-all"></span> in
+    all from <span id="n-rec"></span> of the <span id="n-rec-total"></span> recordings, and rated how much
+    each difference matters, from 0 to 4. The shares are weighted back to all error sentences. Pick a judge,
+    data sets and engines.</p>
+  <p class="lede"><b>“<span id="n-cell-a"></span> sentences”</b> beside a row means the judge rated <span id="n-cell-b"></span> of that engine's error
+    sentences. It counts sentences, not hearings or files: hover over it to see how many recordings they
+    come from. “All four engines” adds the four engines' sentences together.</p>
+
+  <div class="filters" role="group" aria-label="Filters">
+    <div class="group" id="f-judge"><span>Judge</span></div>
+    <div class="group" id="f-corpus"><span>Data set</span></div>
+    <div class="group" id="f-engine"><span>Engine</span></div>
+  </div>
+
+  <section class="card">
+    <h2>How much do the errors matter?</h2>
+    <p class="sub">The share of error sentences at each level of the judge's scale. Each bar is 100%.</p>
+    <div class="legend" id="legend-levels"></div>
+    <div class="rows" id="chart-levels"></div>
+  </section>
+
+  <section class="card">
+    <h2>Serious errors: a wrong fact, or the meaning reversed or lost</h2>
+    <p class="sub">The share of error sentences the judge rated 3 or 4, with a 95% range from resampling
+      whole recordings. Where two ranges overlap, the sample cannot tell those two apart.</p>
+    <div class="rows" id="chart-serious"></div>
+  </section>
+
+  <section class="card">
+    <h2>Where the human transcript may be the one that is wrong</h2>
+    <p class="sub">While rating each error, the judge also answered one side question. It saw about a minute
+      of the human transcript and of <em>one</em> engine's text, side by side, and was asked: “Does the
+      reference itself look wrong at the marked place, with the engine's words making more sense? Yes, maybe
+      or no.” The chart shows the share of error sentences it answered “yes”.</p>
+    <p class="sub">The judge did not see the other engines' text, so it could not tell whether the other
+      engines agree with this one against the record. It read text and heard nothing. Read this as places
+      worth listening to, not proven mistakes in the record.</p>
+    <label class="switch"><input type="checkbox" id="maybe"> Count the judge's “maybe” too</label>
+    <div class="rows" id="chart-doubt"></div>
+  </section>
+
+  <section class="card">
+    <h2>Read with care</h2>
+    <ul class="cautions">
+      <li>Each engine has about <span id="n-cell"></span> judged sentences in each data set, and only a handful of
+        them are serious. The ranges are wide; the engines cannot be ranked on serious errors.</li>
+      <li>The judges read text and hear nothing. Sonnet 5.5 and Qwen 3.8 agree on the level for about three
+        sentences in four and within one level for nearly all; Qwen calls more of them serious.</li>
+      <li>The human transcript is the yardstick, so where the engine is right and the transcript wrong the
+        engine is still counted as making an error.</li>
+      <li>The four main engines only. Canary and Granite (EdAcc only) were not in the judged sample.</li>
+    </ul>
+    <p class="note" id="source"></p>
+    <details>
+      <summary>Every number on this page, as a table</summary>
+      <div class="scroll"><table id="table"></table></div>
+    </details>
+  </section>
+</main>
+<div id="tip" role="tooltip"></div>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+"use strict";
+{
+const D = JSON.parse(document.getElementById("data").textContent);
+const CORPORA = [["scotus", "Supreme Court"], ["coraal", "CORAAL"], ["edacc", "EdAcc"], ["earnings22", "Earnings-22"]];
+const ENGINES = ["Qwen3", "Whisper", "Parakeet", "Nemotron"];
+const JUDGES = [["sonnet", "Sonnet 5.5"], ["qwen", "Qwen 3.8"]];
+const LEVELS = [0, 1, 2, 3, 4];
+// A short line under each data set's name, and a longer note on hover (build_error_profile.ABOUT).
+const ABOUT = D.about;
+const state = {judge: "sonnet", corpora: new Set(CORPORA.map(c => c[0])), engines: new Set(ENGINES), maybe: false};
+const $ = id => document.getElementById(id);
+const name = Object.fromEntries(CORPORA);
+const colour = e => `var(--${e === "all" ? "all" : e.toLowerCase()})`;
+const pct = (v, d = 1) => (v * 100).toFixed(d) + "%";
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+
+function chip(parent, label, pressed, onclick, swatch) {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "chip"; b.setAttribute("aria-pressed", pressed);
+  if (swatch) { const s = document.createElement("i"); s.className = "sw"; s.style.background = swatch; b.append(s); }
+  b.append(label);
+  b.onclick = () => { onclick(b); draw(); };
+  parent.append(b);
+  return b;
+}
+JUDGES.forEach(([key, label]) => chip($("f-judge"), label, state.judge === key, b => {
+  state.judge = key;
+  for (const other of $("f-judge").querySelectorAll("button")) other.setAttribute("aria-pressed", other === b);
+}));
+function toggler(set, key) {
+  return b => {
+    if (set.has(key) && set.size === 1) return;   // keep at least one
+    set.has(key) ? set.delete(key) : set.add(key);
+    b.setAttribute("aria-pressed", set.has(key));
+  };
+}
+CORPORA.forEach(([key, label]) => { chip($("f-corpus"), label, true, toggler(state.corpora, key)).title = ABOUT[key][0]; });
+ENGINES.forEach(e => chip($("f-engine"), e, true, toggler(state.engines, e), colour(e)));
+$("maybe").onchange = e => { state.maybe = e.target.checked; draw(); };
+
+// The legend of the levels, with the judge's own short words for each.
+$("legend-levels").innerHTML = LEVELS.map(k =>
+  `<span><i style="background:var(--l${k})"></i>${k} ${esc(D.level_names[k] || "")}</span>`).join("");
+
+// The rows shown: per chosen data set, all engines together, then each chosen engine.
+// With all four data sets chosen, a first group for the four together.
+function rows() {
+  const pick = (c, e) => D.profile.find(r => r.judge === state.judge && r.corpus === c && r.engine === e);
+  const out = [];
+  const groups = state.corpora.size === CORPORA.length ? [["all", "All four data sets"], ...CORPORA] : CORPORA.filter(c => state.corpora.has(c[0]));
+  for (const [c, label] of groups) {
+    out.push({group: label, key: c});
+    const all = pick(c, "all");
+    if (all) out.push({...all, label: "All four engines"});
+    if (c !== "all") for (const e of ENGINES) if (state.engines.has(e)) { const r = pick(c, e); if (r) out.push({...r, label: e}); }
+  }
+  return out;
+}
+
+const tip = $("tip");
+function hover(el, html) {
+  el.classList.add("hit");
+  el.addEventListener("pointermove", ev => {
+    tip.innerHTML = html; tip.style.display = "block";
+    const x = Math.min(ev.clientX + 14, innerWidth - tip.offsetWidth - 8);
+    tip.style.left = x + "px"; tip.style.top = (ev.clientY + 16) + "px";
+  });
+  el.addEventListener("pointerleave", () => { tip.style.display = "none"; });
+}
+// The same note for a keyboard: shown under the element while it has focus.
+function focusTip(el, html) {
+  el.tabIndex = 0;
+  el.addEventListener("focus", () => {
+    tip.innerHTML = html; tip.style.display = "block";
+    const b = el.getBoundingClientRect();
+    tip.style.left = Math.min(b.left, innerWidth - tip.offsetWidth - 8) + "px"; tip.style.top = (b.bottom + 6) + "px";
+  });
+  el.addEventListener("blur", () => { tip.style.display = "none"; });
+}
+function group(label, key) {
+  const g = document.createElement("div"); g.className = "grp";
+  g.textContent = label;
+  if (ABOUT[key]) {
+    const s = document.createElement("small"); s.textContent = ABOUT[key][0]; g.append(s);
+    const html = `<b>${esc(label)}</b><br>${esc(ABOUT[key][1])}`;
+    hover(g, html); focusTip(g, html);
+  }
+  return g;
+}
+const total = c => D.recordings_total[c];
+function rowLabel(r) {
+  const d = document.createElement("div");
+  d.className = "lab" + (r.engine === "all" ? " all" : "");
+  d.innerHTML = `<i class="sw" style="background:${colour(r.engine)}"></i>${esc(r.label)} <small class="n">${r.sentences.toLocaleString("en-US")} sentences</small>`;
+  const whose = r.engine === "all" ? "the four engines'" : `${r.engine}'s`;
+  const each = r.engine === "all" && r.corpus !== "all" ? ` (${r.sentences / 4} for each engine)` : "";
+  const place = r.corpus === "all" ? "recordings" : `${name[r.corpus]} recordings`;
+  const html = `<b>${esc(where(r))}</b><br>The judge rated ${r.sentences.toLocaleString("en-US")} of ${esc(whose)} error sentences${each}. ` +
+    `They come from ${r.recordings} of the ${total(r.corpus)} ${esc(place)}.`;
+  hover(d, html); focusTip(d, html);
+  return d;
+}
+function where(r) { return `${r.corpus === "all" ? "All four data sets" : name[r.corpus]} · ${r.label}`; }
+
+function drawLevels(list) {
+  const box = $("chart-levels"); box.replaceChildren();
+  for (const r of list) {
+    if (r.group) { box.append(group(r.group, r.key)); continue; }
+    box.append(rowLabel(r));
+    const bar = document.createElement("div"); bar.className = "stack";
+    for (const k of LEVELS) {
+      const v = r[`share_${k}`]; if (!(v > 0)) continue;
+      const seg = document.createElement("div");
+      seg.style.width = (v * 100) + "%"; seg.style.background = `var(--l${k})`;
+      hover(seg, `<b>${esc(where(r))}</b><br>Level ${k}, ${esc(D.level_names[k] || "")}: ${pct(v)}<br>95% range ${pct(r[`share_${k}_lo`])} to ${pct(r[`share_${k}_hi`])}`);
+      bar.append(seg);
+    }
+    box.append(bar);
+  }
+}
+
+// A dot with its range on a shared scale; returns the scale's top so the axis matches.
+function tick(v) { return (+(v * 100).toFixed(1)).toString() + "%"; }
+function niceTop(v) { const steps = [0.02, 0.04, 0.08, 0.1, 0.12, 0.2, 0.3, 0.4, 0.6, 0.8, 1]; return steps.find(s => s >= v) || 1; }
+function drawDots(boxId, list, key, words) {
+  const box = $(boxId); box.replaceChildren();
+  const data = list.filter(r => !r.group);
+  if (!data.length) { box.innerHTML = `<p class="empty">Nothing chosen.</p>`; return; }
+  const top = niceTop(Math.max(...data.map(r => r[`${key}_hi`] ?? r[key])));
+  const x = v => Math.max(0, Math.min(100, v / top * 100));
+  for (const r of list) {
+    if (r.group) { box.append(group(r.group, r.key)); continue; }
+    box.append(rowLabel(r));
+    const t = document.createElement("div"); t.className = "track";
+    const lo = r[`${key}_lo`], hi = r[`${key}_hi`], v = r[key];
+    const grid = document.createElement("div"); grid.className = "gridlines";
+    grid.innerHTML = [0, 0.25, 0.5, 0.75, 1].map(f => `<b style="left:${f * 100}%"></b>`).join("");
+    t.append(grid);
+    const rng = document.createElement("div"); rng.className = "rng";
+    rng.style.left = x(lo) + "%"; rng.style.width = Math.max(0.5, x(hi) - x(lo)) + "%"; rng.style.background = colour(r.engine);
+    const dot = document.createElement("div"); dot.className = "dot";
+    dot.style.left = x(v) + "%"; dot.style.background = colour(r.engine);
+    const val = document.createElement("div"); val.className = "val"; val.textContent = pct(v);
+    val.style.left = `calc(${x(hi)}% + 8px)`;
+    if (x(hi) > 82) { val.style.left = "auto"; val.style.right = `calc(${100 - x(lo)}% + 8px)`; }
+    t.append(rng, dot, val);
+    hover(t, `<b>${esc(where(r))}</b><br>${esc(words)}: ${pct(v)}<br>95% range ${pct(lo)} to ${pct(hi)}<br>${r.sentences} sentences rated, from ${r.recordings} recordings`);
+    box.append(t);
+  }
+  const axis = document.createElement("div"); axis.className = "axis";
+  axis.innerHTML = [0, 0.25, 0.5, 0.75, 1].map(f => `<span style="left:${f * 100}%">${tick(top * f)}</span>`).join("");
+  box.append(document.createElement("div"), axis);
+}
+
+function drawTable(list) {
+  const doubtKey = state.maybe ? "share_doubt_yes_or_maybe" : "share_doubt_yes";
+  const head = ["Data set", "Engine", "Sentences rated", "From recordings", ...LEVELS.map(k => `Level ${k}`), "Serious", "Serious range", state.maybe ? "Record doubted (yes or maybe)" : "Record doubted (yes)", "Doubt range"];
+  const body = list.filter(r => !r.group).map(r => [r.corpus === "all" ? "All four" : name[r.corpus], r.label, r.sentences,
+    `${r.recordings} of ${total(r.corpus)}`,
+    ...LEVELS.map(k => pct(r[`share_${k}`])), pct(r.share_serious), `${pct(r.share_serious_lo)} to ${pct(r.share_serious_hi)}`,
+    pct(r[doubtKey]), `${pct(r[doubtKey + "_lo"])} to ${pct(r[doubtKey + "_hi"])}`]);
+  $("table").innerHTML = `<thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>` +
+    body.map(cells => `<tr>${cells.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("") + "</tbody>";
+}
+
+function draw() {
+  const list = rows();
+  drawLevels(list);
+  drawDots("chart-serious", list, "share_serious", "Rated serious (3 or 4)");
+  const doubtKey = state.maybe ? "share_doubt_yes_or_maybe" : "share_doubt_yes";
+  drawDots("chart-doubt", list, doubtKey, state.maybe ? "Judge doubts the transcript (yes or maybe)" : "Judge says the transcript looks wrong");
+  drawTable(list);
+}
+
+const everything = D.profile.find(r => r.judge === "sonnet" && r.corpus === "all" && r.engine === "all");
+$("n-all").textContent = everything ? everything.sentences.toLocaleString("en-US") : "";
+$("n-rec").textContent = everything ? everything.recordings : "";
+$("n-rec-total").textContent = total("all");
+const one = D.profile.find(r => r.judge === "sonnet" && r.corpus === "scotus" && r.engine === "Qwen3");
+for (const id of ["n-cell", "n-cell-a", "n-cell-b"]) $(id).textContent = one ? one.sentences : "";
+$("source").textContent = D.source;
+addEventListener("scroll", () => { tip.style.display = "none"; }, {passive: true});
+draw();
+}
+</script>
+</body>
+</html>

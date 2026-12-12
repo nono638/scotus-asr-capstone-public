@@ -317,3 +317,16 @@ def test_a_short_empty_piece_is_not_retried():
     calls = []
     decode_with_fallback(lambda t: calls.append(t) or "", 3.0, "d", 0, [0.0, 0.2])
     assert calls == [0.0]
+
+
+def test_when_nothing_works_an_empty_attempt_does_not_win():
+    """An empty attempt has the lowest compression ratio, so it used to be kept."""
+    outputs = {0.0: "the partisan measure, " * 300, 0.2: "", 0.4: "the partisan measure, " * 80}
+    text, _, used = decode_with_fallback(lambda t: outputs[t], 280, "16-1161", 8,
+                                         temperatures=(0.0, 0.2, 0.4))
+    assert used == 0.4 and text.strip()
+
+
+def test_when_every_attempt_is_empty_empty_is_what_comes_back():
+    text, _, used = decode_with_fallback(lambda t: "", 280, "16-1161", 8, temperatures=(0.0, 0.2))
+    assert text == ""

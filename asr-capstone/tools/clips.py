@@ -79,6 +79,63 @@ def cut_clip(audio: Path, start: float, end: float, out: Path) -> None:
     sf.write(out, data.mean(axis=1), sr, format="MP3", compression_level=0.95, bitrate_mode="CONSTANT")
 
 
+# ---- loudness: every card clip plays at about the same level (14 Nov 2026) ----------
+# Noah asked for volume normalization after a faint CORAAL card. Only the website's
+# clips are changed: the engines were given the recordings as they are (librosa.load,
+# no gain), so this changes what a visitor hears and nothing that was scored.
+#: The level a clip's speech is brought to, dBFS: the energy average of the 50 ms frames
+#: within 30 dB of the loudest (as card_quality() in build_site.py measures it).
+TARGET_DBFS = -20.0
+#: The most a clip is raised or lowered, in dB. Quiet tapes far below this are held back
+#: by card_quality() on their level before normalizing, not amplified into hiss.
+MAX_GAIN, MAX_CUT = 24.0, 12.0
+#: Peaks above this (full scale = 1.0) are rounded off smoothly instead of clipping.
+KNEE, CEILING = 0.5, 0.95
+
+
+def speech_level(x, rate: int) -> float | None:
+    """The speech's level in dBFS (see TARGET_DBFS); None for a clip too short to tell."""
+    import numpy as np
+    x = np.asarray(x, dtype=np.float64)
+    if x.ndim > 1:
+        x = x.mean(axis=1)
+    hop = int(0.05 * rate)
+    if x.size < hop * 4:
+        return None
+    frames = np.array([np.sqrt(np.mean(np.square(x[i:i + hop]))) for i in range(0, x.size - hop, hop)])
+    db = 20 * np.log10(np.maximum(frames, 1e-9))
+    active = db[db > db.max() - 30]
+    return round(float(10 * np.log10(np.mean(10 ** (active / 10)))), 1)
+
+
+def normalize_clip(path: Path) -> dict:
+    """Bring a clip's speech to TARGET_DBFS in place: one gain for the whole clip (so the
+    speech keeps its own ups and downs), peaks above KNEE rounded off below CEILING, and
+    written back at about 96 kbps so the second encoding adds little. Returns the levels
+    before and after and the gain, for the record in loudness.json."""
+    import numpy as np
+    x, rate = sf.read(path, always_2d=True)
+    x = x.mean(axis=1)
+    before = speech_level(x, rate)
+    gain = 0.0 if before is None else float(np.clip(TARGET_DBFS - before, -MAX_CUT, MAX_GAIN))
+    y = x * 10 ** (gain / 20)
+    over = np.abs(y) > KNEE
+    if over.any():   # a soft knee: smooth, never past CEILING
+        a = np.abs(y[over]) - KNEE
+        y[over] = np.sign(y[over]) * (KNEE + (CEILING - KNEE) * np.tanh(a / (CEILING - KNEE)))
+    sf.write(path, y, rate, format="MP3", compression_level=0.8, bitrate_mode="CONSTANT")
+    return {"before": before, "gain": round(gain, 1), "after": speech_level(y, rate),
+            "limited": round(float(over.mean()) * 100, 3), "bytes": path.stat().st_size}
+
+
+def loudness_record(clip_dir: Path) -> tuple[Path, dict]:
+    """The clips' loudness record (clip -> before, gain, after, bytes): a clip whose size
+    no longer matches its record was cut again since, and is measured afresh."""
+    import json
+    path = clip_dir / "loudness.json"
+    return path, (json.loads(path.read_text(encoding="utf-8")) if path.exists() else {})
+
+
 #: The two lengths every card offers, in seconds, and how far each edge may move
 #: to land between two sentences instead of in the middle of one.
 SHORT, LONG, SLACK = 15.0, 30.0, 5.0

@@ -790,7 +790,7 @@ for.
 
 ## Files
 
-See `WHERE-I-LEFT-OFF.md` for where each kind of finding is written down now.
+See `README.md` in this folder for where each kind of finding is written down now.
 
 ## Sources
 

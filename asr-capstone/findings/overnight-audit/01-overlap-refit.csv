@@ -1,0 +1,101 @@
+corpus,engine,model,term,ref_tokens_with,raw_wer_with,raw_wer_comparison,raw_ratio,rate_ratio,lo,hi
+scotus,4 engines,all conditions and speaker group (the paper's model),speaker change only,598784.0,16.78,3.92,4.28,3.978,3.887,4.071
+scotus,4 engines,all conditions and speaker group (the paper's model),overlap only,69871.0,39.2,3.92,10.01,8.085,7.803,8.378
+scotus,4 engines,all conditions and speaker group (the paper's model),overlap and speaker change,115549.0,37.71,3.92,9.62,7.89,7.645,8.142
+scotus,4 engines,all conditions and speaker group (the paper's model),low or very low SNR,100588.0,29.66,4.8,6.18,1.621,1.568,1.677
+scotus,4 engines,"raw, no model",any overlap against all other audio,185420.0,38.27,4.51,8.48,,,
+scotus,4 engines,turn-taking and engine only,speaker change only,598784.0,16.78,3.92,4.28,4.288,4.181,4.398
+scotus,4 engines,turn-taking and engine only,overlap only,69871.0,39.2,3.92,10.01,10.016,9.68,10.363
+scotus,4 engines,turn-taking and engine only,overlap and speaker change,115549.0,37.71,3.92,9.62,9.642,9.364,9.928
+scotus,Whisper,all conditions and speaker group (the paper's model),speaker change only,154558.0,16.19,4.52,3.58,3.397,3.315,3.482
+scotus,Whisper,all conditions and speaker group (the paper's model),overlap only,18163.0,35.58,4.52,7.88,6.47,6.208,6.744
+scotus,Whisper,all conditions and speaker group (the paper's model),overlap and speaker change,31138.0,33.33,4.52,7.38,6.206,5.985,6.436
+scotus,Whisper,all conditions and speaker group (the paper's model),low or very low SNR,26091.0,27.83,5.34,5.22,1.631,1.566,1.699
+scotus,Whisper,"raw, no model",any overlap against all other audio,49301.0,34.16,5.08,6.73,,,
+scotus,Qwen3,all conditions and speaker group (the paper's model),speaker change only,152770.0,14.27,3.12,4.57,4.253,4.122,4.389
+scotus,Qwen3,all conditions and speaker group (the paper's model),overlap only,17745.0,36.28,3.12,11.62,9.344,8.969,9.735
+scotus,Qwen3,all conditions and speaker group (the paper's model),overlap and speaker change,30167.0,34.94,3.12,11.19,9.144,8.789,9.514
+scotus,Qwen3,all conditions and speaker group (the paper's model),low or very low SNR,25254.0,27.5,3.93,6.99,1.671,1.613,1.73
+scotus,Qwen3,"raw, no model",any overlap against all other audio,47912.0,35.44,3.65,9.71,,,
+scotus,Parakeet,all conditions and speaker group (the paper's model),speaker change only,143728.0,19.38,4.23,4.58,4.222,4.12,4.327
+scotus,Parakeet,all conditions and speaker group (the paper's model),overlap only,16686.0,47.23,4.23,11.17,8.98,8.639,9.335
+scotus,Parakeet,all conditions and speaker group (the paper's model),overlap and speaker change,26930.0,47.89,4.23,11.33,9.186,8.895,9.487
+scotus,Parakeet,all conditions and speaker group (the paper's model),low or very low SNR,24390.0,35.26,5.25,6.72,1.624,1.567,1.684
+scotus,Parakeet,"raw, no model",any overlap against all other audio,43616.0,47.63,4.9,9.72,,,
+scotus,Nemotron,all conditions and speaker group (the paper's model),speaker change only,147728.0,17.47,3.8,4.59,4.181,3.989,4.382
+scotus,Nemotron,all conditions and speaker group (the paper's model),overlap only,17277.0,38.26,3.8,10.06,8.058,7.561,8.589
+scotus,Nemotron,all conditions and speaker group (the paper's model),overlap and speaker change,27314.0,35.72,3.8,9.39,7.542,7.158,7.947
+scotus,Nemotron,all conditions and speaker group (the paper's model),low or very low SNR,24853.0,28.27,4.69,6.03,1.569,1.474,1.671
+scotus,Nemotron,"raw, no model",any overlap against all other audio,44591.0,36.7,4.43,8.29,,,
+scotus,4 engines,"raw, per recording (200+ overlap tokens)",any overlap against one speaker: median of 243 recordings,,,,9.78,,7.34,12.91
+coraal,4 engines,all conditions and speaker group (the paper's model),speaker change only,611187.0,24.18,11.83,2.04,1.726,1.672,1.782
+coraal,4 engines,all conditions and speaker group (the paper's model),overlap only,52318.0,37.63,11.83,3.18,2.633,2.456,2.823
+coraal,4 engines,all conditions and speaker group (the paper's model),overlap and speaker change,89161.0,39.27,11.83,3.32,2.659,2.525,2.8
+coraal,4 engines,all conditions and speaker group (the paper's model),low or very low SNR,645142.0,21.66,12.68,1.71,1.247,1.186,1.31
+coraal,4 engines,"raw, no model",any overlap against all other audio,141479.0,38.66,13.01,2.97,,,
+coraal,4 engines,turn-taking and engine only,speaker change only,611187.0,24.18,11.83,2.04,2.043,1.955,2.135
+coraal,4 engines,turn-taking and engine only,overlap only,52318.0,37.63,11.83,3.18,3.177,2.96,3.41
+coraal,4 engines,turn-taking and engine only,overlap and speaker change,89161.0,39.27,11.83,3.32,3.31,3.121,3.51
+coraal,Whisper,all conditions and speaker group (the paper's model),speaker change only,153606.0,28.86,14.41,2.0,1.705,1.649,1.763
+coraal,Whisper,all conditions and speaker group (the paper's model),overlap only,13307.0,36.89,14.41,2.56,2.159,2.013,2.317
+coraal,Whisper,all conditions and speaker group (the paper's model),overlap and speaker change,23235.0,39.99,14.41,2.77,2.252,2.133,2.377
+coraal,Whisper,all conditions and speaker group (the paper's model),low or very low SNR,161211.0,24.46,15.43,1.59,1.182,1.125,1.242
+coraal,Whisper,"raw, no model",any overlap against all other audio,36542.0,38.86,15.8,2.46,,,
+coraal,Qwen3,all conditions and speaker group (the paper's model),speaker change only,150449.0,22.7,11.17,2.03,1.694,1.637,1.753
+coraal,Qwen3,all conditions and speaker group (the paper's model),overlap only,12993.0,33.11,11.17,2.96,2.459,2.287,2.644
+coraal,Qwen3,all conditions and speaker group (the paper's model),overlap and speaker change,22428.0,35.66,11.17,3.19,2.532,2.392,2.68
+coraal,Qwen3,all conditions and speaker group (the paper's model),low or very low SNR,160584.0,20.45,11.9,1.72,1.259,1.195,1.326
+coraal,Qwen3,"raw, no model",any overlap against all other audio,35421.0,34.72,12.26,2.83,,,
+coraal,Parakeet,all conditions and speaker group (the paper's model),speaker change only,153356.0,22.74,11.41,1.99,1.707,1.649,1.767
+coraal,Parakeet,all conditions and speaker group (the paper's model),overlap only,12891.0,37.01,11.41,3.24,2.697,2.497,2.913
+coraal,Parakeet,all conditions and speaker group (the paper's model),overlap and speaker change,21572.0,39.82,11.41,3.49,2.821,2.671,2.979
+coraal,Parakeet,all conditions and speaker group (the paper's model),low or very low SNR,161957.0,21.25,12.14,1.75,1.297,1.232,1.364
+coraal,Parakeet,"raw, no model",any overlap against all other audio,34463.0,38.77,12.49,3.1,,,
+coraal,Nemotron,all conditions and speaker group (the paper's model),speaker change only,153776.0,22.37,10.33,2.17,1.862,1.785,1.942
+coraal,Nemotron,all conditions and speaker group (the paper's model),overlap only,13127.0,43.47,10.33,4.21,3.516,3.221,3.838
+coraal,Nemotron,all conditions and speaker group (the paper's model),overlap and speaker change,21926.0,41.65,10.33,4.03,3.277,3.085,3.481
+coraal,Nemotron,all conditions and speaker group (the paper's model),low or very low SNR,161390.0,20.48,11.24,1.82,1.306,1.234,1.382
+coraal,Nemotron,"raw, no model",any overlap against all other audio,35053.0,42.33,11.49,3.68,,,
+coraal,4 engines,"raw, per recording (200+ overlap tokens)",any overlap against one speaker: median of 161 recordings,,,,3.04,,1.7,5.61
+edacc,4 engines,all conditions and speaker group (the paper's model),speaker change only,121079.0,22.35,10.23,2.18,2.08,1.948,2.22
+edacc,4 engines,all conditions and speaker group (the paper's model),overlap only,15533.0,37.61,10.23,3.68,3.003,2.748,3.28
+edacc,4 engines,all conditions and speaker group (the paper's model),overlap and speaker change,23089.0,39.55,10.23,3.86,3.196,2.962,3.447
+edacc,4 engines,all conditions and speaker group (the paper's model),low or very low SNR,52680.0,30.46,11.52,2.64,1.584,1.471,1.705
+edacc,4 engines,"raw, no model",any overlap against all other audio,38622.0,38.77,11.47,3.38,,,
+edacc,4 engines,turn-taking and engine only,speaker change only,121079.0,22.35,10.23,2.18,2.183,2.025,2.354
+edacc,4 engines,turn-taking and engine only,overlap only,15533.0,37.61,10.23,3.68,3.67,3.341,4.031
+edacc,4 engines,turn-taking and engine only,overlap and speaker change,23089.0,39.55,10.23,3.86,3.867,3.537,4.227
+edacc,Whisper,all conditions and speaker group (the paper's model),speaker change only,30623.0,24.3,11.04,2.2,2.0,1.873,2.137
+edacc,Whisper,all conditions and speaker group (the paper's model),overlap and speaker change,5893.0,38.33,11.04,3.47,2.626,2.427,2.84
+edacc,Whisper,all conditions and speaker group (the paper's model),low or very low SNR,13330.0,31.18,12.41,2.51,1.772,1.622,1.935
+edacc,Whisper,"raw, no model",any overlap against all other audio,9921.0,37.66,12.41,3.03,,,
+edacc,Qwen3,all conditions and speaker group (the paper's model),speaker change only,29966.0,19.68,9.07,2.17,1.974,1.84,2.118
+edacc,Qwen3,all conditions and speaker group (the paper's model),overlap and speaker change,5882.0,33.07,9.07,3.64,2.788,2.567,3.028
+edacc,Qwen3,all conditions and speaker group (the paper's model),low or very low SNR,13177.0,25.5,10.18,2.5,1.736,1.598,1.887
+edacc,Qwen3,"raw, no model",any overlap against all other audio,9658.0,32.05,10.15,3.16,,,
+edacc,Parakeet,all conditions and speaker group (the paper's model),speaker change only,30150.0,21.82,10.6,2.06,1.865,1.749,1.989
+edacc,Parakeet,all conditions and speaker group (the paper's model),overlap and speaker change,5652.0,39.31,10.6,3.71,2.767,2.562,2.989
+edacc,Parakeet,all conditions and speaker group (the paper's model),low or very low SNR,13041.0,30.34,11.78,2.58,1.828,1.664,2.008
+edacc,Parakeet,"raw, no model",any overlap against all other audio,9453.0,38.29,11.75,3.26,,,
+edacc,Nemotron,all conditions and speaker group (the paper's model),speaker change only,30340.0,23.56,10.22,2.31,2.035,1.897,2.182
+edacc,Nemotron,all conditions and speaker group (the paper's model),overlap and speaker change,5662.0,47.77,10.22,4.68,3.299,3.047,3.571
+edacc,Nemotron,all conditions and speaker group (the paper's model),low or very low SNR,13132.0,34.82,11.71,2.97,1.973,1.823,2.134
+edacc,Nemotron,"raw, no model",any overlap against all other audio,9590.0,47.15,11.59,4.07,,,
+edacc,4 engines,"raw, per recording (200+ overlap tokens)",any overlap against one speaker: median of 49 recordings,,,,3.9,,2.74,5.6
+earnings22,4 engines,all conditions and speaker group (the paper's model),speaker change only,72565.0,17.39,11.05,1.57,1.543,1.434,1.66
+earnings22,4 engines,all conditions and speaker group (the paper's model),low or very low SNR,33886.0,25.07,11.07,2.26,2.02,1.565,2.608
+earnings22,4 engines,"raw, no model",any overlap against all other audio,5944.0,32.07,11.16,2.87,,,
+earnings22,4 engines,turn-taking and engine only,speaker change only,72565.0,17.39,11.05,1.57,1.569,1.459,1.688
+earnings22,Whisper,all conditions and speaker group (the paper's model),speaker change only,18078.0,18.07,12.07,1.5,1.463,1.364,1.569
+earnings22,Whisper,all conditions and speaker group (the paper's model),low or very low SNR,8527.0,25.19,12.1,2.08,1.869,1.465,2.384
+earnings22,Whisper,"raw, no model",any overlap against all other audio,1593.0,31.76,12.18,2.61,,,
+earnings22,Qwen3,all conditions and speaker group (the paper's model),speaker change only,17945.0,17.65,10.58,1.67,1.61,1.453,1.784
+earnings22,Qwen3,all conditions and speaker group (the paper's model),low or very low SNR,8528.0,23.71,10.63,2.23,2.033,1.599,2.585
+earnings22,Qwen3,"raw, no model",any overlap against all other audio,1513.0,29.08,10.71,2.71,,,
+earnings22,Parakeet,all conditions and speaker group (the paper's model),speaker change only,18266.0,17.7,11.2,1.58,1.56,1.442,1.688
+earnings22,Parakeet,all conditions and speaker group (the paper's model),low or very low SNR,8414.0,25.56,11.23,2.28,2.02,1.551,2.632
+earnings22,Parakeet,"raw, no model",any overlap against all other audio,1416.0,33.26,11.32,2.94,,,
+earnings22,Nemotron,all conditions and speaker group (the paper's model),speaker change only,18276.0,16.14,10.33,1.56,1.528,1.393,1.677
+earnings22,Nemotron,all conditions and speaker group (the paper's model),low or very low SNR,8417.0,25.84,10.34,2.5,2.175,1.642,2.882
+earnings22,Nemotron,"raw, no model",any overlap against all other audio,1422.0,34.39,10.44,3.29,,,
+earnings22,4 engines,"raw, per recording (200+ overlap tokens)",any overlap against one speaker: median of 5 recordings,,,,3.72,,2.36,5.29

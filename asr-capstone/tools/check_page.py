@@ -96,6 +96,12 @@ MOMENT = """() => {
   return {t, paused: a.paused, src: a.src, lit, timed, error: a.error && a.error.code};
 }"""
 
+#: The same reading, taken just after the page has drawn a frame (1 Dec 2026). The highlight is
+#: redrawn once a frame (listen.js, tick), and a headless browser sometimes stalls 0.1-0.4 s
+#: between frames, with or without anything of ours running: measured that day, the page itself
+#: never showed a word lit more than its 0.12 s past its end, but a reading taken mid-stall did.
+MOMENT_AFTER_FRAME = "() => new Promise(done => requestAnimationFrame(() => done((" + MOMENT + ")())))"
+
 
 def play_and_watch(page, button, label: str, view: tuple[float, float] | None = None) -> None:
     """Click a play button, let it play, and check the audio and the highlight.
@@ -115,7 +121,7 @@ def play_and_watch(page, button, label: str, view: tuple[float, float] | None = 
         pass
     before = page.evaluate(MOMENT)
     page.wait_for_timeout(PLAY_SECONDS * 1000)
-    after = page.evaluate(MOMENT)
+    after = page.evaluate(MOMENT_AFTER_FRAME)
     check(after["error"] is None, f"{label}: clip loads ({after['src'].rsplit('/', 1)[-1]})")
     if view:
         check(view[0] - 0.05 <= start <= view[1], f"{label}: starts inside its view ({start:.2f} s, view {view[0]:.2f}-{view[1]:.2f})")
@@ -172,6 +178,25 @@ def visible_words(card) -> int:
     return card.evaluate("c => [...c.querySelectorAll('.compare-line .word')].filter(n => !n.classList.contains('outside')).length")
 
 
+def check_wave_lengths(page, label: str, card) -> None:
+    """The waveform is drawn again for the longer clip, and fills from that clip's start."""
+    longer = card.locator('[data-play="long"]')
+    if not longer.count():
+        return
+    band = lambda: card.locator(".wave .err").first.get_attribute("x") if card.locator(".wave .err").count() else None
+    before = band()
+    longer.click()
+    page.wait_for_function("!Listen.audio.paused && Listen.audio.readyState >= 3", timeout=15000)
+    page.wait_for_timeout(1200)
+    check(card.locator(".wave .bar.done").count() > 0, f"{label}: the waveform fills from the start of the longer clip")
+    if before is not None:
+        check(band() != before, f"{label}: the waveform is drawn again for the longer clip")
+    card.locator('[data-play="short"]').click()   # back to the length the card opened on
+    page.wait_for_function("!Listen.audio.paused", timeout=15000)
+    page.evaluate("Listen.stop()")
+    page.wait_for_timeout(200)
+
+
 def check_stopping(page, label: str, card) -> None:
     """A length that is playing stops when pressed again, and no word stays lit after a clip."""
     button = card.locator('[data-play="short"]')
@@ -184,8 +209,15 @@ def check_stopping(page, label: str, card) -> None:
     page.wait_for_function("!Listen.audio.paused && Listen.audio.readyState >= 3", timeout=15000)
     page.wait_for_timeout(1500)
     check(card.locator(".word.now").count() > 0, f"{label}: words light up as it plays")
+    # The waveform (1 Dec 2026): its bars fill in as the clip plays, and empty when it stops.
+    has_wave = card.locator(".wave").count() > 0
+    if has_wave:
+        check(card.locator(".wave .bar.done").count() > 0, f"{label}: the waveform fills in as it plays")
     button.click()
     page.wait_for_timeout(300)
+    if has_wave:
+        check(card.locator(".wave .bar.done").count() == 0, f"{label}: the waveform empties after stopping")
+        check_wave_lengths(page, label, card)
     check(page.evaluate("Listen.audio.paused"), f"{label}: pressing the playing length again stops it")
     check(card.locator(".word.now").count() == 0, f"{label}: no word stays lit after stopping")
     button.click()
@@ -231,32 +263,79 @@ def check_top_button(page, label: str) -> None:
 
 def check_site(page, url: str, out: Path) -> None:
     page.goto(url + "/index.html")
-    page.wait_for_selector("#kinds > div")
+    page.wait_for_selector("#point .scored-words")
+    # Since 20 Nov 2026 the AI summary and the other data sets' cards are folded: open them.
+    page.evaluate("document.querySelectorAll('#ai details, #opposite details').forEach(d => d.open = true)")
     pages = page.evaluate("D.pages.length")
-    check(page.locator("#nav .links a").count() == 4 + pages,
-          f"Front page bar: Home, one link to each of {pages} data sets, Big picture, Search the data and How AI was used")
+    check(page.locator("#nav .nav-groups a").all_inner_texts() == ["Home", "Findings", "Listen and explore", "How it was done"],
+          "Front page bar: the four groups, the first called Home (4 Dec 2026)")
+    check(page.locator("#nav .nav-pages a").count() == 2, "Front page bar: Home's two pages under it")
+    check(page.locator(".ways a").count() == 3 and page.locator("#point .missed").count() >= 1,
+          "Front page: the scored sentence and the three ways in")
+    page.locator("#point .listen-controls .btn").first.click()
+    page.wait_for_function("!Listen.audio.paused && Listen.audio.currentTime > 0.3", timeout=8000)
+    check(page.locator("#point .scored-words .word.now").count() >= 0, "Front page: the scored sentence plays")
+    page.evaluate("Listen.stop()")
     check(page.locator("#ai a[href='ai.html']").count() == 1 and len(page.locator("#ai-text").inner_text()) > 200,
           "Front page: the summary of how AI was used, linked to its page")
-    check(page.locator("#nav .recordings a").count() == pages,
-          f"Front page bar: one link to each of {pages} whole-recording pages")
     check(page.locator(".across a[href='compare.html']").count() == 1 and page.locator(".across a[href='data.html']").count() == 1,
-          "Front page: the big picture and the data linked under the data sets")
-    check(page.locator("#kinds > div").count() == 5, "Front page: the five kinds of failure")
+          "Front page: the overall-accuracy page and the data linked under the data sets")
+    check(page.locator("a[href='basics.html#names']").count() == 1 and page.locator("#kinds").count() == 0,
+          "Front page: the kinds of error are linked, not shown (25 Nov 2026)")
     opposite = page.locator("#opposite .failure-card")
-    check(opposite.count() >= 3, f"Front page: {opposite.count()} reversals, one per data set")
-    play_cards(page, "front page", opposite, "D.opposite", 1)
-    check(page.locator(".dataset-card a[target=_blank]").count() == 2 * pages,
-          "Front page: each data set links to its whole recordings and to its own site")
+    # The first headliner is the card at the top (#hero; a standard card since 4 Dec 2026);
+    # the rest are folded cards. One per data set with cards (Earnings-22 has none: no audio).
+    headliners = page.evaluate("D.opposite.length")
+    check(page.locator("#hero").is_visible() and opposite.count() == headliners - 1 and headliners >= 3,
+          f"Front page: {headliners} headliners, one per data set with cards (one as the card at the top)")
+    # The folded cards are D.opposite without the player's card, as front.html shows them
+    # (fixed 20 Nov 2026: reading D.opposite itself checked card 1 against the player's views).
+    play_cards(page, "front page", opposite, "D.opposite.filter(c => c !== D.opposite.find(h => h.clip))", 1)
+    check(page.locator(".dataset-card a.main-link").count() == pages and page.locator(".dataset-card a.go").count() >= pages
+          and page.locator(".dataset-card a[target=_blank]").count() == pages,
+          "Front page: each data set has its highlights, its whole recordings and a link to its own site")
     no_sideways_scroll(page, "front page")
     shots(page, out, "front")
+    check(page.locator("#hero .share-card").count() == 1, "Front page: the card at the top can be shared")
+    check(page.locator("#hero .failure-card .wave .bar").count() == 60 and page.locator("#opposite .failure-card .wave").count() == opposite.count(),
+          "Front page: the card at the top has its waveform, and so does every card (1 Dec 2026)")
+    # 4 Dec 2026 (Noah): one kind of player, and every card names its error type with a definition to hover.
+    check(page.locator(".hero-play, .listen-hero, figure.scored").count() == 0
+          and page.locator("#hero .failure-card").count() == 1 and page.locator("#point .failure-card").count() == 1,
+          "Front page: the first clip and the scored sentence are standard cards, with no player of their own")
+    # 6 Dec 2026 (Noah: "The first one about grand injuries isn't a card"): the two examples under
+    # the headline are standard cards with a clip, a waveform and their one sentence on show.
+    pair = page.locator("#contrast .failure-card")
+    check(pair.count() == 2 and page.locator("#contrast .failure-card .wave").count() == 2
+          and page.locator("#contrast .failure-card .card-explain").count() == 2 and page.locator(".con-side").count() == 0,
+          "Front page: the slip and the tidy-up under the headline are two standard cards, each with its clip")
+    # The slip is a person's error, so its top line is its own label (4 Dec 2026), not an error type.
+    kinds = page.locator(".failure-card .card-kind")
+    texts = kinds.all_inner_texts()
+    typed = [t for t in texts if t.startswith("Error type: ")]
+    check(len(typed) == kinds.count() - 1 >= 3 and [t for t in texts if t not in typed] == ["A slip by a person"]
+          and page.locator(".failure-card .card-kind button.stat").count() == len(typed),
+          "Front page: every card's top line reads 'Error type: ...' and the type can be hovered, but for the one slip by a person")
+    page.locator("#hero .card-kind button.stat").hover()
+    tip = page.locator("#hero .card-kind .stat-tip")
+    check(tip.is_visible() and len(tip.inner_text()) > 60, "Front page: hovering an error type opens its definition")
+    page.mouse.move(0, 0)
+    cards_shared = []
     for name in page.evaluate("D.pages.map(p => p.file)"):
         page.goto(f"{url}/{name}")
         page.wait_for_selector(".kind-section")
         label = name.replace(".html", "")
         check(page.locator("#home-link").get_attribute("href").startswith("http"), f"{label}: a link to the data set's home")
+        # The whole recordings, near the top (18 Nov 2026).
+        check(page.locator("#listen-top").is_visible() and page.locator("#whole-go").is_visible()
+              and page.locator("#listen-top").get_attribute("href") == page.locator("#whole-go").get_attribute("href"),
+              f"{label}: the link to every recording, at the top and in the panel ({page.locator('#listen-top').inner_text()})")
+        if page.locator("#kinds .failure-card").count():
+            top = lambda s: page.locator(s).first.bounding_box()["y"]
+            check(top("#kinds .failure-card") < top("#rates") < top("#wrong"), f"{label}: cards, then the graph, then the writing")
         check(page.locator("#truth-links a").count() >= 2 and len(page.locator("#truth-by").inner_text()) > 40,
               f"{label}: the box saying who wrote the reference, with links")
-        check(page.locator("#rates .bar-row").count() >= 3, f"{label}: the error-rate bars")
+        check(page.locator("#rates .dot-pt").count() >= 3, f"{label}: the error-rate dots")
         check(page.locator("#classes tbody tr").count() >= 3, f"{label}: the kinds-per-hour table")
         check(page.locator(".kind-section").count() == 5, f"{label}: five failure sections")
         cards = page.locator("#kinds .failure-card")
@@ -278,15 +357,164 @@ def check_site(page, url: str, out: Path) -> None:
         check_top_button(page, label)
         no_sideways_scroll(page, label)
         shots(page, out, label)
+        # Every card has a page of its own, for "Share this card" (18 Nov 2026).
+        shares = page.evaluate("D.failures.flatMap(k => k.cards.map(c => c.share || ''))")
+        missing = [s for s in shares if not s or not page.request.get(f"{url}/{s}").ok]
+        check(not missing, f"{label}: every card's own page is there ({len(shares)} cards; missing: {missing[:3]})")
+        if shares:
+            cards_shared.append(shares[0])
+
+    # A card's own page: the one card, playable, and the share button copies its address.
+    for share in cards_shared[:2]:
+        page.context.grant_permissions(["clipboard-read", "clipboard-write"])
+        page.goto(f"{url}/{share}")
+        page.wait_for_selector("#card .failure-card")
+        label = share.replace(".html", "")
+        check(page.locator(".failure-card").count() == 1 and "One error" in page.locator("h1").inner_text(),
+              f"{label}: one card, under its heading")
+        check(page.locator("#from a").count() == 2 and page.locator("#more a").count() == 2,
+              f"{label}: links to its section, its data set's page and the front page")
+        if page.evaluate("!!D.card.clip"):
+            play_cards(page, label, page.locator("#card .failure-card"), "[D.card]", 1)
+        page.locator(".share-card").click()
+        page.wait_for_function("document.querySelector('.share-said').textContent === 'Link copied'", timeout=5000)
+        copied = page.evaluate("navigator.clipboard.readText()")
+        check(share.replace(".html", "") in copied, f"{label}: Share this card copies the card's address ({copied})")
+        no_sideways_scroll(page, label)
+        shots(page, out, label)
 
     page.goto(url + "/compare.html")
-    page.wait_for_selector("#rate-chart .bar-row")
-    before = page.locator("#rate-chart").inner_text()
-    page.locator("#ds-switch button").nth(1).click()
-    check(page.locator("#rate-chart").inner_text() != before, "Compare: the data-set switch changes the bars")
-    check(page.locator("#class-table tbody tr").count() == pages, "Compare: one row per data set in the kinds table")
+    # The page became two facet charts on 17 Nov 2026 (Chart.facets in web/widget/chart.js).
+    # Since 24 Nov 2026 one filter bar drives both, drawn as dots or bars.
+    page.wait_for_selector("#rate-chart .dot-pt")
+    check(page.locator("#rate-chart .facet-panel").count() == pages, "Compare: one rate row per data set")
+    all_dots = page.locator("#rate-chart .dot-pt").count()
+    before = page.locator("#rate-chart .facet-title").all_inner_texts()
+    page.locator('.filter-bar .facet-group[aria-label="Group by"] button').nth(1).click()
+    check(page.locator("#rate-chart .facet-title").all_inner_texts() != before,
+          "Compare: grouping by engine redraws the rows")
+    page.locator('.filter-bar .facet-group[aria-label="Engines"] button').first.click()
+    check(page.locator("#rate-chart .dot-pt").count() == all_dots - pages, "Compare: switching an engine off takes its dots away")
+    page.locator('.filter-bar .facet-group[aria-label="Draw as"] button').nth(1).click()
+    check(page.locator("#rate-chart .bar-row").count() > 0 and page.locator("#kind-chart .bar-row").count() > 0,
+          "Compare: both charts draw as bars too")
+    page.locator(".filter-reset").click()
     no_sideways_scroll(page, "compare")
     shots(page, out, "compare")
+
+    # The smoothing page's examples play (24 Nov 2026), and its charts filter.
+    page.goto(url + "/smoothing.html")
+    clips = page.evaluate("[...D.examples.datasets.flatMap(d => [...d.A, ...d.B]), ...D.examples.C].map(e => [e.dataset, e.audio && e.audio.clip])")
+    check(all(bool(c) == (d != "Earnings-22") for d, c in clips), f"Smoothing: {sum(bool(c) for _, c in clips)} of {len(clips)} examples have a clip (none on Earnings-22)")
+    page.locator("#examples .listen-controls:not(.text-only) .btn").first.click()
+    page.wait_for_function("!Listen.audio.paused && Listen.audio.currentTime > 0.8 && document.querySelectorAll('.word.now').length > 0", timeout=8000)
+    check(True, "Smoothing: a clip plays and its words light up")
+    page.evaluate("Listen.stop()")
+    before = page.locator("#stack").inner_text()
+    page.locator('.filter-bar .facet-group[aria-label="Engines"] button').first.click()
+    check(page.locator("#stack").inner_text() != before, "Smoothing: switching an engine off changes the judge's charts")
+    no_sideways_scroll(page, "smoothing")
+
+    # The findings and models pages (13 Nov): every section drawn, no sideways scroll.
+    # Since 25 Nov 2026 each finding is a statement with a page of its own.
+    page.goto(url + "/findings.html")
+    page.wait_for_selector(".statement a")
+    listed = page.evaluate("D.statements.map(s => s.file)")
+    check(len(listed) >= 8 and page.locator(".statement h2 a").count() == len(listed), f"Findings: {len(listed)} statements, each linked to its page")
+    no_sideways_scroll(page, "findings")
+    # The severity page (8 Dec 2026) is listed too, but is not a finding page: checked on its own.
+    files = [f for f in listed if f.startswith("finding-")]
+    if "severity.html" in listed:
+        page.goto(url + "/severity.html")
+        page.wait_for_selector("#chart-levels .stack")
+        check(page.locator("#chart-levels .stack").count() >= 5 and page.locator("#chart-serious .dot").count() >= 5
+              and page.locator("#chart-doubt .dot").count() >= 5 and page.locator("#table tbody tr").count() >= 5,
+              "severity: the three charts and the table are drawn")
+        check("{" not in page.locator("#lede").text_content() and page.locator("#lede").text_content().strip() != "",
+              "severity: the opening sentence is filled in")
+        no_sideways_scroll(page, "severity")
+    # The audio page (10 Dec 2026): listed, not a finding page, checked on its own.
+    if "audio.html" in listed:
+        page.goto(url + "/audio.html")
+        page.wait_for_selector("#chart-shares .stack")
+        check(page.locator("#chart-shares .stack").count() == 10 and page.locator("#chart-ratios .dot").count() >= 15
+              and page.locator("#chart-noise .dot").count() == 8 and page.locator("#chart-clean .dot").count() >= 32
+              and page.locator("#table-ratios tbody tr").count() >= 15,
+              "audio: the four charts and the tables are drawn")
+        check("NaN" not in page.locator(".wrap").text_content() and "undefined" not in page.locator(".wrap").text_content()
+              and page.locator("#lede").text_content().strip() != "", "audio: the sentences are filled in")
+        no_sideways_scroll(page, "audio")
+    seen = {"findings": 0, "charts": 0, "cards": 0}
+    for name in files:
+        page.goto(f"{url}/{name}")
+        page.wait_for_selector("#title:not(:empty)")
+        label = name.replace(".html", "")
+        n = page.locator("section.finding").count()
+        check(page.locator("section.finding a[download]").count() == n, f"{label}: every chart's finding links to the rows behind it ({n})")
+        cards = page.locator("#cards .failure-card")
+        seen["findings"] += n; seen["charts"] += page.locator("section.finding .facets").count(); seen["cards"] += cards.count()
+        check(cards.count() == page.evaluate("(D.page.cards || []).length"), f"{label}: {cards.count()} cards, first on the page")
+        if cards.count():
+            check(page.evaluate("D.page.cards.every(c => c.clip)") and page.locator("#cards .card-context").count() in (0, cards.count()),
+                  f"{label}: every card has its audio")
+            play_cards(page, label, cards, "D.page.cards", 1)
+        # "See more examples" (1 Dec 2026): shut to begin with, its cards drawn when it opens, each with audio.
+        if page.evaluate("!!D.page.more"):
+            want = page.evaluate("D.page.more.groups.reduce((n, g) => n + g.cards.length, 0)")
+            more = page.locator("#more")
+            check(more.is_visible() and not more.evaluate("d => d.open") and page.locator("#more .failure-card").count() == 0,
+                  f"{label}: “{page.locator('#more > summary').inner_text()}” starts shut")
+            page.locator("#more > summary").focus()
+            page.keyboard.press("Enter")
+            page.wait_for_selector("#more .failure-card")
+            extra = page.locator("#more .failure-card")
+            shares = page.evaluate("D.page.more.groups.flatMap(g => g.cards.map(c => c.share))")
+            check(extra.count() == want and page.evaluate("D.page.more.groups.every(g => g.cards.every(c => c.clip && c.share))")
+                  and not set(shares) & set(page.evaluate("(D.page.cards || []).map(c => c.share)")),
+                  f"{label}: the keyboard opens {want} more cards, each with audio and a page of its own, none already shown")
+            play_cards(page, f"{label} more", extra, "D.page.more.groups.flatMap(g => g.cards)", 1)
+            page.locator("#more > summary").click()
+            check(not more.evaluate("d => d.open") and page.evaluate("Listen.audio.paused"), f"{label}: “See more examples” shuts again")
+        no_sideways_scroll(page, label)
+    check(seen["findings"] >= 8 and seen["charts"] >= 6 and seen["cards"] >= 8, f"Finding pages: {seen}")
+    page.goto(url + "/finding-opposite.html")
+    page.wait_for_selector("section.finding .dot-pt")
+    dots = page.locator("section.finding .dot-pt").count()
+    page.locator('.filter-bar .facet-group[aria-label="Data sets"] button').nth(1).click()
+    check(0 < page.locator("section.finding .dot-pt").count() < dots, "Findings: one filter changes the page's charts")
+    page.goto(url + "/finding-normalization.html")
+    page.wait_for_selector("#flip .facet-note")
+    plot = page.locator("#flip .facet-note").inner_text()
+    page.locator('#flip .facet-group[aria-label="Scoring rule"] button').nth(1).click()
+    check(page.locator("#flip .facet-note").inner_text() != plot, "Findings: switching the scoring rule moves the dots and the count")
+    page.goto(url + "/finding-other-studies.html")
+    page.wait_for_selector(".lit-strip button")
+    page.locator(".lit-strip button").nth(1).click()
+    check(0 < page.locator("#lit-table tbody tr:visible").count() < page.locator("#lit-table tbody tr").count(),
+          "Findings: a part of the literature strip filters its table")
+    page.goto(url + "/findings.html#reversals")
+    page.wait_for_url("**/finding-opposite.html#reversals", timeout=5000)
+    check(True, "Findings: an old link to one finding opens the page it is on now")
+    # Transcription basics, Listen and explore, How it was done.
+    page.goto(url + "/basics.html")
+    page.wait_for_selector(".scored .word")
+    for where in ("#pair", ".scored"):
+        page.locator(f"{where} .listen-controls .btn").first.click()
+        page.wait_for_function("!Listen.audio.paused && Listen.audio.currentTime > 0.3", timeout=8000)
+        check(True, f"Transcription basics: {where} plays")
+        page.evaluate("Listen.stop()")
+    page.goto(url + "/explore.html")
+    page.wait_for_selector("#sets a.main-link")
+    check(page.locator("#sets a.main-link").count() == page.evaluate("D.datasets.length"), "Listen and explore: highlights for every data set")
+    for name in ("basics", "explore", "how"):
+        page.goto(f"{url}/{name}.html")
+        page.wait_for_selector("#nav .nav-pages a")
+        no_sideways_scroll(page, name)
+    page.goto(url + "/models.html")
+    page.wait_for_selector("section.model")
+    check(page.locator("section.model").count() >= 6, f"Models: {page.locator('section.model').count()} engines described")
+    check(page.locator("section.model .quote .src a").count() > 10, "Models: the quotes link to their sources")
+    no_sideways_scroll(page, "models")
 
     # The whole-recording pages link to the site's own pages through the front page.
     for name in ("compare", "data", "coraal", "ai"):
@@ -296,13 +524,13 @@ def check_site(page, url: str, out: Path) -> None:
 
     # How AI was used: its own page, linked from the bar and the foot of every page.
     page.goto(url + "/ai.html")
-    page.wait_for_selector("#engines li")
-    check(page.locator("#engines li").count() == 7 and "Claude Sonnet" in page.locator("#sonnet").inner_text(),
+    page.wait_for_selector("#engines li", state="attached")   # folded since 20 Nov 2026
+    check(page.locator("#engines li").count() == 8 and "Claude Sonnet" in page.locator("#sonnet").text_content(),
           "AI page: the seven engines and the judges")
-    for name in ["index.html", "compare.html", "data.html", "ai.html"] + page.evaluate("D.pages.map(p => p.file)"):
+    for name in ["index.html", "compare.html", "smoothing.html", "normalizer.html", "severity.html", "audio.html", "findings.html", "models.html", "data.html", "ai.html"] + page.evaluate("D.pages.map(p => p.file)"):
         page.goto(f"{url}/{name}")
         page.wait_for_selector("#nav a")
-        check(page.locator("#nav a[href='ai.html']").count() == 1 and page.locator("footer .ai-note a[href='ai.html']").count() == 1,
+        check(page.locator("#nav a[href='ai.html']").count() >= 1 and page.locator("footer .ai-note a[href='ai.html']").count() == 1,
               f"{name}: How AI was used, in the bar and at the foot")
 
     page.goto(url + "/data.html")

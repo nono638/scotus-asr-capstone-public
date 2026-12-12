@@ -179,14 +179,15 @@ different source of error in the foreground.
   of the same audio, one verbatim and one cleaned up.
 - **EdAcc** (video calls between speakers with a wide range of accents). I expected it to
   trip the engines up: at its release the best engine scored 19.7% (Sanabria et al. 2023).
-  It was less of a struggle than I expected; the best engine here scored 11.44%, though the
+  It was less of a struggle than I expected; the best engine here scored 11.43%, though the
   two papers clean up the text differently.
 - **CORAAL** (interviews in African American English). Its transcripts keep grammar the
   standard written language would "correct", so it shows which engines tidy it.
 
-All seven engines ran on the Supreme Court data, five on EdAcc, and three (Qwen3, Whisper
-and Parakeet) on CORAAL and Earnings-22, so the seven-engine comparison comes from the
-Court, and the other data sets test whether the patterns hold. Four data sets is a limit
+Seven engines ran on the Supreme Court's 2017 term, and an eighth, NVIDIA's Nemotron 3.5
+Transcribe, was added later (section 3.2). Four engines ran on all four data sets: Qwen3,
+Whisper, Parakeet and Nemotron. Canary and Granite also ran on EdAcc. So the comparison of
+all the engines comes from the Court, and the other data sets test whether the patterns hold. Four data sets is a limit
 set by time, not a claim that these are the only right ones.
 
 ### 3.2 The engines
@@ -200,6 +201,12 @@ model and writes more directly from the sound, and I wanted engines from both en
 range. I added IBM's two Granite models because IBM says the Plus version can also mark who
 is speaking and when each word was said (IBM 2026); in the end I used only its word
 timings. Voxtral and Canary had no particular rationale beyond seeing how they did.
+
+Later I added an eighth engine, NVIDIA's Nemotron 3.5 Transcribe, a speech LLM released on
+28 October 2026. At 34 billion parameters it does not fit on the laptop, so I ran it on a
+rented GPU from 8 to 10 November, on all 258 Supreme Court arguments, all 76 EdAcc
+conversations, 271 CORAAL interviews and 125 Earnings-22 calls, for about $18.68 in all.
+It joined the main comparison on 10 November. It is not in Tables 1 or 3.
 
 Table 1. The seven engines, ordered by how much of each engine listens to the audio.
 
@@ -222,6 +229,10 @@ more language model an engine has, the more it would write what a speaker probab
 instead of what they said. Section 4 shows that this is only partly true. Granite Plus
 writes no punctuation or capitals, by IBM's choice; its results are from the April 2026
 release.
+
+*Numbers updated 13 November 2026.* Nemotron is new since the midterm draft. It changes
+how many engines ran on each data set (section 3.1) and how many cases the judge read
+(section 3.4).
 
 ### 3.3 Scoring
 
@@ -264,7 +275,7 @@ I searched each engine's transcripts for four kinds of difference from the refer
 changes of meaning (a lost or added "not", a different number or word), words nobody
 said, edits to the speaker's grammar, and skipped speech. The searches are plain rules in
 Python; they can find a "not" on one side only, but not say whether the meaning really
-changed. So each case they found, 37,354 in all, was read by a language model acting as a
+changed. So each case they found, 38,937 in all, was read by a language model acting as a
 judge, Claude Sonnet 5.5. It saw the reference and the engine's text with a minute either
 side, and answered whether the meaning stayed the same, was reworded, changed, reversed or
 garbled, how serious that was (0 to 4), and whether the reference itself looked wrong. A
@@ -298,8 +309,8 @@ The first thing I found was that open engines running on a laptop are much bette
 had assumed. I expected that only the cloud services were this accurate. Under the
 benchmark rule, the best of the seven, Qwen3-ASR, scored 4.24% word error on the Court's
 2017 term, and even the weakest, Granite, scored 7.76% (Table 3). On EdAcc, Qwen3 beat the
-commercial transcript that comes with the data set on all 40 test conversations (11.44%
-against 17.46%), though that transcript dates from 2023.
+commercial transcript that comes with the data set on all 40 test conversations (11.43%
+against 17.47%), though that transcript dates from 2023.
 
 Table 3. Word error rate on the Supreme Court's 2017 term (61 arguments), under both rules.
 
@@ -313,6 +324,10 @@ Table 3. Word error rate on the Supreme Court's 2017 term (61 arguments), under 
 | Canary | 6.68% | 16.12% |
 | Granite | 7.76% | 17.14% |
 
+Canary's and Granite's Court runs join their pieces the older way. When I ran both again on
+EdAcc with a better join, the join alone lowered their error rates by about 0.2 points, so
+these two figures may be slightly high. The Court runs have not been redone.
+
 ### 4.2 The two rules pick different winners
 
 Every engine does much worse when it is scored as a record. On the 2017 term, the verbatim
@@ -324,8 +339,10 @@ third (14.98%).
 
 The disagreement holds argument by argument. Over all four terms, the two rules crowned
 different engines in 190 of 258 arguments (74%), and it happened in most arguments of
-every term (Figure 1). So in most arguments, a leaderboard would recommend a different
-engine from the one that comes closest to the record.
+every term (Figure 1). Most of that difference is punctuation and capitals. Ignore those,
+while still counting fillers, restarts and contractions, and Qwen3 is closer to the record
+in 238 of the 258. So in most arguments, a leaderboard would recommend a different engine
+from the one whose punctuation and capitals come closest to the record.
 
 ![Figure 1](figures/candidates/03c-flip-per-argument-labelled.png)
 
@@ -341,45 +358,68 @@ don't" to "he doesn't" is not, even though the meaning survives; and inventing w
 worst of all. A single error rate, under either rule, counts all three alike. Sorting
 errors by what they do is the subject of the next section.
 
+*Numbers updated 13 November 2026.* An earlier version said the leaderboard picks a
+different engine from "the one that comes closest to the record". A recount without
+punctuation and capitals showed that Whisper's lead comes mostly from those two things; on
+the words themselves, Qwen3 is closer in most arguments.
+
 ### 4.3 The errors that matter
 
 The judge's labels add what neither error rate can: what each difference does to the
 meaning. All of these come with the limits in section 3.4: judged from text only, and not
 yet checked by ear.
 
-**The benchmark winner reverses the meaning most often.** On the same 258 arguments, the
-judge found Qwen3's text saying the opposite of the record 146 times, Parakeet's 121 and
-Whisper's 80 (Figure 2), mostly a "not" lost or added. A sample of Qwen3's cases shows real
-reversals: "where it can't act directly" written as "where it can act directly", "the legal
-agreement" as "the illegal agreement", "knowing and voluntary" as "knowing involuntary".
-These pairs sound nearly alike, and the judge thought the record itself might be wrong in
-only a few of them. So the engine a leaderboard would pick is also the one most likely to
-flip what a lawyer or justice said.
+**Reversals of meaning: Parakeet has the most; Qwen3, Whisper and Nemotron about the same.** On the
+same 258 arguments, the judge found each engine's own text saying the opposite of the
+record 124 times for Parakeet, 93 for Qwen3 and 81 for Whisper (Figure 2; Nemotron 89), mostly a "not"
+lost or added ("can't" written as "can" is the commonest). Resampling the arguments, the
+gap between Qwen3 and Whisper is within chance (Qwen3 minus Whisper: 12, with a 95% range of
+-12 to 36); Parakeet's excess over each of the others is not (over Qwen3: 31, 7 to 56). So a lower error rate does
+not buy fewer reversals, but it does not cost more either.
+
+*Corrected 12 November 2026.* An earlier version said "the benchmark winner reverses the
+meaning most often", with counts of 146, 121 and 80. That was our bookkeeping, not the
+engine. One of the searches finds spots where every engine wrote the same thing against
+the record, and files each under one engine (Qwen3) only so that it is shown once; 54 of
+the 146 were such spots, where Whisper and Parakeet wrote exactly what Qwen3 wrote. They
+are left out of this count (54 such reversals), as are cases that later repairs to the
+searches no longer find. The other counts have also changed a
+little since that version (Parakeet 121 to 124, Whisper 80 to 81); these use the current
+case list and judge's answers. All of them are still judged from text alone and not yet
+checked by ear. On 13 November the rest of this section was recounted the same way (the
+garbled and fluent shares now use each engine's own cases only, and no figure counts cases
+the searches no longer find), which moved most figures by a few points.
 
 ![Figure 2](figures/candidates/05b-best-score-most-reversals.png)
 
 Figure 2. Error rate and reversals of meaning, same 258 arguments. The error rates here
 cover all four terms, so they differ slightly from Table 3, which is the 2017 term only.
+Reversals count each engine's own cases only.
 
-**On Earnings-22, the reference is often the problem.** The judge thought the reference
-itself looked wrong in 27% of the Earnings-22 cases, and possibly wrong in another 20%,
-against 1 to 3% on the other data sets. Where all three engines agreed against it, for
+**On Earnings-22, the reference is often the problem.** The judge, reading text only,
+thought the reference itself looked wrong in 25% of the Earnings-22 cases, and possibly
+wrong in another 18%, against 1 to 3% on the other data sets. Most of these are spots where
+every engine wrote the same thing. Where all four engines agreed against it, for
 example "kindly" where the reference has "currently", or "billion" for "million", each
-counts against the engines as an error. This is the clearest evidence in the project that
-a reference is one listener's judgment, not the truth.
+counts against the engines as an error. This is the clearest sign in the project, though
+still from text alone, that a reference is one listener's judgment, not the truth.
 
-**How an engine is wrong follows partly from how it is built** (section 3.2). Of the meaning-change
+**How an engine is wrong goes partly with how it is built** (section 3.2). Of the meaning-change
 cases the judge read, it called Parakeet's text garbled, meaning it no longer made sense,
-in 43% on the Supreme Court, 37% on CORAAL, 38% on Earnings-22 and 27% on EdAcc. For Qwen3
-the same figures were 19%, 16%, 11% and 12%. Qwen3's errors were more often fluent instead:
-a rewording or a reversal that still reads naturally (24% of its cases on the Court, 28% on
+in 45% on the Supreme Court, 39% on CORAAL, 41% on Earnings-22 and 27% on EdAcc. For Qwen3
+the same figures were 19%, 18%, 14% and 14%. Qwen3's errors were more often fluent instead:
+a rewording or a reversal that still reads naturally (23% of its cases on the Court, 30% on
 CORAAL). A garbled error is one a reader can see is wrong; a fluent one is not. This fits
 Atwany et al. (2025). But design is only part of it. Whisper, in the middle, writes the
 court reporter's "we -- we" as one "we" 82% of the time against Qwen3's 21%, and rewrites
 more African American English grammar into standard English (24% of the places counted on
 CORAAL, against 18%). How much an engine smooths depends on its design and on the style of
-the transcripts it was trained on. Most flagged differences did not matter much: only 6 to
-10% of the cases on each data set were judged serious (3 or 4 on the 0 to 4 scale).
+the transcripts it was trained on, and this study cannot separate the two. Parakeet, with
+almost no language model, leaves out twice as many of the Court's restarts as Qwen3 (42%
+against 21%), but fewer on CORAAL (13% against 22%), and rewrites African American English
+grammar about as often (20% against 18%). Most
+flagged differences did not matter much: only 8 to 13% of the cases on each data set were
+judged serious (3 or 4 on the 0 to 4 scale).
 
 **Where errors happen matters far more than which engine makes them.** A logistic
 regression over every word of the 2017 term, for all seven engines, with each argument
@@ -387,7 +427,8 @@ allowed its own difficulty, asked what makes a word likely to be missed. The odd
 were 5.7 times higher for the first word after a speaker change, 6.7 times higher next to
 the reporter's "--", which marks an interruption, and 15.8 times higher for a legal term (a
 rough estimate: 95% interval 10.9 to 22.9). The conditions explained about 41 times as much
-of the errors as the choice of engine did, and the pattern held after the repairs and with
+of the variation in which words were missed (by McFadden's pseudo-R², a measure of fit) as
+the choice of engine did, and the pattern held after the repairs and with
 Parakeet left out. It is an association, not a cause: part of it is crosstalk, where the
 reporter wrote down two people talking at once and the engines kept only one.
 
@@ -408,8 +449,7 @@ reporter, which is one more reason for human listening.
   record their own verdicts (wider rating waits on CUNY's human research protection office).
 - **Better judges**: the local Qwen judge as a second opinion, and a judge that hears the
   audio, not only the text.
-- **One more engine**: NVIDIA's new Nemotron 3.5 Transcribe, on rented hardware (about $12
-  for all four data sets), and more of the data sets Atwany et al. (2025) used.
+- **More data sets**: more of the ones Atwany et al. (2025) used.
 - **A tool others can use.** Every piece of this pipeline exists somewhere, but I found
   nothing that puts them together for long real-world recordings, with named errors and the
   audio to hear them, or anything aimed at court transcripts. By December I hope to have a
@@ -437,7 +477,28 @@ also drafted this paper from my spoken answers to its questions, checked each nu
 against the project's data, and found and checked sources. I chose the questions, the data
 sets, the engines and the framing, and I read and revised the text. Language models also do
 part of the analysis, as section 3.4 describes: Claude Sonnet 5.5 judged the flagged cases,
-and Claude Opus 5.5 agents wrote the answer key it was checked against. I used Google's
+and Claude Opus 5.5 agents wrote the answer key it was checked against; a local model, Qwen
+3.8 27B, gives a second opinion on the same cases. Two smaller models measure meaning:
+Google's EmbeddingGemma-300m scores how far an engine's sentence is from the reference's,
+and an NLI model (cross-encoder/nli-deberta-v3-base) flags sentences that contradict it.
+A score built from these and the judges' verdicts decides which disagreements I listen to
+first, and Claude Code reads my ratings back from the project's database. A model that Claude
+Code fitted to those ratings sets the order in which other listeners are offered clips: the
+ones I rated highest first, then ones I have not heard, ranked by that model. Claude Code also checked its own pipeline: it
+transcribed samples of each engine's errors again from fresh clips of the audio, and swept
+every recording for stretches where an engine's transcript broke down. That found faults in
+how we ran the engines, not in the engines themselves; Claude Code fixed them, and I decided
+which results and website examples to withdraw. What counts as an error is decided by rules
+I set as a court reporter ("v." and "versus" are the same word; "170.70" and "170 70" are the
+same number), which Claude Code wrote; for the pairs of words that differ only in spacing,
+it suggested which are the same word ("cash flow", "cashflow") and which are two different
+words ("are a", "area"), and its suggestions decide the pairs I have not marked myself. A Claude agent supervised the long GPU runs
+overnight, and part of the transcription ran on rented GPUs (RunPod), started by Claude
+Code after I approved each spend. Claude agents also
+fact-checked every claim on the project website against the data, twice, and rewrote the
+ones that overstated or understated it. The website's design was audited by Claude agents
+using Anthropic's `design` plugin (critique, wording and accessibility reviews), and Claude
+Code redesigned it with Anthropic's `frontend-design` skill, from directions I chose. I used Google's
 NotebookLM (Gemini) to survey the literature, and am reading the cited passages directly.
 
 ## References

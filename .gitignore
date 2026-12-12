@@ -36,12 +36,23 @@ DATA 698 Fall 2026 Syllabus.docx
 
 # Notes for conversations with the professor. Private, so they stay local.
 asr-capstone/professor-meeting-2026-10-15.md
+asr-capstone/final-paper/professor-midterm-feedback.md
+# The final paper's drafts (8 Dec 2026, Noah asked): Claude's draft and Noah's working copy.
+# Not backed up to GitHub while ignored.
+asr-capstone/final-paper/paper-claude.md
+asr-capstone/final-paper/paper.md
+asr-capstone/final-paper/final-paper.pdf
+asr-capstone/final-paper/_print.html
+# Claude's research brief on ASR hallucinations for the paper (8 Dec 2026, Noah asked to keep it out of git).
+asr-capstone/final-paper/hallucination-research-brief.md
 
 # ---------------------------------------------------------------------------
 # Model weights and downloaded corpora. These get very large and can always be
 # fetched again from Hugging Face or the Court's site.
 # ---------------------------------------------------------------------------
 models/
+# ...but not the models fact sheet (findings/models/, the Models page's source, 13 Nov 2026).
+!asr-capstone/findings/models/
 checkpoints/
 # Anchored to the repository root on purpose. Written as a bare `corpus/` this
 # matched any directory of that name at any depth, which silently swallowed the
@@ -118,6 +129,17 @@ asr-capstone/findings/failures/cache/
 asr-capstone/findings/failures/edits/restarts-dropped.csv.gz
 asr-capstone/findings/failures/skips/cache/
 asr-capstone/findings/failures/breakdown/cache/
+# Plover's steno dictionary, downloaded again by tools/find_typos.py when missing.
+asr-capstone/findings/typos/cache/
+# Row files of tools/error_meaning.py (9+ MB; rebuilt by its find and score stages).
+asr-capstone/findings/error-meaning/*.csv.gz
+# The same for a side study with an extra engine (LINEUP_EXTRA, tools/lineup.py).
+asr-capstone/findings/with-*/invented-words/cache/
+asr-capstone/findings/with-*/failures/cache/
+asr-capstone/findings/with-*/failures/edits/restarts-dropped.csv.gz
+asr-capstone/findings/with-*/failures/skips/cache/
+asr-capstone/findings/with-*/failures/breakdown/cache/
+asr-capstone/findings/with-*/*.log
 asr-capstone/site/clips/
 asr-capstone/site/checks/
 asr-capstone/site/data/
@@ -135,12 +157,19 @@ API keys/
 **/API keys/
 *.key
 .env
+# A key file saved anywhere else by mistake ("RunPod API key.txt", "my api key - ignore").
+*[Aa][Pp][Ii] [Kk][Ee][Yy]*
+*[Aa][Pp][Ii]-[Kk][Ee][Yy]*
+*[Aa][Pp][Ii]_[Kk][Ee][Yy]*
 
 # The LLM judge's full request logs (every request's timings and thinking text, several
 # MB a model). A gzipped copy, requests-*.jsonl.gz, is committed instead; regzip after a run.
 asr-capstone/findings/judge/requests-*.jsonl
 # Batch bookkeeping (ids and what each request was): a working file, large on a full run.
 asr-capstone/findings/judge/batch-*.json
+# The same two for a side study's judge (LINEUP_EXTRA, e.g. findings/with-nemotron/judge/).
+asr-capstone/findings/with-*/judge/requests-*.jsonl
+asr-capstone/findings/with-*/judge/batch-*.json
 
 # ---------------------------------------------------------------------------
 # Papers for the literature review. Copyrighted, so they stay local;
@@ -148,6 +177,15 @@ asr-capstone/findings/judge/batch-*.json
 # and asr-capstone/literature/fetch_papers.py downloads them again.
 # ---------------------------------------------------------------------------
 asr-capstone/literature/pdfs/
+
+# HATS-en (human votes on pairs of transcripts, downloaded 6 Dec 2026). Its own repository
+# has no licence, so the data must not be passed on from here. It lives on
+# D:/scotus-corpus/hats-en/; this is a guard in case a copy is ever put in the project.
+# The notes, asr-capstone/datasets/hats-en.md, are kept.
+**/hats-en/
+**/HATS-en/
+hats-en*.csv
+hats-en*.txt
 
 # Drafts of the midterm paper, kept local while they are rough (1 Nov 2026).
 asr-capstone/midterm/drafts/
@@ -159,3 +197,36 @@ asr-capstone/public/
 # Built from midterm/draft.md by midterm/make_pdf.py; rebuild instead of committing
 asr-capstone/midterm/midterm-draft.pdf
 asr-capstone/midterm/midterm-draft.html
+
+# Cloudflare wrangler's local cache (npx wrangler pages deploy)
+.wrangler/
+asr-capstone/findings/smoothing/pairs.csv.gz
+
+# Every spot with its sources, for the local screening page; rebuilt by build_spots.py in a minute.
+asr-capstone/findings/spots/details.json
+# The screening queue for the admin page names the engines and the judges' verdicts; rebuilt by screen_spots.py export.
+asr-capstone/findings/screening/screening.json
+# The typo finder's full list (7 MB); tools/find_typos.py rebuilds it in about a minute.
+asr-capstone/findings/typos/candidates.csv
+# The card model's per-spot inputs (3.5 MB); tools/card_model.py rebuilds them.
+asr-capstone/findings/screening/card-features-v2.csv
+asr-capstone/findings/screening/card-features-v3.csv
+asr-capstone/findings/screening/cache/
+# Every stretch OpenAI's normalizer counts that our rules call the same words (19 MB);
+# rebuilt by tools/normalizer_audit.py in about a quarter of an hour. counts.csv is kept.
+asr-capstone/findings/normalizer/spots.csv
+
+# Remade on demand: word counts and GPT-2 scores for tools/error_kinds.py
+asr-capstone/findings/error-kinds/cache/
+# Hypotheses 4 to 7: the pool the judge's controls were drawn from (2.5 MB, rebuilt in half a
+# minute by tools/human_value.py; the 200 drawn are kept in controls.csv).
+asr-capstone/findings/human-value/agreed-*.csv.gz
+
+# The internal technical record: blunt about problems, spending and to-dos. The public one is technical-record.md.
+asr-capstone/technical-record-internal.md
+# The overnight audit (11 Dec 2026): the corrected copy of the internal record stays out of git like the
+# original, and one 3.7 MB table that tools/audit_overnight_models.py rebuilds.
+asr-capstone/technical-record-internal-audit-copy.md
+asr-capstone/findings/overnight-audit/10-judged-factors.csv
+# The second overnight job (11 Dec 2026): the random cards' data, 2.3 MB; tools/overnight2_random_cards.py build remakes it.
+asr-capstone/findings/overnight-2/random-cards/cards-data.js

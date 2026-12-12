@@ -1,0 +1,9 @@
+stratum,pool,answered,both_right,disagreements,record_wrong,record_right,neither,unresolved,record_wrong_pct,record_wrong_95lo,record_wrong_95hi,record_right_pct,neither_pct,unresolved_pct,conservative_record_right_pct,record_wrong_slip,record_wrong_misheard,record_wrong_other_or_blank
+steno_scotus,176,15,1,14,10,1,0,3,71.4,45.4,88.3,7.1,0.0,21.4,28.6,3,3,4
+steno_typed,417,7,0,7,5,0,0,2,71.4,35.9,91.8,0.0,0.0,28.6,28.6,3,2,0
+misspelt_typed,174,12,3,9,6,0,0,3,66.7,35.4,87.9,0.0,0.0,33.3,33.3,4,0,2
+baseline,6414,5,1,4,2,0,1,1,50.0,15.0,85.0,0.0,25.0,25.0,25.0,0,1,1
+disputed_cards,20,9,0,9,1,4,0,4,11.1,2.0,43.5,44.4,0.0,44.4,88.9,0,0,1
+negation_record,347,18,1,17,10,2,0,5,58.8,36.0,78.4,11.8,0.0,29.4,41.2,3,6,1
+"record alone, six strata together (unweighted)",,66,6,60,34,7,1,18,56.7,44.1,68.4,11.7,1.7,30.0,41.7,13,12,9
+negation_engine,1023,11,0,11,1,7,0,3,9.1,1.6,37.7,63.6,0.0,27.3,90.9,0,0,1

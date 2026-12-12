@@ -1,0 +1,17 @@
+corpus,engine,pool,drawn_first,drawn_now,stale,judged
+coraal,Nemotron,112310,188,812,9,991
+coraal,Parakeet,118257,188,812,3,997
+coraal,Qwen3,116459,188,812,2,998
+coraal,Whisper,135345,188,812,5,995
+earnings22,Nemotron,32178,188,812,45,955
+earnings22,Parakeet,34257,188,812,0,1000
+earnings22,Qwen3,31929,188,812,0,1000
+earnings22,Whisper,34828,188,812,0,1000
+edacc,Nemotron,12983,188,812,9,991
+edacc,Parakeet,13263,188,812,0,1000
+edacc,Qwen3,12242,188,812,0,1000
+edacc,Whisper,13343,188,812,2,998
+scotus,Nemotron,76058,188,812,31,969
+scotus,Parakeet,87799,188,812,0,1000
+scotus,Qwen3,72256,188,812,0,1000
+scotus,Whisper,83784,188,812,1,999

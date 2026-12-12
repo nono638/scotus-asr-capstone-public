@@ -1,0 +1,8 @@
+{
+ "id": "msgbatch_01MV5Jz4RbU23faAZkkfFra3",
+ "sent": "2026-11-24T21:43:17+00:00",
+ "requests": 1560,
+ "model": "claude-sonnet-5-5",
+ "prompt": "1.0",
+ "collected": true
+}

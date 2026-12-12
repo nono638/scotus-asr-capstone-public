@@ -1,0 +1,1759 @@
+<meta charset="utf-8">
+<title>The court reporter wrote “thrived.”; Nemotron wrote “were fired,”: Writing Down Speech Is Harder Than It Sounds</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+<style>
+/* One set of colours and type for every page of the project (app-roadmap.md,
+   "One set of widgets on every page"). Pages inline this file at build time.
+
+   The look (14 Nov 2026, site-decisions.md): listening first, and an editor's proof.
+   Navy ink on a cool white page; signal blue for what you press and the word being
+   spoken; the record's words in proof red where an engine went wrong, the way an
+   editor marks a proof. Newsreader for headings and transcripts (speech reads as
+   prose, not code), Atkinson Hyperlegible for everything else. Where a machine and
+   the record differ gets a highlighter. Each engine keeps one colour everywhere. */
+
+:root {
+  --bg: #f6f7fb;          /* the page */
+  --card: #ffffff;        /* a sheet on it */
+  --ink: #14213d;         /* federal navy */
+  --muted: #55607a;
+  --faint: #8a93a8;
+  --rule: #dce1ea;
+  --control: #7d879e;     /* the edge of a button or field: 3:1 against the card (WCAG 1.4.11) */
+  --accent: #2d4bd6;      /* signal blue: links, buttons, what plays */
+  --accent-soft: #e6eafb;
+  --on-accent: #ffffff;   /* text on a signal-blue button */
+  --proof: #c0182b;       /* proof red: the record's words where an engine went wrong */
+  --strike: #a3001a;      /* the line through an engine's wrong words, on the highlighter */
+  --mark-soft: #fff3c4;   /* a smaller difference the card is not about */
+  --mark: #ffe066;        /* highlighter: differs from the record, or the passage in question */
+  --mark-ink: #2b2000;
+  --mark-strong: #ffb300; /* the same, louder: every engine differs */
+  --mark-strong-ink: #201400;
+  /* Solid fills for the errors the searches found, with one ink for all of them. */
+  --e-ink: #ffffff;
+  --e-meaning: #c62828; --e-fact: #00796b; --e-invented: #4d7c0f; --e-skips: #c2187a; --e-edits: #6d3fc4;
+  --gap: #b6bfcd;
+  --done: #2f7a50;
+  --done-soft: #ddefe3;
+  --warn: #a1281c;
+  --now: #2d4bd6;         /* the word being spoken */
+  --now-ink: #ffffff;
+  --norm: #ebe7f3;        /* faint: characters normalization wrote in; under every highlight */
+  --diff: #b42318;        /* the margin red: differs from the record */
+  --qwen3: #0e7c74;
+  --whisper: #b5650d;
+  --parakeet: #6550c8;
+  --nemotron: #3f7d1c;
+  --canary: #7a6a12;
+  --granite: #5d6676;
+  --record: #14213d;
+  /* Names in the text (18 Nov 2026): a data set, a speech engine. */
+  --tag-dataset: #dce7f2; --tag-engine: #f2e9db;
+  /* One colour per kind of difference (the listening bench's codebook). */
+  --k-overlap: #2f68a8; --k-disfluency: #7f52b8; --k-name: #a85d16; --k-number: #19807f; --k-small: #8f7414;
+  --k-notreal: #66705a; --k-misheard: #b8392b; --k-leftout: #b03f7d; --k-cant: #8c94a3;
+  --font-display: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --font-ui: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --font-transcript: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --font-code: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1626; --card: #152036; --ink: #e7ebf3; --muted: #a2acc0; --faint: #6e7891; --rule: #26324a;
+    --accent: #9db0ff; --accent-soft: #1f2a52; --on-accent: #0d1626; --control: #7c87a3; --proof: #ff8f9a; --strike: #8a0016; --mark-soft: #3a3212; --mark: #ffd447; --mark-ink: #1a1300; --mark-strong: #ffd23f; --mark-strong-ink: #1a1300; --gap: #4f5b73;
+    --e-ink: #10141f; --e-meaning: #ff7a6b; --e-fact: #3dd6c6; --e-invented: #a3e635; --e-skips: #ff85c8; --e-edits: #b79bff;
+    --done: #7cc79a; --done-soft: #1c3627; --warn: #f0998b; --now: #5b78ff; --now-ink: #ffffff; --norm: #2a2c45; --diff: #f2867a;
+    --qwen3: #3cc7b9; --whisper: #f0a64a; --parakeet: #a797f7; --nemotron: #8fd16a; --canary: #d6bc5a; --granite: #a9b1c0; --record: #e7ebf3; color-scheme: dark; --tag-dataset: #213350; --tag-engine: #3a3020;
+    --k-overlap: #7aa9e6; --k-disfluency: #b294e6; --k-name: #e0a060; --k-number: #5cc4c2; --k-small: #d6bc5a;
+    --k-notreal: #a9b39a; --k-misheard: #ee8a7c; --k-leftout: #e58cbd; --k-cant: #6c7586;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1626; --card: #152036; --ink: #e7ebf3; --muted: #a2acc0; --faint: #6e7891; --rule: #26324a;
+  --accent: #9db0ff; --accent-soft: #1f2a52; --on-accent: #0d1626; --control: #7c87a3; --proof: #ff8f9a; --strike: #8a0016; --mark-soft: #3a3212; --mark: #ffd447; --mark-ink: #1a1300; --mark-strong: #ffd23f; --mark-strong-ink: #1a1300; --gap: #4f5b73;
+    --e-ink: #10141f; --e-meaning: #ff7a6b; --e-fact: #3dd6c6; --e-invented: #a3e635; --e-skips: #ff85c8; --e-edits: #b79bff;
+  --done: #7cc79a; --done-soft: #1c3627; --warn: #f0998b; --now: #5b78ff; --now-ink: #ffffff; --norm: #2a2c45; --diff: #f2867a;
+  --qwen3: #3cc7b9; --whisper: #f0a64a; --parakeet: #a797f7; --nemotron: #8fd16a; --canary: #d6bc5a; --granite: #a9b1c0; --record: #e7ebf3; color-scheme: dark; --tag-dataset: #213350; --tag-engine: #3a3020;
+  --k-overlap: #7aa9e6; --k-disfluency: #b294e6; --k-name: #e0a060; --k-number: #5cc4c2; --k-small: #d6bc5a;
+  --k-notreal: #a9b39a; --k-misheard: #ee8a7c; --k-leftout: #e58cbd; --k-cant: #6c7586;
+}
+
+body { background: var(--bg); color: var(--ink); font-family: var(--font-ui); margin: 0; }
+button:focus-visible, summary:focus-visible, a:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-visible,
+[tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* ---- Listen: the player, the same on every page ---------------------------- */
+.btn { font: inherit; font-size: 15px; border: 1.5px solid var(--control); background: var(--card); color: var(--ink);
+       border-radius: 999px; padding: 7px 16px; min-height: 40px; cursor: pointer; }
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700; }
+.btn small { font-size: 13px; color: var(--muted); font-weight: 400; margin-left: 4px; font-variant-numeric: tabular-nums; }
+.btn[aria-pressed="true"] small { color: inherit; }
+.btn.chosen:not([aria-pressed="true"]) { border-color: var(--accent); color: var(--accent); }
+.btn kbd { font-family: var(--font-ui); font-size: 12px; color: var(--faint); margin-left: 5px; }
+/* A play button says so: a triangle, and a square while it plays (the button stops it). */
+.listen-controls .btn[data-play]::before { content: "\25B6\FE0E"; font-size: .8em; margin-right: .45em; }
+.listen-controls .btn[data-play].is-playing::before { content: "\25A0\FE0E"; }
+.listen-controls.text-only .btn[data-play]::before { content: none; }
+.listen-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.listen-controls .label { font-size: 14px; color: var(--muted); margin-right: 2px; }
+.listen-controls .playing { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.listen-status { font-size: 14px; color: var(--warn); }
+.listen-status:empty { display: none; }
+.word { cursor: pointer; border-radius: 3px; }
+.word:hover { text-decoration: underline; text-decoration-color: var(--faint); }
+/* The record's words a card is about. */
+.word.passage { background: var(--mark); color: var(--mark-ink); box-shadow: 0 0 0 1px var(--mark); }
+/* An engine's word that differs from the record. */
+.word.off { background: var(--mark); color: var(--mark-ink); box-shadow: 0 0 0 1px var(--mark); }
+/* On a card, only the error it is about keeps the full highlighter, in a red circle
+   (compare.js, proof()); smaller differences get a pale tint. */
+.compare.proofed .word.off { background: var(--mark-soft); box-shadow: 0 0 0 1px var(--mark-soft); color: inherit; }
+.compare.proofed .proof-ring .word { background: none; box-shadow: none; color: inherit; }
+.word.now, .compare.proofed .word.now, .compare.proofed .proof-ring .word.now { background: var(--now); color: var(--now-ink); box-shadow: 0 0 0 2px var(--now); }
+.word.outside, .proof-ring.outside, .proof-gap.outside { display: none; }
+/* The proofreader's circle: a red ring around the engine's wrong words (it breaks with the
+   line), and a small ring in the gap where words were left out. */
+.proof-ring { border: 2px solid var(--proof); border-radius: 999px; padding: 1px 5px; margin: 0 -1px;
+  background: var(--mark); color: var(--mark-ink);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.proof-gap { display: inline-block; width: .9em; height: .9em; border: 2px solid var(--proof); border-radius: 50%;
+  vertical-align: -.08em; margin: 0 .1em; }
+/* A word with nothing left once normalized ("uh"), while "Show normalized text" is ticked. */
+.norm-gone { display: none; }
+/* Characters normalization wrote in ("iste" in "mister" for "Mr."): a faint shade that
+   gives way to the error highlight and to the word being spoken. */
+.norm-ch { background: var(--norm); border-radius: 2px; }
+.word.off .norm-ch, .word.passage .norm-ch, .word.now .norm-ch, mark .norm-ch { background: none; }
+.norm-card { font-size: 14px; font-weight: 400; color: var(--muted); margin: 2px 0; }
+/* The engine a card compares with, behind a click. */
+.compare-more { border-top: 1px dashed var(--rule); padding-top: 6px; }
+.compare-more > summary { cursor: pointer; font-family: var(--font-ui); font-size: 15px; font-weight: 600; color: var(--accent); padding-block: 8px; }
+.compare-more > summary:hover { color: var(--ink); }
+.compare-more-note { font-weight: 400; color: var(--muted); }
+.norm-toggle { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-ui); font-size: 14px; font-weight: 400; cursor: pointer; }
+.norm-toggle input { margin: 0; cursor: pointer; width: 18px; height: 18px; accent-color: var(--accent); }
+.norm-hint { font-family: var(--font-ui); font-size: 14px; color: var(--muted); margin-left: 8px; }
+
+/* ---- Compare: the record beside the engines --------------------------------- */
+.compare { display: grid; border-top: 1px solid var(--rule); }
+.compare-line { display: grid; grid-template-columns: 96px 1fr; gap: 12px; padding-block: 10px;
+                border-bottom: 1px solid var(--rule); min-width: 0; }
+.compare-who { font-size: 14px; font-weight: 700; color: var(--who, var(--muted)); padding-top: 3px; }
+.compare-who::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%;
+                       background: var(--who, var(--faint)); margin-right: 6px; vertical-align: 1px; }
+.compare-text { font-family: var(--font-transcript); font-size: 18px; line-height: 1.7; min-width: 0; overflow-wrap: anywhere; }
+.compare-text .ctx { color: var(--muted); }
+.compare mark, mark.passage { background: var(--mark); color: var(--mark-ink); padding: 1px 3px; border-radius: 2px; }
+.compare-key { font-size: 14px; color: var(--muted); margin: 8px 0 0; }
+/* The reference line: a shaded band with its own heading, set apart from the engines. */
+.compare-line.compare-ref { grid-template-columns: 1fr; gap: 4px; background: var(--bg); border-left: 3px solid var(--record);
+                            padding: 10px 14px 12px; border-bottom: 0; border-radius: 0 6px 6px 0; }
+.compare-ref-head { font-size: 14px; line-height: 1.4; }
+.compare-ref-title { display: block; font-weight: 700; color: var(--ink); }
+.compare-ref-by { display: block; color: var(--muted); }
+.compare-engines-head { font-size: 14px; font-weight: 700; color: var(--muted);
+                        margin: 0; padding: 14px 0 4px; border-bottom: 1px solid var(--rule); }
+@media (max-width: 520px) { .compare-line { grid-template-columns: 1fr; gap: 2px; } .compare-text { font-size: 17px; } }
+
+/* ---- Chart ------------------------------------------------------------------ */
+.chart { position: relative; min-width: 0; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--font-ui); }
+.chart .axis line, .chart .axis path { stroke: var(--rule); }
+.chart .axis text { fill: var(--muted); font-size: 12px; }
+.chart .diagonal { stroke: var(--faint); stroke-dasharray: 4 4; }
+.chart .zone { fill: var(--muted); font-size: 13px; }
+.chart .dot { transition: transform .7s cubic-bezier(.3,.7,.2,1), opacity .3s; cursor: pointer; }
+.chart .dot.hidden { opacity: 0; pointer-events: none; }
+.chart .dot.picked circle { stroke: var(--ink); stroke-width: 2.5; }
+.chart .bar { transition: width .5s cubic-bezier(.3,.7,.2,1), x .5s; }
+.chart-tip { position: absolute; pointer-events: none; background: var(--card); border: 1px solid var(--rule);
+             border-radius: 4px; padding: 6px 9px; font-size: 12px; line-height: 1.4; box-shadow: 0 2px 8px rgb(20 33 61 / .12);
+             max-width: 240px; z-index: 2; }
+.chart-tip[hidden] { display: none; }
+.switch { display: inline-flex; border: 1px solid var(--rule); border-radius: 999px; padding: 3px; background: var(--card); gap: 2px; flex-wrap: wrap; }
+.switch button { font: inherit; font-size: 14px; border: 0; background: none; color: var(--muted); padding: 6px 14px; border-radius: 999px; cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--card); font-weight: 600; }
+
+.bar-list { display: grid; gap: 6px; }
+.bar-row { display: grid; grid-template-columns: minmax(9rem, 17rem) 1fr 3.6rem; gap: 12px; align-items: center;
+           font-size: 14px; border-radius: 3px; }
+.bar-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bar-track { position: relative; height: 20px; border-left: 1px solid var(--faint); }
+.bar-fill { position: absolute; left: 0; top: 4px; height: 12px; width: 0; background: var(--accent);
+            border-radius: 0 2px 2px 0; transition: width .55s cubic-bezier(.3,.7,.2,1); }
+.bar-ci { position: absolute; top: 9px; height: 2px; background: var(--ink); opacity: .55;
+          transition: left .55s cubic-bezier(.3,.7,.2,1), width .55s cubic-bezier(.3,.7,.2,1); }
+.bar-value { font-variant-numeric: tabular-nums; text-align: right; font-weight: 600; }
+.bar-scale .bar-track { border-left: 0; height: 16px; }
+.bar-scale .bar-track span { position: absolute; transform: translateX(-50%); font-size: 11px; color: var(--muted); white-space: nowrap; }
+
+/* Chart.filterBar: one filter for every chart on the page; it stays in view while you scroll. */
+.filter-bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--rule); padding: 8px 0 10px; margin-top: 26px; }
+.filter-bar > summary { cursor: pointer; font-size: 15px; color: var(--accent); min-height: 24px; }
+.filter-bar > summary b { font-weight: 600; }
+.filter-said { color: var(--muted); font-size: 14px; margin-left: 10px; }
+.filter-bar .facet-controls { margin-top: 8px; gap: 8px 20px; }
+.filter-bar .facet-note { margin: 0; font-size: 13.5px; flex-basis: 100%; max-width: none; }
+.filter-reset { font: inherit; font-size: 14px; border: 0; background: none; color: var(--accent); text-decoration: underline; cursor: pointer; padding: 5px 4px; }
+/* On a phone the open bar would fill the screen, so there it stays where it is. */
+@media (max-width: 62rem) { .filter-bar[open] { position: static; } }
+
+/* Chart.facets as dots: one thin line a row, small see-through dots on it, no axis
+   (25 Nov 2026; before, lettered dots stacked in lanes on a scale from zero). */
+.facet-grid.dot-grid { display: block; max-width: 56rem; }
+.dot-row { display: grid; grid-template-columns: minmax(7rem, 9.5rem) minmax(0, 1fr); gap: 4px 18px; align-items: center; border-top: 1px solid var(--rule); }
+.facets .dot-row .facet-title, .facets .facet-title { font: 700 15px/1.3 var(--font-ui); }
+.facets .dot-row .facet-title { margin: 0; }
+.dot-track { position: relative; height: 66px; margin: 0 7.6rem; }
+.dot-range { position: absolute; top: calc(50% - 1px); height: 2px; background: var(--faint); opacity: .5; }
+.dot-pt { position: absolute; top: 50%; width: 15px; height: 15px; border-radius: 50%; background: color-mix(in srgb, var(--c) 50%, transparent);
+  box-shadow: inset 0 0 0 1.75px var(--c); transform: translate(-50%, -50%); cursor: default; transition: left .45s cubic-bezier(.3,.7,.2,1); }
+.dot-pt::after { content: ""; position: absolute; inset: -6px; }
+.dot-pt.lead { box-shadow: inset 0 0 0 1.75px var(--c), 0 0 0 2px var(--bg), 0 0 0 3.5px var(--ink); }
+.dot-pt:hover, .dot-pt:focus-visible { z-index: 2; background: var(--c); }
+.dot-name { position: absolute; font: 14px/1 var(--font-ui); color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; pointer-events: none; transform: translate(-50%, 0); top: 8px; }
+.dot-name b { color: var(--ink); font-weight: 600; }
+.dot-name.is-below { top: auto; bottom: 8px; }
+.dot-name.is-first { top: 50%; transform: translate(calc(-100% - 14px), -50%); }
+.dot-name.is-last { top: 50%; transform: translate(14px, -50%); }
+.dot-said { display: none; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.dot-said.none { display: block; grid-column: 2; padding: 12px 0; font-size: 13px; }
+.dot-legend { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; color: var(--muted); }
+.dot-legend i { display: inline-block; width: 13px; height: 13px; border-radius: 50%; background: color-mix(in srgb, var(--c) 50%, transparent); box-shadow: inset 0 0 0 1.75px var(--c);
+  margin-right: 6px; vertical-align: -1px; }
+.dot-scale { font-size: 14px; color: var(--muted); margin: 8px 0 0; max-width: 46rem; }
+.facets .bar-row.lead .bar-label, .facets .bar-row.lead .bar-value { font-weight: 700; color: var(--ink); }
+@media (max-width: 760px) {
+  .dot-row { grid-template-columns: minmax(0, 1fr); padding: 10px 0 4px; }
+  .dot-row .dot-track { height: 32px; margin: 0 10px; }
+  .dot-row .facet-title { order: -2; }
+  .dot-said, .dot-said.none { display: block; grid-column: 1; order: -1; padding: 0; }
+  .dot-name { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .dot-pt { transition: none; } }
+@media (forced-colors: active) { .dot-pt, .dot-legend i { border: 1px solid CanvasText; } .dot-range { background: CanvasText; } }
+
+/* Chart.facets: filters in one row, then one small panel per data set or engine. */
+.facet-controls { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; margin-top: 18px; }
+.facet-group { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.facet-label { font-size: 13px; color: var(--muted); }
+.facet-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.facet-chip { font: inherit; font-size: 14px; display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px;
+              border: 1px solid var(--control); border-radius: 999px; background: var(--card); color: var(--ink); cursor: pointer; }
+.facet-chip[aria-pressed="false"] { color: var(--muted); border-style: dashed; background: none; }
+.facet-chip i, .facet-title i, .facets .bar-label i { display: inline-block; width: 10px; height: 10px; border-radius: 2px;
+              background: var(--c); flex: none; }
+.facet-chip[aria-pressed="false"] i { background: none; box-shadow: inset 0 0 0 1.5px var(--c); }
+.facet-note { font-size: 15px; color: var(--muted); max-width: 46rem; margin: 12px 0 0; }
+.facet-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr)); gap: 28px 56px; margin-top: 22px; max-width: 64rem; }
+.facet-panel { min-width: 0; }
+.facet-title { font-family: var(--font-ui); font-size: 15px; font-weight: 700; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+.facet-title a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+.facets .bar-row { grid-template-columns: minmax(6rem, 8.5rem) 1fr 3.6rem; cursor: default; }
+.facets .bar-label { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.facets .bar-gap { position: absolute; left: 8px; top: 1px; font-size: 13px; color: var(--muted); white-space: nowrap; }
+.facet-one .facet-chip[aria-pressed="true"] { background: var(--ink); color: var(--card); border-color: var(--ink); font-weight: 600; }
+.facet-one .facet-chip[aria-pressed="false"] { border-style: solid; border-color: var(--rule); color: var(--muted); }
+.facets .bar-row:hover .bar-fill, .facets .bar-row:focus-visible .bar-fill { filter: brightness(1.12); }
+.chart-tip .tip-value { display: block; font-size: 15px; font-variant-numeric: tabular-nums; }
+.chart-tip .tip-what { display: block; color: var(--muted); }
+.chart-tip .tip-line { display: block; margin-top: 3px; }
+@media (max-width: 560px) {
+  .facets .bar-row { grid-template-columns: 6.2rem 1fr 3.2rem; gap: 8px; }
+  .facets .bar-row .bar-label { grid-column: auto; }
+}
+@media (max-width: 560px) {
+  .bar-row { grid-template-columns: 1fr 3.2rem; gap: 2px 10px; }
+  .bar-row .bar-label { grid-column: 1 / -1; }
+  .bar-scale .bar-label { display: none; }
+}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---- Table ------------------------------------------------------------------ */
+.table-wrap { overflow-x: auto; }
+table.sortable { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+table.sortable th, table.sortable td { padding: 6px 10px; border-bottom: 1px solid var(--rule); text-align: left; }
+table.sortable td.num, table.sortable th.num { text-align: right; }
+table.sortable th button { font: inherit; font-weight: 600; font-size: 13px; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; }
+table.sortable th[aria-sort] button { color: var(--ink); }
+table.sortable th[aria-sort="ascending"] button::after { content: " \2191"; }
+table.sortable th[aria-sort="descending"] button::after { content: " \2193"; }
+table.sortable tr.best td { font-weight: 600; }
+
+/* The website's layout, shared by the front page and every data-set page.
+   Colours, type and the widgets' own styles come from web/widget/tokens.css. */
+:root {
+  --t2010: #4063a8; --t2017: #b5532a; --t2021: #5f7f2a; --t2025: #8a4f9e;
+  --measure: 42rem; --wide: 70rem;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --t2010: #87a6e8; --t2017: #ec9468; --t2021: #a8c46a; --t2025: #c99adb; } }
+:root[data-theme="dark"] { --t2010: #87a6e8; --t2017: #ec9468; --t2021: #a8c46a; --t2025: #c99adb; }
+
+body { font: 17px/1.6 var(--font-ui); }
+.wrap { max-width: var(--wide); margin: 0 auto; padding: 20px max(16px, env(safe-area-inset-right, 0px)) 80px max(16px, env(safe-area-inset-left, 0px)); }
+.column { max-width: var(--measure); }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.12; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.2rem, 5vw, 3.7rem); max-width: 22ch; letter-spacing: -.015em; margin-top: 28px; }
+h1:focus { outline: none; }
+h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin-top: 80px; }
+h3 { font-size: 1.2rem; margin-top: 32px; }
+p { margin: 14px 0 0; }
+.lede { font-family: var(--font-display); font-size: 1.3rem; line-height: 1.5; color: var(--muted); max-width: 40rem; margin-top: 18px; }
+.about { font-size: 15px; color: var(--muted); margin: 0; }
+.stat-hint { display: block; font: 400 13px/1.4 var(--font-ui); color: var(--muted); margin-top: 2px; }
+.source { font-size: 14px; color: var(--muted); margin-top: 10px; }
+.source code, code { font-family: var(--font-code); font-size: .88em; }
+a { color: var(--accent); text-underline-offset: 3px; }
+.num { font-variant-numeric: tabular-nums; }
+.hint { font-size: 15px; color: var(--muted); margin-top: 10px; }
+
+/* ---- the bar across the top: web/widget/menu.js ------------------------------ */
+.skip-link { position: absolute; left: -999px; top: 8px; z-index: 60; background: var(--card); color: var(--accent); padding: 10px 14px; border-radius: 8px; }
+.skip-link:focus { left: 12px; }
+.site-nav { font-size: 16px; }
+.site-nav a { color: var(--ink); text-decoration: none; }
+.site-nav a:hover { color: var(--accent); }
+.nav-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 26px; }
+.site-nav .home { font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; margin-right: auto; line-height: 1.2; }
+.nav-groups, .nav-pages { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 26px; }
+.nav-groups a { display: block; padding: 10px 0; font-weight: 600; }
+.nav-groups a[aria-current] { box-shadow: inset 0 -3px 0 var(--accent); }
+.site-nav .nav-sign a { display: block; padding: 10px 0; color: var(--accent); }
+.nav-row { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin-top: 4px; font-size: 15px; }
+.site-nav .nav-row a { display: block; padding: 9px 0; color: var(--muted); }
+.site-nav .nav-row a:hover { color: var(--accent); }
+.site-nav .nav-row a[aria-current] { color: var(--ink); font-weight: 700; }
+.nav-all { display: none; }
+.menu-toggle { display: none; font: inherit; font-size: 16px; min-height: 44px; padding: 0 18px; border: 1.5px solid var(--control); border-radius: 999px; background: var(--card); color: var(--ink); cursor: pointer; }
+@media (max-width: 760px) {
+  .nav-groups, .nav-sign { display: none; }
+  .menu-toggle { display: inline-block; }
+  .site-nav.open .nav-all { display: block; border-top: 1px solid var(--rule); margin-top: 10px; }
+  .site-nav.open .nav-row { display: none; }
+  .nav-all p { margin: 14px 0 0; font-weight: 700; }
+  .nav-all ul { list-style: none; margin: 0; padding: 0 0 0 14px; }
+  .nav-all a { display: block; padding: 10px 0; }
+  .nav-all a[aria-current] { font-weight: 700; }
+  /* The group's pages: one line that scrolls sideways, not a stack. */
+  .nav-pages { flex-wrap: nowrap; overflow-x: auto; }
+  .site-nav .nav-row a { white-space: nowrap; padding: 12px 0; }
+}
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 14px 24px; margin-top: 24px; max-width: 56rem; }
+.facts div { font-size: 15px; color: var(--muted); }
+.facts b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 2rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* ---- where it goes wrong: four kinds, each a sheet of cards ------------------- */
+.kinds-index { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.kinds-index a { display: inline-block; border: 1.5px solid var(--control); border-radius: 999px; padding: 7px 14px; font-size: 15px; text-decoration: none; color: var(--ink); background: var(--card); }
+.kinds-index a:hover { border-color: var(--accent); }
+.kinds-index small { color: var(--muted); margin-left: 6px; font-variant-numeric: tabular-nums; }
+.kind-section { margin-top: 56px; scroll-margin-top: 16px; }
+.kind-section > h3 { font-size: clamp(1.3rem, 2.2vw, 1.6rem); margin-top: 0; }
+.kind-section .why { max-width: var(--measure); }
+/* A section's point in one sentence, then the detail smaller (13 Nov: "too text intensive"). */
+.headline { font: 500 clamp(20px, 2.2vw, 25px)/1.35 var(--font-display); color: var(--ink); max-width: 46rem; margin: 10px 0 0; }
+.small { font-size: 16px; line-height: 1.55; color: var(--muted); }
+details.more { margin-top: 8px; font-size: 15px; color: var(--muted); }
+details.more summary { cursor: pointer; color: var(--accent); width: max-content; }
+details.more p { margin: 6px 0 0; line-height: 1.55; }
+.kind-counts { max-width: 40rem; margin-top: 14px; }
+.kind-empty { color: var(--muted); font-style: italic; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 31rem), 1fr)); gap: 18px; margin-top: 20px; }
+/* A card's colour says its kind of error (13 Oct), on its top edge and its label. */
+.failure-card { --kind: var(--diff); background: var(--card); border: 1px solid var(--rule); border-top: 4px solid var(--kind); border-radius: 12px;
+                padding: 18px 22px; display: grid; gap: 12px; min-width: 0; align-content: start; }
+.failure-card[data-kind="meaning"] { --kind: var(--e-meaning); }
+.failure-card[data-kind="invented"] { --kind: var(--e-invented); }
+.failure-card[data-kind="edits"] { --kind: var(--e-edits); }
+.failure-card[data-kind="skips"] { --kind: var(--e-skips); }
+.failure-card .card-kind { font-size: 15px; font-weight: 700; color: var(--kind); margin: 0; }
+/* "Error type: negation error": the type holds its definition (cards.js, kindLine). */
+.failure-card .card-kind button.stat { white-space: nowrap; }
+.failure-card .card-kind .stat-tip { font-weight: 400; }
+.failure-card .card-kind button.stat:hover, .failure-card .card-kind button.stat[aria-expanded="true"] { color: var(--kind); text-decoration-style: solid; }
+.failure-card h3 { margin: 0; font-size: 1.35rem; font-weight: 600; }
+.failure-card .card-where { font-size: 15px; color: var(--muted); margin: 0; }
+.failure-card .card-note { font-size: 17px; margin: 0; }
+/* The one sentence on every card, under the transcripts (6 Dec 2026). */
+.failure-card .card-explain { font-size: 17px; line-height: 1.5; margin: 0; max-width: 40rem; }
+.failure-card .card-heard { font-size: 14px; color: var(--muted); margin: 0; }
+.failure-card mark:empty::before { content: "nothing here"; font-family: var(--font-ui); font-size: 14px; }
+.failure-card mark:empty { background: transparent; border: 1px dashed var(--muted); color: var(--muted); }
+.card-share { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0; font-size: 14px; }
+.share-card { font: inherit; font-size: 15px; min-height: 36px; padding: 0 14px; border: 1.5px solid var(--control); border-radius: 999px; background: var(--card); color: var(--accent); cursor: pointer; }
+.share-card:hover { border-color: var(--accent); }
+.share-said { color: var(--muted); }
+.share-said:empty { display: none; }
+.cards.single { grid-template-columns: minmax(0, 48rem); }
+.more-cards { font: inherit; font-size: 16px; margin-top: 16px; border: 1.5px solid var(--control); background: var(--card); color: var(--accent); border-radius: 999px; padding: 9px 18px; cursor: pointer; }
+
+/* ---- the front page's opening: one failure, large ----------------------------- */
+.feature { margin-top: 30px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 20rem); gap: 24px 40px; align-items: start; }
+.feature .failure-card { border-left-width: 4px; padding: 20px 24px 20px 26px; }
+.feature .failure-card h3 { font-size: 1.4rem; }
+.feature .failure-card .compare-text { font-size: 17px; }
+.feature aside { border-left: 2px solid var(--diff); padding-left: 18px; font-size: 15px; }
+.feature aside b { display: block; font-family: var(--font-display); font-weight: 400; font-size: clamp(2.6rem, 6vw, 3.6rem); line-height: 1; font-variant-numeric: tabular-nums; }
+@media (max-width: 860px) { .feature { grid-template-columns: 1fr; } }
+
+.kind-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 18px 28px; margin-top: 22px; }
+.kind-grid > div { border-top: 4px solid var(--kind, var(--ink)); padding-top: 10px; font-size: 16px; }
+.kind-grid > div[data-kind="opposite"], .kind-grid > div[data-kind="meaning"] { --kind: var(--e-meaning); }
+.kind-grid > div[data-kind="fact"] { --kind: var(--e-fact); }
+.kind-grid > div[data-kind="invented"] { --kind: var(--e-invented); }
+.kind-grid > div[data-kind="skips"] { --kind: var(--e-skips); }
+.kind-grid > div[data-kind="edits"] { --kind: var(--e-edits); }
+.kind-grid b { display: block; font-family: var(--font-display); font-weight: 600; font-size: 1.3rem; margin-bottom: 4px; }
+.kind-grid ul { list-style: none; padding: 0; margin: 10px 0 0; font-size: 15px; display: grid; gap: 2px; }
+.kind-grid li { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px dotted var(--rule); }
+.kind-grid li span:last-child { font-variant-numeric: tabular-nums; color: var(--muted); }
+
+/* The data sets: the corpus's name large, what it is beneath (14 Nov 2026). */
+.datasets { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0 28px; margin-top: 22px; border-top: 2px solid var(--ink); }
+.dataset-card { display: grid; gap: 4px; align-content: start; padding: 18px 0 20px; color: var(--ink); border-bottom: 1px solid var(--rule); }
+.dataset-card .name { font-family: var(--font-display); font-weight: 600; font-size: 2rem; line-height: 1.05; color: var(--ink); text-decoration: none; }
+.dataset-card .name:hover { color: var(--accent); }
+.dataset-card .what { font-size: 17px; font-weight: 700; color: var(--muted); }
+.dataset-card span { font-size: 15px; color: var(--muted); }
+.dataset-card p { margin: 6px 0 4px; font-size: 16px; }
+.dataset-card .go { color: var(--accent); font-size: 16px; padding: 4px 0; }
+
+/* ---- the front page's opening: listen first (14 Nov 2026) ---------------------- */
+/* 4 Dec 2026 (Noah): the first clip is a standard card (web/widget/cards.js), so the big
+   round button and the wide waveform that were here are gone. */
+#hero { margin-top: 30px; }
+.wave .bar { fill: var(--faint); opacity: .55; }
+.wave .bar.done { fill: var(--accent); opacity: 1; }
+.wave .err { fill: var(--mark); }
+.wave svg { display: block; width: 100%; cursor: pointer; }
+.card-wave { margin: 12px 0 6px; }
+.card-wave svg { height: 44px; }
+@media (max-width: 600px) {
+  .lede { font-size: 1.1rem; margin-top: 12px; }
+  .about { font-size: 14px; }
+  h1 { margin-top: 18px; }
+}
+
+/* ---- the Supreme Court's Figure 1 --------------------------------------------- */
+.hero-tools { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-top: 22px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 23rem); gap: 28px 40px; margin-top: 22px; align-items: start; }
+.tally { border-left: 2px solid var(--diff); padding-left: 18px; }
+.tally .big { font-family: var(--font-display); font-size: clamp(3.2rem, 8vw, 5rem); line-height: 1; font-variant-numeric: tabular-nums; display: block; }
+.tally .of { font-size: 1.05rem; margin-top: 6px; }
+.tally .why { font-size: 14px; color: var(--muted); margin-top: 14px; }
+.who-qwen3 { color: var(--qwen3); font-weight: 600; }
+.who-whisper { color: var(--whisper); font-weight: 600; }
+.terms { display: flex; flex-wrap: wrap; gap: 6px; }
+.terms button { font: inherit; font-size: 13px; border: 1px solid var(--rule); background: var(--card); color: var(--ink); border-radius: 999px; padding: 4px 11px; cursor: pointer; }
+.terms button[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); font-weight: 600; }
+.terms .chip { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; background: var(--c); }
+.listen-box { margin-top: 22px; background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 14px 16px; display: grid; gap: 10px; }
+.listen-box:empty { display: none; }
+.listen-box h3 { margin: 0; font-size: 1.05rem; }
+.listen-box .meta { font-size: 13px; color: var(--muted); margin: 0; }
+#figure { max-width: 40rem; }
+@media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 16px 28px; margin-top: 20px; max-width: 52rem; }
+.rules div { border-top: 2px solid var(--ink); padding-top: 10px; font-size: 15px; }
+.rules b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 1.15rem; margin-bottom: 4px; }
+
+/* ---- how much is done ------------------------------------------------------- */
+.coverage { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 10px; margin-top: 18px; }
+.term-cell { font: inherit; text-align: left; background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 10px 12px; display: grid; gap: 5px; color: var(--ink); }
+button.term-cell { cursor: pointer; }
+button.term-cell:hover { border-color: var(--accent); }
+.term-cell .year { font-family: var(--font-display); font-size: 1.15rem; }
+.term-cell .n { font-size: 12px; color: var(--muted); }
+.meter { height: 5px; background: var(--rule); border-radius: 3px; overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--c); }
+.key { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 12px; }
+.key span::before { content: ""; display: inline-block; width: 14px; height: 5px; border-radius: 3px; background: var(--c); margin-right: 6px; vertical-align: 2px; }
+
+.switch-row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-top: 18px; }
+.roadmap { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 6px; }
+.roadmap li { display: grid; grid-template-columns: 5rem 1fr; gap: 10px; font-size: 16px; }
+.roadmap .state { font-size: 14px; color: var(--muted); padding-top: 2px; }
+.roadmap li.done .state { color: var(--done); font-weight: 600; }
+footer { margin-top: 90px; border-top: 1px solid var(--rule); padding-top: 16px; font-size: 14px; color: var(--muted); max-width: var(--measure); }
+footer p { margin: 6px 0 0; }
+
+/* ---- the link to the data set, the big picture, who wrote the record ---------- */
+.go-source { margin-top: 20px; }
+.source-button { display: inline-block; border: 1.5px solid var(--accent); border-radius: 999px; padding: 9px 18px; font-weight: 700; text-decoration: none; background: var(--accent-soft); }
+.source-button::after { content: " ↗"; }
+/* The way into the whole recordings (18 Nov 2026): filled, so it is the first thing to press. */
+.go-source { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.listen-button { display: inline-block; border-radius: 999px; padding: 10px 20px; font-weight: 700; text-decoration: none; background: var(--accent); color: var(--on-accent, #fff); border: 1.5px solid var(--accent); }
+.listen-button::before { content: "▶\FE0E  "; }
+.listen-button.text-only::before { content: none; }
+.listen-button:hover { filter: brightness(1.08); }
+.listen-button.big { font-size: 1.15rem; padding: 14px 26px; }
+.whole-panel { background: var(--accent-soft); border-radius: 16px; padding: 26px clamp(18px, 3vw, 34px); margin-top: 36px; }
+.whole-panel h2 { margin-top: 0; }
+.whole-panel #whole-text { max-width: 46rem; font-size: 17px; }
+.whole-panel .facts { margin: 8px 0 14px; }
+.big-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 24px 40px; margin-top: 26px; }
+.big-grid > div { min-width: 0; }
+@media (min-width: 64rem) { .big-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } }
+.big-grid h3 { margin-top: 0; }
+.big-grid .table-wrap, .big-grid table { margin-top: 10px; }
+#classes { overflow-x: auto; }
+.plain-bars { margin-top: 12px; }
+.plain-bars .bar-row { grid-template-columns: minmax(5rem, 8rem) 1fr 4rem; }
+.truth { margin-top: 70px; background: var(--card); border: 1px solid var(--rule); border-left: 4px solid var(--record); border-radius: 12px; padding: 4px 24px 20px; max-width: 52rem; }
+.truth h2 { margin-top: 18px; font-size: clamp(1.3rem, 2.2vw, 1.6rem); }
+.truth ul { margin: 12px 0 0; padding-left: 20px; display: grid; gap: 4px; }
+.truth-small { font-size: 15px; color: var(--muted); }
+.truth-small b { color: var(--ink); font-weight: 600; }
+
+/* ---- back to the top ------------------------------------------------------------ */
+/* Small and round, and the page ends with room for it, so it never sits on the last words. */
+.to-top { position: fixed; right: max(12px, env(safe-area-inset-right, 0px)); bottom: 14px; z-index: 20; font: inherit; font-size: 0; width: 44px; height: 44px;
+          border: 1.5px solid var(--control); background: var(--card); color: var(--accent); border-radius: 50%; padding: 0; cursor: pointer; box-shadow: 0 2px 8px rgb(20 33 61 / .15); }
+.to-top::before { content: "\2191"; font-size: 20px; font-weight: 700; }
+body:has(.to-top) .wrap { padding-bottom: 96px; }
+.to-top:hover { border-color: var(--accent); }
+.to-top[hidden] { display: none; }
+.dataset-card .go + .go { margin-top: -2px; }
+.across { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.across .source-button::after { content: none; }
+
+/* ---- who made what, under what licence ------------------------------------------- */
+.credit-list { display: grid; gap: 16px; margin-top: 12px; font-size: 15px; color: var(--muted); max-width: var(--measure); }
+.credit-one h3 { font-size: 16px; margin: 0; color: var(--ink); }
+.credit-one p { margin: 4px 0 0; }
+.credit-one ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 4px; }
+.credit-one summary { cursor: pointer; margin-top: 6px; color: var(--accent); }
+
+/* A statistic inside a sentence (site.js, rich()): dotted underline; its detail opens in
+   a small box above the line. */
+button.stat { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: help;
+  text-decoration: underline dotted; text-decoration-color: var(--accent); text-underline-offset: 0.2em;
+  text-decoration-thickness: 1.5px; display: inline; line-height: inherit; letter-spacing: inherit; }
+button.stat:hover, button.stat[aria-expanded="true"] { color: var(--accent); }
+button.stat:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.stat-tip { position: fixed; z-index: 50; box-sizing: border-box; padding: 10px 12px; border-radius: 6px;
+  background: var(--card); color: var(--ink); border: 1px solid var(--rule); box-shadow: 0 6px 20px rgb(0 0 0 / 0.18);
+  font: 400 0.85rem/1.45 var(--font-ui); text-align: left; letter-spacing: normal; text-transform: none; }
+.stat-tip[hidden] { display: none; }
+.stat-tip a { color: var(--accent); }
+.dataset-card .listen-button { justify-self: start; margin: 8px 0 4px; }
+
+/* Data sets and speech engines named in the text (site.js nameTags, 18 Nov 2026). */
+.name-tag { border-radius: 4px; padding: 0 .18em; white-space: nowrap; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.name-tag.dataset { background: var(--tag-dataset); }
+.name-tag.engine { background: var(--tag-engine); }
+.name-tag.engine::before { content: ""; display: inline-block; width: .5em; height: .5em; border-radius: 50%;
+  background: var(--dot, var(--muted)); margin-right: .28em; vertical-align: .08em; }
+a .name-tag { text-decoration: inherit; }
+@media (forced-colors: active) { .name-tag { border: 1px solid CanvasText; } }
+
+/* The front page's diagram (19 Nov 2026, Noah): the recording goes to a person and to an
+   algorithm, each writes a transcript, and you compare them with the audio. Left to right
+   on a wide screen; top to bottom on a phone, the two paths side by side. */
+.flow { margin: 28px 0 8px; max-width: 64rem; }
+.flow-grid { display: grid; align-items: stretch; gap: 10px 0;
+  grid-template-columns: minmax(0, 1.1fr) 40px minmax(0, 1fr) 34px minmax(0, 1fr) 40px minmax(0, 1fr);
+  grid-template-areas: "rec fork person a1 hdoc join you" "rec fork machine a2 mdoc join you"; }
+.flow-node { display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; border-radius: 10px;
+  background: var(--card); border: 1px solid var(--rule); font-size: 14px; line-height: 1.35; color: var(--ink); }
+.flow-node b { font-size: 15.5px; font-weight: 700; }
+.flow-node span { color: var(--muted); }
+.flow-icon { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7;
+  stroke-linecap: round; stroke-linejoin: round; color: var(--muted); margin-bottom: 2px; }
+.flow-rec { grid-area: rec; justify-content: center; }
+.flow-person { grid-area: person; }
+.flow-machine { grid-area: machine; background: var(--tag-engine); border-color: transparent; }
+.flow-human-doc { grid-area: hdoc; }
+.flow-machine-doc { grid-area: mdoc; background: var(--tag-engine); border-color: transparent; }
+.flow-you { grid-area: you; justify-content: center; text-decoration: none; background: var(--accent-soft);
+  border: 1.5px solid var(--accent); }
+.flow-you b, .flow-you .flow-icon { color: var(--accent); }
+.flow-you:hover { border-width: 2px; }
+.flow-you:hover b { text-decoration: underline; }
+.flow-fork, .flow-join, .flow-arrow { fill: none; stroke: var(--faint); stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.flow-fork { grid-area: fork; width: 100%; height: 100%; }
+.flow-join { grid-area: join; width: 100%; height: 100%; }
+.flow-arrow { width: 100%; height: 12px; align-self: center; }
+.flow-arrow.a1 { grid-area: a1; } .flow-arrow.a2 { grid-area: a2; }
+.flow .narrow { display: none; }
+.flow-cap { font-size: 16px; line-height: 1.55; color: var(--muted); max-width: 46rem; margin-top: 16px; }
+@media (max-width: 700px) {
+  .flow-grid { gap: 0 10px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "rec rec" "fork fork" "person machine" "a1 a2" "hdoc mdoc" "join join" "you you"; }
+  .flow .wide { display: none; }
+  .flow .narrow { display: block; }
+  .flow-fork, .flow-join { height: 30px; }
+  .flow-arrow { transform: rotate(90deg); width: 24px; height: 24px; justify-self: center; margin: 2px 0; }
+  .flow-node { font-size: 13.5px; padding: 10px 12px; }
+  .flow-cap { font-size: 15px; }
+}
+@media (forced-colors: active) { .flow-node { border: 1px solid CanvasText; } }
+
+/* "ground truth" on a card's reference line: in quotes, italic, with a hover note that a
+   person made it and may be wrong (Noah, 20 Nov 2026). */
+.compare-ref-title button.stat { font-style: italic; font-weight: inherit; }
+
+/* ---- 25 Nov 2026: cards first, then graphs, then writing ------------------------ */
+/* The card: title, player, the two transcripts, two buttons; the rest folds. */
+.cards { align-items: start; }
+.card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 4px 0 0; font-size: 15px; }
+.card-context { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; background: var(--accent); color: var(--on-accent);
+  font: 600 15px/1.2 var(--font-ui); text-decoration: none; }
+.card-context:hover { text-decoration: underline; }
+.card-actions .share-card { min-height: 40px; }
+.card-about { font-size: 15px; color: var(--muted); }
+.card-about > summary { cursor: pointer; color: var(--accent); width: max-content; padding: 4px 0; }
+.card-about p { margin: 6px 0 0; line-height: 1.5; max-width: 40rem; color: var(--ink); }
+.card-about p.card-where { color: var(--muted); }
+.listen-controls .label:empty { display: none; }
+
+/* A finding's page, and the pages made of short sections. */
+.prose > p, .prose > ul { max-width: var(--measure); }
+.prose > h2 { margin-top: 60px; }
+.prose > ul { padding-left: 1.1em; }
+.prose > ul li { margin-top: 10px; }
+.prose > .cards { max-width: 66rem; }
+.prose > .cards:has(> :only-child) { grid-template-columns: minmax(0, 46rem); }
+.answer { font: 400 1.3rem/1.5 var(--font-display); max-width: 42rem; margin-top: 18px; }
+.next-page { margin-top: 60px; border-top: 1px solid var(--rule); padding-top: 18px; }
+
+/* One sentence, as the score sees it. */
+.scored { margin: 26px 0 0; max-width: 54rem; }
+.scored-how { font-size: 14px; color: var(--muted); margin: 0 0 8px; max-width: none; }
+.scored-words { font: 400 clamp(1.15rem, 2.2vw, 1.5rem)/1.75 var(--font-transcript); color: var(--ink); margin: 10px 0 0; }
+.scored-words .missed { background: var(--mark); color: var(--mark-ink); padding: 1px 6px; border-radius: 3px; text-decoration: line-through; text-decoration-color: var(--strike); text-decoration-thickness: 2px; }
+.scored-words .missed.now { box-shadow: 0 0 0 3px var(--now); }
+.scored-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 8px 40px; margin-top: 18px; }
+.scored-two p { margin: 0; padding-top: 12px; border-top: 3px solid var(--done); color: var(--muted); font-size: 16px; line-height: 1.5; max-width: none; }
+.scored-two .harm { border-top-color: var(--e-meaning); }
+.scored-two b { display: block; font: 500 1.3rem/1.3 var(--font-display); color: var(--ink); }
+
+/* Lists of pages: what is in a group, and what each is for. */
+.page-list { max-width: 60rem; margin: 26px 0 0; }
+.page-list > div { display: grid; grid-template-columns: minmax(11rem, 17rem) minmax(0, 1fr); gap: 2px 32px; border-top: 1px solid var(--rule); padding: 18px 0; }
+.page-list dt { font: 500 1.3rem/1.25 var(--font-display); }
+.page-list dd { margin: 0; color: var(--muted); }
+.page-list dd > span { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin-top: 10px; }
+.page-list dd > span a { white-space: nowrap; }
+@media (max-width: 640px) { .page-list > div { grid-template-columns: 1fr; } }
+/* Highlights first, the whole recordings a quieter second (Noah, 25 Nov). */
+a.main-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 17px; text-decoration: none; }
+a.main-link:hover { text-decoration: underline; }
+a.quiet-link { font-size: 15px; color: var(--muted); }
+
+/* Where a card's link lands in a whole recording. */
+.word.m-here { outline: 3px solid var(--proof); outline-offset: 2px; border-radius: 3px; }
+
+.solo .share-link { display: none; }
+.solo h1 { font-size: clamp(1.5rem, 3vw, 2.1rem); margin-bottom: 4px; }
+.solo #how h2 { margin-top: 48px; font-size: clamp(1.3rem, 2.2vw, 1.6rem); }
+/* How to read it: a key drawn with the card's own marks (20 Nov 2026), the same as on the
+   data-set pages. */
+.card-key { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 8px; font-size: 15px; color: var(--muted); }
+.card-key li { display: grid; grid-template-columns: 6.6rem minmax(0, 1fr); gap: 10px; align-items: baseline; }
+.card-key .sw { justify-self: start; white-space: nowrap; color: var(--ink); font-family: var(--font-transcript); font-size: 16px; }
+.card-key .sw.ref { display: inline-block; background: var(--bg); border-left: 3px solid var(--record); padding: 0 8px; font-family: var(--font-ui); font-size: 13px; font-weight: 700; }
+.card-key .soft { background: var(--mark-soft); padding: 0 4px; border-radius: 2px; }
+.card-key .sw.btn { font-family: var(--font-ui); font-size: 13px; padding: 2px 10px; min-height: 0; line-height: 1.4; pointer-events: none; }
+</style>
+
+<!-- One card on a page of its own, so it can be shared (18 Nov 2026). Filled by
+     tools/build_site.py, card_pages(); the address stays the same from build to build
+     (findings/site/card-ids.csv), and a card no longer shown keeps its page with a note. -->
+<div class="wrap solo">
+  <nav class="site-nav" id="nav" aria-label="Pages"></nav>
+  <h1 id="head" style="margin-top: 18px"></h1>
+  <p class="about" id="from"></p>
+  <details class="more column" id="about-more"><summary>About this project</summary>
+    <p>A capstone on speech recognition (CUNY SPS, DATA 698, fall 2026). It compares AI speech engines with the transcripts people made for the same recordings.</p></details>
+  <div class="cards single" id="card"></div>
+
+  <section class="column" id="how">
+    <h2>How to read it</h2>
+    <ul class="card-key" id="card-key">
+      <li><span class="sw ref">Reference</span><span>The human transcript that came with the recording, with the words in question highlighted.</span></li>
+      <li><span class="sw"><span class="proof-ring">word</span></span><span>The engine's error the card is about.</span></li>
+      <li><span class="sw"><span class="proof-gap" role="img" aria-label="a small red circle"></span></span><span>Where the engine left words out.</span></li>
+      <li><span class="sw"><span class="soft">word</span></span><span>Other words that differ from the human transcript.</span></li>
+      <li id="key-play"><span class="sw btn" aria-hidden="true">▶ 16 seconds</span><span>Plays the clip. The words light up as they are spoken.</span></li>
+    </ul>
+    <details class="more"><summary>More</summary><p id="how-text"></p></details>
+    <p id="more"></p>
+  </section>
+
+  <footer><p id="credit"></p><p id="built"></p></footer>
+</div>
+
+<script>
+// Listen: play a clip at a choice of lengths, with each word highlighted as it is
+// spoken. Written once here and inlined by every page that plays audio (the
+// listening bench, the website), so it works the same everywhere.
+//
+//   const p = Listen.create(card, {
+//     clip: "clips/x.mp3",
+//     views: [{key: "short", label: "16 seconds", from: 7.5, to: 23.5, note: ""}, ...],
+//     view: "short",                     // the one in use to begin with
+//     onPlayed: key => {},               // a view, or "word" for a clicked word
+//     onStatus: (text, cls) => {},       // a clip that will not load or play
+//     onState: playing => {},            // started or stopped (the front page's big button)
+//     onTime: t => {},                   // each frame while playing (its waveform)
+//   });
+//   card.append(p.controls());           // the buttons
+//   line.append(...p.words({t: "...", w: [[word, start, end, off], ...]}));
+//
+// Times are seconds from the start of the clip. A word with a fourth item of 1
+// differs from the record and is highlighted; 2 marks the
+// record's words the card is about. Only the words inside the view in use are
+// shown, so choosing a longer view shows more of the text. With no clip (audio
+// that may not be shared) the buttons only change how much text is shown.
+// One audio element serves the whole page; starting one player stops the others.
+
+const Listen = (() => {
+  const audio = document.createElement("audio");
+  audio.preload = "auto";
+  document.body.append(audio);
+  let active = null;
+  let frame = null;
+
+  const clean = s => (s || "").split(/\s+/).filter(Boolean).join(" ");
+  function el(tag, attrs = {}, ...kids) {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    for (const k of kids) n.append(k);
+    return n;
+  }
+
+  function create(root, opts) {
+    const p = {
+      root, opts,
+      view: opts.view || (opts.views[0] && opts.views[0].key),
+      stopAt: null,
+      timed: [],
+      buttons: {},
+      playing: null,
+      status: null,
+    };
+    root.dataset.view = p.view;
+
+    // `label` is text or an element (the bench adds its keyboard keys to it).
+    p.controls = (label = "Play") => {
+      const box = el("div", { class: "listen-controls" + (opts.clip ? "" : " text-only"), role: "group", "aria-label": typeof label === "string" ? label : "Play" });
+      if (label) box.append(el("span", { class: "label" }, label));
+      for (const v of opts.views) {
+        // With audio, a button is pressed only while it plays (it then stops it); the
+        // length in use is marked "chosen". Without audio the buttons choose how much
+        // text shows, so pressed means chosen.
+        const b = el("button", { class: "btn" + (v.key === p.view ? " chosen" : ""), type: "button", "data-play": v.key,
+                                 "aria-pressed": String(opts.clip ? false : v.key === p.view) },
+          v.label, el("small", {}, v.note || ""));
+        // The length that is playing stops when pressed again.
+        b.addEventListener("click", () => {
+          if (active === p && p.view === v.key && !audio.paused) stop();
+          else p.play(v.key);
+        });
+        p.buttons[v.key] = b;
+        box.append(b);
+      }
+      p.playing = el("span", { class: "playing", "aria-live": "polite" });
+      p.status = el("span", { class: "listen-status", role: "status" });
+      box.append(p.playing, p.status);
+      return box;
+    };
+
+    // One span per word, with its time in the clip; plain text where there are
+    // no times or they don't cover every word (the record has none).
+    p.words = seg => {
+      const text = clean(seg.t !== undefined ? seg.t : (seg.w || []).map(w => w[0]).join(" "));
+      if (!seg.w || seg.w.length !== text.split(" ").length) return [text];
+      const out = [];
+      seg.w.forEach(([word, s, e, off], i) => {
+        const span = el("span", { class: "word" + (off === 1 ? " off" : off === 2 ? " passage" : ""), "data-s": s, "data-e": e }, word);
+        if (outside(s)) span.classList.add("outside");
+        span.addEventListener("click", () => p.playFrom(s));
+        if (i) out.push(" ");
+        out.push(span);
+      });
+      return out;
+    };
+
+    // Whether a word at clip time s falls outside the view in use.
+    const outside = s => {
+      const v = opts.views.find(x => x.key === p.view);
+      return v ? (s < v.from - 0.05 || s >= v.to) : false;
+    };
+    p.fit = () => root.querySelectorAll(".word[data-s], .proof-ring[data-s], .proof-gap[data-s]").forEach(n => n.classList.toggle("outside", outside(Number(n.dataset.s))));
+
+    p.setNote = (key, text) => {
+      const small = p.buttons[key] && p.buttons[key].querySelector("small");
+      if (small) small.textContent = text;
+    };
+
+    p.play = key => {
+      const v = opts.views.find(x => x.key === key);
+      if (!v) return;
+      p.view = key;
+      root.dataset.view = key;
+      Object.entries(p.buttons).forEach(([k, b]) => {
+        b.classList.toggle("chosen", k === key);
+        if (!opts.clip) b.setAttribute("aria-pressed", String(k === key));
+      });
+      p.fit();
+      if (opts.clip) start(p, v.from, v.to);
+      if (opts.onPlayed) opts.onPlayed(key);
+    };
+
+    // Clicking a word plays from it to the end of the view in use.
+    p.playFrom = t => {
+      if (!opts.clip) return;
+      const v = opts.views.find(x => x.key === p.view) || opts.views[0];
+      start(p, t, Math.max(v.to, t + 3));
+      if (opts.onPlayed) opts.onPlayed("word");
+    };
+    return p;
+  }
+
+  function say(p, text, cls) {
+    if (p.opts.onStatus) p.opts.onStatus(text, cls);
+    else if (p.status) p.status.textContent = text;
+  }
+
+  // play() is called right away, inside the click: some browsers refuse it once
+  // the page has waited for the file to load first. Setting the time before the
+  // file loads is allowed; the browser jumps there as soon as it can.
+  function start(p, from, to) {
+    if (active && active !== p) clear(active);
+    active = p;
+    p.timed = [...p.root.querySelectorAll(".word")].map(n => [n, Number(n.dataset.s), Number(n.dataset.e)]);
+    if (p.status) p.status.textContent = "";
+    if (!audio.src.endsWith(p.opts.clip)) audio.src = p.opts.clip;
+    audio.currentTime = from;
+    p.stopAt = to;
+    audio.play().catch(e => {
+      // Moving on mid-load interrupts play(); that isn't a failure.
+      if (e.name !== "AbortError") say(p, "The clip didn't play (" + e.name + ": " + e.message + ").", "bad");
+    });
+  }
+
+  function clear(p) {
+    p.timed.forEach(([n]) => n.classList.remove("now"));
+    if (p.playing) p.playing.textContent = "";
+    Object.values(p.buttons).forEach(b => { b.classList.remove("is-playing"); if (p.opts.clip) b.setAttribute("aria-pressed", "false"); });
+    if (p.opts.onState) p.opts.onState(false);
+  }
+
+  function tick() {
+    if (!active) { frame = null; return; }
+    // Paused since the last frame: one more pass would light a word again and leave it.
+    if (audio.paused) { clear(active); frame = null; return; }
+    const t = audio.currentTime;
+    // A short grace after each word's end keeps the highlight from flickering
+    // off in the small gaps between words.
+    for (const [n, s, e] of active.timed) n.classList.toggle("now", t >= s && t < e + 0.12);
+    if (active.opts.onTime) active.opts.onTime(t);
+    frame = requestAnimationFrame(tick);
+  }
+
+  audio.addEventListener("error", () => {
+    if (!active) return;
+    const why = { 1: "loading was stopped", 2: "network error", 3: "the file couldn't be decoded", 4: "the file wasn't found or isn't allowed here" };
+    say(active, "The clip didn't load: " + (why[audio.error && audio.error.code] || "unknown error") + ". Tried " + audio.src, "bad");
+  });
+  audio.addEventListener("timeupdate", () => {
+    if (active && active.stopAt !== null && audio.currentTime >= active.stopAt) { audio.pause(); active.stopAt = null; }
+  });
+  audio.addEventListener("play", () => {
+    if (active && active.playing) active.playing.textContent = "Playing. Press the button again to stop.";
+    if (active) {
+      const b = active.buttons[active.view];
+      if (b) { b.classList.add("is-playing"); b.setAttribute("aria-pressed", "true"); }
+      if (active.opts.onState) active.opts.onState(true);
+    }
+    if (!frame) frame = requestAnimationFrame(tick);
+  });
+  audio.addEventListener("pause", () => { if (active) clear(active); });
+
+  function stop() {
+    audio.pause();
+    if (active) { active.stopAt = null; clear(active); }
+  }
+
+  return { create, stop, audio, get active() { return active; } };
+})();
+
+</script>
+<script>
+// Compare: the reference transcript's words beside one or more engines', marked the same way on
+// every page. Pairs with Listen: engine words carry times, so they light up as
+// the clip plays, and a word that differs from the record is highlighted.
+//
+//   card.append(Compare.lines(player, [
+//     {who: "Record", label: "Reference transcript (...)", by: "as transcribed by ...",
+//      before: "...", mark: "the passage", after: "..."},          // label/by: tools/reference_by.py
+//     {who: "Qwen3", w: [[word, start, end, off], ...]},
+//   ]));
+//
+// "Show normalized text": a line that also carries `n` (tools/build_site.py) can show
+// each word as the error rate compares it. Text as written is the default (14 Nov 2026,
+// replacing normalized-by-default: normalized cards contradicted their own titles). Each
+// .compare box keeps its own choice: Compare.toggle(box) is the box's own checkbox,
+// and Compare.setNormalized(on) sets every box on the page (the page's box).
+// While normalized text shows, the characters normalization wrote in ("iste" in
+// "mister" for "Mr.") get a faint shade, which the error highlight covers.
+//
+// Lines after the reference and the first engine sit behind a click when
+// lines(..., {focus: true}): a card is about one engine, and a second engine at
+// the same size read as a second finding (Noah, 13 Nov 2026).
+
+const Compare = (() => {
+  const COLOUR = { Record: "--record", Qwen3: "--qwen3", Whisper: "--whisper", Parakeet: "--parakeet", Nemotron: "--nemotron",
+                   Canary: "--canary", Granite: "--granite" };
+
+  function el(tag, attrs = {}, ...kids) {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    for (const k of kids) n.append(k);
+    return n;
+  }
+
+  // ---- normalized text -----------------------------------------------------------
+  // Each word keeps both of its forms on its span: data-o as written (orthographic)
+  // and data-n normalized. Most words only lose capitals and punctuation, which
+  // simple() does here; `n` lists the rest by position: "" for a filler that
+  // normalizes to nothing, "do not" for "don't". A word with nothing left is hidden
+  // but keeps its span, so the highlighting and the clip's word times still line up.
+  const REFERENCE = "Reference transcript ([[“ground truth”|…according to a fallible human.]])";
+  let normalized = false;  // the choice for a box that has not been set on its own
+  const simple = w => w.toLowerCase().replace(/[^a-z0-9']/g, "");
+  function both(span, written, norm) {
+    span.dataset.o = written;
+    span.dataset.n = norm;
+  }
+
+  // The normalized text with the characters normalization wrote in shaded. Capitals
+  // and dropped punctuation are left out: normalization lower-cases every word, so
+  // shading that would cover whole lines. Found by the longest common subsequence of
+  // the written text (lower case, punctuation gone) and the normalized text.
+  function shaded(written, norm) {
+    const a = written.toLowerCase().replace(/[^\p{L}\p{N}' ]/gu, "").replace(/\s+/g, " ").trim();
+    const b = norm;
+    if (a === b || !b) return [b];
+    if (a.length * b.length > 250000) return [b];   // too long to compare cheaply: unshaded
+    const n = a.length, m = b.length, L = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+    for (let i = n - 1; i >= 0; i--)
+      for (let j = m - 1; j >= 0; j--)
+        L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    const added = new Array(m).fill(true);
+    for (let i = 0, j = 0; i < n && j < m;) {
+      if (a[i] === b[j]) { added[j] = false; i++; j++; }
+      else if (L[i + 1][j] >= L[i][j + 1]) i++;
+      else j++;
+    }
+    const out = [];
+    for (let j = 0; j < m;) {
+      let k = j;
+      while (k < m && added[k] === added[j]) k++;
+      out.push(added[j] ? el("span", { class: "norm-ch" }, b.slice(j, k)) : b.slice(j, k));
+      j = k;
+    }
+    return out;
+  }
+
+  function isOn(node) {
+    const box = node.closest && node.closest(".compare");
+    return box && box.dataset.norm !== undefined ? box.dataset.norm === "1" : normalized;
+  }
+  function draw(root) {
+    root.querySelectorAll("[data-n]").forEach(s => {
+      const on = isOn(s);
+      s.textContent = "";
+      if (on && s.dataset.n) s.append(...shaded(s.dataset.o, s.dataset.n));
+      else s.textContent = (on ? s.dataset.n : s.dataset.o) || (s.tagName === "MARK" ? "(nothing)" : "");
+      s.classList.toggle("norm-gone", on && !s.dataset.n && s.tagName !== "MARK");
+    });
+  }
+  function setBox(box, on) {
+    box.dataset.norm = on ? "1" : "0";
+    const tick = box.parentElement && box.parentElement.querySelector(":scope > .norm-card input");
+    if (tick) tick.checked = on;
+    draw(box);
+  }
+  function setNormalized(on) {
+    normalized = Boolean(on);
+    document.querySelectorAll(".compare").forEach(box => setBox(box, normalized));
+    draw(document);
+  }
+
+  // A card's own "Show normalized text" box, for the .compare box that lines() made.
+  const TIP = "Normalized text is what the word error rate is computed on: lower case, no punctuation, " +
+    "no speaker labels, fillers such as “uh” removed, contractions spelled out, numbers as digits. " +
+    "A faint shade marks the characters normalization wrote in. Untick to see this card's text as written.";
+  function toggle(box) {
+    const tick = el("input", { type: "checkbox" });
+    tick.checked = isOn(box);
+    tick.addEventListener("change", () => setBox(box, tick.checked));
+    return el("label", { class: "norm-toggle norm-card", title: TIP }, tick, "Show normalized text");
+  }
+
+  function line(player, row) {
+    const text = el("div", { class: "compare-text" });
+    if (row.mark !== undefined) {
+      const parts = { before: row.before ? el("span", { class: "ctx" }, row.before) : null,
+                      mark: el("mark", {}, row.mark || "(nothing)"),
+                      after: row.after ? el("span", { class: "ctx" }, row.after) : null };
+      if (parts.before) text.append(parts.before, " ");
+      text.append(parts.mark);
+      if (parts.after) text.append(" ", parts.after);
+      if (row.norm) for (const k of Object.keys(parts)) if (parts[k]) both(parts[k], row[k] || "", row.norm[k] || "");
+    } else if (player && row.w) {
+      text.append(...player.words(row));
+    } else if (row.w) {
+      // No clip (audio that may not be shared): the words alone, still marked.
+      row.w.forEach(([word, , , off], i) => {
+        if (i) text.append(" ");
+        text.append(el("span", { class: "word" + (off ? " off" : "") }, word));
+      });
+    } else {
+      text.append(row.t || "");
+    }
+    if (row.n && row.w) {
+      const spans = text.querySelectorAll(".word");
+      if (spans.length === row.w.length) spans.forEach((s, i) => {
+        const written = row.w[i][0];
+        both(s, written, row.n[i] !== undefined ? row.n[i] : simple(written));
+      });
+    }
+    draw(text);
+    // The reference line is the yardstick, not another engine: it spans the card in a
+    // shaded band, under a heading that says what it is and who transcribed it.
+    if (row.who === "Record") {
+      const head = el("div", { class: "compare-ref-head" }, el("span", { class: "compare-ref-title" }, row.label || REFERENCE));
+      if (row.by) head.append(el("span", { class: "compare-ref-by" }, row.by));
+      return el("div", { class: "compare-line compare-ref", "data-who": "Record" }, head, text);
+    }
+    const colour = COLOUR[row.who];
+    const who = el("div", { class: "compare-who" }, row.label || row.who);
+    if (colour) who.style.setProperty("--who", "var(" + colour + ")");
+    return el("div", { class: "compare-line" }, who, text);
+  }
+
+  // ---- the proofreader's circle (14 Nov 2026) --------------------------------------
+  // A card circles its engine's error in red, the way a proofreader circles a wrong word,
+  // and adds nothing to the engine's text: the right words are in the reference above.
+  // Where the engine left words out there is nothing to circle, so a small red circle
+  // marks the gap. (Replaces striking the word and writing the record's words after it:
+  // a newcomer could not tell which words were the engine's.) The two lines are lined up
+  // word by word on their normalized forms (as the error rate compares them), so "Mr."
+  // and "mister" agree. Only the difference the card is about (the one touching the
+  // record's highlighted passage, else the largest) is circled; smaller differences keep
+  // a pale tint.
+  function tokens(spans) {
+    const out = [];
+    spans.forEach((s, i) => {
+      const n = s.dataset.n !== undefined ? s.dataset.n : simple(s.dataset.o || s.textContent);
+      n.split(/\s+/).filter(Boolean).forEach(t => out.push([t, i]));
+    });
+    return out;
+  }
+  function runs(a, b) {
+    const n = a.length, m = b.length;
+    const L = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+    for (let i = n - 1; i >= 0; i--)
+      for (let j = m - 1; j >= 0; j--)
+        L[i][j] = a[i][0] === b[j][0] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    const out = [], pairs = [];
+    let run = { ref: new Set(), eng: new Set(), after: -1 }, lastEng = -1;
+    const flush = () => { if (run.ref.size || run.eng.size) out.push(run); run = { ref: new Set(), eng: new Set(), after: lastEng }; };
+    let i = 0, j = 0;
+    while (i < n || j < m) {
+      if (i < n && j < m && a[i][0] === b[j][0]) { flush(); pairs.push([a[i][1], b[j][1]]); lastEng = b[j][1]; run.after = lastEng; i++; j++; }
+      else if (j >= m || (i < n && L[i + 1][j] >= L[i][j + 1])) { run.ref.add(a[i][1]); i++; }
+      else { run.eng.add(b[j][1]); j++; }
+    }
+    flush();
+    // A word only partly matched ("wouldn't" is "would not"; the engine wrote "would")
+    // belongs to the difference whole: the engine's "would" is the word to strike.
+    for (const r of out) {
+      for (const [ri, ej] of pairs) {
+        if (r.ref.has(ri)) r.eng.add(ej);
+        if (r.eng.has(ej)) r.ref.add(ri);
+      }
+    }
+    return out;
+  }
+  function proof(refText, engText) {
+    const R = [...refText.querySelectorAll(".word")], E = [...engText.querySelectorAll(".word")];
+    if (!R.length || !E.length) return false;
+    const a = tokens(R), b = tokens(E);
+    if (!a.length || !b.length || a.length * b.length > 400000) return false;
+    const own = k => E[k].classList.contains("passage");
+    const all = runs(a, b).filter(r => r.ref.size || [...r.eng].some(k => E[k].classList.contains("off") || own(k)));
+    if (!all.length) return false;
+    let main = all.filter(r => [...r.ref].some(k => R[k].classList.contains("passage")));
+    // An insertion has no passage in the reference; the engine's own added words carry the
+    // mark instead (6 Dec 2026). Before this the largest difference in the clip was circled,
+    // which could be another one, outside the short clip, where the ring is not shown.
+    if (!main.length) main = all.filter(r => [...r.eng].some(own));
+    if (!main.length) main = [all.reduce((x, y) => (y.ref.size + y.eng.size > x.ref.size + x.eng.size ? y : x))];
+    for (const r of main) {
+      const eng = [...r.eng].sort((x, y) => x - y);
+      if (eng.length) {
+        // Circle the engine's words, the spaces between them included, in one ring.
+        const first = E[eng[0]], last = E[eng[eng.length - 1]];
+        const ring = el("span", { class: "proof-ring" });
+        if (first.dataset.s !== undefined) ring.dataset.s = first.dataset.s;
+        first.before(ring);
+        for (let n = first; n;) { const next = n === last ? null : n.nextSibling; ring.append(n); n = next; }
+        ring.prepend(el("span", { class: "sr-only" }, "circled, the engine's error: "));
+        eng.forEach(k => E[k].classList.add("circled"));
+      } else {
+        // Words left out: a small circle in the gap, after the engine's last word before it.
+        const anchor = r.after >= 0 ? E[r.after] : null;
+        const gap = el("span", { class: "proof-gap", role: "img", "aria-label": "words left out here" });
+        const t = anchor ? anchor.dataset.s : E[0].dataset.s;
+        if (t !== undefined) gap.dataset.s = t;
+        if (anchor) anchor.after(" ", gap); else E[0].before(gap, " ");
+      }
+    }
+    return true;
+  }
+
+  function lines(player, rows, { key = true, focus = false } = {}) {
+    const box = el("div", { class: "compare" });
+    box.dataset.norm = normalized ? "1" : "0";
+    const engines = rows.filter(r => r.who !== "Record");
+    const lead = focus ? engines.slice(0, 1) : engines;
+    rows.forEach((row, i) => {
+      if (row.who !== "Record" && !lead.includes(row)) return;
+      box.append(line(player, row));
+      if (row.who === "Record" && i < rows.length - 1)
+        box.append(el("p", { class: "compare-engines-head" }, lead.length > 1 ? "What the engines wrote" : "What the engine wrote"));
+    });
+    // Cards (focus) carry the proof mark on their one engine's line ("How to read a card" explains it).
+    const refText = box.querySelector(".compare-ref .compare-text");
+    const engLine = [...box.querySelectorAll(":scope > .compare-line")].find(n => !n.classList.contains("compare-ref"));
+    if (focus && refText && engLine && proof(refText, engLine.querySelector(".compare-text"))) {
+      box.classList.add("proofed");
+    }
+    const rest = engines.filter(r => !lead.includes(r));
+    if (rest.length) {
+      const names = rest.map(r => r.label || r.who).join(", ");
+      const note = rest.length === 1 && rest[0].note ? ` (${rest[0].note})` : "";
+      const more = el("details", { class: "compare-more" },
+        el("summary", {}, `For comparison: ${names}`, el("span", { class: "compare-more-note" }, note)));
+      rest.forEach(row => more.append(line(player, row)));
+      box.append(more);
+    }
+    draw(box);
+    if (!key) return box;
+    return el("div", {}, box, el("p", { class: "compare-key" },
+      "The word being spoken lights up as the clip plays; click a word to play from it. " +
+      "A yellow highlight marks an engine's word that differs from the reference transcript."));
+  }
+
+  // shaded() is shared with the whole-recording pages (tools/explorer_page/explorer.js).
+  return { lines, line, setNormalized, toggle, shaded };
+})();
+
+</script>
+<script>
+// Cards: one failure to hear, drawn the same way on every page. Uses Listen and
+// Compare, so load those first.
+//
+//   Cards.failure(grid, {
+//     kindLabel: "negation error", kindTip: "A “not” lost or added, ...",   // "Error type: negation error", the tip on hover
+//     title: "Whisper deleted “not”",
+//     where: "Rochester interview ROC_se0_ag1_f_01_1, 12:03 in",
+//     explanation: "One plain sentence.", heard: false,
+//     notes: ["Found by the rule for negation", "Sonnet: opposite, severity 4"],
+//     clip: "clips/failures/coraal/meaning-....mp3",     // null: no audio, text only
+//     views: [{key: "short", label: "16 seconds", from, to}, {key: "long", label: "31 seconds", from, to}],
+//     view: "short",
+//     lines: [{who: "Record", w: [[word, start, end, 2], ...], n: {"3": "do not"}},   // n: see compare.js
+//             {who: "Whisper", w: [[word, start, end, off], ...], n: {}},          // the card's engine
+//             {who: "Qwen3", w: [...], n: {}, note: "..."}],                       // behind a click
+//     hear: "https://...#rec=...&t=723",                 // optional: the whole recording
+//     peaks: {short: [0.4, ...], long: [...]},           // optional: the waveform, per view
+//   });
+//
+// Each card is an <article class="failure-card">; the page lays out the grid.
+
+// 25 Nov 2026 (Noah: "the cards should lead with as little writeup as possible", and "a link that
+// says see this in context of the full audio"): title, player, the two transcripts, two buttons;
+// the rest folds under "About this error".
+//
+// 4 Dec 2026 (Noah: "all audio players should be cards that are playable and standardized so
+// that the user gets familiar with it quickly"; "each card should say 'error type: ...' ...
+// Each error type should have a standardized hover text that explains what it is"): every clip
+// on the site sits in the one frame below (Cards.clip), whatever it shows under the waveform,
+// and a card's top line names its error type, with the type's definition in a box on hover,
+// tap or keyboard focus (the same box the underlined numbers use).
+
+const Cards = (() => {
+  function el(tag, attrs = {}, ...kids) {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    for (const k of kids) n.append(k);
+    return n;
+  }
+
+  // The button into the whole recording, at this card's moment.
+  function context(href) {
+    return el("a", { class: "card-context", href, target: "_blank", rel: "noopener" }, "See this in context of the full audio");
+  }
+
+  // The clip as a waveform (1 Dec 2026, Noah: the front page's waveform on every card): the
+  // loudness of equal slices of the length in use (tools/build_site.py, card_peaks()), the
+  // record's words in question shaded yellow, and what has played filled in. Redrawn when
+  // the length changes, so the longer clip gets its own bars. Clicking plays from that point.
+  function wave(player, c, peaks) {
+    const SVG = "http://www.w3.org/2000/svg";
+    const box = el("div", { class: "wave" });
+    const svg = document.createElementNS(SVG, "svg");
+    svg.setAttribute("preserveAspectRatio", "none");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", "The clip's waveform. The yellow band is where the engine goes wrong; click to play from a point.");
+    box.append(svg);
+    let bars = [], view = null, filled = 0;
+    const current = () => c.views.find(v => v.key === player.view) || c.views[0];
+    function draw() {
+      const v = current();
+      if (v === view) return;
+      view = v;
+      svg.replaceChildren();
+      filled = 0;
+      const heights = peaks[v.key] || [], W = 10 * heights.length || 600, span = v.to - v.from;
+      svg.setAttribute("viewBox", `0 0 ${W} 100`);
+      const marked = l => ((l || {}).w || []).filter(w => w[3] === 2 && w[2] > v.from && w[1] < v.to);
+      // The record's words in question; for an insertion it has none, so the engine's own (6 Dec 2026).
+      let passage = marked((c.lines || []).find(l => l.who === "Record"));
+      if (!passage.length) passage = marked((c.lines || []).find(l => l.who !== "Record"));
+      if (passage.length) {
+        const a = (Math.min(...passage.map(w => w[1])) - v.from) / span * W;
+        const b = (Math.max(...passage.map(w => w[2])) - v.from) / span * W;
+        const band = document.createElementNS(SVG, "rect");
+        band.setAttribute("class", "err");
+        band.setAttribute("x", Math.max(0, a - 6)); band.setAttribute("width", Math.max(12, b - a + 12));
+        band.setAttribute("y", 0); band.setAttribute("height", 100); band.setAttribute("rx", 6);
+        svg.append(band);
+      }
+      bars = heights.map((p, i) => {
+        const h = Math.max(4, p * 92);
+        const r = document.createElementNS(SVG, "rect");
+        r.setAttribute("class", "bar");
+        r.setAttribute("x", i * 10 + 1.5); r.setAttribute("width", 7);
+        r.setAttribute("y", (100 - h) / 2); r.setAttribute("height", h); r.setAttribute("rx", 3);
+        svg.append(r);
+        return [r, v.from + span * i / heights.length];
+      });
+    }
+    // Only the bars that change are touched: this runs every frame while a clip plays.
+    function paint(t) {
+      let n = 0;
+      while (t >= 0 && n < bars.length && bars[n][1] <= t) n++;
+      for (let i = Math.min(n, filled); i < Math.max(n, filled); i++) bars[i][0].classList.toggle("done", i < n);
+      filled = n;
+    }
+    svg.addEventListener("click", e => {
+      const b = svg.getBoundingClientRect(), v = current();
+      player.playFrom(v.from + (v.to - v.from) * (e.clientX - b.left) / b.width);
+    });
+    // Joined onto whatever the page already asked the player to tell it.
+    const o = player.opts, { onPlayed, onTime, onState } = o;
+    o.onPlayed = key => { draw(); if (onPlayed) onPlayed(key); };
+    o.onTime = t => { paint(t); if (onTime) onTime(t); };
+    o.onState = on => { if (!on) paint(-1); if (onState) onState(on); };
+    draw();
+    return box;
+  }
+
+  // The top line. An error type says so and carries its definition; any other label stands alone.
+  function kindLine(c) {
+    const p = el("p", { class: "card-kind" });
+    if (!c.kindTip) { p.append(c.kindLabel || ""); return p; }
+    // statMark (tools/site_page/site.js) draws the box; without it the browser's own tooltip.
+    const term = typeof statMark === "function" ? statMark(c.kindLabel, c.kindTip) : el("span", { title: c.kindTip }, c.kindLabel);
+    term.classList.add("kind-term");
+    p.append("Error type: ", term);
+    return p;
+  }
+
+  // The frame every clip sits in: top line, title, the play buttons, the waveform, then what this
+  // clip shows (body(player) returns { nodes, about }), the two buttons, and the rest folded.
+  function clip(grid, c, body) {
+    const card = el("article", { class: "failure-card", "data-kind": c.kind || "" });
+    card.append(kindLine(c), el("h3", {}, c.title));
+    const player = Listen.create(card, { clip: c.clip || null, views: c.views, view: c.view });
+    const parts = body(player) || {};
+    const waveform = c.clip && c.peaks ? wave(player, c, c.peaks) : null;
+    if (waveform) waveform.classList.add("card-wave");
+    card.append(player.controls(c.clip ? "" : "Show"), ...(waveform ? [waveform] : []), ...(parts.nodes || []));
+    player.fit();
+    // 6 Dec 2026 (Noah: "the card should have perhaps a one-sentence explanation of what is going
+    // on with this error and then perhaps a caret where they can read a few more sentences about
+    // it, like what Sonnet thought about it"): the sentence is on the card, under the transcripts;
+    // the fold holds the rest, each part named. Before this the sentence was inside the fold (25 Nov).
+    if (c.explanation) card.append(el("p", { class: "card-explain" }, c.explanation));
+    const row = el("div", { class: "card-actions" });
+    if (c.hear) row.append(context(c.hear));
+    if (c.share) row.append(...share(c));
+    if (row.childNodes.length) card.append(row);
+    const about = el("details", { class: "card-about" }, el("summary", {}, c.about || "More about this error"));
+    const part = (label, text) => about.append(el("p", { class: "card-where" }, el("b", {}, label + ": "), text));
+    const notes = c.notes || [], judged = notes.filter(n => /^(Sonnet|Qwen)\b/.test(n));
+    const found = notes.filter(n => !judged.includes(n));
+    if (judged.length) part("What the AI judges said, from the text", judged.join(" · "));
+    if (found.length) part("How it was found", found.join(" · "));
+    if (c.where) part("Where", c.where);
+    about.append(...(parts.about || []));
+    if (c.share) about.append(el("p", { class: "card-where" }, el("a", { href: c.share }, "This card's own page")));
+    if (about.childNodes.length > 1) card.append(about);
+    const said = c.said === undefined ? (c.heard ? "Checked by ear." : "Not yet checked by ear.") : c.said.trim();
+    if (said) card.append(el("p", { class: "card-heard" }, said));
+    grid.append(card);
+    return card;
+  }
+
+  function failure(grid, c) {
+    return clip(grid, c, player => {
+      const lines = Compare.lines(player, c.lines, { key: false, focus: !c.all });
+      return { nodes: [lines], about: [Compare.toggle(lines)] };
+    });
+  }
+
+  // "Share this card": on a phone the share sheet; elsewhere it copies the address.
+  function share(c) {
+    const button = el("button", { type: "button", class: "share-card" }, "Share this card");
+    const said = el("span", { class: "share-said", "aria-live": "polite" });
+    const tidy = location.protocol.startsWith("http") && !location.pathname.endsWith(".html");
+    const url = () => { const u = new URL(c.share, location.href).href; return tidy ? u.replace(/\.html$/, "") : u; };
+    button.addEventListener("click", async () => {
+      const data = { title: c.title, text: c.explanation || c.title, url: url() };
+      if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+        try { await navigator.share(data); return; } catch (e) { if (e.name === "AbortError") return; }
+      }
+      try {
+        await navigator.clipboard.writeText(data.url);
+        said.textContent = "Link copied";
+        setTimeout(() => { said.textContent = ""; }, 2500);
+      } catch (e) {
+        location.href = data.url;
+      }
+    });
+    return [button, said];
+  }
+
+  return { failure, clip, context, share, wave };
+})();
+
+</script>
+<script>
+// Menu: the bar across the top of every page (25 Nov 2026, Noah: the four groups, named by
+// what is in them, so that readers of any depth can find their way). A row of groups, then a
+// row of the group's own pages; on a phone both fold behind one button.
+// 4 Dec 2026 (Noah: "the home page isn't called home"): the first group is "Home", not "The
+// story", so the word is in the top row of every page.
+//
+//   Menu.draw(document.querySelector("#nav"), { current: "scotus.html" });
+//   Menu.draw(nav, { current: "recordings/scotus/", base: "../../" });   // a page in a folder
+//
+// The rating and account pages exist only on the public site, which loads config.js first.
+
+const Menu = (() => {
+  const GROUPS = [
+    { name: "Home", pages: [["Home", "index.html"], ["Transcription basics", "basics.html"]] },
+    { name: "Findings", pages: [["All findings", "findings.html"], ["Overall accuracy", "compare.html"], ["Language-model smoothing", "smoothing.html"], ["How serious the errors are", "severity.html"], ["Where in the audio the errors are", "audio.html"]] },
+    { name: "Listen and explore", pages: [["Overview", "explore.html"], ["Supreme Court", "scotus.html"], ["EdAcc", "edacc.html"], ["CORAAL", "coraal.html"],
+      ["Earnings-22", "earnings22.html"], ["Whole recordings", "explore.html#recordings", "recordings/"], ["Search every error", "data.html"], ["Rate clips", "rate.html"]] },
+    { name: "How it was done", pages: [["Overview", "how.html"], ["The engines", "models.html"], ["The scoring rule", "normalizer.html"],
+      ["How AI was used", "ai.html"], ["About the project", "about.html"]] },
+  ];
+  const PUBLIC_ONLY = ["rate.html", "account.html"];
+
+  function el(tag, attrs = {}, ...kids) {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    for (const k of kids) n.append(k);
+    return n;
+  }
+
+  // Which page of which group this is. Cards belong with the data sets, findings with Findings.
+  function place(current) {
+    const of = (g, p) => ({ group: GROUPS[g], page: p });
+    for (let g = 0; g < GROUPS.length; g++)
+      for (const p of GROUPS[g].pages)
+        if (p[1] === current || (p[2] && current.startsWith(p[2]))) return of(g, p);
+    if (current.startsWith("card-")) return of(2, null);
+    if (current.startsWith("finding-")) return of(1, null);
+    return { group: null, page: null };
+  }
+
+  function draw(root, { current = "", base = "" } = {}) {
+    const onPublic = typeof window.SITE_CONFIG !== "undefined";
+    const here = place(current);
+    const link = p => {
+      const a = el("a", { href: base + p[1] }, p[0]);
+      if (p === here.page) a.setAttribute("aria-current", "page");
+      return el("li", {}, a);
+    };
+    const shown = g => g.pages.filter(p => onPublic || !PUBLIC_ONLY.includes(p[1]));
+    const account = () => el("a", { href: base + "account.html" }, "Sign in");
+
+    const groups = el("ul", { class: "nav-groups" }, ...GROUPS.map(g => {
+      const a = el("a", { href: base + g.pages[0][1] }, g.name);
+      if (g === here.group) a.setAttribute("aria-current", "true");
+      return el("li", {}, a);
+    }));
+    const toggle = el("button", { type: "button", class: "menu-toggle", "aria-expanded": "false", "aria-controls": "nav-all" }, "Menu");
+    toggle.addEventListener("click", () => toggle.setAttribute("aria-expanded", String(root.classList.toggle("open"))));
+    const all = el("div", { class: "nav-all", id: "nav-all" });
+    GROUPS.forEach(g => all.append(el("p", {}, g.name), el("ul", {}, ...shown(g).map(link))));
+    const top = el("div", { class: "nav-top" }, el("a", { class: "home", href: base + "index.html" }, "Writing down speech is harder than it sounds"), groups);
+    if (onPublic) { top.append(el("span", { class: "nav-sign" }, account())); all.append(el("p", {}, account())); }
+    top.append(toggle);
+    root.replaceChildren(top, all);
+    if (here.group) {
+      const row = el("ul", { class: "nav-pages" }, ...shown(here.group).map(link));
+      root.append(el("div", { class: "nav-row" }, row));
+      // On a phone the row scrolls sideways: bring the page you are on into it.
+      const at = row.querySelector("[aria-current]");
+      if (at) row.scrollLeft = at.offsetLeft - row.offsetLeft - 60;
+    }
+  }
+
+  return { draw, GROUPS };
+})();
+
+// Small helpers shared by the front page and every data-set page.
+const $ = s => document.querySelector(s);
+function el(tag, attrs = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  for (const k of kids) n.append(k);
+  return n;
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pct = v => (v === null || v === undefined) ? "–" : v.toFixed(1) + "%";
+const pct2 = v => (v === null || v === undefined) ? "–" : v.toFixed(2) + "%";
+
+// The whole-recording pages (tools/build_explorer.py), one per data set: each is
+// its own page, since one page cannot hold the audio of them all.
+const EXPLORERS = {"scotus": "https://claude.ai/artifact/3pzYvWbX1WtcdLqqycpPQS", "edacc": "https://claude.ai/artifact/Tkzb4Nj8s7hyqTGUS8D9E7", "coraal": "https://claude.ai/artifact/UmA8KeREAGjcBPok4pjMZr", "earnings22": "https://claude.ai/artifact/M5Q1JCD8EWz9wwr8FMMkXa"};
+
+// What each data set is, under its name on the home page.
+const DATASET_WHAT = { scotus: "oral arguments", edacc: "accented speech", coraal: "African American Language",
+                       earnings22: "earnings calls" };
+
+// The bar across the top (web/widget/menu.js), the skip link, back to top and the AI note.
+function siteNav(root, pages, current) {
+  Menu.draw(root, { current });
+  // Skip the menu: the first stop for a keyboard (WCAG 2.4.1).
+  const main = document.querySelector("h1");
+  if (main && !document.querySelector(".skip-link")) {
+    if (!main.id) main.id = "content";
+    main.setAttribute("tabindex", "-1");
+    document.body.prepend(el("a", { class: "skip-link", href: "#" + main.id }, "Skip to content"));
+  }
+  backToTop();
+  aiNote();
+}
+
+// A line at the foot of every page: AI did much of the work, and where to read how.
+function aiNote() {
+  const foot = document.querySelector("footer");
+  if (!foot || foot.querySelector(".ai-note")) return;
+  foot.append(el("p", { class: "ai-note" }, "This site was built with a lot of help from AI: the speech engines, the judges that labelled the errors, and the assistant that wrote most of the code. ",
+    el("a", { href: "ai.html" }, "How AI was used"), "."));
+}
+
+// A button in the corner that takes you back to the top, shown once you have
+// scrolled down a screen or so.
+function backToTop() {
+  const b = el("button", { type: "button", class: "to-top", "aria-label": "Back to top" }, "↑ Top");
+  b.hidden = true;
+  b.addEventListener("click", () => window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+  document.body.append(b);
+  const check = () => { b.hidden = window.scrollY < window.innerHeight * 0.8; };
+  window.addEventListener("scroll", check, { passive: true });
+  check();
+}
+
+// A switch of buttons (role group); calls pick(key) and marks the pressed one.
+function switchOf(root, options, chosen, pick) {
+  options.forEach(([key, label]) => {
+    const b = el("button", { type: "button", "data-mode": key, "aria-pressed": String(key === chosen) }, label);
+    b.addEventListener("click", () => {
+      root.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      pick(key);
+    });
+    root.append(b);
+  });
+}
+
+// The address of a moment on a whole-recording page, 5 seconds before `start`.
+// claude.ai passes only letters, digits and hyphens from a link to the page, so in the
+// recording's name "-" is written "-h" and "_" "-u"; explorer.js reads it back.
+function recordingHash(corpus, recording, start) {
+  const id = String(recording).replace(/-/g, "-h").replace(/_/g, "-u");
+  return `r-${corpus}-${Math.max(0, Math.floor(start - 5))}-${id}`;
+}
+
+// A link into the whole-recording page at a moment, when that recording has audio there.
+function hearLink(c) {
+  const url = EXPLORERS[c.corpus];
+  return url && c.recording ? `${url}#${recordingHash(c.corpus, c.recording, c.start)}` : "";
+}
+
+// The "Show normalized text" box, for a page with cards: it sets every card, and each
+// card has its own box too (Compare.toggle). Unticked to begin with (14 Nov 2026): the
+// cards show each transcript as written; ticked, as the error rate compares it. The
+// reader's choice is kept in the browser where it lets us; where storage is blocked the
+// box still works, and just starts unticked on the next visit.
+const NORMALIZED_TIP = "Normalized text is what the word error rate is computed on. Before scoring, the record and " +
+  "every engine's transcript go through the same text normalizer (the Whisper paper's, also used by the Open ASR " +
+  "Leaderboard, plus one rule of ours: every spelling of “hm”, such as “hm” and “hmmm”, is a filler too): lower case, no punctuation, no speaker " +
+  "labels, fillers such as “uh” and “um” removed, " +
+  "contractions spelled out (“don't” becomes “do not”), numbers written as digits, American spellings. A difference " +
+  "that normalization removes is not counted as an error. Untick to see the orthographic text: each transcript as it was written.";
+function normalizedToggle() {
+  let on = false;
+  try { on = localStorage.getItem("site.normalized") === "1"; } catch (e) { /* storage blocked: start unticked */ }
+  const box = el("input", { type: "checkbox", id: "show-normalized" });
+  box.checked = on;
+  Compare.setNormalized(on);
+  box.addEventListener("change", () => {
+    Compare.setNormalized(box.checked);
+    try { localStorage.setItem("site.normalized", box.checked ? "1" : "0"); } catch (e) { /* not remembered */ }
+  });
+  return el("p", { class: "column norm-row" },
+    el("label", { class: "norm-toggle", for: "show-normalized", title: NORMALIZED_TIP }, box, "Show normalized text on every card"),
+    el("span", { class: "norm-hint", title: NORMALIZED_TIP },
+      "Tick it to see the text as the error rate scores it: lower case, with no punctuation, speaker labels or fillers. Each card also has its own box."));
+}
+
+// A grid of failure cards, the first `shown` visible and a button for the rest.
+function cardGrid(root, cards, shown = 4) {
+  const grid = el("div", { class: "cards" });
+  root.append(grid);
+  const draw = c => Cards.failure(grid, { ...c, hear: hearLink(c) });
+  cards.slice(0, shown).forEach(draw);
+  if (cards.length > shown) {
+    const more = el("button", { type: "button", class: "more-cards" }, `Show ${cards.length - shown} more`);
+    more.addEventListener("click", () => { cards.slice(shown).forEach(draw); more.remove(); });
+    root.append(more);
+  }
+}
+
+// Columns from the data can't carry functions; "digits" asks for a fixed number of decimals.
+function withFormats(columns) {
+  return columns.map(c => c.digits === undefined ? c :
+    { ...c, fmt: v => (v === null || v === undefined) ? "–" : Number(v).toFixed(c.digits) });
+}
+
+// Statistics inside sentences (14 Nov 2026: "claims carry their numbers"). The builder
+// writes a statistic into a sentence as [[shown|detail|id]]: `shown` is what the sentence
+// says ("7 in 10", or a word such as "mostly"), `detail` is the count behind it, out of
+// what, and where it was counted, and the optional `id` names site/data/stat-<id>.csv,
+// the rows counted. rich(node, text) fills node with the sentence; each statistic is
+// underlined with dots, and hovering, focusing or tapping it opens a small box above the
+// line (above, so it does not cover the text below; it drops below only at the top of
+// the screen). Everything else in the text stays plain text, never HTML.
+const STAT = /\[\[([^|\]]+)\|([^|\]]+)(?:\|([a-z0-9-]+))?\]\]/g;
+const HAS_STAT = new RegExp(STAT.source);   // no "g": a test that keeps no position between calls
+function rich(node, text) {
+  node.textContent = "";
+  let last = 0;
+  text = String(text ?? "");
+  for (const m of text.matchAll(new RegExp(STAT.source, "g"))) {
+    node.append(text.slice(last, m.index), statMark(m[1], m[2], m[3]));
+    last = m.index + m[0].length;
+  }
+  node.append(text.slice(last));
+  return node;
+}
+const plainText = text => String(text ?? "").replace(STAT, "$1");
+let statOpen = null, statCount = 0;
+function statMark(shown, detail, id) {
+  const tipId = `stat-tip-${++statCount}`;
+  const b = el("button", { type: "button", class: "stat", "aria-describedby": tipId, "aria-expanded": "false" }, shown);
+  const tip = el("span", { class: "stat-tip", role: "tooltip", id: tipId }, detail);
+  if (id) tip.append(" ", el("a", { href: `data/stat-${id}.csv` }, "The rows counted"), ".");
+  tip.hidden = true;
+  const place = () => {
+    const r = b.getBoundingClientRect(), w = Math.min(352, window.innerWidth - 32);
+    tip.style.width = w + "px";
+    const h = tip.offsetHeight;
+    tip.style.left = Math.max(16, Math.min(r.left + r.width / 2 - w / 2, window.innerWidth - w - 16)) + "px";
+    tip.style.top = (r.top - h - 8 >= 8 ? r.top - h - 8 : r.bottom + 8) + "px";
+  };
+  const show = () => { if (statOpen && statOpen !== hide) statOpen(); tip.hidden = false; place(); b.setAttribute("aria-expanded", "true"); statOpen = hide; };
+  const hide = () => { tip.hidden = true; b.setAttribute("aria-expanded", "false"); if (statOpen === hide) statOpen = null; };
+  let pinned = false, over = false;
+  b.addEventListener("mouseenter", () => { over = true; show(); });
+  b.addEventListener("mouseleave", () => { over = false; setTimeout(() => { if (!pinned && !over && !tip.matches(":hover")) hide(); }, 150); });
+  tip.addEventListener("mouseleave", () => { if (!pinned && !over) hide(); });
+  b.addEventListener("focus", show);
+  b.addEventListener("blur", () => setTimeout(() => { if (!pinned && !tip.contains(document.activeElement)) hide(); }, 150));
+  b.addEventListener("click", e => { e.stopPropagation(); pinned = tip.hidden || !pinned; pinned ? show() : hide(); });
+  b.addEventListener("keydown", e => { if (e.key === "Escape") { pinned = false; hide(); } });
+  document.addEventListener("click", e => { if (!tip.hidden && !tip.contains(e.target) && e.target !== b) { pinned = false; hide(); } });
+  window.addEventListener("scroll", () => { if (!tip.hidden) place(); }, { passive: true });
+  return el("span", { class: "stat-wrap" }, b, tip);
+}
+// Any text on the page that carries [[...]] gets its statistics, wherever a page script
+// wrote it (textContent, el(...), cards added by "Show more"), so no page has to call
+// rich() itself. Runs once the page's scripts have run, then on every change.
+function richText(root) {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const hits = [];
+  for (let n = walker.nextNode(); n; n = walker.nextNode())
+    if (n.textContent.includes("[[") && !n.parentElement?.closest("script,style,textarea,.stat-wrap")) hits.push(n);
+  hits.forEach(n => { if (HAS_STAT.test(n.textContent)) { const s = rich(el("span"), n.textContent); if (s.querySelector(".stat-wrap")) n.replaceWith(...s.childNodes); } });
+  document.querySelectorAll("[title*='[[']").forEach(e => e.title = plainText(e.title));
+}
+// The data sets and the speech engines, tinted wherever they are named in the text, so a
+// reader can tell at a glance which is which (Noah, 18 Nov 2026): data sets a pale
+// blue-grey, engines a pale sand with a dot in the engine's own chart colour. Not in
+// transcripts (a speaker saying "Supreme Court" is not the data set), controls, charts or
+// the rows of a data table. Case-sensitive, so "whisper" the verb is left alone; "Qwen 3.8"
+// and "qwen3.8" (the AI judge) are not the engine Qwen3.
+const NAME_TAGS = [
+  [/\b(?:Supreme Court|EdAcc|CORAAL|Earnings-22)\b/, "dataset"],
+  [/\b(?:Nemotron|Qwen3(?:-ASR)?(?![.\d])|Whisper(?: large-v3(?:-turbo)?)?|Parakeet|Granite|Canary(?:-Qwen-2\.5B)?)\b/, "engine"],
+];
+const NAME_RE = new RegExp(NAME_TAGS.map(([re]) => `(${re.source})`).join("|"), "g");
+const NO_TAGS = "script,style,textarea,input,select,option,button,svg,code,pre,h1,nav,.site-nav,.name-tag," +
+  ".compare-text,.compare-who,.compare-ref-head,.chip,.facet-chips,.listen-button,.source-button,.dataset-card .name," +
+  ".table-wrap tbody,.stat-tip,.no-tags,[contenteditable]";
+function engineKey(name) { return name.toLowerCase().replace(/[^a-z0-9].*$/, "").replace(/^qwen3.*/, "qwen3"); }
+function nameTags(root) {
+  if (root.nodeType === 1 && root.closest(NO_TAGS)) return;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const hits = [];
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    NAME_RE.lastIndex = 0;
+    if (NAME_RE.test(n.textContent) && !n.parentElement?.closest(NO_TAGS)) hits.push(n);
+  }
+  hits.forEach(n => {
+    const text = n.textContent, parts = [];
+    let last = 0;
+    for (const m of text.matchAll(NAME_RE)) {
+      parts.push(text.slice(last, m.index));
+      const kind = m[1] ? "dataset" : "engine";
+      const tag = el("span", { class: `name-tag ${kind}` }, m[0]);
+      if (kind === "engine") tag.style.setProperty("--dot", `var(--${engineKey(m[0])}, var(--muted))`);
+      parts.push(tag);
+      last = m.index + m[0].length;
+    }
+    parts.push(text.slice(last));
+    n.replaceWith(...parts.filter(p => p !== ""));
+  });
+}
+// New text is tagged at most once a frame, and the observer drops the changes its own
+// tagging makes: run straight from the observer, it froze the rating page in a loop
+// with that page's own redrawing (18 Nov 2026, check_public.py).
+const tagQueue = new Set();
+let tagFrame = 0, tagWatch = null;
+function queueTags(node) {
+  if (node && node.nodeType === 1 && node.isConnected) tagQueue.add(node);
+  if (!tagFrame) tagFrame = requestAnimationFrame(() => {
+    tagFrame = 0;
+    const roots = [...tagQueue].filter(n => n.isConnected && ![...tagQueue].some(o => o !== n && o.contains(n)));
+    tagQueue.clear();
+    roots.forEach(n => { NAME_RE.lastIndex = 0; if (NAME_RE.test(n.textContent)) nameTags(n); });
+    if (tagWatch) tagWatch.takeRecords();   // our own changes: not new text
+  });
+}
+// One line under the first statistic in plain view on a page, saying what the dotted
+// underline is (3 Dec 2026: the box held the count, but nothing on most pages said it was there).
+function statHint() {
+  if (document.querySelector(".stat-hint")) return;
+  // Not a card's error type: that box holds a definition, not a count.
+  const first = [...document.querySelectorAll(".stat-wrap:not(.kind-term)")].find(s => !s.closest("details:not([open]), [hidden], footer"));
+  if (!first) return;
+  // Inside the same paragraph, on a line of its own in small type: a separate paragraph
+  // pushed the first clip and the first card further down a phone's screen.
+  const block = first.closest("p, li, figcaption, td, h2, h3");
+  if (block) block.append(el("span", { class: "stat-hint" }, "Tap or hover over an underlined number for its count."));
+}
+document.addEventListener("DOMContentLoaded", () => {
+  richText(document.body);
+  statHint();
+  nameTags(document.body);
+  tagWatch = new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => {
+    if (n.nodeType === 1 && !n.classList.contains("name-tag")) queueTags(n);
+    else if (n.nodeType === 3 && n.parentNode && n.parentNode.nodeType === 1 && !n.parentNode.classList.contains("name-tag")) queueTags(n.parentNode);
+  })));
+  tagWatch.observe(document.body, { childList: true, subtree: true });
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => {
+    if (n.nodeType === 3 ? n.textContent.includes("[[") : n.nodeType === 1 && n.textContent.includes("[[")) richText(n.nodeType === 3 ? n.parentNode : n);
+  }))).observe(document.body, { childList: true, subtree: true });
+});
+
+// A paragraph whose text may hold links, written [words](page.html) by tools/finding_pages.py.
+function prose(text, tag = "p") {
+  const n = el(tag);
+  String(text).split(/(?<!\[)\[([^\[\]]+)\]\(([^)\s]+)\)/).forEach((part, i, all) => {
+    if (i % 3 === 0) n.append(part);
+    else if (i % 3 === 1) n.append(el("a", { href: all[i + 1] }, part));
+  });
+  return n;
+}
+
+// One sentence, word by word as the score counts it, with its audio (tools/examples.py, sentence()).
+// 4 Dec 2026 (Noah): in the same card as every other clip, so its top line, play button and
+// waveform are where a reader has learned to find them.
+function scored(root, s) {
+  const grid = el("div", { class: "cards single scored" });
+  root.append(grid);
+  Cards.clip(grid, { kind: s.kind, kindLabel: s.kindLabel, kindTip: s.kindTip, title: s.title, where: s.where, heard: s.heard,
+                     clip: s.clip, view: "sentence", peaks: s.peaks, hear: hearLink(s), share: s.share_page,
+                     views: [{ key: "sentence", label: `${Math.round(s.to - s.from)} seconds`, from: s.from, to: s.to }] },
+    player => {
+      const words = el("p", { class: "scored-words" }, ...player.words({ w: s.words.map(w => [w[0], w[1], w[2], 0]) }));
+      words.querySelectorAll(".word").forEach((n, i) => { if (s.words[i][3]) n.classList.add("missed"); });
+      return { nodes: [
+        el("p", { class: "scored-how" }, "As the score reads it: lower case, no punctuation, “wouldn't” as “would not”. Struck out: the words the engine missed."),
+        words,
+        el("div", { class: "scored-two" },
+          el("p", {}, el("b", {}, `The score: ${s.share}% accurate`), `${s.engine} has ${s.right} of the ${s.n} words. It missed “${s.missed.join("” and “")}”, and each counts as one mistake.`),
+          el("p", { class: "harm" }, el("b", {}, "The meaning: reversed"), s.why))] };
+    });
+}
+
+</script>
+<script>
+const D = {"built": "2026-12-11", "pages": [{"file": "scotus.html", "name": "Supreme Court", "corpus": "scotus"}, {"file": "edacc.html", "name": "EdAcc", "corpus": "edacc"}, {"file": "coraal.html", "name": "CORAAL", "corpus": "coraal"}, {"file": "earnings22.html", "name": "Earnings-22", "corpus": "earnings22"}], "dataset": {"name": "Supreme Court", "file": "scotus.html"}, "credit": "Supreme Court audio is public domain; the Court posts its transcripts free, with no licence stated.", "card": {"kind": "meaning", "kindLabel": "semantic error", "title": "The court reporter wrote “thrived.”; Nemotron wrote “were fired,”", "where": "Wal Mart Stores Inc v Dukes, No. 10-277, 2010 term, 59:38 into the recording", "explanation": "The lawyer argued the policy affects everyone differently: \"Many women thrived. Maybe some men stereotyped...\". Nemotron wrote \"Many women were fired\", a different claim. Qwen3, Whisper and Parakeet wrote \"thrived\".", "notes": ["Found by the rule for a word substitution", "explained by Claude (AI) after reading the text, not by ear", "Sonnet: changed, severity 3 of 4"], "heard": true, "clip": "clips/failures/scotus/meaning-10-277-Nemotron-35784.mp3", "view": "short", "views": [{"key": "short", "label": "16 seconds", "from": 6.0, "to": 22.3}, {"key": "long", "label": "34 seconds", "from": 0.0, "to": 33.9}], "lines": [{"who": "Record", "label": "Reference transcript ([[“ground truth”|…according to a fallible human.]])", "by": "as transcribed by Alderson Reporting Company, the Court’s official court reporters", "w": [["Because,", 0.3, 0.62], ["Your", 0.62, 0.7], ["Honor,", 0.7, 0.94], ["the", 0.94, 1.34], ["-", 0.94, 1.58], ["the", 1.58, 1.82], ["common", 1.82, 2.3], ["policy", 2.3, 2.78], ["is", 2.78, 3.02], ["one", 3.02, 3.26], ["that", 3.26, 3.34], ["affects", 3.34, 3.82], ["everyone", 3.82, 4.46], ["differently", 4.46, 5.02], ["by", 5.02, 5.26], ["definition.", 5.26, 6.3], ["Therefore,", 6.3, 6.86], ["these", 6.86, 7.18], ["plaintiffs", 7.18, 7.66], ["are", 7.66, 7.74], ["not", 7.74, 7.98], ["typical,", 7.98, 8.86], ["and", 8.86, 9.18], ["they", 9.18, 9.34], ["are", 9.34, 9.5], ["not", 9.5, 9.74], ["arguing", 9.74, 10.38], ["that", 10.38, 10.46], ["everyone", 10.46, 10.86], ["was", 10.86, 11.02], ["affected", 11.02, 11.42], ["the", 11.42, 11.5], ["same", 11.5, 11.82], ["way", 11.82, 11.98], ["by", 11.98, 12.14], ["the", 12.14, 12.22], ["common", 12.22, 12.46], ["policy.", 12.46, 12.78], ["Many", 12.78, 13.02], ["women", 13.02, 13.98], ["thrived.", 13.98, 14.62, 2], ["Maybe", 14.62, 14.94], ["some", 14.94, 15.26], ["men", 15.26, 15.74], ["stereotyped", 15.74, 16.62], ["or", 16.62, 16.7], ["some", 16.7, 16.94], ["women", 16.94, 17.26], ["stereotyped", 17.26, 17.82], ["the", 17.82, 17.98], ["other", 17.98, 18.06], ["direction.", 18.06, 18.46], ["Five", 18.06, 18.46], ["hundred", 18.06, 18.48], ["and", 18.48, 18.88], ["forty-four", 18.48, 19.1], ["of", 19.1, 19.5], ["the", 19.1, 19.9], ["plaintiffs", 19.9, 20.7], ["are", 20.7, 20.86], ["female", 20.86, 21.26], ["store", 21.26, 21.58], ["managers.", 21.58, 22.46], ["So,", 22.46, 22.54], ["it's", 22.54, 22.7], ["impossible", 22.7, 23.42], ["to", 23.42, 23.5], ["make", 23.5, 23.74], ["these", 23.74, 23.9], ["sweeping", 23.9, 24.62], ["generalizations,", 24.62, 25.58], ["which,", 25.58, 25.74], ["of", 25.74, 25.9], ["course,", 25.9, 26.22], ["is", 26.22, 26.3], ["what", 26.3, 26.46], ["stereotyping", 26.46, 27.34], ["is", 27.34, 27.42], ["supposed", 27.42, 27.9], ["to", 27.9, 28.3], ["prevent.", 27.9, 29.02], ["And", 29.02, 29.58], ["so,", 29.58, 29.82], ["it's", 29.82, 30.22], ["--", 29.82, 30.3], ["there's", 30.3, 30.7], ["absolutely", 30.7, 31.26], ["no", 31.26, 31.38], ["way", 31.38, 31.54], ["there", 31.54, 31.74], ["can", 31.74, 31.9], ["be", 31.9, 31.98], ["a", 31.98, 32.38], ["fair", 31.98, 32.94], ["process", 32.94, 33.42], ["here.", 33.42, 33.9]], "n": {"52": "500", "53": "", "55": "44", "64": "it is", "83": "it is", "85": "there is"}}, {"who": "Nemotron", "w": [["Because,", 0.3, 0.46], ["Your", 0.54, 0.7], ["Honor,", 0.78, 0.94], ["the", 1.34, 1.58], ["common", 1.82, 2.3], ["policy", 2.3, 2.86], ["is", 2.86, 3.02], ["one", 3.02, 3.18], ["that", 3.18, 3.42], ["affects", 3.42, 3.9], ["everyone", 3.9, 4.38], ["differently", 4.38, 5.02], ["by", 5.1, 5.34], ["definition.", 5.34, 5.98], ["Therefore,", 6.3, 6.78], ["these", 6.86, 7.1], ["plaintiffs", 7.1, 7.74], ["are", 7.74, 7.9], ["not", 7.9, 8.14], ["typical,", 8.14, 8.7], ["and", 8.78, 9.1], ["they", 9.1, 9.34], ["are", 9.34, 9.58], ["not", 9.58, 9.74], ["arguing", 9.74, 10.3], ["that", 10.3, 10.46], ["everyone", 10.46, 10.86], ["was", 10.86, 11.02], ["affected", 11.02, 11.42], ["the", 11.42, 11.5], ["same", 11.5, 11.74], ["way", 11.74, 11.9], ["by", 11.9, 11.98], ["the", 11.98, 12.14], ["common", 12.14, 12.54], ["policy.", 12.54, 12.86], ["Many", 12.94, 13.18], ["women", 13.18, 13.66], ["were", 13.66, 13.98, 1], ["fired,", 14.34, 14.7, 1], ["maybe", 14.7, 15.02, 1], ["some", 15.02, 15.34], ["men", 15.34, 15.5], ["stereotyped,", 15.66, 16.46], ["or", 16.54, 16.7], ["some", 16.7, 16.86], ["women", 16.86, 17.18], ["stereotyped", 17.18, 17.9], ["the", 17.9, 17.98], ["other", 17.98, 18.14], ["direction.", 18.14, 18.46], ["Five", 18.72, 18.97, 1], ["hundred", 18.97, 19.23], ["forty", 19.23, 19.48], ["four", 19.48, 19.74], ["of", 19.74, 19.82], ["the", 19.82, 19.98], ["plaintiffs", 19.98, 20.62], ["are", 20.62, 20.86], ["female", 20.86, 21.34], ["store", 21.34, 21.66], ["managers.", 21.66, 22.22], ["So", 22.3, 22.46], ["it's", 22.44, 22.66], ["impossible", 22.86, 23.34], ["to", 23.34, 23.5], ["make", 23.5, 23.74], ["these", 23.74, 23.9], ["sweeping", 23.9, 24.62], ["generalizations,", 24.62, 25.5], ["which", 25.58, 25.74], ["of", 25.82, 25.9], ["course", 25.9, 26.06], ["is", 26.14, 26.3], ["what", 26.3, 26.54], ["stereotyping", 26.54, 27.42], ["is", 27.42, 27.58], ["supposed", 27.58, 27.9], ["to", 27.9, 28.14], ["prevent.", 28.14, 28.78], ["And", 29.02, 29.18], ["so", 29.58, 29.82], ["there's", 30.3, 30.7], ["absolutely", 30.7, 31.1], ["no", 31.1, 31.34], ["way", 31.3, 31.48], ["that", 31.61, 31.74, 1], ["it", 31.74, 31.82, 1], ["can", 31.82, 31.98], ["be", 31.98, 32.22], ["a", 32.22, 32.38], ["fair", 32.38, 32.94], ["process", 32.94, 33.42], ["here.", 33.42, 33.74]], "n": {"51": "544", "52": "", "53": "", "54": "", "63": "it is", "82": "there is"}}, {"who": "Qwen3", "w": [["Because", 0.3, 0.62], ["Your", 0.62, 0.7], ["Honor,", 0.7, 0.94], ["the", 0.94, 1.58], ["the", 1.58, 1.58], ["common", 1.82, 2.3], ["policy", 2.3, 2.78], ["is", 2.78, 3.02], ["one", 3.02, 3.26], ["that", 3.26, 3.34], ["affects", 3.34, 3.82], ["everyone", 3.82, 4.46], ["differently", 4.46, 5.02], ["by", 5.02, 5.26], ["definition.", 5.26, 5.98], ["Therefore,", 6.3, 6.86], ["these", 6.86, 7.18], ["plaintiffs", 7.18, 7.66], ["are", 7.66, 7.74], ["not", 7.74, 7.98], ["typical,", 7.98, 8.46], ["and", 8.86, 9.18], ["they", 9.18, 9.34], ["are", 9.34, 9.5], ["not", 9.5, 9.74], ["arguing", 9.74, 10.38], ["that", 10.38, 10.46], ["everyone", 10.46, 10.86], ["was", 10.86, 11.02], ["affected", 11.02, 11.42], ["the", 11.42, 11.5], ["same", 11.5, 11.82], ["way", 11.82, 11.98], ["by", 11.98, 12.14], ["the", 12.14, 12.22], ["common", 12.22, 12.46], ["policy.", 12.46, 12.78], ["Many", 12.78, 13.02], ["women", 13.02, 13.74], ["were", 13.74, 13.98, 1], ["thrived.", 13.98, 14.62], ["Maybe", 14.62, 14.94], ["some", 14.94, 15.26], ["men", 15.26, 15.74], ["stereotyped,", 15.74, 16.62], ["or", 16.62, 16.7], ["some", 16.7, 16.94], ["women", 16.94, 17.26], ["stereotyped", 17.26, 17.82], ["the", 17.82, 17.98], ["other", 17.98, 18.06], ["direction.", 18.06, 18.46], ["544", 18.46, 19.1, 1], ["of", 19.1, 19.1], ["the", 19.1, 19.9], ["plaintiffs", 19.9, 20.46], ["are", 20.7, 20.86], ["female", 20.86, 21.26], ["store", 21.26, 21.58], ["managers.", 21.58, 22.14], ["So", 22.46, 22.54], ["it's", 22.54, 22.7], ["impossible", 22.7, 23.42], ["to", 23.42, 23.5], ["make", 23.5, 23.74], ["these", 23.74, 23.9], ["sweeping", 23.9, 24.46], ["generalizations,", 24.62, 25.58], ["which", 25.58, 25.74], ["of", 25.74, 25.9], ["course", 25.9, 26.22], ["is", 26.22, 26.3], ["what", 26.3, 26.46], ["stereotyping", 26.46, 27.34], ["is", 27.34, 27.42], ["supposed", 27.42, 27.9], ["to", 27.9, 27.9], ["prevent.", 27.9, 28.54], ["And", 29.02, 29.5], ["and", 29.5, 29.58, 1], ["so", 29.58, 29.82], ["it's", 29.82, 30.06], ["it", 30.14, 30.3, 1], ["there's", 30.3, 30.54], ["absolutely", 30.7, 31.26], ["no", 31.26, 31.42], ["whether", 31.42, 31.66, 1], ["it", 31.66, 31.74, 1], ["can", 31.74, 31.9], ["be", 31.9, 31.98], ["a", 31.98, 31.98], ["fair", 31.98, 32.62], ["process", 32.94, 33.42], ["here", 33.42, 33.66]], "note": "wrote at least half of these reference words exactly", "n": {"61": "it is", "81": "it is", "83": "there is"}}], "score": 303.0, "corpus": "scotus", "part": "OT2010", "recording": "10-277", "engine": "Nemotron", "start": 3578.4, "kindTip": "A substitution that changes the meaning: the engine wrote a different number, or another real word that changes what happened.", "peaks": {"short": [0.16, 0.76, 0.7, 0.76, 0.67, 0.56, 0.57, 0.53, 0.56, 0.31, 0.5, 0.45, 0.75, 0.76, 0.81, 0.62, 0.66, 0.6, 0.48, 0.56, 0.55, 0.68, 0.6, 0.54, 0.58, 0.77, 0.82, 0.45, 0.75, 0.3, 0.88, 0.5, 0.76, 0.75, 0.75, 0.42, 0.77, 0.89, 0.72, 0.65, 0.75, 0.63, 1.0, 0.79, 0.74, 0.6, 0.77, 0.53, 0.51, 0.62, 0.81, 0.55, 0.58, 0.34, 0.46, 0.73, 0.6, 0.75, 0.39, 0.26], "long": [0.55, 0.79, 0.76, 0.65, 0.68, 0.53, 0.54, 0.57, 0.43, 0.48, 0.31, 0.69, 0.74, 0.57, 0.55, 0.45, 0.69, 0.77, 0.63, 0.55, 0.54, 0.64, 0.64, 0.74, 0.63, 0.75, 0.75, 0.64, 0.85, 0.65, 0.83, 0.83, 0.61, 0.67, 0.73, 0.58, 0.42, 0.66, 0.65, 0.48, 0.61, 0.6, 0.62, 0.62, 0.66, 0.43, 0.72, 0.86, 0.52, 0.53, 0.43, 0.63, 0.69, 0.58, 0.65, 0.86, 0.6, 0.73, 0.69, 0.42]}, "section": "fact", "weight": 3.0, "rating": "4", "ens": 0.6799, "rank": 117.99, "othersRight": 3, "share": "card-scotus-034.html"}, "section": {"kind": "fact", "title": "Semantic errors"}};
+siteNav($("#nav"), D.pages, "");
+// A fresh link each time it is used: one element can sit in only one place.
+const page = () => el("a", { href: D.dataset.file }, `the ${D.dataset.name} page`);
+if (D.card) {
+  const c = D.card;
+  $("#head").textContent = `One error, from the ${D.dataset.name} recordings`;
+  $("#from").append("One of the ", el("a", { href: `${D.dataset.file}#${D.section.kind}` }, D.section.title.toLowerCase()), " shown on ", page(), ".");
+  Cards.failure($("#card"), { ...c, hear: hearLink(c) });
+  if (!c.clip) $("#key-play").remove();
+  $("#how-text").textContent = (c.clip ? "" : "There is no audio for this data set, only the transcripts. ") +
+    "Another engine's version is a click away, under “For comparison”. The foot of the card says " +
+    (c.notes && c.notes.length ? "how the case was found and " : "") + "whether anyone has checked it by ear yet.";
+} else {
+  const r = D.retired;
+  $("#head").textContent = "This card is no longer shown";
+  $("#from").append(`The card “${r.title}” was on ${D.dataset.name}'s page from ${r.first} to ${r.last}. `,
+    "The cards are chosen and checked again as the work goes on, and this one is no longer among them. ",
+    "The cards shown now are on ", page(), ".");
+  $("#how").hidden = true;
+}
+$("#more").append("Every card from ", page(), ", and the front page: ", el("a", { href: "index.html" }, "Writing Down Speech Is Harder Than It Sounds"), ".");
+$("#credit").textContent = D.credit;
+$("#credit").append(" ", el("a", { href: "licences.html" }, "Full credits and licences."));
+$("#built").textContent = `Built ${D.built} by tools/build_site.py from the files in findings/.`;
+</script>

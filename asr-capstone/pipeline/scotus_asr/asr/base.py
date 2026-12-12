@@ -708,7 +708,12 @@ def decode_with_fallback(
 
     # Nothing passed. Keep the least repetitive attempt and say so plainly -
     # this chunk is in the results and it is not trustworthy.
-    ratio, text, temperature = min(attempts, key=lambda a: a[0])
+    #
+    # Among attempts that have words, that is. An empty attempt has the lowest ratio of
+    # all, so it used to win here and the chunk's speech would vanish. No saved run ever
+    # hit that (checked in every run.log, 12 November 2026); this closes it anyway.
+    worded = [a for a in attempts if a[1].strip()] or attempts
+    ratio, text, temperature = min(worded, key=lambda a: a[0])
     _pace_logger.warning(
         "[%s] Chunk %d still looks like a loop after %d attempts. Keeping the "
         "least repetitive one (temperature %.1f, compression ratio %.2f). Its "

@@ -1,0 +1,37 @@
+task,measure,sentences,of them serious,auc,low,high
+levels 3 and 4 from level 2,mc_engine_supported,592,171,0.5676,0.4593,0.6749
+levels 3 and 4 from level 2,mc_reference_supported,592,171,0.6208,0.5206,0.7215
+levels 3 and 4 from level 2,mc_lower,592,171,0.5944,0.5033,0.6812
+levels 3 and 4 from level 2,"mc_engine_supported, plain text",592,171,0.5613,0.4451,0.6806
+levels 3 and 4 from level 2,"mc_reference_supported, plain text",592,171,0.6221,0.5236,0.7187
+levels 3 and 4 from level 2,"mc_lower, plain text",592,171,0.6155,0.5213,0.7084
+levels 3 and 4 from level 2,sentence distance,592,171,0.5704,0.4683,0.6668
+levels 3 and 4 from level 2,passage distance,592,171,0.5558,0.4597,0.6476
+levels 3 and 4 from level 2,NLI contradiction chance,592,171,0.6252,0.564,0.6936
+levels 3 and 4 from levels 1 and 2,mc_engine_supported,1552,171,0.7259,0.6237,0.8179
+levels 3 and 4 from levels 1 and 2,mc_reference_supported,1552,171,0.7788,0.7148,0.8411
+levels 3 and 4 from levels 1 and 2,mc_lower,1552,171,0.758,0.6936,0.8144
+levels 3 and 4 from levels 1 and 2,"mc_engine_supported, plain text",1552,171,0.6924,0.5728,0.7994
+levels 3 and 4 from levels 1 and 2,"mc_reference_supported, plain text",1552,171,0.7706,0.7101,0.8279
+levels 3 and 4 from levels 1 and 2,"mc_lower, plain text",1552,171,0.7562,0.6907,0.8135
+levels 3 and 4 from levels 1 and 2,sentence distance,1552,171,0.702,0.6369,0.7682
+levels 3 and 4 from levels 1 and 2,passage distance,1552,171,0.6719,0.601,0.7343
+levels 3 and 4 from levels 1 and 2,NLI contradiction chance,1552,171,0.6302,0.5679,0.6993
+levels 3 and 4 from all others,mc_engine_supported,2601,171,0.8471,0.7832,0.9081
+levels 3 and 4 from all others,mc_reference_supported,2601,171,0.8775,0.8273,0.9162
+levels 3 and 4 from all others,mc_lower,2601,171,0.8721,0.8203,0.9079
+levels 3 and 4 from all others,"mc_engine_supported, plain text",2601,171,0.809,0.713,0.8938
+levels 3 and 4 from all others,"mc_reference_supported, plain text",2601,171,0.8691,0.8259,0.9055
+levels 3 and 4 from all others,"mc_lower, plain text",2601,171,0.8662,0.8194,0.9029
+levels 3 and 4 from all others,sentence distance,2601,171,0.8252,0.7801,0.8658
+levels 3 and 4 from all others,passage distance,2601,171,0.7829,0.7316,0.8283
+levels 3 and 4 from all others,NLI contradiction chance,2601,171,0.6432,0.5803,0.7156
+level 2 and up from levels 0 and 1,mc_engine_supported,2601,592,0.8534,0.8242,0.8799
+level 2 and up from levels 0 and 1,mc_reference_supported,2601,592,0.8525,0.8212,0.8786
+level 2 and up from levels 0 and 1,mc_lower,2601,592,0.8589,0.8286,0.8855
+level 2 and up from levels 0 and 1,"mc_engine_supported, plain text",2601,592,0.8331,0.7985,0.8649
+level 2 and up from levels 0 and 1,"mc_reference_supported, plain text",2601,592,0.8347,0.8039,0.863
+level 2 and up from levels 0 and 1,"mc_lower, plain text",2601,592,0.8427,0.8142,0.8703
+level 2 and up from levels 0 and 1,sentence distance,2601,592,0.8183,0.7886,0.8454
+level 2 and up from levels 0 and 1,passage distance,2601,592,0.7727,0.7374,0.8055
+level 2 and up from levels 0 and 1,NLI contradiction chance,2601,592,0.5446,0.5277,0.5652

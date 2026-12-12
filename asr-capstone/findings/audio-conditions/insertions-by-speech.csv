@@ -1,0 +1,109 @@
+corpus,engine,seconds,hours,share_of_time_pct,inserted_tokens,share_of_insertions_pct,inserted_per_minute,bursts_3plus_no_reference,bursts_per_hour
+coraal,Whisper,speech (Silero >= 0.5),100.85,62.67,16673,72.35,2.755,221,2.19
+coraal,Whisper,some speech (0.1 to 0.5),39.85,24.77,4727,20.51,1.977,109,2.74
+coraal,Whisper,no speech (< 0.1),20.21,12.56,1644,7.13,1.356,58,2.87
+coraal,Whisper,long silence (5 s or more),1.39,0.86,135,0.59,1.624,4,2.89
+coraal,Whisper,long pause (2 to 5 s),3.58,2.22,229,0.99,1.067,7,1.96
+coraal,Whisper,music,0.42,0.26,56,0.24,2.246,3,7.22
+coraal,Qwen3,speech (Silero >= 0.5),100.85,62.67,10460,73.9,1.729,54,0.54
+coraal,Qwen3,some speech (0.1 to 0.5),39.85,24.77,2740,19.36,1.146,18,0.45
+coraal,Qwen3,no speech (< 0.1),20.21,12.56,955,6.75,0.788,15,0.74
+coraal,Qwen3,long silence (5 s or more),1.39,0.86,75,0.53,0.902,2,1.44
+coraal,Qwen3,long pause (2 to 5 s),3.58,2.22,143,1.01,0.666,3,0.84
+coraal,Qwen3,music,0.42,0.26,24,0.17,0.963,0,0.0
+coraal,Parakeet,speech (Silero >= 0.5),100.85,62.67,13458,62.97,2.224,71,0.7
+coraal,Parakeet,some speech (0.1 to 0.5),39.85,24.77,4586,21.46,1.918,45,1.13
+coraal,Parakeet,no speech (< 0.1),20.21,12.56,3329,15.58,2.746,186,9.21
+coraal,Parakeet,long silence (5 s or more),1.39,0.86,326,1.53,3.921,20,14.43
+coraal,Parakeet,long pause (2 to 5 s),3.58,2.22,503,2.35,2.343,22,6.15
+coraal,Parakeet,music,0.42,0.26,70,0.33,2.807,2,4.81
+coraal,Nemotron,speech (Silero >= 0.5),100.85,62.67,25382,66.9,4.195,104,1.03
+coraal,Nemotron,some speech (0.1 to 0.5),39.85,24.77,8762,23.1,3.664,86,2.16
+coraal,Nemotron,no speech (< 0.1),20.21,12.56,3794,10.0,3.129,115,5.69
+coraal,Nemotron,long silence (5 s or more),1.39,0.86,223,0.59,2.682,11,7.94
+coraal,Nemotron,long pause (2 to 5 s),3.58,2.22,596,1.57,2.777,21,5.87
+coraal,Nemotron,music,0.42,0.26,112,0.3,4.492,1,2.41
+earnings22,Whisper,speech (Silero >= 0.5),81.31,67.83,19696,69.94,4.037,992,12.2
+earnings22,Whisper,some speech (0.1 to 0.5),28.21,23.53,6823,24.23,4.031,380,13.47
+earnings22,Whisper,no speech (< 0.1),10.36,8.64,1641,5.83,2.641,79,7.63
+earnings22,Whisper,long silence (5 s or more),1.07,0.89,69,0.25,1.075,2,1.87
+earnings22,Whisper,long pause (2 to 5 s),1.83,1.53,120,0.43,1.094,3,1.64
+earnings22,Whisper,music,0.28,0.23,72,0.26,4.342,5,18.09
+earnings22,Qwen3,speech (Silero >= 0.5),81.31,67.83,25419,70.72,5.211,1157,14.23
+earnings22,Qwen3,some speech (0.1 to 0.5),28.21,23.53,8341,23.21,4.928,334,11.84
+earnings22,Qwen3,no speech (< 0.1),10.36,8.64,2184,6.08,3.515,87,8.4
+earnings22,Qwen3,long silence (5 s or more),1.07,0.89,83,0.23,1.293,3,2.8
+earnings22,Qwen3,long pause (2 to 5 s),1.83,1.53,298,0.83,2.717,8,4.38
+earnings22,Qwen3,music,0.28,0.23,19,0.05,1.146,1,3.62
+earnings22,Parakeet,speech (Silero >= 0.5),81.31,67.83,24591,67.46,5.041,1044,12.84
+earnings22,Parakeet,some speech (0.1 to 0.5),28.21,23.53,8833,24.23,5.219,344,12.19
+earnings22,Parakeet,no speech (< 0.1),10.36,8.64,3030,8.31,4.877,145,14.0
+earnings22,Parakeet,long silence (5 s or more),1.07,0.89,238,0.65,3.707,17,15.89
+earnings22,Parakeet,long pause (2 to 5 s),1.83,1.53,539,1.48,4.914,21,11.49
+earnings22,Parakeet,music,0.28,0.23,58,0.16,3.497,6,21.71
+earnings22,Nemotron,speech (Silero >= 0.5),81.31,67.83,21011,68.8,4.307,673,8.28
+earnings22,Nemotron,some speech (0.1 to 0.5),28.21,23.53,7330,24.0,4.331,249,8.83
+earnings22,Nemotron,no speech (< 0.1),10.36,8.64,2199,7.2,3.539,53,5.12
+earnings22,Nemotron,long silence (5 s or more),1.07,0.89,68,0.22,1.059,1,0.93
+earnings22,Nemotron,long pause (2 to 5 s),1.83,1.53,183,0.6,1.668,2,1.09
+earnings22,Nemotron,music,0.28,0.23,23,0.08,1.387,0,0.0
+edacc,Whisper,speech (Silero >= 0.5),26.58,74.67,3477,85.24,2.181,85,3.2
+edacc,Whisper,some speech (0.1 to 0.5),6.67,18.74,553,13.56,1.382,6,0.9
+edacc,Whisper,no speech (< 0.1),2.35,6.59,49,1.2,0.348,0,0.0
+edacc,Whisper,long silence (5 s or more),0.19,0.54,3,0.07,0.26,0,0.0
+edacc,Whisper,long pause (2 to 5 s),0.92,2.59,31,0.76,0.56,1,1.08
+edacc,Whisper,music,0.03,0.09,2,0.05,1.008,0,0.0
+edacc,Qwen3,speech (Silero >= 0.5),26.58,74.67,4273,80.79,2.68,95,3.57
+edacc,Qwen3,some speech (0.1 to 0.5),6.67,18.74,868,16.41,2.169,9,1.35
+edacc,Qwen3,no speech (< 0.1),2.35,6.59,148,2.8,1.051,3,1.28
+edacc,Qwen3,long silence (5 s or more),0.19,0.54,7,0.13,0.606,0,0.0
+edacc,Qwen3,long pause (2 to 5 s),0.92,2.59,79,1.49,1.427,1,1.08
+edacc,Qwen3,music,0.03,0.09,1,0.02,0.504,0,0.0
+edacc,Parakeet,speech (Silero >= 0.5),26.58,74.67,4553,76.21,2.855,97,3.65
+edacc,Parakeet,some speech (0.1 to 0.5),6.67,18.74,1129,18.9,2.822,21,3.15
+edacc,Parakeet,no speech (< 0.1),2.35,6.59,292,4.89,2.073,8,3.41
+edacc,Parakeet,long silence (5 s or more),0.19,0.54,19,0.32,1.645,3,15.58
+edacc,Parakeet,long pause (2 to 5 s),0.92,2.59,197,3.3,3.559,3,3.25
+edacc,Parakeet,music,0.03,0.09,8,0.13,4.034,0,0.0
+edacc,Nemotron,speech (Silero >= 0.5),26.58,74.67,10661,79.49,6.686,156,5.87
+edacc,Nemotron,some speech (0.1 to 0.5),6.67,18.74,2274,16.95,5.683,32,4.8
+edacc,Nemotron,no speech (< 0.1),2.35,6.59,477,3.56,3.387,15,6.39
+edacc,Nemotron,long silence (5 s or more),0.19,0.54,18,0.13,1.558,1,5.19
+edacc,Nemotron,long pause (2 to 5 s),0.92,2.59,180,1.34,3.252,3,3.25
+edacc,Nemotron,music,0.03,0.09,10,0.07,5.042,0,0.0
+edacc,Canary,speech (Silero >= 0.5),26.58,74.67,3900,85.51,2.446,92,3.46
+edacc,Canary,some speech (0.1 to 0.5),6.67,18.74,618,13.55,1.545,11,1.65
+edacc,Canary,no speech (< 0.1),2.35,6.59,43,0.94,0.305,0,0.0
+edacc,Canary,long silence (5 s or more),0.19,0.54,9,0.2,0.779,0,0.0
+edacc,Canary,long pause (2 to 5 s),0.92,2.59,42,0.92,0.759,2,2.17
+edacc,Canary,music,0.03,0.09,4,0.09,2.017,0,0.0
+edacc,Granite,speech (Silero >= 0.5),26.58,74.67,3905,79.81,2.449,97,3.65
+edacc,Granite,some speech (0.1 to 0.5),6.67,18.74,814,16.64,2.034,29,4.35
+edacc,Granite,no speech (< 0.1),2.35,6.59,174,3.56,1.236,13,5.54
+edacc,Granite,long silence (5 s or more),0.19,0.54,5,0.1,0.433,0,0.0
+edacc,Granite,long pause (2 to 5 s),0.92,2.59,36,0.74,0.65,1,1.08
+edacc,Granite,music,0.03,0.09,7,0.14,3.529,0,0.0
+scotus,Whisper,speech (Silero >= 0.5),285.37,92.02,13912,92.27,0.813,70,0.25
+scotus,Whisper,some speech (0.1 to 0.5),20.83,6.72,1066,7.07,0.853,4,0.19
+scotus,Whisper,no speech (< 0.1),3.91,1.26,99,0.66,0.422,4,1.02
+scotus,Whisper,long silence (5 s or more),0.86,0.28,46,0.31,0.896,5,5.85
+scotus,Whisper,long pause (2 to 5 s),1.44,0.46,63,0.42,0.729,0,0.0
+scotus,Whisper,music,0.36,0.12,18,0.12,0.839,0,0.0
+scotus,Qwen3,speech (Silero >= 0.5),285.37,92.02,23014,94.75,1.344,83,0.29
+scotus,Qwen3,some speech (0.1 to 0.5),20.83,6.72,1225,5.04,0.98,10,0.48
+scotus,Qwen3,no speech (< 0.1),3.91,1.26,49,0.2,0.209,0,0.0
+scotus,Qwen3,long silence (5 s or more),0.86,0.28,9,0.04,0.175,0,0.0
+scotus,Qwen3,long pause (2 to 5 s),1.44,0.46,48,0.2,0.555,1,0.69
+scotus,Qwen3,music,0.36,0.12,25,0.1,1.166,0,0.0
+scotus,Parakeet,speech (Silero >= 0.5),285.37,92.02,29347,92.63,1.714,106,0.37
+scotus,Parakeet,some speech (0.1 to 0.5),20.83,6.72,1960,6.19,1.568,13,0.62
+scotus,Parakeet,no speech (< 0.1),3.91,1.26,374,1.18,1.595,12,3.07
+scotus,Parakeet,long silence (5 s or more),0.86,0.28,137,0.43,2.67,8,9.35
+scotus,Parakeet,long pause (2 to 5 s),1.44,0.46,270,0.85,3.124,1,0.69
+scotus,Parakeet,music,0.36,0.12,39,0.12,1.818,1,2.8
+scotus,Nemotron,speech (Silero >= 0.5),285.37,92.02,33228,92.74,1.941,174,0.61
+scotus,Nemotron,some speech (0.1 to 0.5),20.83,6.72,2334,6.51,1.867,35,1.68
+scotus,Nemotron,no speech (< 0.1),3.91,1.26,267,0.75,1.138,16,4.09
+scotus,Nemotron,long silence (5 s or more),0.86,0.28,10,0.03,0.195,0,0.0
+scotus,Nemotron,long pause (2 to 5 s),1.44,0.46,118,0.33,1.365,12,8.33
+scotus,Nemotron,music,0.36,0.12,57,0.16,2.657,0,0.0

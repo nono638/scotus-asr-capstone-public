@@ -1,0 +1,22 @@
+factor,auc_drop_when_shuffled: frozen model on first-draw confirm,auc_drop_when_shuffled: both-draw model on both-draw confirm
+left_out,0.08405,0.13916
+distance,0.03041,0.13505
+negation,0.05933,0.04104
+short,0.05676,0.03744
+n_sub,0.04459,0.03607
+number,0.03224,0.02576
+c_del,0.08954,0.01238
+contradiction,0.0106,0.00589
+c_ins,0.01457,0.00547
+passage_distance,0.04705,0.00456
+mostly_left_out,0.00135,0.00357
+c_sub,0.00449,0.00192
+the data set (4 columns),0.00301,0.00151
+f_invented,-3e-05,0.00064
+ref_words,0.00166,0.00013
+f_breakdown,-0.00612,0.00012
+f_skips,0.00081,0.0001
+n_del,-0.00035,-0.00016
+n_ins,0.00575,-0.00018
+name,0.003,-0.0012
+f_edits,-0.00305,-0.00643

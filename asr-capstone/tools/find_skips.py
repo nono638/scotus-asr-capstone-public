@@ -84,12 +84,13 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import crowd  # noqa: E402
 import lineup  # noqa: E402
+import piece_map  # noqa: E402
 
 from scotus_asr.scoring.normalize import normalize_tokens  # noqa: E402
 from scotus_asr.scoring.pairs import _clock  # noqa: E402
 from scotus_asr.scoring.speech import SAMPLE_RATE, load_audio, speech_regions  # noqa: E402
 
-OUT = crowd.CAPSTONE / "findings" / "failures" / "skips"
+OUT = lineup.FINDINGS / "failures" / "skips"
 
 MIN_WORDS = 5          # missing reference words
 LONG_WORDS = 15        # this many or more is a "long" skip
@@ -115,7 +116,8 @@ SHARED = ["corpus", "part", "recording", "engine", "kind", "subkind", "start", "
           "record", "engine_wrote", "record_context", "engine_context", "others_right",
           "evidence"]
 EXTRA = ["start_clock", "words", "content_words", "seconds", "speech_share", "engine_gap",
-         "engine_words_inside", "at_seam", "seam", "speaker", "ref_start_token"]
+         "engine_words_inside", "at_seam", "seam", "join_distance", "join_kind", "from_start",
+         "from_end", "speaker", "ref_start_token"]
 HAND = ["interest", "clarity", "explanation", "heard"]
 
 
@@ -152,31 +154,22 @@ def half_splits(run_dir: Path) -> dict[str, list[float]]:
     return found
 
 
-SEAM_INFO: dict[Path, tuple] = {}
-
-
 def seams(run, recording: str, seconds: float) -> list[tuple[float, float]]:
-    """Stretches of the recording near a chunk cut, for one engine's run.
+    """Stretches of the recording near a join between pieces, for one engine's run.
 
     Chunk k starts at k * (chunk - overlap), and the chunk before it runs on for
     `overlap` seconds more. Words before the middle of that shared stretch are
     kept from the earlier chunk, words after it from the later one, so the middle
     is where the transcript switches from one decode to the next: the seam.
     Anything within SEAM_SLACK of it counts as at the seam.
+
+    Since 11 November 2026 the joins come from tools/piece_map.py, which reads the
+    piece length from the saved transcript and knows Nemotron's 3,300 s pieces, the
+    stretches filled from its 280 s run, and Parakeet's half-cuts in the run a
+    `-reread` run was copied from. Before, config_used.yaml was trusted, which is
+    wrong for Nemotron.
     """
-    if run.run_dir not in SEAM_INFO:
-        SEAM_INFO[run.run_dir] = (chunk_settings(run.run_dir), half_splits(run.run_dir))
-    settings, splits = SEAM_INFO[run.run_dir]
-    if settings is None:
-        return []
-    chunk, overlap = settings
-    zones, cut = [], chunk - overlap
-    while cut < seconds:
-        middle = cut + overlap / 2
-        zones.append((middle - SEAM_SLACK, middle + SEAM_SLACK))
-        cut += chunk - overlap
-    zones += [(at - SEAM_SLACK, at + SEAM_SLACK) for at in splits.get(recording, [])]
-    return zones
+    return [(at - SEAM_SLACK, at + SEAM_SLACK) for at, _ in piece_map.joins(run, recording, seconds)]
 
 
 # --- one engine's skips ------------------------------------------------------------
@@ -239,6 +232,7 @@ def skips_in(job: dict, name: str, lined: dict, times: dict, seconds: float) -> 
     word_starts = [w.start for w in words]
     run = next(m for m in job["models"] if m.name == name)
     seam_zones = seams(run, job["docket"], seconds)
+    joins = piece_map.joins(run, job["docket"], seconds)
     mine = times[name]
 
     rows = []
@@ -322,6 +316,9 @@ def skips_in(job: dict, name: str, lined: dict, times: dict, seconds: float) -> 
         zones = [z for z in seam_zones if z[0] < end and start < z[1]]
         row["at_seam"] = bool(zones)
         row["seam"] = f"{zones[0][0] + SEAM_SLACK:.0f}s" if zones else ""
+        # How far from any join, for the audit (findings/audit/): 2 s is a narrow net.
+        row["join_distance"], row["join_kind"] = piece_map.nearest(joins, start, end)
+        row["from_start"], row["from_end"] = round(start, 1), round(seconds - end, 1)
 
         # The checks, in order; the first one failed is the reason.
         if len(speakers) > 1:

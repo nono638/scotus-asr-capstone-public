@@ -36,9 +36,9 @@ hold,config/qwen3.yaml,run-scotus250-qwen3,2011,
 done,config/parakeet.yaml,run-scotus250-parakeet-reread,2022,"OT2022: 57 arguments. Parakeet 57 of 57 on 27 Oct 2026 00:00-02:43, the first full run with the per-frame cap (3392e30, max_pieces_per_frame 10); median 32.8x (29.7-38.3); no loop-guard warnings; standard WER 5.06% after harmonising"
 done,config/corpus.yaml,run-scotus250-whisper,2022,"OT2022: 57 arguments. Whisper 57 of 57 on 27 Oct 2026 02:43-07:12; median 19.8x (18.3-21.9); standard WER 5.85% after harmonising"
 done,config/qwen3.yaml,run-scotus250-qwen3,2022,"OT2022: 57 arguments. Qwen3 57 of 57 on 27 Oct 2026 07:12-19:20; median 7.3x (5.5-8.4); peak 14.76 GB reserved, 16.08 used; standard WER 4.18% after harmonising; 21-1086 chunk 22 kept a loop (overnight-log 27 Oct 08:05)"
-hold,config/parakeet.yaml,run-scotus250-parakeet-reread,2016,
-hold,config/corpus.yaml,run-scotus250-whisper,2016,
-hold,config/qwen3.yaml,run-scotus250-qwen3,2016,
+done,config/parakeet.yaml,run-scotus-ot2016-parakeet-guarded,2016,"OT2016 (queued 24 Nov 2026 by Noah; 64 arguments, 64 hours; Alderson, the term before the firm changed). Own folder: the engine now does both re-reads itself. Done 24 Nov 19:31-22:29: 64 of 64, no failures, median 22.2x with both re-reads (card held to 45 W)"
+done,config/corpus.yaml config/whisper-w1.yaml,run-scotus-ot2016-whisper-w1,2016,"OT2016. Whisper W1 settings, own folder. Done 24-25 Nov (22:29-10:58, in four sessions): 64 of 64, no failures; median 11.5x at 45 W, 4.0x at 35 W, 12.8x at 70 W"
+done,config/qwen3.yaml,run-scotus-ot2016-qwen3,2016,"OT2016. 64 of 64 by 26 Nov 2026 20:17, 0.77-1.03x at 35 W (USB-C power). Own folder; afterwards tools/redecode_chunks.py --missing-only into -reread"
 hold,config/parakeet.yaml,run-scotus250-parakeet-reread,2024,
 hold,config/corpus.yaml,run-scotus250-whisper,2024,
 hold,config/qwen3.yaml,run-scotus250-qwen3,2024,
@@ -68,3 +68,11 @@ done,config/parakeet.yaml config/reruns/parakeet-capped-scotus.yaml,run-scotus25
 done,config/parakeet.yaml config/corpora/edacc.yaml config/reruns/parakeet-capped-edacc.yaml,run-edacc-parakeet-capped,,"Parakeet capped re-run: 2 EdAcc recordings (one test, one dev). 2 of 2 on 27 Oct 2026 21:32-21:33; WER a little lower than -reread (C32_P2 18.57 -> 18.41, C47_P2 8.54 -> 8.29 standard)"
 done,config/parakeet.yaml config/corpora/coraal.yaml config/reruns/parakeet-capped-coraal.yaml,run-coraal-parakeet-capped,,"Parakeet capped re-run: 10 CORAAL interviews. 10 of 10 on 27 Oct 2026 21:33-21:45, 17.7-44.2x; same loop-guard warnings as -reread (fast speech, kept); standard WER DTA_se1_ag4_f_03_1 20.92 -> 20.25, DCA_se1_ag4_m_01_1 13.37 -> 13.22, the other 8 unchanged"
 done,config/parakeet.yaml config/corpora/earnings22.yaml config/reruns/parakeet-capped-earnings22.yaml,run-earnings22-parakeet-capped,,"Parakeet capped re-run: 2 Earnings-22 calls. 2 of 2 on 27 Oct 2026 21:45-21:51, 24.3x and 39.3x; standard WER 4481766 33.10 -> 32.90, 4481904 17.90 -> 17.87"
+done,config/corpus.yaml config/whisper-w1.yaml config/corpora/edacc.yaml,run-edacc-whisper-w1,,"Whisper re-run with the window-jump fix (word timestamps off, aligner word times; config/whisper-w1.yaml), queued 14 Nov 2026. EdAcc test"
+done,config/corpus.yaml config/whisper-w1.yaml config/corpora/edacc.yaml config/corpora/edacc-dev.yaml,run-edacc-whisper-w1,,Whisper W1 re-run. EdAcc dev
+done,config/corpus.yaml config/whisper-w1.yaml config/corpora/coraal.yaml,run-coraal-whisper-w1,,Whisper W1 re-run. CORAAL (271)
+done,config/corpus.yaml config/whisper-w1.yaml config/corpora/earnings22.yaml,run-earnings22-whisper-w1,,Whisper W1 re-run. Earnings-22 (125)
+done,config/corpus.yaml config/whisper-w1.yaml,run-scotus250-whisper-w1,2010 2017 2021 2025,"Whisper W1 re-run. Supreme Court, the four terms the site uses"
+done,config/parakeet.yaml,run-scotus-ot2018-parakeet-guarded,2018,"OT2018 (queued 2 Dec 2026; 71 arguments, Heritage, never transcribed). The fresh term for hypotheses 8, 9 and 9b: the trust table was committed first (f99f024). Own folder, kept out of lineup.PARTS"
+done,config/corpus.yaml config/whisper-w1.yaml,run-scotus-ot2018-whisper-w1,2018,"OT2018. Whisper W1 settings, own folder"
+done,config/qwen3.yaml,run-scotus-ot2018-qwen3,2018,"OT2018. Own folder; afterwards tools/redecode_chunks.py --missing-only into -reread, as for OT2016"

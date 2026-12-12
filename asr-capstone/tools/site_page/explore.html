@@ -1,0 +1,47 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>/*TITLE*/</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+<style>
+/*TOKENS*/
+/*SITECSS*/
+</style>
+
+<!-- Listen and explore (25 Nov 2026): what is in this group of pages. Highlights first; the whole
+     recordings are there but quieter (Noah, 25 Nov, in place of 18 Nov's "much more prominently"). -->
+<div class="wrap">
+  <nav class="site-nav" id="nav" aria-label="Pages"></nav>
+  <h1>Listen and explore</h1>
+  <p class="lede">Four collections of real speech, with what a person wrote and what each engine wrote.</p>
+  <div class="prose">
+    <h2>The four data sets</h2>
+    <dl class="page-list" id="sets"></dl>
+    <h2>Across all four</h2>
+    <dl class="page-list" id="across"></dl>
+    <h2 id="recordings">Whole recordings</h2>
+    <p>Every recording from start to finish, with each transcript running beside it.</p>
+    <dl class="page-list" id="whole"></dl>
+  </div>
+  <footer><p id="built"></p></footer>
+</div>
+
+<script>
+/*SITEJS*/
+</script>
+<script>
+const D = /*DATA*/{};
+siteNav($("#nav"), D.pages, "explore.html");
+const row = (root, name, text, ...links) => $(root).append(el("div", {}, el("dt", {}, name), el("dd", {}, text, el("span", {}, ...links))));
+D.datasets.forEach(d => {
+  const W = d.whole || {}, url = EXPLORERS[d.corpus];
+  row("#sets", d.name, d.text, el("a", { class: "main-link", href: d.file }, W.audio ? "Highlights" : "Results"),
+    ...(url ? [el("a", { class: "quiet-link", href: url }, W.audio ? "Whole recordings" : "Whole calls, to read")] : []));
+  if (url && W.n) row("#whole", d.name, `${W.n} ${W.unit}, ${Math.round(W.hours || W.allHours || 0).toLocaleString()} hours` + (W.audio ? "." : ". Text only: its audio has no stated licence."),
+    el("a", { class: "quiet-link", href: url }, W.audio ? "Listen" : "Read"));
+});
+row("#across", "Search every error", "One table of every error found, to filter and download.", el("a", { href: "data.html" }, "Search the data"));
+if (typeof window.SITE_CONFIG !== "undefined") row("#across", "Rate clips", "Listen to a few seconds and judge what was said, without knowing who wrote which version.", el("a", { href: "rate.html" }, "Rate clips"));
+$("#built").textContent = `Built ${D.built} by tools/build_site.py from the files in findings/.`;
+</script>

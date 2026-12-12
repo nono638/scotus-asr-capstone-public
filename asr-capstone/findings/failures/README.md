@@ -27,9 +27,17 @@ error rates but say little about how the engines fail.
 
 Every finder starts from `tools/lineup.py`: the recordings of each data set, the run
 holding each engine's transcript, and each engine lined up against the reference
-word by word (`lineup.load(job)`, cached in `cache/`, ignored by git). Parakeet's
-transcripts are from its `-reread` runs since 23 October 2026 (`../parakeet-stall/`). The finders
+word by word (`lineup.load(job)`, cached in `cache/`, ignored by git). The finders
 read the runs and the corpora and write only here.
+
+Which runs the line-up uses has changed over time; `tools/lineup.py` lists them. Since
+16 November 2026: Whisper's W1 runs (word timestamps off, word times from the forced
+aligner), Parakeet's `-guarded` runs (every blank of 2 s or more read again), Qwen3's
+`-reread` runs (chunks it gave up on decoded again, 6-7 November), Nemotron's spliced runs
+(again on 8 December) and, on EdAcc, Granite's spliced run (17 November). From 23 October
+to 16 November Parakeet's transcripts were its `-reread` runs (`../parakeet-stall/`), and
+Whisper's were its first runs, with word timestamps on. Older numbers in the READMEs below
+say which runs they were counted on.
 
 ## Files, the same for every kind
 
@@ -40,7 +48,7 @@ read the runs and the corpora and write only here.
 | corpus | `scotus`, `edacc`, `coraal` or `earnings22` |
 | part | Supreme Court term (`OT2017`), EdAcc split (`test`, `dev`), CORAAL component (`ROC`, `PRV`, `DCB`, `ATL`, `DCA`, `DTA`, `LES`, `VLD`) or Earnings-22 region (`Asian`) |
 | recording | docket or recording id, as the runs name it |
-| engine | `Qwen3`, `Whisper`, `Parakeet`, and on EdAcc also `Canary`, `Granite` |
+| engine | `Qwen3`, `Whisper`, `Parakeet`, `Nemotron` (since 10 November 2026), and on EdAcc also `Canary`, `Granite` |
 | kind | `meaning`, `invented`, `edits`, `skips` or `breakdown` |
 | subkind | the finder's own label, e.g. `negation`, `number`, `habitual-be`, `restart` |
 | start, end | seconds in the recording where it happens (engine's word times) |

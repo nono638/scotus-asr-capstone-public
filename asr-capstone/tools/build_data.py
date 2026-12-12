@@ -18,6 +18,8 @@ Writes into site/data/ (not in git; rebuilt from findings/ and the saved line-up
   Older tables a later run replaced are left out.
 
 The data page (site/data.html, from tools/site_page/data.html) loads these.
+page_data() works out the numbers in that page's own sentences, with their hover
+boxes and site/data/stat-data-*.csv; build_site.py puts them in the page.
 """
 
 from __future__ import annotations
@@ -25,6 +27,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+from datetime import date
 from pathlib import Path
 
 import pandas as pd
@@ -40,6 +43,13 @@ GROUPS = [
     ("failures", "The failure searches", ["failures"]),
     ("judge", "The machine judges", ["judge"]),
     ("engines", "Engines compared word by word", ["crowd"]),
+    # Split from "experiments" on 18 Nov 2026, when the integrity re-decodes took it to
+    # 17.5 MB, past the host's 16 MB a file.
+    ("checks", "Checks of our own work", ["audit", "integrity", "set-aside", "word-times", "numbers"]),
+    # Split from "experiments" on 8 Dec 2026: the studies since 24 Nov took it to 28.7 MB, past
+    # Cloudflare Pages' 25 MiB a file (build_public.py stopped).
+    ("smoothing", "The smoothing study", ["smoothing"]),
+    ("severity", "Severity and ratings by people", ["severity", "human-value", "panel", "context-judge", "whose-error"]),
     ("experiments", "Experiments and checks", ["error-model", "parakeet-stall", "experiment-conditioning", ""]),
     ("seven", "The seven-engine study (2017 term)", ["run-"]),
 ]
@@ -50,7 +60,9 @@ LEAVE_OUT = ["failures/meaning/candidates.csv", "failures/edits/candidates.csv",
              "judge/full-v1.csv", "judge/answers-claude-sonnet-5-5-full-v1.csv", "judge/answers-qwen3.8-27b-full-v1.csv",
              # Answers set aside when a case's text changed, and Qwen's while it runs.
              "-superseded.csv", "judge/answers-qwen3.8-27b-full-v1-",
-             "harmonise/run-scotus250-parakeet/", "llm-format/", "invented-words/", "/cache/"]
+             "harmonise/run-scotus250-parakeet/", "llm-format/", "invented-words/", "/cache/",
+             # A side study's copies of the searches (LINEUP_EXTRA); Nemotron's are now the main ones.
+             "with-"]
 #: Bigger than this goes into a bundle only as its first rows.
 MOST_ROWS = 5000
 
@@ -163,6 +175,46 @@ def errors_table() -> pd.DataFrame:
     return out
 
 
+#: The claude.ai host takes text files up to 16 MB. With Nemotron's cases (10 November
+#: 2026) errors.csv passed that, so it is also written in parts under this size, each with
+#: the header, named in errors-parts.json; the data page reads the parts and joins them.
+#: errors.csv itself stays whole for the tools that read it.
+PART_BYTES = 14_000_000
+
+
+def write_parts(errors: pd.DataFrame) -> None:
+    for old in OUT.glob("errors-*.csv"):
+        old.unlink()
+    import csv
+    import io
+
+    def as_line(values) -> str:
+        buffer = io.StringIO()
+        csv.writer(buffer, lineterminator="\n").writerow(["" if pd.isna(v) else v for v in values])
+        return buffer.getvalue().replace("�", "?")
+
+    # Row by row, so a field holding a line break never splits between two parts.
+    header = as_line(errors.columns)
+    lines = [as_line(row) for row in errors.itertuples(index=False)]
+    parts, chunk, size = [], [], len(header.encode("utf-8"))
+    for line in lines:
+        n = len(line.encode("utf-8"))
+        if chunk and size + n > PART_BYTES:
+            parts.append(chunk)
+            chunk, size = [], len(header.encode("utf-8"))
+        chunk.append(line)
+        size += n
+    parts.append(chunk)
+    names = []
+    for i, chunk in enumerate(parts, 1):
+        name = f"errors-{i}.csv"
+        (OUT / name).write_text(header + "".join(chunk), encoding="utf-8", newline="\n")
+        names.append(name)
+    (OUT / "errors-parts.json").write_text(json.dumps(names), encoding="utf-8")
+    print(f"  also in {len(names)} parts: " + ", ".join(
+        f"{n} {(OUT / n).stat().st_size / 1e6:.1f} MB" for n in names), flush=True)
+
+
 def group_of(rel: str) -> str | None:
     if any(x in f"/{rel}" for x in LEAVE_OUT if x.startswith(("/", "-"))) or any(rel.startswith(x) for x in LEAVE_OUT):
         return None
@@ -199,6 +251,96 @@ def bundles() -> dict[str, dict]:
     return out
 
 
+#: The rule tools/build_row_clips.py cuts a clip by: a data set whose audio may be
+#: played here, and a row Sonnet called opposite or gave severity 3 or 4.
+CLIP_SETS = ("scotus", "edacc", "coraal")
+ROW_COLS = ["case", "corpus", "recording", "engine", "kind", "subkind", "start", "record", "engine_wrote",
+            "sonnet_meaning", "sonnet_severity", "not_counted"]
+
+
+def page_data() -> dict:
+    """The numbers in the data page's sentences, worked out from the files the page
+    loads (site/data/errors.csv from main(), and row-clips.json from build_row_clips.py).
+
+    build_site.py adds this to the page's data block; the page writes each of `facts`
+    into the element with that id, hover box and all (site.js, rich). Written for the
+    claims fact-check of 14 November 2026: the page said every serious row had "about
+    15 seconds" of audio, when a fifth had none and the clips run nearer 17."""
+    from site_stats import Stat, put
+    errors = pd.read_csv(OUT / "errors.csv", dtype=str, keep_default_na=False)
+    facts = {}
+
+    left = errors[errors.not_counted != ""]
+    facts["not-counted"] = put(Stat(
+        "data-not-counted", "rows of the table that are listed but left out of the rates; the not_counted column gives "
+        "the reason, most often a case gone after a later repair of a transcript or of the line-up",
+        "failures/*/candidates.csv, as listed in site/data/errors.csv",
+        n=len(left), of=len(errors), rows=left[ROW_COLS])).mark(style="ten")
+
+    # Sonnet was not asked about breakdowns (a loop or a blackout has no meaning to judge).
+    unjudged = errors[errors.sonnet_meaning == ""]
+    facts["unjudged"] = ("every case" if unjudged.empty
+                         else f"every case but the {len(unjudged):,} breakdowns" if (unjudged.kind == "breakdown").all()
+                         else f"all but {len(unjudged):,} of the cases")
+
+    index = OUT / "row-clips.json"
+    if index.exists():
+        clips = json.loads(index.read_text(encoding="utf-8"))["rows"]
+        made = date.fromtimestamp(index.stat().st_mtime)
+        cut = f"{made.day} {made:%B %Y}"
+        severity = pd.to_numeric(errors.sonnet_severity, errors="coerce")
+        serious = errors[errors.corpus.isin(CLIP_SETS) & ((errors.sonnet_meaning == "opposite") | (severity >= 3))].copy()
+        serious["clip_seconds"] = [round(clips[c][2] - clips[c][1], 1) if c in clips else None for c in serious.case]
+        # Why a row has no clip: the same tests build_row_clips.py makes, and otherwise
+        # the row became serious (a repair, a re-judging) after the clips were last cut.
+        serious["no_clip_because"] = [
+            "" if pd.notna(s) else "gone after a repair" if n.startswith("gone") else "no real time" if not t
+            else "not cut yet"
+            for s, n, t in zip(serious.clip_seconds, serious.not_counted, serious.start)]
+        has = serious.clip_seconds.notna()
+        why = serious.no_clip_because[~has].value_counts()
+        share = Stat("data-play-button", "rows Sonnet called opposite or gave severity 3 or 4 on the three data sets "
+                     "whose audio may be played (Supreme Court, EdAcc, CORAAL) that have a Play button",
+                     "judge/answers-claude-sonnet-5-5-full-v1.csv; the clips are listed in site/data/row-clips.json",
+                     n=int(has.sum()), of=len(serious), rows=serious[ROW_COLS + ["clip_seconds", "no_clip_because"]],
+                     note=(f"Without one: {', '.join(f'{k} {v:,}' for k, v in why.items())}; the clips were last "
+                           f"cut on {cut}") if len(why) else "")
+        facts["clip-share"] = put(share).mark(style="ten")
+        lengths = pd.DataFrame([{"case": c, "file": f, "from": a, "to": b, "seconds": round(b - a, 1)}
+                                for c, (f, a, b) in clips.items()])
+        length = Stat("data-clip-length", f"the median length of the {len(lengths):,} clips on this page, from "
+                      f"{lengths.seconds.min():.1f} to {lengths.seconds.max():.1f} seconds: each is cut to about 15 "
+                      "seconds and ends between sentences where it can",
+                      "judge/answers-claude-sonnet-5-5-full-v1.csv (which rows); the clips' times are in "
+                      "site/data/row-clips.json", n=round(float(lengths.seconds.median())), unit="seconds", rows=lengths)
+        facts["clip-length"] = put(length).mark()
+    return {"facts": facts, "example": example_row(errors)}
+
+
+def example_row(errors: pd.DataFrame) -> dict | None:
+    """The row the page's "what one row means" picture shows, picked by rule so it is the
+    same on every build: a Supreme Court negation Sonnet called opposite with severity 4,
+    counted in the rates, where at least three other engines wrote what the record has (so
+    the human transcript is well backed there), the lowest case id first."""
+    others = errors.others_right.str.split().str.len().fillna(0)
+    t = errors[(errors.corpus == "scotus") & (errors.kind == "meaning") & (errors.subkind == "negation")
+               & (errors.sonnet_meaning == "opposite") & (errors.sonnet_severity == "4") & (errors.not_counted == "")
+               & (others >= 3) & (errors.start != "")]
+    if t.empty:
+        return None
+    r = t.sort_values("case").iloc[0]
+    words = lambda s, n, end: " ".join(s.split()[-n:] if end else s.split()[:n])  # noqa: E731
+
+    def around(context: str) -> dict:
+        before, _, rest = context.partition("[")
+        _, _, after = rest.partition("]")
+        return {"before": words(before, 4, True), "after": words(after, 4, False)}
+    return {"case": r.case, "corpus": r.corpus, "recording": r.recording, "engine": r.engine, "kind": r.kind,
+            "subkind": r.subkind, "start": float(r.start), "record": r.record, "engine_wrote": r.engine_wrote,
+            "recordAround": around(r.record_context), "engineAround": around(r.engine_context), "others_right": r.others_right,
+            "sonnet_meaning": r.sonnet_meaning, "sonnet_severity": r.sonnet_severity}
+
+
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     errors = errors_table()
@@ -209,6 +351,7 @@ def main() -> int:
     (OUT / "errors.csv").write_text(errors.to_csv(index=False, lineterminator="\n").replace("�", "?"),
                                     encoding="utf-8", newline="\n")
     print(f"site/data/errors.csv: {len(errors)} rows, {(OUT / 'errors.csv').stat().st_size / 1e6:.1f} MB", flush=True)
+    write_parts(errors)
     recordings = recordings_table(errors)
     recordings.to_csv(OUT / "recordings.csv", index=False)
     # A copy in findings/ (small, in git), so the findings notebook can read it on

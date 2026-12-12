@@ -35,6 +35,7 @@ pillow
 
 # --- downloading the corpus ---
 beautifulsoup4        # reads the Court's argument listing pages (corpus/listing.py)
+requests              # RunPod's API and the rented Nemotron server (scotus_asr/remote/)
 
 # --- notebooks, since assignments are delivered as executed notebooks ---
 jupyter
@@ -63,6 +64,13 @@ statsmodels            # the logistic regression of which words go wrong
 # for Python 3.14, so every rebuild tried to compile it from source and failed -
 # which meant the documented way to set up the other laptop did not work.
 
+# --- a second, independent Parakeet ---
+# NVIDIA's Parakeet exported to ONNX, with its own audio front end and decoder,
+# run on onnxruntime (already here for Silero VAD). Used to check whether the
+# stall after a full stop is the model or the Hugging Face transformers port
+# (findings/failures/skips/, 14 Nov 2026). Needs no NeMo, so it runs on 3.14.
+onnx-asr[hub]
+
 # --- odds and ends ---
 pyyaml
 
@@ -77,3 +85,22 @@ playwright
 # --- papers ---
 markdown               # turns the midterm draft into a web page that Edge prints as a
                        # PDF (asr-capstone/midterm/make_pdf.py)
+
+# --- sentence embeddings ---
+# Turns a reference sentence and the engine's version of it into vectors, so we can
+# measure how far the meaning moved, not just how many words differ (findings/semantic/,
+# 14 Nov 2026). Runs on the processor beside the GPU jobs. Uses the transformers and
+# torch already here; adds nothing else.
+sentence-transformers
+
+# --- typo finder ---
+# Sound codes (Metaphone) and spelling distance (Damerau-Levenshtein) for telling a
+# typing slip from a mishearing where the record and the engines disagree
+# (tools/find_typos.py, 19 Nov 2026). Small, compiled, ships a cp314 wheel.
+jellyfish
+
+# --- sound-alike words ---
+# The CMU Pronouncing Dictionary as a package: which words are said the same way
+# ("comity" / "comedy"), for hypothesis 4 (tools/human_value.py, 1 Dec 2026). Pure
+# Python, data only.
+cmudict

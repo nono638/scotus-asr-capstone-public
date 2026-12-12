@@ -1,0 +1,13 @@
+dataset,condition,recordings,standard,lowercase_nopunct,verbatim,number_error_pct,long_skip_pct
+scotus,280s,10,8.92,10.32,18.8,2.54,1.39
+scotus,280s-numbers,10,10.36,11.72,20.15,3.41,1.69
+scotus,3300s,10,6.38,7.81,17.32,1.9,0.21
+scotus,3300s-numbers,10,5.82,7.16,17.66,1.59,0.22
+earnings22,280s,10,16.43,16.82,28.1,6.91,0.73
+earnings22,280s-numbers,10,27.77,28.33,38.68,14.34,1.14
+earnings22,3300s,10,14.82,15.11,29.89,5.78,0.51
+earnings22,3300s-numbers,10,14.82,15.04,29.69,5.58,0.35
+coraal,280s,10,17.23,18.53,30.73,1.62,2.38
+coraal,280s-numbers,10,20.3,21.25,32.71,3.99,3.51
+coraal,3300s,10,12.16,13.7,29.66,0.91,0.2
+coraal,3300s-numbers,10,15.21,16.18,32.06,1.55,1.04

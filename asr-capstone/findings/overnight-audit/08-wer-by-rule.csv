@@ -1,0 +1,127 @@
+corpus,engine,rule,recordings,ref_words,wer_pooled,wer_mean_of_recordings,deletions_pct,insertions_pct
+coraal,Nemotron,"benchmark (recordings.csv, today)",271.0,1636245,12.16,12.68,,
+coraal,Parakeet,"benchmark (recordings.csv, today)",271.0,1636245,13.05,13.59,,
+coraal,Qwen3,"benchmark (recordings.csv, today)",271.0,1636245,12.75,13.35,,
+coraal,Whisper,"benchmark (recordings.csv, today)",271.0,1636245,16.33,17.05,,
+earnings22,Nemotron,"benchmark (recordings.csv, today)",125.0,981945,10.48,11.11,,
+earnings22,Parakeet,"benchmark (recordings.csv, today)",125.0,981945,11.42,12.28,,
+earnings22,Qwen3,"benchmark (recordings.csv, today)",125.0,981945,10.78,11.66,,
+earnings22,Whisper,"benchmark (recordings.csv, today)",125.0,981945,12.23,12.72,,
+edacc,Canary,"benchmark (recordings.csv, today)",76.0,305000,15.32,15.17,,
+edacc,Granite,"benchmark (recordings.csv, today)",76.0,305000,17.27,17.26,,
+edacc,Nemotron,"benchmark (recordings.csv, today)",76.0,305000,12.73,12.51,,
+edacc,Parakeet,"benchmark (recordings.csv, today)",76.0,305000,12.58,12.58,,
+edacc,Qwen3,"benchmark (recordings.csv, today)",76.0,305000,10.85,10.79,,
+edacc,Whisper,"benchmark (recordings.csv, today)",76.0,305000,13.24,13.12,,
+scotus,Nemotron,"benchmark (recordings.csv, today)",258.0,3272196,4.87,4.94,,
+scotus,Parakeet,"benchmark (recordings.csv, today)",258.0,3272196,5.47,5.54,,
+scotus,Qwen3,"benchmark (recordings.csv, today)",258.0,3272196,4.12,4.2,,
+scotus,Whisper,"benchmark (recordings.csv, today)",258.0,3272196,5.52,5.53,,
+scotus,Qwen3,OpenAI alone + hm + number phrases (normalizer/counts.csv),,3280713,4.56,,,
+scotus,Qwen3,benchmark (normalizer/counts.csv),,3272196,4.12,,,
+scotus,Whisper,OpenAI alone + hm + number phrases (normalizer/counts.csv),,3280713,5.91,,,
+scotus,Whisper,benchmark (normalizer/counts.csv),,3272196,5.52,,,
+scotus,Parakeet,OpenAI alone + hm + number phrases (normalizer/counts.csv),,3280713,5.92,,,
+scotus,Parakeet,benchmark (normalizer/counts.csv),,3272196,5.47,,,
+scotus,Nemotron,OpenAI alone + hm + number phrases (normalizer/counts.csv),,3280713,5.32,,,
+scotus,Nemotron,benchmark (normalizer/counts.csv),,3272196,4.87,,,
+coraal,Whisper,OpenAI alone + hm + number phrases (normalizer/counts.csv),,1625834,16.03,,,
+coraal,Whisper,benchmark (normalizer/counts.csv),,1636245,16.33,,,
+coraal,Qwen3,OpenAI alone + hm + number phrases (normalizer/counts.csv),,1625834,12.39,,,
+coraal,Qwen3,benchmark (normalizer/counts.csv),,1636245,12.75,,,
+coraal,Parakeet,OpenAI alone + hm + number phrases (normalizer/counts.csv),,1625834,12.73,,,
+coraal,Parakeet,benchmark (normalizer/counts.csv),,1636245,13.05,,,
+coraal,Nemotron,OpenAI alone + hm + number phrases (normalizer/counts.csv),,1625834,11.76,,,
+coraal,Nemotron,benchmark (normalizer/counts.csv),,1636245,12.16,,,
+earnings22,Whisper,OpenAI alone + hm + number phrases (normalizer/counts.csv),,982980,12.66,,,
+earnings22,Whisper,benchmark (normalizer/counts.csv),,981945,12.23,,,
+earnings22,Qwen3,OpenAI alone + hm + number phrases (normalizer/counts.csv),,982980,11.16,,,
+earnings22,Qwen3,benchmark (normalizer/counts.csv),,981945,10.78,,,
+earnings22,Parakeet,OpenAI alone + hm + number phrases (normalizer/counts.csv),,982980,11.9,,,
+earnings22,Parakeet,benchmark (normalizer/counts.csv),,981945,11.42,,,
+earnings22,Nemotron,OpenAI alone + hm + number phrases (normalizer/counts.csv),,982980,10.93,,,
+earnings22,Nemotron,benchmark (normalizer/counts.csv),,981945,10.48,,,
+edacc,Whisper,OpenAI alone + hm + number phrases (normalizer/counts.csv),,305222,13.41,,,
+edacc,Whisper,benchmark (normalizer/counts.csv),,305000,13.24,,,
+edacc,Qwen3,OpenAI alone + hm + number phrases (normalizer/counts.csv),,305222,10.98,,,
+edacc,Qwen3,benchmark (normalizer/counts.csv),,305000,10.85,,,
+edacc,Parakeet,OpenAI alone + hm + number phrases (normalizer/counts.csv),,305222,12.71,,,
+edacc,Parakeet,benchmark (normalizer/counts.csv),,305000,12.58,,,
+edacc,Canary,OpenAI alone + hm + number phrases (normalizer/counts.csv),,305222,15.51,,,
+edacc,Canary,benchmark (normalizer/counts.csv),,305000,15.32,,,
+edacc,Granite,OpenAI alone + hm + number phrases (normalizer/counts.csv),,305222,17.42,,,
+edacc,Granite,benchmark (normalizer/counts.csv),,305000,17.27,,,
+edacc,Nemotron,OpenAI alone + hm + number phrases (normalizer/counts.csv),,305222,12.95,,,
+edacc,Nemotron,benchmark (normalizer/counts.csv),,305000,12.73,,,
+coraal,Nemotron,stored scores.csv: lowercase_nopunct,271.0,1612576,14.0,14.4,4.4,2.83
+coraal,Nemotron,stored scores.csv: standard,271.0,1625834,11.76,12.17,4.12,2.46
+coraal,Nemotron,stored scores.csv: standard_numbers,271.0,1625834,11.76,12.17,4.12,2.46
+coraal,Nemotron,stored scores.csv: verbatim,271.0,1617146,30.31,30.21,4.41,2.38
+coraal,Parakeet,stored scores.csv: lowercase_nopunct,271.0,1609389,14.54,15.0,6.78,1.29
+coraal,Parakeet,stored scores.csv: standard,271.0,1628843,12.84,13.29,6.09,1.39
+coraal,Parakeet,stored scores.csv: standard_numbers,271.0,1625834,12.74,13.22,6.02,1.4
+coraal,Parakeet,stored scores.csv: verbatim,271.0,1611991,26.53,26.83,6.89,1.19
+coraal,Qwen3,stored scores.csv: lowercase_nopunct,271.0,1609295,15.29,15.88,9.1,0.92
+coraal,Qwen3,stored scores.csv: standard,271.0,1628843,12.47,12.93,7.16,0.98
+coraal,Qwen3,stored scores.csv: standard_numbers,271.0,1625834,12.4,12.88,7.12,0.98
+coraal,Qwen3,stored scores.csv: verbatim,271.0,1611925,27.95,28.32,9.23,0.83
+coraal,Whisper,stored scores.csv: lowercase_nopunct,271.0,1609349,19.38,20.18,12.16,1.39
+coraal,Whisper,stored scores.csv: standard,271.0,1628843,16.18,16.8,9.97,1.52
+coraal,Whisper,stored scores.csv: standard_numbers,271.0,1625834,16.03,16.67,9.86,1.54
+coraal,Whisper,stored scores.csv: verbatim,271.0,1611649,34.26,34.18,12.35,1.21
+earnings22,Nemotron,stored scores.csv: lowercase_nopunct,125.0,1018643,16.05,16.78,2.78,5.77
+earnings22,Nemotron,stored scores.csv: standard,125.0,982980,10.93,11.57,2.87,3.23
+earnings22,Nemotron,stored scores.csv: standard_numbers,125.0,982980,10.93,11.57,2.87,3.23
+earnings22,Nemotron,stored scores.csv: verbatim,125.0,1001648,31.31,31.52,2.66,7.0
+earnings22,Parakeet,stored scores.csv: lowercase_nopunct,125.0,1015261,13.72,14.41,2.52,4.95
+earnings22,Parakeet,stored scores.csv: standard,125.0,988028,12.6,13.45,2.57,4.29
+earnings22,Parakeet,stored scores.csv: standard_numbers,125.0,982980,11.9,12.76,2.63,3.81
+earnings22,Parakeet,stored scores.csv: verbatim,125.0,999047,28.23,28.41,2.47,5.21
+earnings22,Qwen3,stored scores.csv: lowercase_nopunct,125.0,1015685,14.77,15.34,6.02,3.48
+earnings22,Qwen3,stored scores.csv: standard,125.0,988028,11.71,12.6,2.69,4.13
+earnings22,Qwen3,stored scores.csv: standard_numbers,125.0,982980,11.16,12.05,2.74,3.76
+earnings22,Qwen3,stored scores.csv: verbatim,125.0,998747,25.35,25.58,6.02,3.65
+earnings22,Whisper,stored scores.csv: lowercase_nopunct,125.0,1015557,15.66,15.85,8.09,2.63
+earnings22,Whisper,stored scores.csv: standard,125.0,988028,12.81,13.27,5.01,2.98
+earnings22,Whisper,stored scores.csv: standard_numbers,125.0,982980,12.66,13.16,4.99,2.93
+earnings22,Whisper,stored scores.csv: verbatim,125.0,997559,25.57,25.52,8.34,2.48
+edacc,Canary,stored scores.csv: lowercase_nopunct,76.0,303988,19.72,19.68,12.17,1.39
+edacc,Canary,stored scores.csv: standard,76.0,305920,15.62,15.46,8.97,1.56
+edacc,Canary,stored scores.csv: standard_numbers,76.0,305222,15.51,15.35,8.85,1.59
+edacc,Canary,stored scores.csv: verbatim,76.0,304383,96.39,96.35,10.98,0.05
+edacc,Granite,stored scores.csv: lowercase_nopunct,76.0,304067,21.57,21.63,14.0,1.45
+edacc,Granite,stored scores.csv: standard,76.0,305222,17.42,17.4,10.67,1.68
+edacc,Granite,stored scores.csv: standard_numbers,76.0,305222,17.42,17.4,10.67,1.68
+edacc,Granite,stored scores.csv: verbatim,76.0,304434,96.44,96.39,12.84,0.04
+edacc,Nemotron,stored scores.csv: lowercase_nopunct,76.0,304415,15.11,14.87,3.37,4.61
+edacc,Nemotron,stored scores.csv: standard,76.0,305222,12.95,12.73,3.11,4.52
+edacc,Nemotron,stored scores.csv: standard_numbers,76.0,305222,12.95,12.73,3.11,4.52
+edacc,Nemotron,stored scores.csv: verbatim,76.0,304631,98.37,98.12,1.2,2.24
+edacc,Parakeet,stored scores.csv: lowercase_nopunct,76.0,303989,14.9,14.91,6.49,2.12
+edacc,Parakeet,stored scores.csv: standard,76.0,305920,12.82,12.82,5.9,1.97
+edacc,Parakeet,stored scores.csv: standard_numbers,76.0,305222,12.71,12.71,5.77,2.02
+edacc,Parakeet,stored scores.csv: verbatim,76.0,304436,96.56,96.57,4.94,0.34
+edacc,Qwen3,stored scores.csv: lowercase_nopunct,76.0,304039,14.25,14.25,7.44,1.56
+edacc,Qwen3,stored scores.csv: standard,76.0,305920,11.04,10.98,5.17,1.75
+edacc,Qwen3,stored scores.csv: standard_numbers,76.0,305222,10.98,10.92,5.08,1.79
+edacc,Qwen3,stored scores.csv: verbatim,76.0,304429,96.14,96.1,6.21,0.2
+edacc,Whisper,stored scores.csv: lowercase_nopunct,76.0,304074,16.51,16.53,10.19,1.22
+edacc,Whisper,stored scores.csv: standard,76.0,305920,13.54,13.43,8.04,1.38
+edacc,Whisper,stored scores.csv: standard_numbers,76.0,305222,13.41,13.29,7.91,1.42
+edacc,Whisper,stored scores.csv: verbatim,76.0,304451,98.91,98.78,9.22,0.01
+scotus,Nemotron,stored scores.csv: lowercase_nopunct,258.0,3180362,7.39,7.5,2.49,2.67
+scotus,Nemotron,stored scores.csv: standard,258.0,3280713,5.32,5.41,2.59,1.35
+scotus,Nemotron,stored scores.csv: standard_numbers,258.0,3280713,5.32,5.41,2.59,1.35
+scotus,Nemotron,stored scores.csv: verbatim,258.0,3258549,17.94,17.92,4.99,2.39
+scotus,Parakeet,stored scores.csv: lowercase_nopunct,258.0,3174852,7.9,8.01,2.62,2.47
+scotus,Parakeet,stored scores.csv: standard,258.0,3282042,5.93,6.02,2.85,1.23
+scotus,Parakeet,stored scores.csv: standard_numbers,258.0,3280713,5.92,6.01,2.85,1.22
+scotus,Parakeet,stored scores.csv: verbatim,258.0,3254710,16.84,16.89,5.13,2.08
+scotus,Qwen3,stored scores.csv: lowercase_nopunct,258.0,3175924,4.88,5.01,2.28,0.92
+scotus,Qwen3,stored scores.csv: standard,258.0,3282042,4.77,4.88,2.28,1.15
+scotus,Qwen3,stored scores.csv: standard_numbers,258.0,3280713,4.56,4.67,2.3,1.0
+scotus,Qwen3,stored scores.csv: verbatim,258.0,3255355,15.22,15.27,5.06,0.9
+scotus,Whisper,stored scores.csv: lowercase_nopunct,258.0,3175456,5.77,5.83,3.96,0.48
+scotus,Whisper,stored scores.csv: standard,258.0,3282042,5.93,5.96,3.99,0.71
+scotus,Whisper,stored scores.csv: standard_numbers,258.0,3280713,5.91,5.95,3.98,0.7
+scotus,Whisper,stored scores.csv: verbatim,258.0,3254436,14.29,14.26,6.59,0.47

@@ -1,66 +1,177 @@
 <meta charset="utf-8">
-<title>Where Speech Recognition Goes Wrong</title>
+<title>Writing Down Speech Is Harder Than It Sounds</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600;700&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
 <style>
 /*TOKENS*/
 /*SITECSS*/
+/* 20 Nov 2026 (Noah: "too much text, not enough diagrams"): one line per idea, the rest
+   folded; the other data sets' top cards fold away under their titles; each kind of
+   error shows a real example, taken from that kind's top card. */
+.flow-more { max-width: 46rem; }
+.card-folds { display: grid; gap: 10px; margin-top: 18px; max-width: 52rem; }
+.card-fold { background: var(--card); border: 1px solid var(--rule); border-left: 4px solid var(--kind, var(--diff)); border-radius: 10px; }
+.card-fold[data-kind="opposite"] { --kind: var(--e-meaning); }
+.card-fold[data-kind="fact"] { --kind: var(--e-fact); }
+.card-fold > summary { cursor: pointer; padding: 12px 16px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; align-items: baseline; list-style: none; }
+.card-fold > summary::-webkit-details-marker { display: none; }
+.card-fold > summary::before { content: "\25B8\FE0E"; color: var(--accent); grid-row: span 2; font-size: 20px; line-height: 1; transition: transform .15s; }
+.card-fold[open] > summary::before { transform: rotate(90deg); }
+.card-fold .cf-meta { font-size: 14px; color: var(--muted); }
+.card-fold .cf-meta b { color: var(--kind); font-weight: 700; }
+.card-fold .cf-title { grid-column: 2; font: 500 1.15rem/1.3 var(--font-display); color: var(--ink); }
+.card-fold > summary:hover .cf-title { color: var(--accent); }
+.card-fold .cards { margin: 0; padding: 0 12px 12px; }
+#point { margin-top: 56px; }
+.ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0 36px; max-width: 60rem; margin-top: 48px; }
+.ways a { display: block; padding: 14px 0; border-top: 3px solid var(--accent); text-decoration: none; color: var(--muted); font-size: 16px; line-height: 1.45; }
+.ways b { display: block; font: 500 1.35rem/1.25 var(--font-display); color: var(--ink); }
+.ways a:hover b { color: var(--accent); }
+.dataset-card .main-link { justify-self: start; margin: 8px 0 4px; }
+/* 3 Dec 2026: the sentence saying what the site is leads; the slip under it is a size smaller,
+   so the clip's play button stays on a phone's first screen. */
+/* 3 Dec 2026 (Noah): the slip and a smoothing example side by side, a picture and not a long
+   sentence. The person's panel is a plain sheet and the algorithm's has the engines' tint,
+   as in the diagram further down. Stacked on a phone. */
+/* 6 Dec 2026 (Noah: "The first one about grand injuries isn't a card ... transcriptions are being
+   compared without the audio in a non-card way"): the two examples are the site's standard card,
+   each with its clip, in the same grid the data-set pages use (side by side when there is room). */
+.contrast { margin: 14px 0 0; }
+.con-intro { font: 400 1.1rem/1.5 var(--font-display); color: var(--muted); max-width: 40rem; margin: 0 0 12px; }
+.contrast .cards { margin-top: 0; }
+.con-after { margin: 12px 0 0; max-width: 46rem; font: 400 15px/1.5 var(--font-ui); color: var(--muted); }
+.con-links { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 4px; }
+@media (max-width: 700px) {
+  .con-intro { font-size: 1rem; }
+}
 </style>
 
-<!-- The front page: a reversal from each data set, the five kinds across every
-     data set, a door to each data set's page, and how far the work has got.
-     Filled by tools/build_site.py. -->
+<!-- The front page (14 Nov 2026: listen first). A clip to play straight away, in the
+     standard card (4 Dec 2026), the two transcripts lighting up as captions; then a reversal from the
+     other data sets, and a door to each data set's
+     page. Where the work stands moved to about.html. Filled by tools/build_site.py. -->
 <div class="wrap">
   <nav class="site-nav" id="nav" aria-label="Pages"></nav>
-  <p class="about" style="margin-top: 18px">A capstone on speech recognition and the court record (CUNY SPS, DATA 698, fall 2026). Unfinished, and rebuilt from the findings as the work goes.</p>
-  <h1>The transcript reads smoothly, and says something else.</h1>
+  <p class="about" style="margin-top: 18px">A capstone project on speech recognition (CUNY SPS, DATA 698, fall 2026), still in progress.</p>
+  <h1>People slip. Machines smooth.</h1>
+  <!-- 19 Nov 2026 (Noah): headline 1 of three offered, with an onboarding diagram. "An
+       algorithm doesn't make typos" is his wording ("never slips" was ambiguous). The slip is
+       a real one from our records (findings/typos/README.md); the shares are the smoothing
+       study's (site_stats tidy-meaning-machine, tidy-meaning-human). -->
+  <!-- 3 Dec 2026: what the site is and what it found, readable without sound, on the first
+       screen (it was the diagram's caption, about three screens down). -->
   <p class="lede" id="lede"></p>
+  <!-- 3 Dec 2026 (Noah): the slip and a smoothing example side by side, with a line under
+       them saying both make mistakes. 6 Dec 2026 (Noah): each is the standard card with its
+       clip, no longer a panel of text. Filled from D.contrast. -->
+  <figure class="contrast" id="contrast" aria-labelledby="con-intro">
+    <p class="con-intro" id="con-intro"></p>
+    <div class="cards" id="con-grid"></div>
+    <figcaption class="con-after" id="con-after"></figcaption>
+  </figure>
+
+  <!-- 4 Dec 2026 (Noah: "all audio players should be cards that are playable and standardized"):
+       the first clip is the same card as everywhere else, no longer a player of its own. -->
+  <div class="cards single" id="hero"></div>
+
+  <!-- 25 Nov 2026 (Noah): errors differ in kind, not only in number. -->
+  <section id="point">
+    <h2 id="point-title"></h2>
+    <p class="column">Mistakes differ in kind, not only in number. Here is one sentence from a Supreme Court argument, as the score sees it. <a id="point-link">More on this</a></p>
+    <div id="scored"></div>
+  </section>
+
+  <!-- Three ways in, named by what you do there rather than by who you are (25 Nov 2026). -->
+  <div class="ways">
+    <a href="basics.html"><b>New to transcription?</b>Five ideas that make sense of the rest: what a transcript is for, and how one is scored.</a>
+    <a href="findings.html"><b>See what we found</b>Each finding is something to hear, then a chart, then the detail.</a>
+    <a href="how.html"><b>Check how it was done</b>The engines, the scoring rules, the data, and where AI was used.</a>
+  </div>
+
+  <h2 class="column">How it works</h2>
+  <!-- 25 Nov 2026 (Noah): reading a transcript beside its audio is not what most readers do. -->
+  <p class="column">Most people who use a transcript only ever read it, or a summary of it. This site puts it beside the recording. <a href="basics.html#purpose">What a transcript is for</a></p>
+  <figure class="flow" aria-labelledby="flow-cap">
+    <div class="flow-grid">
+      <div class="flow-node flow-rec">
+        <svg class="flow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 7v10M21 12h0"/></svg>
+        <b>The recording</b>
+        <span>Real speech from the Supreme Court, EdAcc, CORAAL and Earnings-22</span>
+      </div>
+      <svg class="flow-fork wide" viewBox="0 0 40 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100 H14 C24 100 22 50 38 50 M14 100 C24 100 22 150 38 150"/></svg>
+      <svg class="flow-fork narrow" viewBox="0 0 200 30" preserveAspectRatio="none" aria-hidden="true"><path d="M100 0 V8 C100 18 50 14 50 28 M100 8 C100 18 150 14 150 28"/></svg>
+      <div class="flow-node flow-person">
+        <svg class="flow-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></svg>
+        <b>A person</b>
+        <span>a court reporter or transcriber</span>
+      </div>
+      <div class="flow-node flow-machine">
+        <svg class="flow-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg>
+        <b>An algorithm</b>
+        <span>speech engines: Whisper, Qwen3, Parakeet and Nemotron, plus two more on EdAcc</span>
+      </div>
+      <svg class="flow-arrow a1" viewBox="0 0 30 12" aria-hidden="true"><path d="M0 6h26M21 1l5 5-5 5"/></svg>
+      <svg class="flow-arrow a2" viewBox="0 0 30 12" aria-hidden="true"><path d="M0 6h26M21 1l5 5-5 5"/></svg>
+      <div class="flow-node flow-doc flow-human-doc">
+        <svg class="flow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6M9 16h6"/></svg>
+        <b>The record</b>
+        <span>the human transcript</span>
+      </div>
+      <div class="flow-node flow-doc flow-machine-doc">
+        <svg class="flow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6M9 16h6"/></svg>
+        <b>Machine transcripts</b>
+        <span>one from each engine</span>
+      </div>
+      <svg class="flow-join wide" viewBox="0 0 40 200" preserveAspectRatio="none" aria-hidden="true"><path d="M2 50 C18 50 16 100 26 100 M2 150 C18 150 16 100 26 100 H34 M29 95 l5 5 -5 5"/></svg>
+      <svg class="flow-join narrow" viewBox="0 0 200 30" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0 C50 14 100 10 100 22 M150 0 C150 14 100 10 100 22 V28 M95 23 l5 5 5 -5"/></svg>
+      <a class="flow-node flow-you" href="#hero">
+        <svg class="flow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        <b>You</b>
+        <span>read them side by side and listen to the audio, where its licence allows. Try one</span>
+      </a>
+    </div>
+    <figcaption id="flow-cap" class="flow-cap"><span id="flow-what"></span>
+      <details class="more flow-more"><summary>More</summary><div id="lede-more"></div></details>
+    </figcaption>
+  </figure>
+
+  <!-- 20 Nov 2026: the top negation error from each of the other data sets, folded under its
+       title. Headed "More negation errors" (Noah), not "More like the one above": no wording
+       that depends on where things sit on the page, so it stays true when sections move. -->
+  <section>
+    <h2 class="column">More negation errors</h2>
+    <p class="column">The top negation error from each of the other data sets with audio: a place where an engine and the human transcript say opposite things.</p>
+    <div class="card-folds" id="opposite"></div>
+    <details class="more column" id="opposite-more"><summary>How these were picked</summary>
+      <p id="opposite-stakes"></p>
+      <p>Most of the other engines wrote what the human transcript has there. Among those cases, a card I rated highly comes first. After that, a machine-learning model decides: four fitted models, averaged, trained on my ratings by ear of {stat:card-model-rated} error spots. Claude checked each card against every engine's text, and I have listened to many of them; each card says whether it has been checked by ear.</p>
+    </details>
+  </section>
+
+  <!-- 25 Nov 2026 (Noah): the five kinds of error were explained here and in Transcription basics;
+       they are now named in basics and counted per hour on The big picture. -->
+  <p class="column">Each kind of error, with an example to hear: <a href="basics.html#names">Names you'll meet</a>. How often each engine makes them, on every data set: <a href="compare.html">Overall accuracy</a>.</p>
 
   <section>
     <h2 class="column">The four data sets</h2>
-    <p class="column">Each has a page of results, and a page where you can play whole recordings with every error marked.</p>
+    <p class="column">Each has its highlights to hear, and every recording from start to finish.</p>
     <div class="datasets" id="datasets"></div>
     <div class="across">
-      <a class="source-button" href="compare.html">The big picture: all four data sets side by side</a>
+      <a class="source-button" href="compare.html">Overall accuracy: all four data sets side by side</a>
       <a class="source-button" href="data.html">Search the data: every error found, in one table</a>
     </div>
   </section>
 
-  <section>
-    <h2 class="column">Says the opposite</h2>
-    <p class="column">One case from each data set where an engine wrote a sentence that reads smoothly and reverses what the speaker said. An AI judge, Claude Sonnet, picked them out; none is checked by ear yet.</p>
-    <div class="cards" id="opposite"></div>
-  </section>
-
-  <section>
-    <h2 class="column">Five ways it goes wrong</h2>
-    <p class="column">Not the dull ones. Every engine spells some names its own way, leaves out speaker labels and writes "Court" in lower case; those count in the error rates, but they say little about how speech recognition fails. These do. The rates are what the rules found per hour, averaged over Qwen3, Whisper and Parakeet, before any judge has looked.</p>
-    <div class="kind-grid" id="kinds"></div>
-    <p class="source">From <code>findings/failures/&lt;kind&gt;/counts.csv</code>. <a href="compare.html">Compare the data sets</a> for the full tables.</p>
-  </section>
-
   <section class="column" id="ai">
     <h2>Made with a lot of help from AI</h2>
-    <p id="ai-text"></p>
-    <p><a href="ai.html">How AI was used, in full</a></p>
+    <p>AI models wrote the machine transcripts, an AI judge labelled the errors, and an AI assistant wrote most of the code. I chose the questions and decided what is claimed. The AI judge's labels are preliminary: no person has checked them case by case, though I have listened to many of the cards on this site.</p>
+    <details class="more"><summary>More</summary><p id="ai-text"></p></details>
+    <p><a href="ai.html">How AI was used, in full</a>. Where the work stands: <a href="about.html">About this project</a>.</p>
   </section>
 
-  <section class="column">
-    <h2>How much is done</h2>
-    <p id="queue-lede"></p>
-    <div id="queue" style="margin-top: 14px"></div>
-    <p class="source">From <code>pipeline/overnight-queue.csv</code> and each run's ledger.</p>
-  </section>
-
-  <section class="column">
-    <h2>The tool</h2>
-    <p>The same bench, made for anyone: bring your own recordings and a transcript you trust, choose engines, get the same scores and the same kinds of failure. Models run on your own machine; the site only shows finished results.</p>
-    <ol class="roadmap" id="roadmap"></ol>
-    <p class="source">From <code>app-roadmap.md</code>.</p>
-  </section>
-
-  <footer><p id="credit"></p><p id="built"></p></footer>
+  <footer><details class="more"><summary>Data credits</summary><p id="credit"></p></details>
+    <p id="built"></p></footer>
 </div>
 
 <script>
@@ -84,44 +195,59 @@ const D = /*DATA*/{};
 // whole-recording pages use it, since they cannot link inside this one). claude.ai
 // passes only letters, digits and hyphens from a link to the page.
 const go = location.hash.match(/^#go-([a-z0-9]+)$/);
-if (go && [...D.pages.map(p => p.file), "compare.html", "data.html", "ai.html"].includes(go[1] + ".html")) location.replace(go[1] + ".html");
+if (go && [...D.pages.map(p => p.file), "compare.html", "smoothing.html", "normalizer.html", "severity.html", "findings.html", "models.html", "data.html", "ai.html", "about.html", "basics.html", "explore.html", "how.html"].includes(go[1] + ".html")) location.replace(go[1] + ".html");
 siteNav($("#nav"), D.pages, "index.html");
+$("#point-title").textContent = D.point.title;
+$("#point-link").href = D.point.file;
+scored($("#scored"), D.point.scored);
 $("#lede").textContent = D.lede;
-$("#ai-text").textContent = `The speech engines are AI models, run on my own laptop. An AI judge, Claude Sonnet, read all ${D.ai.cases.toLocaleString()} cases the searches found and labelled them; a second, Qwen 3.8, is still reading them, so its answers are not shown yet. Claude Code, Anthropic's coding assistant, wrote most of the code and this website, ran the analyses and checked the work for bugs (${D.ai.commits.claude} of the project's ${D.ai.commits.total} commits name it as co-author). I chose the questions and the design, checked the results, and decided what is claimed. The judges' labels are preliminary, not all checked by a person, and nobody has yet listened to all the clips.`;
+// 8 Dec 2026: the searched-for count is a floor; the severity page has the random sample.
+$("#lede").append(" ", el("a", { href: "severity.html" }, "How serious the errors are"));
+$("#flow-what").textContent = D.caption;
+D.ledeMore.forEach(s => $("#lede-more").append(el("p", {}, s)));
+// The pair under the headline: a person's slip and an algorithm's tidy-up, each in the
+// standard card with its clip (6 Dec 2026; two panels of text before that).
+{
+  const C = D.contrast;
+  $("#con-intro").textContent = C.intro;
+  C.cards.forEach(c => Cards.failure($("#con-grid"), { ...c, hear: hearLink(c) }));
+  const links = el("span", { class: "con-links" });
+  C.links.forEach(l => links.append(el("a", { href: l.file }, l.text)));
+  $("#con-after").append(C.after, links);
+}
+$("#ai-text").textContent = `The speech engines are AI models, run on my own laptop (Nemotron on a rented graphics card). An AI judge, Claude Sonnet, read and labelled all ${D.ai.cases.toLocaleString()} cases the searches list except the breakdowns (restarts written only once are counted, not judged); a second, Qwen 3.8, is still reading them, so its answers are not shown yet. Claude Code, Anthropic's coding assistant, wrote most of the code and this website, ran the analyses and checked the work for bugs (${D.ai.commits.claude} of the project's ${D.ai.commits.total} commits name it as co-author). I chose the questions and the design, checked the results, and decided what is claimed.`;
 
-const pageOf = Object.fromEntries(D.pages.map(p => [p.name, p.file]));
-D.opposite.forEach(c => Cards.failure($("#opposite"), { ...c, hear: hearLink(c) }));
+// ---- listen first: the first reversal, in the card every clip on the site uses -------
+const hero = D.opposite.find(c => c.clip);
+if (hero) Cards.failure($("#hero"), { ...hero, hear: hearLink(hero) });
 
-D.kinds.forEach(k => {
-  const ul = el("ul");
-  k.perDataset.forEach(d => ul.append(el("li", {},
-    el("a", { href: `${d.file}#${k.kind}` }, d.name), el("span", {}, d.text))));
-  $("#kinds").append(el("div", {}, el("b", {}, k.title), k.why, ul));
+// The other data sets' top cards, each folded under its data set, kind and title (20 Nov 2026).
+$("#opposite-stakes").textContent = D.oppositeStakes;
+$("#opposite-more").append(normalizedToggle());
+const setName = Object.fromEntries(D.pages.map(p => [p.corpus, p.name]));
+D.opposite.filter(c => c !== hero).forEach(c => {
+  const grid = el("div", { class: "cards single" });
+  $("#opposite").append(el("details", { class: "card-fold", "data-kind": c.section || "" },
+    el("summary", {}, el("span", { class: "cf-meta" }, el("b", {}, (c.kindLabel || "").replace(/^./, x => x.toUpperCase())), ` on ${setName[c.corpus] || ""}`),
+      el("span", { class: "cf-title" }, c.title)), grid));
+  Cards.failure(grid, { ...c, hear: hearLink(c) });
 });
 
+// The data sets: the corpus's own name large, what it is beneath (14 Nov 2026).
 D.datasets.forEach(d => {
   const card = el("div", { class: "dataset-card" });
-  card.append(el("b", {}, el("a", { href: d.file }, d.name)), el("span", {}, d.span), el("p", {}, d.headline),
-    el("a", { class: "go", href: d.file }, `Results: the ${d.name} page`));
-  if (EXPLORERS[d.corpus]) card.append(el("a", { class: "go", href: EXPLORERS[d.corpus], target: "_blank", rel: "noopener" },
-    d.corpus === "earnings22" ? "Every call, as text (no audio licence) ↗" : "Play whole recordings, errors marked ↗"));
+  card.append(el("a", { class: "name", href: d.file }, d.name), el("span", { class: "what" }, DATASET_WHAT[d.corpus] || ""),
+    el("span", {}, d.span), el("p", {}, d.headline),
+    el("a", { class: "main-link", href: d.file }, (d.whole || {}).audio ? "Highlights" : "Results"));
+  // The whole recordings, quieter (25 Nov 2026: highlights lead).
+  const W = d.whole || {};
+  if (EXPLORERS[d.corpus] && W.n) card.append(el("a", { class: "go", href: EXPLORERS[d.corpus] },
+    !W.audio ? `Read all ${W.n} calls (no audio licence)` : W.audio === W.n ? `Whole recordings: all ${W.n} ${W.unit}` : `Whole recordings: ${W.audio} of ${W.n} ${W.unit}`));
   card.append(el("a", { class: "go", href: d.home[1], target: "_blank", rel: "noopener" }, `The data set's own site ↗`));
   $("#datasets").append(card);
 });
 
-const q = D.queue;
-$("#queue-lede").textContent = q.todo
-  ? `${q.done} runs done and ${q.todo} waiting: about ${q.hours} hours of GPU time, roughly ${Math.round(q.hours / 12)} nights.`
-  : `${q.done} runs done; nothing is waiting in the queue right now.`;
-if (q.rows.length) Table.sortable($("#queue"), {
-  columns: [{ key: "engine", label: "Next up" }, { key: "terms", label: "Term" },
-    { key: "done", label: "Done", num: true, fmt: (v, r) => `${v} of ${r.total}` },
-    { key: "hours", label: "Hours left", num: true, fmt: v => v === null ? "–" : v.toFixed(1) }],
-  rows: q.rows,
-});
-D.roadmap.forEach(r => $("#roadmap").append(el("li", { class: r.done ? "done" : "" },
-  el("span", { class: "state" }, r.done ? "Done" : "To do"), `${r.n}. ${r.title}`)));
 $("#credit").textContent = D.credit;
-$("#credit").append(" ", el("a", { href: "data.html" }, "Full credits and licences are on the data page."));
+$("#credit").append(" ", el("a", { href: "licences.html" }, "Full credits and licences."));
 $("#built").textContent = `Built ${D.built} by tools/build_site.py from the files in findings/.`;
 </script>

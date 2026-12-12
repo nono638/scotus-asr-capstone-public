@@ -67,8 +67,8 @@ from scotus_asr.scoring.pairs import _clock  # noqa: E402
 from scotus_asr.scoring.speech import (  # noqa: E402
     SAMPLE_RATE, judge_silences, level_dbfs, load_audio, speech_regions)
 
-OUT = crowd.CAPSTONE / "findings" / "invented-words"
-SHARED = crowd.CAPSTONE / "findings" / "failures" / "invented"
+OUT = lineup.FINDINGS / "invented-words"
+SHARED = lineup.FINDINGS / "failures" / "invented"
 
 #: The quiet test. Under a fifth of the span sounds like speech to the detector,
 #: and the span is at least 15 dB below the recording as a whole. Speech in these

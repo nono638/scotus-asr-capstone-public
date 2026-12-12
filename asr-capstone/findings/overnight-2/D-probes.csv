@@ -1,0 +1,182 @@
+group,input,benchmark,openai_whole_text,ncra
+contraction,I'd like to go.,i would like to go,i would like to go,i'd like to go
+contraction,I would like to go.,i would like to go,i would like to go,i would like to go
+contraction,I'd gone home.,i would gone home,i had gone home,i'd gone home
+contraction,I had gone home.,i had gone home,i had gone home,i had gone home
+contraction,I'd seen it before.,i would seen it before,i would seen it before,i'd seen it before
+contraction,He's here.,he is here,he is here,he's here
+contraction,He's been here.,he has been here,he has been here,he's been here
+contraction,He's finished already.,he is finished already,he is finished already,he's finished already
+contraction,It's had its day.,it is had its day,it is had its day,it's had its day
+contraction,Who's there? Whose is it?,who is there whose is it,who is there whose is it,who's there whose is it
+contraction,Let's go.,let us go,let us go,let's go
+contraction,that's what's happening,that is what is happening,that is what is happening,that's what's happening
+contraction,You can't. You cannot. You can not.,you cannot you cannot you cannot,you can not you cannot you can not,you can't you cannot you can not
+contraction,I won't. I shan't. I don't.,i will not i shall not i do not,i will not i sha not i do not,i won't i shan't i don't
+contraction,"they'd've, should've, shoulda",they would have should have should have,they would have should have should have,they'd've should've shoulda
+contraction,don’t (curly apostrophe),don t curly apostrophe,don t,don't
+contraction,it’s (curly apostrophe),it s curly apostrophe,it s,it's
+possessive,the court's ruling,the courts ruling,the court is ruling,the court's ruling
+possessive,The court's going to rule.,the courts going to rule,the court is going to rule,the court's going to rule
+possessive,the courts ruling,the courts ruling,the courts ruling,the courts ruling
+possessive,Roberts's view and the Respondents' brief,roberts view and the respondents brief,roberts is view and the respondents brief,roberts's view and the respondents brief
+possessive,everyone's rights,everyone is rights,everyone is rights,everyone's rights
+possessive,one's own home,one is own home,one is own home,one's own home
+cause,'cause I said so,because i said so,because i said so,cause i said so
+cause,because I said so,because i said so,because i said so,because i said so
+cause,the probable cause standard,the probable because standard,the probable because standard,the probable cause standard
+cause,the cause of action,the because of action,the because of action,the cause of action
+informal,I'm gonna go.,i am going to go,i am going to go,i'm gonna go
+informal,I am going to go.,i am going to go,i am going to go,i am going to go
+informal,We gotta wanna kinda sorta dunno.,we got to want to kind of sort of do not know,we got to want to kind of sort of do not know,we gotta wanna kinda sorta dunno
+informal,I'ma tell you. Imma tell you.,i am going to tell you i am going to tell you,i am going to tell you i am going to tell you,i'ma tell you imma tell you
+informal,finna tryna lemme gimme,finna tryna lemme gimme,finna tryna lemme gimme,finna tryna lemme gimme
+informal,y'all come back,you all come back,you all come back,y'all come back
+informal,you all come back,you all come back,you all come back,you all come back
+informal,ya'll come back,ya will come back,ya will come back,ya'll come back
+informal,It ain't right.,it aint right,it aint right,it ain't right
+informal,It isn't right.,it is not right,it is not right,it isn't right
+informal,tell 'em,tell em,tell em,tell em
+informal,tell them,tell them,tell them,tell them
+informal,nothin' goin' on,nothin goin on,nothin goin on,nothin goin on
+informal,nothing going on,nothing going on,nothing going on,nothing going on
+informal,"yes, ma'am",yes madam,yes madam,yes ma'am
+back-channel,Hm. Hmm. Hmmm. Mm. Mmm.,,hm hmmm,
+back-channel,Mhm. Mm-hmm. Mm-hm. Uh-huh.,uhhuh uhhuh uhhuh uhhuh,hm huh,mm-hmm mm-hmm mm-hmm uh-huh
+back-channel,mm hmm,,,mm-hmm
+back-channel,mmhmm,,mmhmm,mm-hmm
+back-channel,Uh-uh. Huh-uh. Mm-mm. Unh-unh. Nuh-uh.,uhuh huh unh unh nuh,huh unh unh nuh,uh-uh huh-uh mm-mm uh-uh nuh-uh
+filler,"Um, I, uh, think so.",i think so,i think so,i think so
+filler,uhh umm uhm erm er ah eh huh,uhh umm uhm erm er ah eh huh,uhh umm uhm erm er ah eh huh,ah eh huh
+filler,"Oh, I see.",0 i see,0 i see,oh i see
+filler,I -- I think -- we -- we do.,i i think we we do,i i think we we do,i i think we we do
+filler,it- it- it w- was,it it it w was,it it it w was,it it it w was
+number,one point five,one.5,one.5,1.5
+number,1.5,one.5,one.5,1.5
+number,one and a half,one and a half,one.5,1 1/2
+number,1 1/2,one one 2,one one 2,1 1/2
+number,a half,a half,a half,1/2
+number,$1.5 million,one.5 1000000,$1500000,$1500000
+number,1.5 million dollars,$1500000,$1500000,$1500000
+number,one point five million dollars,$1500000,$1500000,$1500000
+number,$5,$5,$5,$5
+number,five dollars,$5,$5,$5
+number,five bucks,5 bucks,5 bucks,5 bucks
+number,$5.25,$5.25,$5.25,$5.25
+number,five dollars and twenty-five cents,$5 and 25 cents,$5.25,$5.25
+number,2 percent,2%,2%,2%
+number,two percent,2%,2%,2%
+number,2%,2%,2%,2%
+number,nineteen ninety-five,19 95,1995,1995
+number,1995,1995,1995,1995
+number,the 1990s,the 1990s,the 1990s,the 1990s
+number,the nineties,the 90s,the 90s,the nineties
+number,twenty oh six,2006,2006,2006
+number,2006,2006,2006,2006
+number,six oh two,602,602,602
+number,oh one,01,01,oh 1
+number,zero point five,0.5,0.5,0 point 5
+number,0.5,0.5,0.5,0.5
+number,point five,point 5,.5,point 5
+number,first,1st,1st,1st
+number,1st,1st,1st,1st
+number,the Fifth Amendment,the 5th amendment,the 5th amendment,the 5th amendment
+number,the 5th Amendment,the 5th amendment,the 5th amendment,the 5th amendment
+number,one,one,one,1
+number,1,one,one,1
+number,no one,no one,no one,no 1
+number,one or two,one or 2,one or 2,1 or 2
+number,a hundred,a 100,a 100,100
+number,100,100,100,100
+number,a thousand,a 1000,a 1000,1000
+number,"1,000",1000,1000,1000
+number,two thirds,2 thirds,2 thirds,2 thirds
+number,2/3,2 3,2 3,2/3
+number,double oh seven,double 07,007,double oh 7
+number,five o'clock,5 oclock,50 clock,5
+number,5:00,5 0,5 0,5
+number,10:30,10 30,10 30,1030
+number,ten thirty,1030,1030,1030
+number,"May 1st, 1951",may 1st 1951,may 1st 1951,may 1 1951
+number,"May first, nineteen fifty-one",may 1st 19 51,may 1st 1951,may 1 1951
+number,Section 1983,section 1983,section 1983,section 1983
+number,section nineteen eighty-three,section 19 83,section 1983,section 1983
+number,ninth grade,ninth grade,ninth grade,9th grade
+number,9th grade,9th grade,9th grade,9th grade
+number,twenty-ninth,20 ninth,20 ninth,29th
+number,wait one second,wait 12nd,wait 12nd,wait 1 2nd
+number,wait 1 second,wait 12nd,wait 12nd,wait 1 2nd
+number,a second time,a 2nd time,a 2nd time,a 2nd time
+number,twenty-four thousand,24 1000,24000,24000
+number,"24,000",24000,24000,24000
+number,the 1990's,the 1990s,the 1990 is,the 1990 s
+number,the '90s,the 90s,the 90s,the 90s
+number,50/50,50 50,50 50,50/50
+number,10 a.m.,10 am,10 a m,10 AM
+number,Q1,q one,q one,q 1
+symbol,um… I think,.. i think,. i think,i think
+symbol,wait… what,wait .. what,wait . what,wait what
+symbol,R&D,r d,r d,r d
+symbol,you & me,you me,you me,you me
+symbol,401(k),401 k,401,401k
+symbol,401k,401 k,401 k,401k
+citation,3553(e),3553 e,3553,3553e
+citation,3553 e,3553 e,3553 e,3553 e
+citation,375 subsection A,375 a,375 subsection a,375 subsection a
+citation,Title VII,title 7,title vii,title VII
+citation,Title 7,title 7,title 7,title 7
+citation,Article III,article 3,article iii,article III
+spelling,colour,color,color,color
+spelling,favourite programme centre,favorite program center,favorite program center,favorite program center
+spelling,judgement,judgment,judgment,judgment
+spelling,travelling,traveling,traveling,traveling
+spelling,grey,gray,gray,gray
+spelling,café naïve,cafe naive,cafe naive,café naïve
+title,Mr. Smith,mister smith,mister smith,mister smith
+title,Mister Smith,mister smith,mister smith,mister smith
+title,Mrs. Smith,missus smith,missus smith,mrs smith
+title,Missus Smith,missus smith,missus smith,mrs smith
+title,Ms. Smith,ms smith,ms smith,ms smith
+title,Miss Smith,miss smith,miss smith,ms smith
+title,Dr. Jones,doctor jones,doctor jones,doctor jones
+title,Doctor Jones,doctor jones,doctor jones,doctor jones
+title,St. Louis,saint louis,saint louis,st louis
+title,Saint Louis,saint louis,saint louis,saint louis
+title,Main St.,main saint,main saint,main st
+title,Gen. Verrilli,general verrilli,general verrilli,gen verrilli
+title,General Verrilli,general verrilli,general verrilli,general verrilli
+title,the sales rep said,the sales representative said,the sales representative said,the sales rep said
+title,the gen pop,the general pop,the general pop,the gen pop
+title,rev per share,reverend per share,reverend per share,rev per share
+title,"hon, come here",honorable come here,honorable come here,hon come here
+title,Jr.,junior,junior,jr
+initialism,the U.S. Government,the us government,the u s government,the US government
+initialism,the US Government,the us government,the us government,the US government
+initialism,U.S.C.,usc,u s c,USC
+initialism,AT&T,at t,at t,at t
+hyphen,e-mail,e mail,e mail,e-mail
+hyphen,email,email,email,email
+hyphen,e mail,e mail,e mail,e mail
+hyphen,well-known,well known,well known,well-known
+hyphen,well known,well known,well known,well known
+hyphen,cash flow,cash flow,cash flow,cash flow
+hyphen,cashflow,cashflow,cashflow,cashflow
+hyphen,co-operate,co operate,co operate,co-operate
+alternate,OK,okay,ok,okay
+alternate,okay,okay,okay,okay
+alternate,O.K.,okay,0 k,okay
+alternate,alright,all right,alright,alright
+alternate,all right,all right,all right,all right
+alternate,versus,v,versus,v
+alternate,vs.,v,vs,v
+alternate,v.,v,v,v
+alternate,etc.,et cetera,etc,etc
+alternate,et cetera,et cetera,et cetera,et cetera
+deleted,(Laughter.),,,
+deleted,(Laughter and applause.),laughter and applause,,
+deleted,He said (inaudible) twice.,he said twice,he said twice,he said twice
+deleted,[inaudible],,,
+deleted,<laugh>,,,
+kept,the the the,the the the,the the the,the the the
+kept,yeah yes yep,yeah yes yep,yeah yes yep,yeah yes yep
+kept,Thank you. Thank you.,thank you thank you,thank you thank you,thank you thank you

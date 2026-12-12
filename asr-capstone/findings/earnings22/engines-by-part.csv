@@ -1,22 +1,22 @@
 part,engine,recordings,wer_standard,wer_lowercase_nopunct,wer_verbatim,swapped_pct,dropped_pct,added_pct,audio_hours,hours_taken,speed_x_realtime,standard_reference_tokens,run
-African,Qwen3-ASR-1.7B-hf,5,11.67,13.43,24.08,5.15,2.56,3.96,5.06,1.16,4.4,44439,run-earnings22-qwen3
+African,Qwen3-ASR-1.7B-hf,5,11.36,13.12,23.79,5.15,2.58,3.63,5.06,1.16,4.4,44439,run-earnings22-qwen3-reread
 African,parakeet-tdt-0.6b-v3,5,11.85,12.28,25.4,5.53,3.02,3.3,5.06,0.13,40.0,44439,run-earnings22-parakeet-reread
-African,whisper-large-v3,5,14.04,14.58,25.4,5.45,5.33,3.26,5.06,0.22,22.8,44439,run-earnings22-whisper
+African,whisper-large-v3,5,12.74,14.57,23.51,4.8,5.43,2.51,5.06,0.22,22.8,44439,run-earnings22-whisper
+Asian,whisper-large-v3,28,16.19,18.09,27.2,6.08,3.88,6.24,25.35,0.98,25.7,177601,run-earnings22-whisper
 Asian,parakeet-tdt-0.6b-v3,28,17.5,18.43,30.6,7.15,3.03,7.32,25.35,0.55,45.8,177601,run-earnings22-parakeet-reread
-Asian,whisper-large-v3,28,17.61,18.09,29.36,6.83,3.7,7.08,25.35,0.98,25.7,177601,run-earnings22-whisper
-Asian,Qwen3-ASR-1.7B-hf,28,19.28,21.04,29.91,6.28,3.01,9.99,25.35,3.24,7.8,177601,run-earnings22-qwen3
-English,Qwen3-ASR-1.7B-hf,26,8.02,11.49,22.63,3.41,2.45,2.16,22.86,2.78,8.2,211606,run-earnings22-qwen3
+Asian,Qwen3-ASR-1.7B-hf,28,18.77,20.58,29.47,6.31,2.75,9.71,25.35,3.24,7.8,177601,run-earnings22-qwen3-reread
+English,Qwen3-ASR-1.7B-hf,26,7.76,11.25,22.35,3.4,2.47,1.89,22.86,2.78,8.2,211606,run-earnings22-qwen3-reread
 English,parakeet-tdt-0.6b-v3,26,8.36,8.97,23.51,3.89,2.46,2.01,22.86,0.6,38.4,211606,run-earnings22-parakeet-reread
-English,whisper-large-v3,26,11.27,13.35,24.47,3.91,5.16,2.2,22.86,1.04,22.0,211606,run-earnings22-whisper
-Germanic,Qwen3-ASR-1.7B-hf,12,8.03,11.29,22.37,3.61,2.33,2.09,14.28,1.89,7.5,129266,run-earnings22-qwen3
+English,whisper-large-v3,26,10.27,13.35,23.31,3.39,5.25,1.63,22.86,1.04,22.0,211606,run-earnings22-whisper
+Germanic,Qwen3-ASR-1.7B-hf,12,7.69,10.97,22.04,3.61,2.34,1.74,14.28,1.89,7.5,129266,run-earnings22-qwen3-reread
 Germanic,parakeet-tdt-0.6b-v3,12,9.62,10.84,25.0,4.84,2.52,2.27,14.28,0.37,38.8,129266,run-earnings22-parakeet-reread
-Germanic,whisper-large-v3,12,11.03,13.25,24.68,4.12,4.79,2.13,14.28,0.63,22.7,129266,run-earnings22-whisper
-Other Romance,Qwen3-ASR-1.7B-hf,13,13.63,17.65,28.74,5.96,2.77,4.89,15.77,2.24,7.1,131696,run-earnings22-qwen3
+Germanic,whisper-large-v3,12,10.2,13.25,23.47,3.68,4.86,1.66,14.28,0.63,22.7,129266,run-earnings22-whisper
+Other Romance,Qwen3-ASR-1.7B-hf,13,13.27,17.33,28.4,5.96,2.78,4.53,15.77,2.24,7.1,131696,run-earnings22-qwen3-reread
 Other Romance,parakeet-tdt-0.6b-v3,13,14.97,17.65,34.0,6.97,2.8,5.21,15.77,0.39,40.4,131696,run-earnings22-parakeet-reread
-Other Romance,whisper-large-v3,13,16.16,18.78,30.47,6.61,4.91,4.64,15.77,0.67,23.4,131696,run-earnings22-whisper
-Slavic,Qwen3-ASR-1.7B-hf,10,10.24,15.36,26.42,4.43,2.38,3.43,7.73,0.84,9.2,58016,run-earnings22-qwen3
-Slavic,parakeet-tdt-0.6b-v3,10,12.01,14.34,30.61,5.43,2.38,4.2,7.73,0.17,44.2,58016,run-earnings22-parakeet-reread
-Slavic,whisper-large-v3,10,12.12,16.32,29.11,4.88,4.12,3.12,7.73,0.3,25.9,58016,run-earnings22-whisper
-Spanish/Portuguese,Qwen3-ASR-1.7B-hf,31,12.05,14.66,25.37,5.33,3.06,3.66,28.89,3.39,8.5,235408,run-earnings22-qwen3
+Other Romance,whisper-large-v3,13,15.13,18.78,29.03,6.1,5.0,4.03,15.77,0.67,23.4,131696,run-earnings22-whisper
+Slavic,Qwen3-ASR-1.7B-hf,10,10.0,15.14,26.22,4.43,2.39,3.18,7.73,0.84,9.2,58016,run-earnings22-qwen3-reread
+Slavic,whisper-large-v3,10,11.51,16.32,27.99,4.52,4.22,2.77,7.73,0.3,25.9,58016,run-earnings22-whisper
+Slavic,parakeet-tdt-0.6b-v3,10,12.01,14.34,30.61,5.43,2.38,4.2,7.73,0.18,44.2,58016,run-earnings22-parakeet-reread
+Spanish/Portuguese,Qwen3-ASR-1.7B-hf,31,11.77,14.39,25.1,5.32,3.09,3.36,28.89,3.39,8.5,235408,run-earnings22-qwen3-reread
 Spanish/Portuguese,parakeet-tdt-0.6b-v3,31,13.16,13.73,28.74,6.17,2.93,4.06,28.89,0.69,42.0,235408,run-earnings22-parakeet-reread
-Spanish/Portuguese,whisper-large-v3,31,15.14,16.31,27.13,5.96,5.51,3.67,28.89,1.22,23.8,235408,run-earnings22-whisper
+Spanish/Portuguese,whisper-large-v3,31,13.79,16.31,25.53,5.3,5.63,2.86,28.89,1.22,23.8,235408,run-earnings22-whisper

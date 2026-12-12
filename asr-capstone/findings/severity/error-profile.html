@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Error profiles</title>
+<meta name="claude:search" content="Interactive charts of how serious speech recognition engines' errors are, from a judged random sample of error sentences. Filter by judge, data set and engine; see each engine's severity profile from 0 to 4, its share of serious errors with ranges, and how often the judge thinks the human transcript itself looks wrong. Hover for figures; a table holds every number.">
+<style>
+  /* VOICE: a newspaper graphics desk; plain and exact.
+     IDEA: a court reporter's error sheet, one row per engine and data set.
+     PICTURE: three aligned row charts sharing the same row labels.
+     COLOUR and TYPE: white or near-black ground; the site's engine colours; one blue ramp for the
+       ordered levels; system sans.
+     LAYOUT: filters in one row above; title states the finding; charts stacked; table last. */
+  :root { color-scheme: light dark;
+    --bg: light-dark(#ffffff, #141414); --plane: light-dark(#f7f7f5, #0b0b0b); --ink: light-dark(#191919, #efefef);
+    --soft: light-dark(#5f5f5f, #a0a0a0); --grid: light-dark(#e7e7e7, #303030); --axis: light-dark(#c2c2c2, #474747);
+    --chip: light-dark(#f1f1ef, #222); --pick: light-dark(#14213d, #e7ebf3); --pick-ink: light-dark(#fff, #111);
+    --qwen3: light-dark(#0e7c74, #3cc7b9); --whisper: light-dark(#b5650d, #f0a64a);
+    --parakeet: light-dark(#6550c8, #a797f7); --nemotron: light-dark(#3f7d1c, #8fd16a); --all: light-dark(#444, #cfcfcf);
+    --l0: light-dark(#84b9f3, #1757ac); --l1: light-dark(#338ced, #2370cd); --l2: light-dark(#2370cd, #519ced);
+    --l3: light-dark(#1757ac, #9dc8f7); --l4: light-dark(#0b2a57, #e3effd); }
+  :root[data-theme=light] { color-scheme: light; } :root[data-theme=dark] { color-scheme: dark; }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--plane); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; overflow-x: clip; }
+  main { max-width: 1120px; margin: 0 auto; padding: clamp(18px, 3vw, 40px) max(4vw, 14px) 60px; }
+  h1 { font-size: clamp(26px, 3.4vw, 38px); line-height: 1.1; margin: 0 0 10px; text-wrap: balance; max-width: 30ch; }
+  .lede { max-width: 72ch; margin: 0 0 18px; color: var(--soft); }
+  .filters { position: sticky; top: 0; z-index: 2; background: var(--plane); padding: 10px 0; border-bottom: 1px solid var(--grid);
+             display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; }
+  .group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .group > span { font-size: 13px; color: var(--soft); margin-right: 2px; }
+  .chip { min-height: 36px; padding: 4px 12px; border-radius: 18px; border: 1px solid var(--grid); background: var(--chip);
+          color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+  .chip[aria-pressed=true] { background: var(--pick); color: var(--pick-ink); border-color: var(--pick); }
+  .chip:focus-visible { outline: 2px solid var(--l2); outline-offset: 2px; }
+  .sw { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  section.card { background: var(--bg); border: 1px solid var(--grid); border-radius: 10px; padding: 18px clamp(12px, 2vw, 22px) 16px; margin-top: 18px; }
+  h2 { font-size: 19px; margin: 0 0 4px; line-height: 1.25; }
+  .sub { font-size: 14px; color: var(--soft); margin: 0 0 12px; max-width: 78ch; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--soft); margin: 0 0 10px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 5px; }
+  .rows { display: grid; grid-template-columns: minmax(140px, 250px) minmax(0, 1fr); column-gap: 14px; }
+  .grp { grid-column: 1 / -1; font-size: 13px; font-weight: 600; color: var(--soft); margin: 10px 0 2px; border-top: 1px solid var(--grid); padding-top: 8px; }
+  .grp:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
+  .grp small { font-weight: 400; margin-left: 8px; }
+  .grp[tabindex] small { text-decoration: underline dotted; text-underline-offset: 3px; }
+  .lab small.n { text-decoration: underline dotted; text-underline-offset: 3px; }
+  .grp:focus-visible, .lab:focus-visible { outline: 2px solid var(--l2); outline-offset: 2px; }
+  .lab { font-size: 14px; display: flex; align-items: center; gap: 7px; min-height: 30px; }
+  .lab.all { font-weight: 600; }
+  .lab small { color: var(--soft); font-size: 12px; white-space: nowrap; }
+  .stack { display: flex; gap: 2px; height: 22px; align-self: center; border-radius: 4px; overflow: hidden; }
+  .stack div { height: 100%; }
+  .track { position: relative; height: 30px; }
+  .track .rng { position: absolute; top: 14px; height: 2px; border-radius: 1px; }
+  .track .dot { position: absolute; top: 9px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; box-shadow: 0 0 0 2px var(--bg); }
+  .track .val { position: absolute; top: 5px; font-size: 12px; color: var(--soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .axis { position: relative; height: 22px; margin-top: 2px; }
+  .axis span { position: absolute; transform: translateX(-50%); font-size: 12px; color: var(--soft); font-variant-numeric: tabular-nums; }
+  .gridlines { position: absolute; inset: 0; pointer-events: none; }
+  .gridlines b { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--grid); }
+  .plot { position: relative; }
+  .hit { cursor: default; }
+  #tip { position: fixed; z-index: 9; pointer-events: none; background: var(--ink); color: var(--bg); font-size: 13px; line-height: 1.4;
+         padding: 7px 10px; border-radius: 6px; max-width: 280px; display: none; }
+  .switch { font-size: 14px; display: inline-flex; gap: 8px; align-items: center; margin: 0 0 10px; min-height: 36px; }
+  .switch input { width: 18px; height: 18px; }
+  .note { font-size: 14px; color: var(--soft); margin: 10px 0 0; max-width: 80ch; }
+  .empty { color: var(--soft); font-size: 14px; padding: 12px 0; }
+  details { margin-top: 18px; }
+  summary { cursor: pointer; font-weight: 600; min-height: 32px; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; font-size: 13px; margin-top: 10px; width: 100%; }
+  th, td { padding: 5px 8px; border-bottom: 1px solid var(--grid); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+  ul.cautions { margin: 6px 0 0; padding-left: 20px; max-width: 80ch; }
+  ul.cautions li { margin: 4px 0; }
+  @media (max-width: 600px) {
+    .rows { grid-template-columns: minmax(0, 1fr); }
+    .lab { min-height: 22px; margin-top: 4px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Most machine errors barely matter, a few change the facts, and some may be the record's</h1>
+  <p class="lede">An <b>error sentence</b> is one sentence of the human transcript where an engine's text
+    differs from it. A language model (the judge) read a random sample of them, <span id="n-all"></span> in
+    all from <span id="n-rec"></span> of the <span id="n-rec-total"></span> recordings, and rated how much
+    each difference matters, from 0 to 4. The shares are weighted back to all error sentences. Pick a judge,
+    data sets and engines.</p>
+  <p class="lede"><b>“<span id="n-cell-a"></span> sentences”</b> beside a row means the judge rated <span id="n-cell-b"></span> of that engine's error
+    sentences. It counts sentences, not hearings or files: hover over it to see how many recordings they
+    come from. “All four engines” adds the four engines' sentences together.</p>
+
+  <div class="filters" role="group" aria-label="Filters">
+    <div class="group" id="f-judge"><span>Judge</span></div>
+    <div class="group" id="f-corpus"><span>Data set</span></div>
+    <div class="group" id="f-engine"><span>Engine</span></div>
+  </div>
+
+  <section class="card">
+    <h2>How much do the errors matter?</h2>
+    <p class="sub">The share of error sentences at each level of the judge's scale. Each bar is 100%.</p>
+    <div class="legend" id="legend-levels"></div>
+    <div class="rows" id="chart-levels"></div>
+  </section>
+
+  <section class="card">
+    <h2>Serious errors: a wrong fact, or the meaning reversed or lost</h2>
+    <p class="sub">The share of error sentences the judge rated 3 or 4, with a 95% range from resampling
+      whole recordings. Where two ranges overlap, the sample cannot tell those two apart.</p>
+    <div class="rows" id="chart-serious"></div>
+  </section>
+
+  <section class="card">
+    <h2>Where the human transcript may be the one that is wrong</h2>
+    <p class="sub">While rating each error, the judge also answered one side question. It saw about a minute
+      of the human transcript and of <em>one</em> engine's text, side by side, and was asked: “Does the
+      reference itself look wrong at the marked place, with the engine's words making more sense? Yes, maybe
+      or no.” The chart shows the share of error sentences it answered “yes”.</p>
+    <p class="sub">The judge did not see the other engines' text, so it could not tell whether the other
+      engines agree with this one against the record. It read text and heard nothing. Read this as places
+      worth listening to, not proven mistakes in the record.</p>
+    <label class="switch"><input type="checkbox" id="maybe"> Count the judge's “maybe” too</label>
+    <div class="rows" id="chart-doubt"></div>
+  </section>
+
+  <section class="card">
+    <h2>Read with care</h2>
+    <ul class="cautions">
+      <li>Each engine has about <span id="n-cell"></span> judged sentences in each data set, and only a handful of
+        them are serious. The ranges are wide; the engines cannot be ranked on serious errors.</li>
+      <li>The judges read text and hear nothing. Sonnet 5.5 and Qwen 3.8 agree on the level for about three
+        sentences in four and within one level for nearly all; Qwen calls more of them serious.</li>
+      <li>The human transcript is the yardstick, so where the engine is right and the transcript wrong the
+        engine is still counted as making an error.</li>
+      <li>The four main engines only. Canary and Granite (EdAcc only) were not in the judged sample.</li>
+    </ul>
+    <p class="note" id="source"></p>
+    <details>
+      <summary>Every number on this page, as a table</summary>
+      <div class="scroll"><table id="table"></table></div>
+    </details>
+  </section>
+</main>
+<div id="tip" role="tooltip"></div>
+
+<script id="data" type="application/json">{"profile": [{"judge": "sonnet", "corpus": "all", "engine": "all", "sentences": 3008, "share_0": 0.6071, "share_0_lo": 0.5815, "share_0_hi": 0.6342, "share_1": 0.2904, "share_1_lo": 0.2661, "share_1_hi": 0.3134, "share_2": 0.0825, "share_2_lo": 0.0703, "share_2_hi": 0.0954, "share_3": 0.0185, "share_3_lo": 0.013, "share_3_hi": 0.0245, "share_4": 0.0015, "share_4_lo": 0.0008, "share_4_hi": 0.0022, "share_serious": 0.02, "share_serious_lo": 0.0144, "share_serious_hi": 0.0261, "share_doubt_yes": 0.0267, "share_doubt_yes_lo": 0.0198, "share_doubt_yes_hi": 0.0344, "share_doubt_yes_or_maybe": 0.0868, "share_doubt_yes_or_maybe_lo": 0.0739, "share_doubt_yes_or_maybe_hi": 0.1011, "recordings": 674}, {"judge": "sonnet", "corpus": "scotus", "engine": "all", "sentences": 752, "share_0": 0.5989, "share_0_lo": 0.5537, "share_0_hi": 0.6447, "share_1": 0.3248, "share_1_lo": 0.2798, "share_1_hi": 0.366, "share_2": 0.0635, "share_2_lo": 0.0461, "share_2_hi": 0.0825, "share_3": 0.0115, "share_3_lo": 0.0051, "share_3_hi": 0.0195, "share_4": 0.0013, "share_4_lo": 0.0004, "share_4_hi": 0.0025, "share_serious": 0.0127, "share_serious_lo": 0.0062, "share_serious_hi": 0.021, "share_doubt_yes": 0.0057, "share_doubt_yes_lo": 0.0, "share_doubt_yes_hi": 0.0137, "share_doubt_yes_or_maybe": 0.0284, "share_doubt_yes_or_maybe_lo": 0.0142, "share_doubt_yes_or_maybe_hi": 0.0453, "recordings": 245}, {"judge": "sonnet", "corpus": "coraal", "engine": "all", "sentences": 752, "share_0": 0.6411, "share_0_lo": 0.6021, "share_0_hi": 0.68, "share_1": 0.2525, "share_1_lo": 0.2183, "share_1_hi": 0.2867, "share_2": 0.0854, "share_2_lo": 0.065, "share_2_hi": 0.106, "share_3": 0.019, "share_3_lo": 0.0099, "share_3_hi": 0.03, "share_4": 0.0019, "share_4_lo": 0.0008, "share_4_hi": 0.0031, "share_serious": 0.0209, "share_serious_lo": 0.0119, "share_serious_hi": 0.0319, "share_doubt_yes": 0.0063, "share_doubt_yes_lo": 0.0015, "share_doubt_yes_hi": 0.0124, "share_doubt_yes_or_maybe": 0.0571, "share_doubt_yes_or_maybe_lo": 0.0417, "share_doubt_yes_or_maybe_hi": 0.0733, "recordings": 231}, {"judge": "sonnet", "corpus": "edacc", "engine": "all", "sentences": 752, "share_0": 0.5088, "share_0_lo": 0.4554, "share_0_hi": 0.5615, "share_1": 0.3645, "share_1_lo": 0.3232, "share_1_hi": 0.4048, "share_2": 0.1092, "share_2_lo": 0.0817, "share_2_hi": 0.1428, "share_3": 0.0166, "share_3_lo": 0.0087, "share_3_hi": 0.0257, "share_4": 0.0008, "share_4_lo": 0.0002, "share_4_hi": 0.0018, "share_serious": 0.0175, "share_serious_lo": 0.0094, "share_serious_hi": 0.0268, "share_doubt_yes": 0.0113, "share_doubt_yes_lo": 0.0028, "share_doubt_yes_hi": 0.0233, "share_doubt_yes_or_maybe": 0.0777, "share_doubt_yes_or_maybe_lo": 0.0598, "share_doubt_yes_or_maybe_hi": 0.0999, "recordings": 76}, {"judge": "sonnet", "corpus": "earnings22", "engine": "all", "sentences": 752, "share_0": 0.5416, "share_0_lo": 0.4873, "share_0_hi": 0.5975, "share_1": 0.3163, "share_1_lo": 0.2721, "share_1_hi": 0.3625, "share_2": 0.1072, "share_2_lo": 0.0809, "share_2_hi": 0.1333, "share_3": 0.0342, "share_3_lo": 0.0241, "share_3_hi": 0.0461, "share_4": 0.0007, "share_4_lo": 0.0, "share_4_hi": 0.0026, "share_serious": 0.035, "share_serious_lo": 0.0246, "share_serious_hi": 0.0473, "share_doubt_yes": 0.1573, "share_doubt_yes_lo": 0.1206, "share_doubt_yes_hi": 0.1963, "share_doubt_yes_or_maybe": 0.3385, "share_doubt_yes_or_maybe_lo": 0.2914, "share_doubt_yes_or_maybe_hi": 0.3895, "recordings": 122}, {"judge": "sonnet", "corpus": "scotus", "engine": "Nemotron", "sentences": 188, "share_0": 0.5772, "share_0_lo": 0.4837, "share_0_hi": 0.6657, "share_1": 0.3316, "share_1_lo": 0.2485, "share_1_hi": 0.4118, "share_2": 0.0755, "share_2_lo": 0.0394, "share_2_hi": 0.1233, "share_3": 0.0157, "share_3_lo": 0.0026, "share_3_hi": 0.0351, "share_4": 0.0, "share_4_lo": 0.0, "share_4_hi": 0.0, "share_serious": 0.0157, "share_serious_lo": 0.0026, "share_serious_hi": 0.0351, "share_doubt_yes": 0.0111, "share_doubt_yes_lo": 0.0, "share_doubt_yes_hi": 0.0357, "share_doubt_yes_or_maybe": 0.0503, "share_doubt_yes_or_maybe_lo": 0.0139, "share_doubt_yes_or_maybe_hi": 0.0986, "recordings": 129}, {"judge": "sonnet", "corpus": "scotus", "engine": "Qwen3", "sentences": 188, "share_0": 0.6197, "share_0_lo": 0.5342, "share_0_hi": 0.7047, "share_1": 0.3342, "share_1_lo": 0.2524, "share_1_hi": 0.4155, "share_2": 0.0429, "share_2_lo": 0.0138, "share_2_hi": 0.0842, "share_3": 0.0014, "share_3_lo": 0.0, "share_3_hi": 0.0036, "share_4": 0.0019, "share_4_lo": 0.0, "share_4_hi": 0.0043, "share_serious": 0.0033, "share_serious_lo": 0.0007, "share_serious_hi": 0.0065, "share_doubt_yes": 0.0134, "share_doubt_yes_lo": 0.0, "share_doubt_yes_hi": 0.0388, "share_doubt_yes_or_maybe": 0.0268, "share_doubt_yes_or_maybe_lo": 0.002, "share_doubt_yes_or_maybe_hi": 0.0621, "recordings": 134}, {"judge": "sonnet", "corpus": "scotus", "engine": "Whisper", "sentences": 188, "share_0": 0.6414, "share_0_lo": 0.5518, "share_0_hi": 0.729, "share_1": 0.2954, "share_1_lo": 0.2101, "share_1_hi": 0.3871, "share_2": 0.0528, "share_2_lo": 0.0193, "share_2_hi": 0.0946, "share_3": 0.0084, "share_3_lo": 0.0025, "share_3_hi": 0.0159, "share_4": 0.0021, "share_4_lo": 0.0, "share_4_hi": 0.0064, "share_serious": 0.0105, "share_serious_lo": 0.0037, "share_serious_hi": 0.0191, "share_doubt_yes": 0.0, "share_doubt_yes_lo": 0.0, "share_doubt_yes_hi": 0.0, "share_doubt_yes_or_maybe": 0.003, "share_doubt_yes_or_maybe_lo": 0.0004, "share_doubt_yes_or_maybe_hi": 0.0071, "recordings": 131}, {"judge": "sonnet", "corpus": "scotus", "engine": "Parakeet", "sentences": 188, "share_0": 0.5601, "share_0_lo": 0.462, "share_0_hi": 0.6479, "share_1": 0.3393, "share_1_lo": 0.2572, "share_1_hi": 0.4307, "share_2": 0.0803, "share_2_lo": 0.0495, "share_2_hi": 0.1212, "share_3": 0.019, "share_3_lo": 0.003, "share_3_hi": 0.0457, "share_4": 0.0012, "share_4_lo": 0.0, "share_4_hi": 0.0031, "share_serious": 0.0202, "share_serious_lo": 0.0038, "share_serious_hi": 0.047, "share_doubt_yes": 0.0, "share_doubt_yes_lo": 0.0, "share_doubt_yes_hi": 0.0, "share_doubt_yes_or_maybe": 0.035, "share_doubt_yes_or_maybe_lo": 0.0021, "share_doubt_yes_or_maybe_hi": 0.0755, "recordings": 140}, {"judge": "sonnet", "corpus": "coraal", "engine": "Whisper", "sentences": 188, "share_0": 0.6925, "share_0_lo": 0.6111, "share_0_hi": 0.7684, "share_1": 0.2088, "share_1_lo": 0.1409, "share_1_hi": 0.2778, "share_2": 0.0674, "share_2_lo": 0.0306, "share_2_hi": 0.1091, "share_3": 0.0276, "share_3_lo": 0.0059, "share_3_hi": 0.0576, "share_4": 0.0037, "share_4_lo": 0.0011, "share_4_hi": 0.0067, "share_serious": 0.0313, "share_serious_lo": 0.0092, "share_serious_hi": 0.0621, "share_doubt_yes": 0.0005, "share_doubt_yes_lo": 0.0, "share_doubt_yes_hi": 0.0018, "share_doubt_yes_or_maybe": 0.0576, "share_doubt_yes_or_maybe_lo": 0.0276, "share_doubt_yes_or_maybe_hi": 0.0922, "recordings": 126}, {"judge": "sonnet", "corpus": "coraal", "engine": "Parakeet", "sentences": 188, "share_0": 0.615, "share_0_lo": 0.537, "share_0_hi": 0.6854, "share_1": 0.2547, "share_1_lo": 0.1961, "share_1_hi": 0.3196, "share_2": 0.1075, "share_2_lo": 0.0647, "share_2_hi": 0.155, "share_3": 0.02, "share_3_lo": 0.0036, "share_3_hi": 0.0404, "share_4": 0.0028, "share_4_lo": 0.0, "share_4_hi": 0.0066, "share_serious": 0.0228, "share_serious_lo": 0.0064, "share_serious_hi": 0.0429, "share_doubt_yes": 0.0132, "share_doubt_yes_lo": 0.0, "share_doubt_yes_hi": 0.0338, "share_doubt_yes_or_maybe": 0.0503, "share_doubt_yes_or_maybe_lo": 0.0201, "share_doubt_yes_or_maybe_hi": 0.084, "recordings": 121}, {"judge": "sonnet", "corpus": "coraal", "engine": "Qwen3", "sentences": 188, "share_0": 0.6213, "share_0_lo": 0.5459, "share_0_hi": 0.6956, "share_1": 0.2976, "share_1_lo": 0.225, "share_1_hi": 0.3768, "share_2": 0.0681, "share_2_lo": 0.0331, "share_2_hi": 0.1063, "share_3": 0.0124, "share_3_lo": 0.0026, "share_3_hi": 0.0287, "share_4": 0.0006, "share_4_lo": 0.0, "share_4_hi": 0.0018, "share_serious": 0.013, "share_serious_lo": 0.0028, "share_serious_hi": 0.0297, "share_doubt_yes": 0.0046, "share_doubt_yes_lo": 0.0, "share_doubt_yes_hi": 0.0149, "share_doubt_yes_or_maybe": 0.0699, "share_doubt_yes_or_maybe_lo": 0.0337, "share_doubt_yes_or_maybe_hi": 0.1132, "recordings": 121}, {"judge": "sonnet", "corpus": "coraal", "engine": "Nemotron", "sentences": 188, "share_0": 0.6273, "share_0_lo": 0.5494, "share_0_hi": 0.7014, "share_1": 0.2562, "share_1_lo": 0.1888, "share_1_hi": 0.3274, "share_2": 0.1019, "share_2_lo": 0.0624, "share_2_hi": 0.1493, "share_3": 0.0146, "share_3_lo": 0.0016, "share_3_hi": 0.0346, "share_4": 0.0, "share_4_lo": 0.0, "share_4_hi": 0.0, "share_serious": 0.0146, "share_serious_lo": 0.0016, "share_serious_hi": 0.0346, "share_doubt_yes": 0.0078, "share_doubt_yes_lo": 0.0, "share_doubt_yes_hi": 0.0208, "share_doubt_yes_or_maybe": 0.0502, "share_doubt_yes_or_maybe_lo": 0.0201, "share_doubt_yes_or_maybe_hi": 0.0828, "recordings": 130}, {"judge": "sonnet", "corpus": "edacc", "engine": "Whisper", "sentences": 188, "share_0": 0.5796, "share_0_lo": 0.4862, "share_0_hi": 0.6745, "share_1": 0.3198, "share_1_lo": 0.241, "share_1_hi": 0.3995, "share_2": 0.0829, "share_2_lo": 0.0446, "share_2_hi": 0.1267, "share_3": 0.0177, "share_3_lo": 0.0038, "share_3_hi": 0.0376, "share_4": 0.0, "share_4_lo": 0.0, "share_4_hi": 0.0, "share_serious": 0.0177, "share_serious_lo": 0.0038, "share_serious_hi": 0.0376, "share_doubt_yes": 0.0095, "share_doubt_yes_lo": 0.0, "share_doubt_yes_hi": 0.0327, "share_doubt_yes_or_maybe": 0.0442, "share_doubt_yes_or_maybe_lo": 0.0172, "share_doubt_yes_or_maybe_hi": 0.081, "recordings": 65}, {"judge": "sonnet", "corpus": "edacc", "engine": "Nemotron", "sentences": 188, "share_0": 0.4533, "share_0_lo": 0.3432, "share_0_hi": 0.5514, "share_1": 0.4242, "share_1_lo": 0.3319, "share_1_hi": 0.5175, "share_2": 0.1052, "share_2_lo": 0.0591, "share_2_hi": 0.1626, "share_3": 0.0172, "share_3_lo": 0.0033, "share_3_hi": 0.0368, "share_4": 0.0, "share_4_lo": 0.0, "share_4_hi": 0.0, "share_serious": 0.0172, "share_serious_lo": 0.0033, "share_serious_hi": 0.0368, "share_doubt_yes": 0.0, "share_doubt_yes_lo": 0.0, "share_doubt_yes_hi": 0.0, "share_doubt_yes_or_maybe": 0.0623, "share_doubt_yes_or_maybe_lo": 0.0213, "share_doubt_yes_or_maybe_hi": 0.1073, "recordings": 63}, {"judge": "sonnet", "corpus": "edacc", "engine": "Parakeet", "sentences": 188, "share_0": 0.4776, "share_0_lo": 0.3898, "share_0_hi": 0.5623, "share_1": 0.3557, "share_1_lo": 0.2816, "share_1_hi": 0.4357, "share_2": 0.1579, "share_2_lo": 0.1026, "share_2_hi": 0.2207, "share_3": 0.0062, "share_3_lo": 0.002, "share_3_hi": 0.0116, "share_4": 0.0026, "share_4_lo": 0.0, "share_4_hi": 0.0061, "share_serious": 0.0088, "share_serious_lo": 0.0036, "share_serious_hi": 0.0151, "share_doubt_yes": 0.0213, "share_doubt_yes_lo": 0.0042, "share_doubt_yes_hi": 0.0468, "share_doubt_yes_or_maybe": 0.098, "share_doubt_yes_or_maybe_lo": 0.05, "share_doubt_yes_or_maybe_hi": 0.1476, "recordings": 67}, {"judge": "sonnet", "corpus": "edacc", "engine": "Qwen3", "sentences": 188, "share_0": 0.5242, "share_0_lo": 0.4473, "share_0_hi": 0.5983, "share_1": 0.3596, "share_1_lo": 0.2859, "share_1_hi": 0.4285, "share_2": 0.0894, "share_2_lo": 0.0458, "share_2_hi": 0.1456, "share_3": 0.0262, "share_3_lo": 0.0081, "share_3_hi": 0.0522, "share_4": 0.0007, "share_4_lo": 0.0, "share_4_hi": 0.0024, "share_serious": 0.0269, "share_serious_lo": 0.0087, "share_serious_hi": 0.0528, "share_doubt_yes": 0.0144, "share_doubt_yes_lo": 0.0, "share_doubt_yes_hi": 0.0409, "share_doubt_yes_or_maybe": 0.1087, "share_doubt_yes_or_maybe_lo": 0.0595, "share_doubt_yes_or_maybe_hi": 0.1603, "recordings": 64}, {"judge": "sonnet", "corpus": "earnings22", "engine": "Nemotron", "sentences": 188, "share_0": 0.5584, "share_0_lo": 0.4696, "share_0_hi": 0.6436, "share_1": 0.304, "share_1_lo": 0.2251, "share_1_hi": 0.3912, "share_2": 0.1135, "share_2_lo": 0.0678, "share_2_hi": 0.1691, "share_3": 0.0241, "share_3_lo": 0.0108, "share_3_hi": 0.0387, "share_4": 0.0, "share_4_lo": 0.0, "share_4_hi": 0.0, "share_serious": 0.0241, "share_serious_lo": 0.0108, "share_serious_hi": 0.0387, "share_doubt_yes": 0.2015, "share_doubt_yes_lo": 0.1368, "share_doubt_yes_hi": 0.2724, "share_doubt_yes_or_maybe": 0.3852, "share_doubt_yes_or_maybe_lo": 0.3018, "share_doubt_yes_or_maybe_hi": 0.477, "recordings": 93}, {"judge": "sonnet", "corpus": "earnings22", "engine": "Whisper", "sentences": 188, "share_0": 0.6406, "share_0_lo": 0.5426, "share_0_hi": 0.732, "share_1": 0.2623, "share_1_lo": 0.1816, "share_1_hi": 0.3449, "share_2": 0.0698, "share_2_lo": 0.0364, "share_2_hi": 0.1156, "share_3": 0.0273, "share_3_lo": 0.0144, "share_3_hi": 0.0429, "share_4": 0.0, "share_4_lo": 0.0, "share_4_hi": 0.0, "share_serious": 0.0273, "share_serious_lo": 0.0144, "share_serious_hi": 0.0429, "share_doubt_yes": 0.1052, "share_doubt_yes_lo": 0.0561, "share_doubt_yes_hi": 0.1606, "share_doubt_yes_or_maybe": 0.275, "share_doubt_yes_or_maybe_lo": 0.2039, "share_doubt_yes_or_maybe_hi": 0.3519, "recordings": 92}, {"judge": "sonnet", "corpus": "earnings22", "engine": "Qwen3", "sentences": 188, "share_0": 0.5246, "share_0_lo": 0.43, "share_0_hi": 0.6114, "share_1": 0.3204, "share_1_lo": 0.2392, "share_1_hi": 0.4068, "share_2": 0.1133, "share_2_lo": 0.0615, "share_2_hi": 0.1692, "share_3": 0.0387, "share_3_lo": 0.0159, "share_3_hi": 0.0684, "share_4": 0.003, "share_4_lo": 0.0, "share_4_hi": 0.0096, "share_serious": 0.0417, "share_serious_lo": 0.0179, "share_serious_hi": 0.0727, "share_doubt_yes": 0.1842, "share_doubt_yes_lo": 0.1267, "share_doubt_yes_hi": 0.2503, "share_doubt_yes_or_maybe": 0.3981, "share_doubt_yes_or_maybe_lo": 0.308, "share_doubt_yes_or_maybe_hi": 0.4957, "recordings": 95}, {"judge": "sonnet", "corpus": "earnings22", "engine": "Parakeet", "sentences": 188, "share_0": 0.4408, "share_0_lo": 0.3417, "share_0_hi": 0.5372, "share_1": 0.3788, "share_1_lo": 0.2887, "share_1_hi": 0.4692, "share_2": 0.1337, "share_2_lo": 0.0825, "share_2_hi": 0.2017, "share_3": 0.0467, "share_3_lo": 0.0237, "share_3_hi": 0.0805, "share_4": 0.0, "share_4_lo": 0.0, "share_4_hi": 0.0, "share_serious": 0.0467, "share_serious_lo": 0.0237, "share_serious_hi": 0.0805, "share_doubt_yes": 0.1439, "share_doubt_yes_lo": 0.0792, "share_doubt_yes_hi": 0.2203, "share_doubt_yes_or_maybe": 0.3038, "share_doubt_yes_or_maybe_lo": 0.2241, "share_doubt_yes_or_maybe_hi": 0.3853, "recordings": 91}, {"judge": "qwen", "corpus": "all", "engine": "all", "sentences": 3008, "share_0": 0.4948, "share_0_lo": 0.4678, "share_0_hi": 0.5214, "share_1": 0.3196, "share_1_lo": 0.2963, "share_1_hi": 0.345, "share_2": 0.1537, "share_2_lo": 0.1355, "share_2_hi": 0.1718, "share_3": 0.0286, "share_3_lo": 0.0221, "share_3_hi": 0.0358, "share_4": 0.0034, "share_4_lo": 0.0024, "share_4_hi": 0.0044, "share_serious": 0.0319, "share_serious_lo": 0.0253, "share_serious_hi": 0.0391, "share_doubt_yes": 0.0421, "share_doubt_yes_lo": 0.0332, "share_doubt_yes_hi": 0.052, "share_doubt_yes_or_maybe": 0.1481, "share_doubt_yes_or_maybe_lo": 0.13, "share_doubt_yes_or_maybe_hi": 0.1686, "recordings": 674}, {"judge": "qwen", "corpus": "scotus", "engine": "all", "sentences": 752, "share_0": 0.4528, "share_0_lo": 0.4049, "share_0_hi": 0.5008, "share_1": 0.3916, "share_1_lo": 0.3473, "share_1_hi": 0.4362, "share_2": 0.1266, "share_2_lo": 0.0935, "share_2_hi": 0.1623, "share_3": 0.0262, "share_3_lo": 0.0171, "share_3_hi": 0.0369, "share_4": 0.0027, "share_4_lo": 0.0012, "share_4_hi": 0.0045, "share_serious": 0.029, "share_serious_lo": 0.0199, "share_serious_hi": 0.0395, "share_doubt_yes": 0.0059, "share_doubt_yes_lo": 0.0003, "share_doubt_yes_hi": 0.0143, "share_doubt_yes_or_maybe": 0.0571, "share_doubt_yes_or_maybe_lo": 0.0356, "share_doubt_yes_or_maybe_hi": 0.0802, "recordings": 245}, {"judge": "qwen", "corpus": "coraal", "engine": "all", "sentences": 752, "share_0": 0.5335, "share_0_lo": 0.4926, "share_0_hi": 0.5765, "share_1": 0.2886, "share_1_lo": 0.2547, "share_1_hi": 0.3256, "share_2": 0.1515, "share_2_lo": 0.1234, "share_2_hi": 0.1786, "share_3": 0.0234, "share_3_lo": 0.0126, "share_3_hi": 0.0361, "share_4": 0.0031, "share_4_lo": 0.0017, "share_4_hi": 0.0045, "share_serious": 0.0264, "share_serious_lo": 0.0154, "share_serious_hi": 0.0391, "share_doubt_yes": 0.0218, "share_doubt_yes_lo": 0.0116, "share_doubt_yes_hi": 0.0331, "share_doubt_yes_or_maybe": 0.1278, "share_doubt_yes_or_maybe_lo": 0.1026, "share_doubt_yes_or_maybe_hi": 0.1547, "recordings": 231}, {"judge": "qwen", "corpus": "edacc", "engine": "all", "sentences": 752, "share_0": 0.4297, "share_0_lo": 0.3776, "share_0_hi": 0.481, "share_1": 0.3498, "share_1_lo": 0.3074, "share_1_hi": 0.394, "share_2": 0.1906, "share_2_lo": 0.1497, "share_2_hi": 0.2344, "share_3": 0.0214, "share_3_lo": 0.0124, "share_3_hi": 0.0323, "share_4": 0.0085, "share_4_lo": 0.0041, "share_4_hi": 0.0141, "share_serious": 0.0299, "share_serious_lo": 0.0196, "share_serious_hi": 0.0411, "share_doubt_yes": 0.0516, "share_doubt_yes_lo": 0.0343, "share_doubt_yes_hi": 0.0733, "share_doubt_yes_or_maybe": 0.2227, "share_doubt_yes_or_maybe_lo": 0.1905, "share_doubt_yes_or_maybe_hi": 0.259, "recordings": 76}, {"judge": "qwen", "corpus": "earnings22", "engine": "all", "sentences": 752, "share_0": 0.4807, "share_0_lo": 0.4234, "share_0_hi": 0.5427, "share_1": 0.247, "share_1_lo": 0.2036, "share_1_hi": 0.2918, "share_2": 0.2128, "share_2_lo": 0.1736, "share_2_hi": 0.2509, "share_3": 0.0556, "share_3_lo": 0.0408, "share_3_hi": 0.0733, "share_4": 0.0039, "share_4_lo": 0.0014, "share_4_hi": 0.007, "share_serious": 0.0596, "share_serious_lo": 0.0445, "share_serious_hi": 0.0769, "share_doubt_yes": 0.1987, "share_doubt_yes_lo": 0.1634, "share_doubt_yes_hi": 0.2371, "share_doubt_yes_or_maybe": 0.4112, "share_doubt_yes_or_maybe_lo": 0.3622, "share_doubt_yes_or_maybe_hi": 0.4585, "recordings": 122}, {"judge": "qwen", "corpus": "scotus", "engine": "Nemotron", "sentences": 188, "share_0": 0.4566, "share_0_lo": 0.3693, "share_0_hi": 0.5507, "share_1": 0.3747, "share_1_lo": 0.289, "share_1_hi": 0.4605, "share_2": 0.1319, "share_2_lo": 0.0779, "share_2_hi": 0.199, "share_3": 0.034, "share_3_lo": 0.0172, "share_3_hi": 0.0562, "share_4": 0.0028, "share_4_lo": 0.0, "share_4_hi": 0.008, "share_serious": 0.0368, "share_serious_lo": 0.0192, "share_serious_hi": 0.0603, "share_doubt_yes": 0.0124, "share_doubt_yes_lo": 0.0, "share_doubt_yes_hi": 0.0376, "share_doubt_yes_or_maybe": 0.0678, "share_doubt_yes_or_maybe_lo": 0.0282, "share_doubt_yes_or_maybe_hi": 0.118, "recordings": 129}, {"judge": "qwen", "corpus": "scotus", "engine": "Qwen3", "sentences": 188, "share_0": 0.4401, "share_0_lo": 0.3525, "share_0_hi": 0.5305, "share_1": 0.4388, "share_1_lo": 0.3457, "share_1_hi": 0.5241, "share_2": 0.1113, "share_2_lo": 0.0555, "share_2_hi": 0.1843, "share_3": 0.0073, "share_3_lo": 0.0019, "share_3_hi": 0.0143, "share_4": 0.0025, "share_4_lo": 0.0006, "share_4_hi": 0.0051, "share_serious": 0.0098, "share_serious_lo": 0.004, "share_serious_hi": 0.017, "share_doubt_yes": 0.0115, "share_doubt_yes_lo": 0.0, "share_doubt_yes_hi": 0.0353, "share_doubt_yes_or_maybe": 0.0692, "share_doubt_yes_or_maybe_lo": 0.0236, "share_doubt_yes_or_maybe_hi": 0.1217, "recordings": 134}, {"judge": "qwen", "corpus": "scotus", "engine": "Whisper", "sentences": 188, "share_0": 0.5207, "share_0_lo": 0.4237, "share_0_hi": 0.6164, "share_1": 0.329, "share_1_lo": 0.2436, "share_1_hi": 0.4252, "share_2": 0.1342, "share_2_lo": 0.0629, "share_2_hi": 0.2178, "share_3": 0.0136, "share_3_lo": 0.0061, "share_3_hi": 0.0228, "share_4": 0.0026, "share_4_lo": 0.0, "share_4_hi": 0.0071, "share_serious": 0.0162, "share_serious_lo": 0.0082, "share_serious_hi": 0.0261, "share_doubt_yes": 0.0016, "share_doubt_yes_lo": 0.0, "share_doubt_yes_hi": 0.0053, "share_doubt_yes_or_maybe": 0.035, "share_doubt_yes_or_maybe_lo": 0.0085, "share_doubt_yes_or_maybe_hi": 0.072, "recordings": 131}, {"judge": "qwen", "corpus": "scotus", "engine": "Parakeet", "sentences": 188, "share_0": 0.3951, "share_0_lo": 0.3032, "share_0_hi": 0.4905, "share_1": 0.4272, "share_1_lo": 0.336, "share_1_hi": 0.5161, "share_2": 0.1274, "share_2_lo": 0.0757, "share_2_hi": 0.1891, "share_3": 0.0472, "share_3_lo": 0.0217, "share_3_hi": 0.0791, "share_4": 0.003, "share_4_lo": 0.0006, "share_4_hi": 0.0059, "share_serious": 0.0502, "share_serious_lo": 0.0254, "share_serious_hi": 0.0834, "share_doubt_yes": 0.0, "share_doubt_yes_lo": 0.0, "share_doubt_yes_hi": 0.0, "share_doubt_yes_or_maybe": 0.059, "share_doubt_yes_or_maybe_lo": 0.0147, "share_doubt_yes_or_maybe_hi": 0.1064, "recordings": 140}, {"judge": "qwen", "corpus": "coraal", "engine": "Whisper", "sentences": 188, "share_0": 0.6429, "share_0_lo": 0.5616, "share_0_hi": 0.7241, "share_1": 0.1967, "share_1_lo": 0.1394, "share_1_hi": 0.2589, "share_2": 0.1163, "share_2_lo": 0.0716, "share_2_hi": 0.1637, "share_3": 0.0393, "share_3_lo": 0.0111, "share_3_hi": 0.0744, "share_4": 0.0048, "share_4_lo": 0.002, "share_4_hi": 0.0084, "share_serious": 0.0441, "share_serious_lo": 0.0155, "share_serious_hi": 0.0794, "share_doubt_yes": 0.0206, "share_doubt_yes_lo": 0.0005, "share_doubt_yes_hi": 0.045, "share_doubt_yes_or_maybe": 0.1282, "share_doubt_yes_or_maybe_lo": 0.0819, "share_doubt_yes_or_maybe_hi": 0.1796, "recordings": 126}, {"judge": "qwen", "corpus": "coraal", "engine": "Parakeet", "sentences": 188, "share_0": 0.5021, "share_0_lo": 0.4196, "share_0_hi": 0.5834, "share_1": 0.3174, "share_1_lo": 0.2521, "share_1_hi": 0.3806, "share_2": 0.1611, "share_2_lo": 0.11, "share_2_hi": 0.2173, "share_3": 0.0157, "share_3_lo": 0.0032, "share_3_hi": 0.0324, "share_4": 0.0035, "share_4_lo": 0.0007, "share_4_hi": 0.0078, "share_serious": 0.0193, "share_serious_lo": 0.0064, "share_serious_hi": 0.0367, "share_doubt_yes": 0.0248, "share_doubt_yes_lo": 0.0057, "share_doubt_yes_hi": 0.0512, "share_doubt_yes_or_maybe": 0.1058, "share_doubt_yes_or_maybe_lo": 0.0606, "share_doubt_yes_or_maybe_hi": 0.1522, "recordings": 121}, {"judge": "qwen", "corpus": "coraal", "engine": "Qwen3", "sentences": 188, "share_0": 0.4952, "share_0_lo": 0.4075, "share_0_hi": 0.5746, "share_1": 0.3012, "share_1_lo": 0.2264, "share_1_hi": 0.3839, "share_2": 0.19, "share_2_lo": 0.1352, "share_2_hi": 0.252, "share_3": 0.0118, "share_3_lo": 0.0023, "share_3_hi": 0.0285, "share_4": 0.0017, "share_4_lo": 0.0, "share_4_hi": 0.0037, "share_serious": 0.0135, "share_serious_lo": 0.0037, "share_serious_hi": 0.0304, "share_doubt_yes": 0.0245, "share_doubt_yes_lo": 0.0047, "share_doubt_yes_hi": 0.0513, "share_doubt_yes_or_maybe": 0.1683, "share_doubt_yes_or_maybe_lo": 0.1054, "share_doubt_yes_or_maybe_hi": 0.2347, "recordings": 121}, {"judge": "qwen", "corpus": "coraal", "engine": "Nemotron", "sentences": 188, "share_0": 0.4744, "share_0_lo": 0.3927, "share_0_hi": 0.5539, "share_1": 0.3559, "share_1_lo": 0.2836, "share_1_hi": 0.4272, "share_2": 0.1437, "share_2_lo": 0.0899, "share_2_hi": 0.2012, "share_3": 0.0242, "share_3_lo": 0.0072, "share_3_hi": 0.046, "share_4": 0.0018, "share_4_lo": 0.0, "share_4_hi": 0.005, "share_serious": 0.026, "share_serious_lo": 0.0088, "share_serious_hi": 0.0479, "share_doubt_yes": 0.0174, "share_doubt_yes_lo": 0.001, "share_doubt_yes_hi": 0.0421, "share_doubt_yes_or_maybe": 0.1083, "share_doubt_yes_or_maybe_lo": 0.0598, "share_doubt_yes_or_maybe_hi": 0.1623, "recordings": 130}, {"judge": "qwen", "corpus": "edacc", "engine": "Whisper", "sentences": 188, "share_0": 0.5178, "share_0_lo": 0.4151, "share_0_hi": 0.618, "share_1": 0.3369, "share_1_lo": 0.2539, "share_1_hi": 0.4257, "share_2": 0.1248, "share_2_lo": 0.0753, "share_2_hi": 0.1847, "share_3": 0.0156, "share_3_lo": 0.0044, "share_3_hi": 0.031, "share_4": 0.0049, "share_4_lo": 0.0019, "share_4_hi": 0.009, "share_serious": 0.0205, "share_serious_lo": 0.0092, "share_serious_hi": 0.036, "share_doubt_yes": 0.0397, "share_doubt_yes_lo": 0.0113, "share_doubt_yes_hi": 0.0751, "share_doubt_yes_or_maybe": 0.2083, "share_doubt_yes_or_maybe_lo": 0.1434, "share_doubt_yes_or_maybe_hi": 0.2759, "recordings": 65}, {"judge": "qwen", "corpus": "edacc", "engine": "Nemotron", "sentences": 188, "share_0": 0.3785, "share_0_lo": 0.2811, "share_0_hi": 0.4651, "share_1": 0.3805, "share_1_lo": 0.3112, "share_1_hi": 0.4543, "share_2": 0.2063, "share_2_lo": 0.1325, "share_2_hi": 0.2977, "share_3": 0.0277, "share_3_lo": 0.0066, "share_3_hi": 0.0579, "share_4": 0.007, "share_4_lo": 0.0014, "share_4_hi": 0.0132, "share_serious": 0.0347, "share_serious_lo": 0.0125, "share_serious_hi": 0.0653, "share_doubt_yes": 0.0366, "share_doubt_yes_lo": 0.0042, "share_doubt_yes_hi": 0.0807, "share_doubt_yes_or_maybe": 0.214, "share_doubt_yes_or_maybe_lo": 0.1444, "share_doubt_yes_or_maybe_hi": 0.2894, "recordings": 63}, {"judge": "qwen", "corpus": "edacc", "engine": "Parakeet", "sentences": 188, "share_0": 0.3921, "share_0_lo": 0.3105, "share_0_hi": 0.4705, "share_1": 0.3261, "share_1_lo": 0.2412, "share_1_hi": 0.4155, "share_2": 0.2494, "share_2_lo": 0.1776, "share_2_hi": 0.3253, "share_3": 0.0261, "share_3_lo": 0.0088, "share_3_hi": 0.0462, "share_4": 0.0062, "share_4_lo": 0.0017, "share_4_hi": 0.0117, "share_serious": 0.0324, "share_serious_lo": 0.0142, "share_serious_hi": 0.0541, "share_doubt_yes": 0.0748, "share_doubt_yes_lo": 0.0335, "share_doubt_yes_hi": 0.1232, "share_doubt_yes_or_maybe": 0.2309, "share_doubt_yes_or_maybe_lo": 0.1685, "share_doubt_yes_or_maybe_hi": 0.3028, "recordings": 67}, {"judge": "qwen", "corpus": "edacc", "engine": "Qwen3", "sentences": 188, "share_0": 0.4288, "share_0_lo": 0.3544, "share_0_hi": 0.5096, "share_1": 0.357, "share_1_lo": 0.2782, "share_1_hi": 0.4278, "share_2": 0.1819, "share_2_lo": 0.1233, "share_2_hi": 0.2477, "share_3": 0.0159, "share_3_lo": 0.0045, "share_3_hi": 0.0297, "share_4": 0.0164, "share_4_lo": 0.0034, "share_4_hi": 0.039, "share_serious": 0.0323, "share_serious_lo": 0.013, "share_serious_hi": 0.0565, "share_doubt_yes": 0.0554, "share_doubt_yes_lo": 0.0243, "share_doubt_yes_hi": 0.0929, "share_doubt_yes_or_maybe": 0.2386, "share_doubt_yes_or_maybe_lo": 0.1715, "share_doubt_yes_or_maybe_hi": 0.31, "recordings": 64}, {"judge": "qwen", "corpus": "earnings22", "engine": "Nemotron", "sentences": 188, "share_0": 0.4533, "share_0_lo": 0.357, "share_0_hi": 0.5543, "share_1": 0.2613, "share_1_lo": 0.193, "share_1_hi": 0.3341, "share_2": 0.261, "share_2_lo": 0.1873, "share_2_hi": 0.3359, "share_3": 0.0244, "share_3_lo": 0.0115, "share_3_hi": 0.041, "share_4": 0.0, "share_4_lo": 0.0, "share_4_hi": 0.0, "share_serious": 0.0244, "share_serious_lo": 0.0115, "share_serious_hi": 0.041, "share_doubt_yes": 0.2169, "share_doubt_yes_lo": 0.1447, "share_doubt_yes_hi": 0.3004, "share_doubt_yes_or_maybe": 0.3928, "share_doubt_yes_or_maybe_lo": 0.3054, "share_doubt_yes_or_maybe_hi": 0.4835, "recordings": 93}, {"judge": "qwen", "corpus": "earnings22", "engine": "Whisper", "sentences": 188, "share_0": 0.6091, "share_0_lo": 0.5094, "share_0_hi": 0.6965, "share_1": 0.1949, "share_1_lo": 0.1237, "share_1_hi": 0.2757, "share_2": 0.1362, "share_2_lo": 0.0873, "share_2_hi": 0.1974, "share_3": 0.058, "share_3_lo": 0.0336, "share_3_hi": 0.0884, "share_4": 0.0018, "share_4_lo": 0.0, "share_4_hi": 0.0059, "share_serious": 0.0598, "share_serious_lo": 0.0348, "share_serious_hi": 0.09, "share_doubt_yes": 0.1632, "share_doubt_yes_lo": 0.1031, "share_doubt_yes_hi": 0.2247, "share_doubt_yes_or_maybe": 0.3772, "share_doubt_yes_or_maybe_lo": 0.2877, "share_doubt_yes_or_maybe_hi": 0.4701, "recordings": 92}, {"judge": "qwen", "corpus": "earnings22", "engine": "Qwen3", "sentences": 188, "share_0": 0.487, "share_0_lo": 0.3922, "share_0_hi": 0.5731, "share_1": 0.1997, "share_1_lo": 0.1271, "share_1_hi": 0.2766, "share_2": 0.2345, "share_2_lo": 0.1586, "share_2_hi": 0.3144, "share_3": 0.0689, "share_3_lo": 0.0381, "share_3_hi": 0.1058, "share_4": 0.01, "share_4_lo": 0.0019, "share_4_hi": 0.0208, "share_serious": 0.0789, "share_serious_lo": 0.0478, "share_serious_hi": 0.1152, "share_doubt_yes": 0.2591, "share_doubt_yes_lo": 0.1812, "share_doubt_yes_hi": 0.3429, "share_doubt_yes_or_maybe": 0.4685, "share_doubt_yes_or_maybe_lo": 0.3789, "share_doubt_yes_or_maybe_hi": 0.5625, "recordings": 95}, {"judge": "qwen", "corpus": "earnings22", "engine": "Parakeet", "sentences": 188, "share_0": 0.3699, "share_0_lo": 0.2639, "share_0_hi": 0.4756, "share_1": 0.3307, "share_1_lo": 0.2422, "share_1_hi": 0.4232, "share_2": 0.2251, "share_2_lo": 0.1563, "share_2_hi": 0.2995, "share_3": 0.0702, "share_3_lo": 0.0364, "share_3_hi": 0.116, "share_4": 0.0041, "share_4_lo": 0.0, "share_4_hi": 0.0109, "share_serious": 0.0743, "share_serious_lo": 0.0402, "share_serious_hi": 0.1209, "share_doubt_yes": 0.1613, "share_doubt_yes_lo": 0.0951, "share_doubt_yes_hi": 0.2406, "share_doubt_yes_or_maybe": 0.4097, "share_doubt_yes_or_maybe_lo": 0.3278, "share_doubt_yes_or_maybe_hi": 0.4945, "recordings": 91}], "level_names": {"0": "nothing a reader would care about", "1": "a slip a reader would read past", "2": "a wrong detail", "3": "a wrong fact", "4": "reverses or loses the point"}, "recordings_total": {"scotus": 258, "all": 730, "edacc": 76, "coraal": 271, "earnings22": 125}, "about": {"scotus": ["Court hearings", "258 U.S. Supreme Court oral arguments, about 310 hours, from the Court's October Terms of 2010, 2017, 2021 and 2025. The human transcript is the Court's official record, made by a court reporting firm: careful, word for word, with “‑‑” where someone breaks off."], "coraal": ["African American English", "271 interviews, about 161 hours, from the Corpus of Regional African American Language (University of Oregon): speakers in Washington DC, Atlanta, Detroit, Rochester, New York's Lower East Side, Princeville (NC) and Valdosta (GA), recorded between 1966 and 2019. The transcript keeps each speaker's own grammar word for word."], "edacc": ["Accented English conversations", "76 recorded video calls, about 36 hours, from the Edinburgh International Accents of English Corpus: two people talking, with English accents from around the world. Transcribed by hand for the data set, in capitals with little punctuation."], "earnings22": ["Company earnings calls", "125 earnings calls, about 120 hours, from companies in 27 countries, so many accents. Rev's paid transcribers wrote the transcript word for word, but sometimes left stretches out, so it can lack words that were said."]}, "source": "Source: findings/severity/judged-profile.csv, made by tools/severity.py summary; page built by tools/build_error_profile.py. Judges: Claude Sonnet 5.5 and Qwen 3.8 27B, one reading each, the same prompt."}</script>
+<script>
+"use strict";
+{
+const D = JSON.parse(document.getElementById("data").textContent);
+const CORPORA = [["scotus", "Supreme Court"], ["coraal", "CORAAL"], ["edacc", "EdAcc"], ["earnings22", "Earnings-22"]];
+const ENGINES = ["Qwen3", "Whisper", "Parakeet", "Nemotron"];
+const JUDGES = [["sonnet", "Sonnet 5.5"], ["qwen", "Qwen 3.8"]];
+const LEVELS = [0, 1, 2, 3, 4];
+// A short line under each data set's name, and a longer note on hover (build_error_profile.ABOUT).
+const ABOUT = D.about;
+const state = {judge: "sonnet", corpora: new Set(CORPORA.map(c => c[0])), engines: new Set(ENGINES), maybe: false};
+const $ = id => document.getElementById(id);
+const name = Object.fromEntries(CORPORA);
+const colour = e => `var(--${e === "all" ? "all" : e.toLowerCase()})`;
+const pct = (v, d = 1) => (v * 100).toFixed(d) + "%";
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+
+function chip(parent, label, pressed, onclick, swatch) {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "chip"; b.setAttribute("aria-pressed", pressed);
+  if (swatch) { const s = document.createElement("i"); s.className = "sw"; s.style.background = swatch; b.append(s); }
+  b.append(label);
+  b.onclick = () => { onclick(b); draw(); };
+  parent.append(b);
+  return b;
+}
+JUDGES.forEach(([key, label]) => chip($("f-judge"), label, state.judge === key, b => {
+  state.judge = key;
+  for (const other of $("f-judge").querySelectorAll("button")) other.setAttribute("aria-pressed", other === b);
+}));
+function toggler(set, key) {
+  return b => {
+    if (set.has(key) && set.size === 1) return;   // keep at least one
+    set.has(key) ? set.delete(key) : set.add(key);
+    b.setAttribute("aria-pressed", set.has(key));
+  };
+}
+CORPORA.forEach(([key, label]) => { chip($("f-corpus"), label, true, toggler(state.corpora, key)).title = ABOUT[key][0]; });
+ENGINES.forEach(e => chip($("f-engine"), e, true, toggler(state.engines, e), colour(e)));
+$("maybe").onchange = e => { state.maybe = e.target.checked; draw(); };
+
+// The legend of the levels, with the judge's own short words for each.
+$("legend-levels").innerHTML = LEVELS.map(k =>
+  `<span><i style="background:var(--l${k})"></i>${k} ${esc(D.level_names[k] || "")}</span>`).join("");
+
+// The rows shown: per chosen data set, all engines together, then each chosen engine.
+// With all four data sets chosen, a first group for the four together.
+function rows() {
+  const pick = (c, e) => D.profile.find(r => r.judge === state.judge && r.corpus === c && r.engine === e);
+  const out = [];
+  const groups = state.corpora.size === CORPORA.length ? [["all", "All four data sets"], ...CORPORA] : CORPORA.filter(c => state.corpora.has(c[0]));
+  for (const [c, label] of groups) {
+    out.push({group: label, key: c});
+    const all = pick(c, "all");
+    if (all) out.push({...all, label: "All four engines"});
+    if (c !== "all") for (const e of ENGINES) if (state.engines.has(e)) { const r = pick(c, e); if (r) out.push({...r, label: e}); }
+  }
+  return out;
+}
+
+const tip = $("tip");
+function hover(el, html) {
+  el.classList.add("hit");
+  el.addEventListener("pointermove", ev => {
+    tip.innerHTML = html; tip.style.display = "block";
+    const x = Math.min(ev.clientX + 14, innerWidth - tip.offsetWidth - 8);
+    tip.style.left = x + "px"; tip.style.top = (ev.clientY + 16) + "px";
+  });
+  el.addEventListener("pointerleave", () => { tip.style.display = "none"; });
+}
+// The same note for a keyboard: shown under the element while it has focus.
+function focusTip(el, html) {
+  el.tabIndex = 0;
+  el.addEventListener("focus", () => {
+    tip.innerHTML = html; tip.style.display = "block";
+    const b = el.getBoundingClientRect();
+    tip.style.left = Math.min(b.left, innerWidth - tip.offsetWidth - 8) + "px"; tip.style.top = (b.bottom + 6) + "px";
+  });
+  el.addEventListener("blur", () => { tip.style.display = "none"; });
+}
+function group(label, key) {
+  const g = document.createElement("div"); g.className = "grp";
+  g.textContent = label;
+  if (ABOUT[key]) {
+    const s = document.createElement("small"); s.textContent = ABOUT[key][0]; g.append(s);
+    const html = `<b>${esc(label)}</b><br>${esc(ABOUT[key][1])}`;
+    hover(g, html); focusTip(g, html);
+  }
+  return g;
+}
+const total = c => D.recordings_total[c];
+function rowLabel(r) {
+  const d = document.createElement("div");
+  d.className = "lab" + (r.engine === "all" ? " all" : "");
+  d.innerHTML = `<i class="sw" style="background:${colour(r.engine)}"></i>${esc(r.label)} <small class="n">${r.sentences.toLocaleString("en-US")} sentences</small>`;
+  const whose = r.engine === "all" ? "the four engines'" : `${r.engine}'s`;
+  const each = r.engine === "all" && r.corpus !== "all" ? ` (${r.sentences / 4} for each engine)` : "";
+  const place = r.corpus === "all" ? "recordings" : `${name[r.corpus]} recordings`;
+  const html = `<b>${esc(where(r))}</b><br>The judge rated ${r.sentences.toLocaleString("en-US")} of ${esc(whose)} error sentences${each}. ` +
+    `They come from ${r.recordings} of the ${total(r.corpus)} ${esc(place)}.`;
+  hover(d, html); focusTip(d, html);
+  return d;
+}
+function where(r) { return `${r.corpus === "all" ? "All four data sets" : name[r.corpus]} · ${r.label}`; }
+
+function drawLevels(list) {
+  const box = $("chart-levels"); box.replaceChildren();
+  for (const r of list) {
+    if (r.group) { box.append(group(r.group, r.key)); continue; }
+    box.append(rowLabel(r));
+    const bar = document.createElement("div"); bar.className = "stack";
+    for (const k of LEVELS) {
+      const v = r[`share_${k}`]; if (!(v > 0)) continue;
+      const seg = document.createElement("div");
+      seg.style.width = (v * 100) + "%"; seg.style.background = `var(--l${k})`;
+      hover(seg, `<b>${esc(where(r))}</b><br>Level ${k}, ${esc(D.level_names[k] || "")}: ${pct(v)}<br>95% range ${pct(r[`share_${k}_lo`])} to ${pct(r[`share_${k}_hi`])}`);
+      bar.append(seg);
+    }
+    box.append(bar);
+  }
+}
+
+// A dot with its range on a shared scale; returns the scale's top so the axis matches.
+function tick(v) { return (+(v * 100).toFixed(1)).toString() + "%"; }
+function niceTop(v) { const steps = [0.02, 0.04, 0.08, 0.1, 0.12, 0.2, 0.3, 0.4, 0.6, 0.8, 1]; return steps.find(s => s >= v) || 1; }
+function drawDots(boxId, list, key, words) {
+  const box = $(boxId); box.replaceChildren();
+  const data = list.filter(r => !r.group);
+  if (!data.length) { box.innerHTML = `<p class="empty">Nothing chosen.</p>`; return; }
+  const top = niceTop(Math.max(...data.map(r => r[`${key}_hi`] ?? r[key])));
+  const x = v => Math.max(0, Math.min(100, v / top * 100));
+  for (const r of list) {
+    if (r.group) { box.append(group(r.group, r.key)); continue; }
+    box.append(rowLabel(r));
+    const t = document.createElement("div"); t.className = "track";
+    const lo = r[`${key}_lo`], hi = r[`${key}_hi`], v = r[key];
+    const grid = document.createElement("div"); grid.className = "gridlines";
+    grid.innerHTML = [0, 0.25, 0.5, 0.75, 1].map(f => `<b style="left:${f * 100}%"></b>`).join("");
+    t.append(grid);
+    const rng = document.createElement("div"); rng.className = "rng";
+    rng.style.left = x(lo) + "%"; rng.style.width = Math.max(0.5, x(hi) - x(lo)) + "%"; rng.style.background = colour(r.engine);
+    const dot = document.createElement("div"); dot.className = "dot";
+    dot.style.left = x(v) + "%"; dot.style.background = colour(r.engine);
+    const val = document.createElement("div"); val.className = "val"; val.textContent = pct(v);
+    val.style.left = `calc(${x(hi)}% + 8px)`;
+    if (x(hi) > 82) { val.style.left = "auto"; val.style.right = `calc(${100 - x(lo)}% + 8px)`; }
+    t.append(rng, dot, val);
+    hover(t, `<b>${esc(where(r))}</b><br>${esc(words)}: ${pct(v)}<br>95% range ${pct(lo)} to ${pct(hi)}<br>${r.sentences} sentences rated, from ${r.recordings} recordings`);
+    box.append(t);
+  }
+  const axis = document.createElement("div"); axis.className = "axis";
+  axis.innerHTML = [0, 0.25, 0.5, 0.75, 1].map(f => `<span style="left:${f * 100}%">${tick(top * f)}</span>`).join("");
+  box.append(document.createElement("div"), axis);
+}
+
+function drawTable(list) {
+  const doubtKey = state.maybe ? "share_doubt_yes_or_maybe" : "share_doubt_yes";
+  const head = ["Data set", "Engine", "Sentences rated", "From recordings", ...LEVELS.map(k => `Level ${k}`), "Serious", "Serious range", state.maybe ? "Record doubted (yes or maybe)" : "Record doubted (yes)", "Doubt range"];
+  const body = list.filter(r => !r.group).map(r => [r.corpus === "all" ? "All four" : name[r.corpus], r.label, r.sentences,
+    `${r.recordings} of ${total(r.corpus)}`,
+    ...LEVELS.map(k => pct(r[`share_${k}`])), pct(r.share_serious), `${pct(r.share_serious_lo)} to ${pct(r.share_serious_hi)}`,
+    pct(r[doubtKey]), `${pct(r[doubtKey + "_lo"])} to ${pct(r[doubtKey + "_hi"])}`]);
+  $("table").innerHTML = `<thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>` +
+    body.map(cells => `<tr>${cells.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("") + "</tbody>";
+}
+
+function draw() {
+  const list = rows();
+  drawLevels(list);
+  drawDots("chart-serious", list, "share_serious", "Rated serious (3 or 4)");
+  const doubtKey = state.maybe ? "share_doubt_yes_or_maybe" : "share_doubt_yes";
+  drawDots("chart-doubt", list, doubtKey, state.maybe ? "Judge doubts the transcript (yes or maybe)" : "Judge says the transcript looks wrong");
+  drawTable(list);
+}
+
+const everything = D.profile.find(r => r.judge === "sonnet" && r.corpus === "all" && r.engine === "all");
+$("n-all").textContent = everything ? everything.sentences.toLocaleString("en-US") : "";
+$("n-rec").textContent = everything ? everything.recordings : "";
+$("n-rec-total").textContent = total("all");
+const one = D.profile.find(r => r.judge === "sonnet" && r.corpus === "scotus" && r.engine === "Qwen3");
+for (const id of ["n-cell", "n-cell-a", "n-cell-b"]) $(id).textContent = one ? one.sentences : "";
+$("source").textContent = D.source;
+addEventListener("scroll", () => { tip.style.display = "none"; }, {passive: true});
+draw();
+}
+</script>
+</body>
+</html>

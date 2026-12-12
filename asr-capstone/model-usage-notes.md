@@ -1,7 +1,9 @@
 # How each model is meant to be used, and how this project uses it
 
 One place for what the vendors document, what this pipeline actually does, and
-where the two differ. The results table itself is in `WHERE-I-LEFT-OFF.md`.
+where the two differ. The seven-engine results table is in
+`findings/final-seven-model-results.csv` (and, with its notes, in
+`WHERE-I-LEFT-OFF-archive.md`, "The numbers").
 
 ## The seven models in one page
 
@@ -107,7 +109,7 @@ new one.
 
 ## Where the seven ended up
 
-The results table is in `WHERE-I-LEFT-OFF.md` and
+The results table is in `WHERE-I-LEFT-OFF-archive.md` ("The numbers") and
 `findings/final-seven-model-results.csv`: 61 arguments, after both of this
 project's own measuring faults were corrected.
 

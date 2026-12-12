@@ -1,0 +1,109 @@
+corpus,engine,carried_by,error_sentences,serious,share_of_error_sentences,share_of_serious,serious_per_100
+scotus,Qwen3,a number differs,1394,95.0642,0.0193,0.1065,6.8195
+scotus,Qwen3,a name differs,9793,205.3216,0.1355,0.2301,2.0966
+scotus,Qwen3,none of these,47387,285.1453,0.6558,0.3196,0.6017
+scotus,Qwen3,content words added,2336,23.3149,0.0323,0.0261,0.9981
+scotus,Qwen3,a negation differs,1242,187.2991,0.0172,0.2099,15.0804
+scotus,Qwen3,"left out, wholly or mostly",10104,96.14,0.1398,0.1077,0.9515
+scotus,Whisper,none of these,55346,315.375,0.6606,0.3213,0.5698
+scotus,Whisper,a name differs,11000,245.6121,0.1313,0.2502,2.2328
+scotus,Whisper,"left out, wholly or mostly",12460,106.266,0.1487,0.1083,0.8529
+scotus,Whisper,content words added,2544,24.6678,0.0304,0.0251,0.9696
+scotus,Whisper,a negation differs,1282,204.3411,0.0153,0.2082,15.9392
+scotus,Whisper,a number differs,1152,85.2505,0.0137,0.0869,7.4002
+scotus,Parakeet,none of these,53144,366.1682,0.6053,0.2793,0.689
+scotus,Parakeet,a name differs,15255,334.9991,0.1737,0.2555,2.196
+scotus,Parakeet,"left out, wholly or mostly",12488,172.065,0.1422,0.1312,1.3778
+scotus,Parakeet,content words added,3764,40.3319,0.0429,0.0308,1.0715
+scotus,Parakeet,a negation differs,1726,284.1819,0.0197,0.2167,16.4648
+scotus,Parakeet,a number differs,1422,113.5088,0.0162,0.0866,7.9823
+scotus,Nemotron,a number differs,1744,121.5305,0.0229,0.0952,6.9685
+scotus,Nemotron,a name differs,9469,193.3671,0.1245,0.1515,2.0421
+scotus,Nemotron,none of these,46833,268.5885,0.6158,0.2104,0.5735
+scotus,Nemotron,"left out, wholly or mostly",12397,427.6553,0.163,0.335,3.4497
+scotus,Nemotron,content words added,4243,37.4259,0.0558,0.0293,0.8821
+scotus,Nemotron,a negation differs,1372,227.9284,0.018,0.1786,16.6129
+coraal,Whisper,none of these,77383,1265.1512,0.5717,0.3657,1.6349
+coraal,Whisper,"left out, wholly or mostly",45172,773.5826,0.3338,0.2236,1.7125
+coraal,Whisper,a name differs,5867,296.5223,0.0433,0.0857,5.0541
+coraal,Whisper,a number differs,1452,245.6008,0.0107,0.071,16.9147
+coraal,Whisper,content words added,2363,82.9855,0.0175,0.024,3.5119
+coraal,Whisper,a negation differs,3108,795.5799,0.023,0.23,25.5978
+coraal,Qwen3,none of these,72010,1096.3647,0.6183,0.3942,1.5225
+coraal,Qwen3,"left out, wholly or mostly",33739,486.4908,0.2897,0.1749,1.4419
+coraal,Qwen3,a name differs,4887,236.0054,0.042,0.0849,4.8292
+coraal,Qwen3,a number differs,1223,198.5434,0.0105,0.0714,16.2341
+coraal,Qwen3,a negation differs,2826,711.9976,0.0243,0.256,25.1945
+coraal,Qwen3,content words added,1774,51.5421,0.0152,0.0185,2.9054
+coraal,Parakeet,"left out, wholly or mostly",31822,458.9376,0.2691,0.1369,1.4422
+coraal,Parakeet,none of these,71705,1325.207,0.6063,0.3952,1.8481
+coraal,Parakeet,a name differs,7121,362.2549,0.0602,0.108,5.0871
+coraal,Parakeet,content words added,2790,94.2278,0.0236,0.0281,3.3773
+coraal,Parakeet,a number differs,1534,269.3277,0.013,0.0803,17.5572
+coraal,Parakeet,a negation differs,3285,843.4843,0.0278,0.2515,25.6768
+coraal,Nemotron,none of these,70940,1154.649,0.6316,0.3709,1.6276
+coraal,Nemotron,a name differs,7801,328.3908,0.0695,0.1055,4.2096
+coraal,Nemotron,content words added,4339,121.849,0.0386,0.0391,2.8082
+coraal,Nemotron,"left out, wholly or mostly",23339,242.4423,0.2078,0.0779,1.0388
+coraal,Nemotron,a number differs,2337,335.353,0.0208,0.1077,14.3497
+coraal,Nemotron,a negation differs,3554,930.5584,0.0316,0.2989,26.1834
+edacc,Whisper,none of these,8828,114.7255,0.6616,0.3884,1.2996
+edacc,Whisper,content words added,517,16.0706,0.0387,0.0544,3.1084
+edacc,Whisper,a negation differs,523,97.6289,0.0392,0.3305,18.6671
+edacc,Whisper,a name differs,296,8.962,0.0222,0.0303,3.0277
+edacc,Whisper,"left out, wholly or mostly",2956,33.5465,0.2215,0.1136,1.1349
+edacc,Qwen3,none of these,8351,82.589,0.6822,0.3545,0.989
+edacc,Qwen3,content words added,592,12.4888,0.0484,0.0536,2.1096
+edacc,Qwen3,a negation differs,507,82.5829,0.0414,0.3545,16.2885
+edacc,Qwen3,"left out, wholly or mostly",1951,15.2656,0.1594,0.0655,0.7825
+edacc,Qwen3,a name differs,630,18.8422,0.0515,0.0809,2.9908
+edacc,Parakeet,none of these,8546,101.9498,0.6443,0.3435,1.193
+edacc,Parakeet,content words added,708,19.8316,0.0534,0.0668,2.8011
+edacc,Parakeet,a name differs,865,27.0219,0.0652,0.0911,3.1239
+edacc,Parakeet,"left out, wholly or mostly",2316,18.6593,0.1746,0.0629,0.8057
+edacc,Parakeet,a negation differs,552,98.2573,0.0416,0.3311,17.8002
+edacc,Parakeet,a number differs,276,31.0365,0.0208,0.1046,11.2451
+edacc,Canary,none of these,9340,121.6785,0.653,0.3592,1.3028
+edacc,Canary,content words added,511,15.0311,0.0357,0.0444,2.9415
+edacc,Canary,a name differs,852,31.9879,0.0596,0.0944,3.7544
+edacc,Canary,"left out, wholly or mostly",2714,23.721,0.1898,0.07,0.874
+edacc,Canary,a negation differs,601,112.8061,0.042,0.333,18.7697
+edacc,Canary,a number differs,285,33.5312,0.0199,0.099,11.7653
+edacc,Granite,none of these,9216,133.3594,0.63,0.3443,1.447
+edacc,Granite,content words added,509,17.7129,0.0348,0.0457,3.4799
+edacc,Granite,a negation differs,657,129.6012,0.0449,0.3346,19.7262
+edacc,Granite,a name differs,741,29.2123,0.0507,0.0754,3.9423
+edacc,Granite,"left out, wholly or mostly",3207,41.6856,0.2192,0.1076,1.2998
+edacc,Granite,a number differs,298,35.7173,0.0204,0.0922,11.9857
+edacc,Nemotron,none of these,7961,78.441,0.6132,0.2635,0.9853
+edacc,Nemotron,content words added,1339,22.2826,0.1031,0.0748,1.6641
+edacc,Nemotron,a negation differs,704,116.7158,0.0542,0.3921,16.5789
+edacc,Nemotron,a name differs,1641,32.5414,0.1264,0.1093,1.983
+edacc,Nemotron,"left out, wholly or mostly",965,11.7823,0.0743,0.0396,1.221
+edacc,Nemotron,a number differs,373,35.9345,0.0287,0.1207,9.6339
+edacc,Whisper,a number differs,223,24.4263,0.0167,0.0827,10.9535
+edacc,Qwen3,a number differs,211,21.1811,0.0172,0.0909,10.0384
+earnings22,Whisper,none of these,20490,294.824,0.5883,0.2059,1.4389
+earnings22,Whisper,content words added,2605,98.1922,0.0748,0.0686,3.7694
+earnings22,Whisper,a name differs,7666,389.0425,0.2201,0.2717,5.0749
+earnings22,Whisper,"left out, wholly or mostly",980,37.9427,0.0281,0.0265,3.8717
+earnings22,Whisper,a number differs,2644,473.7305,0.0759,0.3309,17.9172
+earnings22,Whisper,a negation differs,443,137.9716,0.0127,0.0964,31.1448
+earnings22,Qwen3,a name differs,7232,325.2094,0.2265,0.2591,4.4968
+earnings22,Qwen3,content words added,2871,98.7706,0.0899,0.0787,3.4403
+earnings22,Qwen3,none of these,18189,240.5307,0.5697,0.1917,1.3224
+earnings22,Qwen3,a number differs,2561,414.249,0.0802,0.3301,16.1753
+earnings22,Qwen3,a negation differs,527,146.2004,0.0165,0.1165,27.742
+earnings22,Qwen3,"left out, wholly or mostly",549,29.9895,0.0172,0.0239,5.4626
+earnings22,Parakeet,a name differs,8852,424.6103,0.2584,0.2764,4.7968
+earnings22,Parakeet,content words added,2988,111.9927,0.0872,0.0729,3.7481
+earnings22,Parakeet,none of these,18319,270.8401,0.5348,0.1763,1.4785
+earnings22,Parakeet,"left out, wholly or mostly",692,42.2229,0.0202,0.0275,6.1016
+earnings22,Parakeet,a negation differs,644,175.5248,0.0188,0.1143,27.2554
+earnings22,Parakeet,a number differs,2762,510.8784,0.0806,0.3326,18.4967
+earnings22,Nemotron,a name differs,7342,330.3063,0.2282,0.2422,4.4989
+earnings22,Nemotron,none of these,17629,237.6402,0.5479,0.1743,1.348
+earnings22,Nemotron,"left out, wholly or mostly",1102,107.5426,0.0342,0.0789,9.7589
+earnings22,Nemotron,a number differs,2605,446.1043,0.081,0.3271,17.1249
+earnings22,Nemotron,content words added,2971,105.2054,0.0923,0.0771,3.5411
+earnings22,Nemotron,a negation differs,529,136.9689,0.0164,0.1004,25.892

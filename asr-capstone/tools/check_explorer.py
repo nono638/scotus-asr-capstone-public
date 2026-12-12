@@ -189,15 +189,40 @@ def check_reader_actions(page, label: str, has_audio: bool, corpus: str, row: di
             # While it plays, the word being spoken stays in the clear too.
             page.evaluate("document.querySelector('audio').play()")
             page.wait_for_timeout(2500)
-            spoken = page.evaluate("""() => {
-                const w = [...document.querySelectorAll('.word.now')].find(n => n.offsetParent);
-                if (!w) return null;
+            # Crossing into the next 30-second block moves the spoken word to a block below,
+            # and the page then scrolls to it smoothly; caught mid-scroll, look again a second later.
+            # The page follows one line (the record, or the line of the word clicked or the
+            # error stepped to; explorer.js followTarget), so that line's spoken word is the
+            # one that must be in the clear. On a phone the other lines can be off screen.
+            behind = page.evaluate("""() => {
+                const f = document.querySelector('.transcript').dataset.follow || '0';
+                const w = [...document.querySelectorAll('.word.now')].find(n => n.offsetParent && n.dataset.l === f);
+                if (!w) return false;
                 const r = w.getBoundingClientRect(), p = document.querySelector('.player').getBoundingClientRect();
-                document.querySelector('audio').pause();
-                return [r.top - p.bottom, innerHeight - r.bottom];
+                return Math.min(r.top - p.bottom, innerHeight - r.bottom) < -2;
+            }""")
+            if behind:
+                page.wait_for_timeout(1000)
+            spoken = page.evaluate("""() => {
+                const f = document.querySelector('.transcript').dataset.follow || '0';
+                const w = [...document.querySelectorAll('.word.now')].find(n => n.offsetParent && n.dataset.l === f);
+                if (!w) return null;
+                const a = document.querySelector('audio');
+                const r = w.getBoundingClientRect(), p = document.querySelector('.player').getBoundingClientRect();
+                const all = [...document.querySelectorAll('.word.now')];
+                const target = w;
+                const out = {gap: [r.top - p.bottom, innerHeight - r.bottom], paused: a.paused,
+                             follow: document.querySelector('#follow')?.checked,
+                             t: Math.round(a.currentTime * 10) / 10, line: w.dataset.l, word: w.textContent,
+                             lit: all.map(n => [n.dataset.l, !!n.offsetParent, !!n.closest('[hidden]')]),
+                             target: target && [target.dataset.l, target.textContent, Math.round(target.getBoundingClientRect().top),
+                                                getComputedStyle(target.closest('[data-who]') || target).display]};
+                a.pause();
+                return out;
             }""")
             page.evaluate("document.querySelector('audio').pause()")
-            check(spoken is None or min(spoken) >= -2, f"{label}: at {width} wide the spoken word isn't behind the player ({spoken})")
+            check(spoken is None or min(spoken["gap"]) >= -2,
+                  f"{label}: at {width} wide the spoken word isn't behind the player ({spoken})")
     page.set_viewport_size({"width": 1280, "height": 900})
 
     if not has_audio:

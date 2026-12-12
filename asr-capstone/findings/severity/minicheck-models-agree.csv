@@ -1,0 +1,5 @@
+,"RoBERTa, texts as a pair (the first run)",RoBERTa,DeBERTa,Flan-T5
+"RoBERTa, texts as a pair (the first run)",1.0,0.9847,0.7234,0.6892
+RoBERTa,0.9847,1.0,0.731,0.7106
+DeBERTa,0.7234,0.731,1.0,0.6731
+Flan-T5,0.6892,0.7106,0.6731,1.0

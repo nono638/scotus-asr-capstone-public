@@ -1,5 +1,5 @@
   <h1>Your account</h1>
-  <p class="lede">An account lets you save ratings and come back to change them. We keep your email only for signing in and password resets, and never publish it.</p>
+  <p class="lede">An account lets you save your answers, change them for a day, and then see who wrote each version and what others said. We keep your email only for signing in and password resets, and never publish it.</p>
   <p class="notice" id="off" hidden>Accounts are not switched on yet on this site.</p>
 
   <div class="panels" id="signed-out" hidden>
@@ -25,9 +25,21 @@
         <label>Display name <input type="text" id="up-name" maxlength="40" required autocomplete="nickname">
           <small class="hint" style="margin: 0">Shown only to you. Please don't use your real name.</small></label>
         <label>Email <input type="email" id="up-email" autocomplete="email" required></label>
-        <label>Password <input type="password" id="up-password" minlength="8" autocomplete="new-password" required>
-          <small class="hint" style="margin: 0">At least 8 characters.</small></label>
+        <label>Password <input type="password" id="up-password" minlength="15" autocomplete="new-password" required>
+          <small class="hint" style="margin: 0" id="up-password-hint">At least 15 characters. A few ordinary words strung together is fine.</small></label>
+        <fieldset class="plain-fieldset">
+          <legend>Are you a court reporter?</legend>
+          <label class="inline"><input type="radio" name="up-cr" value="yes" required> Yes</label>
+          <label class="inline"><input type="radio" name="up-cr" value="no"> No</label>
+        </fieldset>
+        <fieldset class="plain-fieldset" id="up-tr-box" hidden>
+          <legend>Are you a transcriptionist?</legend>
+          <label class="inline"><input type="radio" name="up-tr" value="yes"> Yes</label>
+          <label class="inline"><input type="radio" name="up-tr" value="no"> No</label>
+        </fieldset>
         <label class="inline"><input type="checkbox" id="up-adult" required> I am 18 or older.</label>
+        <label class="inline"><input type="checkbox" id="up-agree" required> I acknowledge that my responses are being collected for research purposes.</label>
+        <small class="hint" style="margin: 0">You can stop at any time. To have your saved answers destroyed, use "Delete my account and answers" on this page once you are signed in, or <a href="privacy.html#contact-us">email us</a>.</small>
         <label class="inline"><input type="checkbox" id="up-terms" required> <span>I have read the <a href="privacy.html">privacy notice</a> and the <a href="terms.html">contributor terms</a>.</span></label>
         <button class="primary" type="submit">Make my account</button>
       </form>
@@ -50,29 +62,46 @@
     <section class="panel">
       <h2>Profile</h2>
       <p>Signed in as <b id="me-email"></b>. <span id="me-ratings"></span></p>
-      <form class="form" id="profile-form">
+      <div id="profile-view" hidden>
+        <p>Your display name is <b id="me-name-shown"></b>. <span id="me-role"></span></p>
+        <button class="btn" type="button" id="profile-edit">Edit</button>
+      </div>
+      <form class="form" id="profile-form" hidden>
         <label>Display name <input type="text" id="me-name" maxlength="40" required></label>
-        <label id="bg-label" hidden>Which fits you best? <small>(optional)</small>
-          <select id="me-background">
-            <option value="">Rather not say</option>
-            <option value="court_reporter">Court reporter</option>
-            <option value="transcriber">Captioner or transcriber</option>
-            <option value="linguist">Linguist</option>
-            <option value="other">Other</option>
-          </select></label>
-        <button class="primary" type="submit">Save</button>
+        <fieldset class="plain-fieldset">
+          <legend>Are you a court reporter?</legend>
+          <label class="inline"><input type="radio" name="me-cr" value="yes" required> Yes</label>
+          <label class="inline"><input type="radio" name="me-cr" value="no"> No</label>
+        </fieldset>
+        <fieldset class="plain-fieldset" id="me-tr-box" hidden>
+          <legend>Are you a transcriptionist?</legend>
+          <label class="inline"><input type="radio" name="me-tr" value="yes"> Yes</label>
+          <label class="inline"><input type="radio" name="me-tr" value="no"> No</label>
+        </fieldset>
+        <div class="row-buttons">
+          <button class="primary" type="submit">Save</button>
+          <button class="btn" type="button" id="profile-cancel" hidden>Cancel</button>
+        </div>
       </form>
       <p class="say" id="me-say" role="status"></p>
       <div class="row-buttons" style="margin-top: 14px">
         <a class="source-button" href="rate.html" id="go-rate">Rate clips</a>
-        <a class="source-button" href="admin.html" id="go-admin" hidden>Admin: export the ratings</a>
+        <a class="source-button" href="admin.html" id="go-admin" hidden>Admin</a>
         <button class="btn" type="button" id="signout">Sign out</button>
       </div>
     </section>
 
+    <section class="panel wide" id="dashboard">
+      <h2>Your answers, revealed</h2>
+      <p class="hint">24 hours after you answer a clip, it shows here: what you chose, who wrote each version, what the AI judges said, and, once at least three other people have answered it, how they answered.</p>
+      <p id="dash-summary"></p>
+      <div id="dash"></div>
+      <button class="btn" type="button" id="dash-more" hidden>Show more</button>
+    </section>
+
     <section class="panel">
-      <h2>Delete my account and ratings</h2>
-      <p>This deletes every rating you saved, your profile and your account, at once. It can't be undone.</p>
+      <h2>Delete my account and answers</h2>
+      <p>This deletes every answer you saved, your profile and your account, at once. It can't be undone.</p>
       <form class="form" id="delete-form">
         <label>Your password, to confirm <input type="password" id="del-password" autocomplete="current-password" required></label>
         <label class="inline"><input type="checkbox" id="del-sure" required> Yes, delete everything.</label>

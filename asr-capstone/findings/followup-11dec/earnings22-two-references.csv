@@ -1,0 +1,13 @@
+who,reference,error_rate,calls,supreme_court_error_rate,ratio_to_supreme_court,all_125_calls_error_rate_verbatim_reference
+Clean transcriber,clean,0.0,10,,,
+Clean transcriber,verbatim,10.1,10,,,
+Nemotron,clean,9.5,10,4.871,1.95,10.484
+Nemotron,verbatim,7.57,10,4.871,1.554,10.484
+Parakeet,clean,10.62,10,5.473,1.94,11.422
+Parakeet,verbatim,8.05,10,5.473,1.471,11.422
+Qwen3,clean,9.09,10,4.116,2.208,10.776
+Qwen3,verbatim,7.09,10,4.116,1.723,10.776
+Whisper,clean,6.5,10,5.516,1.178,12.23
+Whisper,verbatim,9.59,10,5.516,1.739,12.23
+four engines,clean,8.927,10,4.994,1.788,11.228
+four engines,verbatim,8.075,10,4.994,1.617,11.228

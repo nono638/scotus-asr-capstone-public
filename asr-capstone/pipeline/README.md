@@ -215,7 +215,9 @@ control; the runs themselves are gigabytes and stay on `D:`.
 
 ### The tools in `../tools/`
 
-Analyses that run over finished runs, with no GPU unless noted:
+Analyses that run over finished runs, with no GPU unless noted. These are the ones that
+work directly on a run folder; every tool, grouped by what it is for, is in
+`../tools/README.md`.
 
 | Tool | What it writes |
 |---|---|
@@ -356,7 +358,7 @@ Reading the words costs about fifteen seconds a page, so it is off by default.
 & $py -m pytest
 ```
 
-438 tests, about fifteen seconds, no GPU and no network. Tests that use the real
+Several hundred tests (756 on 7 December 2026), about twenty seconds, no GPU and no network. Tests that use the real
 sample PDFs are marked `needs_data`. The engines are tested with the models
 replaced by stand-ins, so a test passing says the plumbing is right, not that
 a model transcribes well - that is what `chunk_sweep.py` and

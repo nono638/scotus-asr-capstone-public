@@ -55,7 +55,7 @@ from .base import (
     sampling_options,
     watch_pace,
 )
-from .parakeet_engine import keep_window
+from .stitch import Stitcher, pieces_path
 
 #: Seconds of audio per pass.
 #:
@@ -220,6 +220,9 @@ class GraniteEngine:
             "system_prompt": SYSTEM_PROMPT,
             "chunk_seconds": CHUNK_SECONDS,
             "overlap_seconds": OVERLAP_SECONDS,
+            # Pieces joined by matching their words in the overlap, not by time
+            # (stitch.py, 12 November 2026).
+            "join": "text",
             "max_new_tokens": MAX_NEW_TOKENS,
             "sample_rate": SAMPLE_RATE,
             "temperatures": list(self.settings.temperatures),
@@ -313,6 +316,7 @@ class GraniteEngine:
         partial_lines: list[str] = []
         chunk_times: list[float] = []
         step = CHUNK_SECONDS - OVERLAP_SECONDS
+        stitcher = Stitcher(CHUNK_SECONDS, OVERLAP_SECONDS, total_seconds)
         index = 0
         offset = 0.0
 
@@ -354,21 +358,12 @@ class GraniteEngine:
                 retried=temperature > 0,
             )
 
-            keep_from, keep_until = keep_window(
-                offset, index, total_seconds, CHUNK_SECONDS, OVERLAP_SECONDS
+            # The previous piece is finished only now: where it ends depends on
+            # which words this piece shares with it (stitch.py).
+            segment = stitcher.add(
+                index, offset, words, compression_ratio=ratio, temperature=temperature
             )
-            kept = [w for w in words if keep_from <= w.start < keep_until]
-
-            if kept:
-                segment = Segment(
-                    index=index,
-                    start=kept[0].start,
-                    end=kept[-1].end,
-                    text="".join(w.text for w in kept).strip(),
-                    words=kept,
-                    compression_ratio=ratio,
-                    temperature=temperature,
-                )
+            if segment is not None:
                 segments.append(segment)
 
                 if stream_to is not None:
@@ -387,6 +382,11 @@ class GraniteEngine:
 
             index += 1
             offset += step
+
+        last_piece = stitcher.finish()
+        if last_piece is not None:
+            segments.append(last_piece)
+        stitcher.save(pieces_path(stream_to, docket))
 
         result = AsrResult(
             docket=docket,

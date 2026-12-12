@@ -1,0 +1,9 @@
+context,what,share of error sentences,low,high
+"a minute, the first reading",serious (3 or 4),0.0201,0.0138,0.0282
+"a minute, the first reading",level 2 or more,0.1039,0.0738,0.1403
+"a minute, read again",serious (3 or 4),0.0262,0.0159,0.0388
+"a minute, read again",level 2 or more,0.1231,0.0843,0.17
+6 words either side,serious (3 or 4),0.0272,0.0155,0.0426
+6 words either side,level 2 or more,0.1321,0.0915,0.1832
+a minute and the whole transcript,serious (3 or 4),0.0211,0.0124,0.033
+a minute and the whole transcript,level 2 or more,0.0842,0.057,0.1166

@@ -1,0 +1,6 @@
+engine,legal_pct,content_pct,times_as_often,plain_odds_ratio
+Qwen3,13.09,2.43,5.39,6.05
+Whisper,13.04,3.03,4.3,4.8
+Parakeet,29.19,3.34,8.74,11.93
+Nemotron,10.47,3.01,3.48,3.77
+pooled,16.45,2.95,5.58,6.48

@@ -1,0 +1,9 @@
+corpus,side,spots,sampled,mean_distance,median_distance,moved_pct,negation_pct,contradicts_pct,contradicts_per_10k,mean_nli_if_negation
+coraal,engine,55074,6673,0.0479,0.0284,15.56,1.03,0.795,79.5,0.771
+coraal,record,21811,6813,0.0351,0.0197,8.97,0.77,0.559,55.9,0.727
+earnings22,engine,26933,7271,0.0265,0.0114,6.72,0.4,0.252,25.2,0.638
+earnings22,record,20502,7544,0.0272,0.0114,7.0,0.37,0.298,29.8,0.803
+edacc,engine,18324,11180,0.0366,0.016,12.15,1.4,0.911,91.1,0.646
+edacc,record,5152,5152,0.0305,0.0147,8.42,1.4,0.951,95.1,0.677
+scotus,engine,53798,6858,0.0279,0.014,6.44,0.86,0.651,65.1,0.755
+scotus,record,19744,6957,0.0224,0.0114,4.17,0.73,0.582,58.2,0.789

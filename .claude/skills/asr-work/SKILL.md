@@ -99,27 +99,21 @@ The main session does these, because some need the user while they are still her
    left and roughly how long it needs.
 4. Close the log section, update the "near target" paragraph of
    `asr-capstone/WHERE-I-LEFT-OFF.md` in a line or two, commit, push.
-5. Rebuild the website so it shows the new coverage and progress:
-   `.venv/Scripts/python.exe asr-capstone/tools/build_data.py` (a few minutes: the
-   data page's tables), then `.venv/Scripts/python.exe asr-capstone/tools/build_site.py`
-   (seconds; it reuses the clips already cut). If the failure searches or Sonnet's answers
-   changed, run `tools/build_row_clips.py` between the two (about 6 minutes on the
-   processor) and publish `site/clips/rows/*.ogg` too, as the data page's clips follow
-   those rows. Check it in the browser:
-   `.venv/Scripts/python.exe asr-capstone/tools/check_page.py --site asr-capstone/site`
-   must end "0 failed". Then publish `asr-capstone/site/index.html` with the Artifact tool
-   to `https://claude.ai/artifact/3Q9MW1VB1ZgMNPPkLsTELX` (pass that as `url` from a new
-   conversation; read it first), with the other pages and `data/` in `files`
-   (`scotus.html`, `edacc.html`, `coraal.html`, `earnings22.html`, `compare.html`,
-   `data.html`, and every file in `site/data/`, each mapped to its absolute path under
-   `asr-capstone/site/`). The clips are already published beside them and files left
-   out of a publish are kept, so send only those - unless clips were cut again
-   (`build_site.py --clips`, or a new shortlist or judge answers in `findings/`):
-   then also map each new `clips/...` path to its absolute path, at most 64 MB and 255
-   files per publish.
-6. The whole-recording pages, one artifact per data set (URLs in
-   `asr-capstone/tools/explorer_page/published.json`), only when the transcripts or the
-   failure searches changed: `build_explorer.py <data set>` (encodes any new audio),
-   `check_explorer.py <data set>` must end "0 failed", then publish
-   `explorer/<data set>/index.html` to its URL with `catalog.json`, `rec/*` and any new
-   `audio/*.ogg` in `files`, in several publishes of at most 64 MB.
+5. Bring the website up to date with one command (23 Nov 2026; it replaces the hand-run
+   build_data / build_site / build_explorer steps and the old artifact publishing, since the
+   site is https://asrproject2026.pages.dev):
+   `.venv/Scripts/python.exe asr-capstone/tools/rebuild.py --dry-run` says which steps the new
+   transcripts make out of date and why; then
+   `.venv/Scripts/python.exe asr-capstone/tools/rebuild.py --deploy` runs them in order (line-ups,
+   searches, case list, judges' fingerprints, spots, cards, data page, whole-recording pages,
+   site, checks) and publishes only when every check passes, then checks the live site. Site
+   deploys are pre-approved; say in the report that it was published. It runs on the processor:
+   minutes for a page change, about two and a half hours when transcripts changed (every search
+   reruns). Run it in the background.
+   - It never sends the Sonnet batch. If it reports cases without a Sonnet answer and an
+     estimate, put the estimate in the report and ask Noah; after he says yes, send and collect
+     the batch with the command it prints, then `rebuild.py --from spots --deploy`.
+   - A failed step names its log (`D:/scotus-corpus/experiments/rebuild/<run>/`): read it, fix
+     the cause, then `rebuild.py --from <step>`. If it stops because the case list would lose
+     over 10% of its cases, that has meant a fault upstream: find it, do not pass --accept-gone
+     without Noah.

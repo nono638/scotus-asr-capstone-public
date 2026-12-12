@@ -27,7 +27,7 @@ from ..config import ScoringSettings
 from ..transcripts.model import Transcript
 from .align import Alignment, align_words
 from .coverage import Silence, find_silences, summarize_coverage
-from .normalize import NORMALIZERS
+from .normalize import BENCHMARK_RULES, NORMALIZERS
 from .rates import check_speaking_rate
 from .omissions import OmittedSpan, find_omissions, summarize_omissions
 
@@ -226,9 +226,10 @@ def score_case(
     # Speaker labels are dropped on purpose. Nobody says "JUSTICE KAGAN" aloud,
     # so scoring the model for not producing it would penalise it for being right.
     reference_words = transcript.full_text(include_speakers=False).split()
-    # Words the model wrote inside a stretch the reference leaves out of scoring
-    # are dropped here, so they count neither for nor against it.
-    timed_words = drop_ignored(result.words, transcript.ignore)
+    # Words the model wrote for a line the reference leaves out of scoring are
+    # dropped here, so they count neither for nor against it. Found by lining the
+    # words up, not by the model's word times alone, which drift (drop_set_aside).
+    timed_words = drop_set_aside(transcript, result.words)
     hypothesis_words = written_words([word.text for word in timed_words])
 
     # Fall back to splitting the text when the engine gave no word timings. The
@@ -270,7 +271,7 @@ def score_case(
         # do not count differences nobody could hear (October 2026,
         # flagged-spots-review.md).
         alignment = align_words(reference_words, hypothesis_words, normalizer=name,
-                                harmonise=(name != "standard"))
+                                harmonise=(name not in BENCHMARK_RULES))
         score.alignments[name] = alignment
         summary = alignment.summary()
         score.rows.append(
@@ -357,6 +358,140 @@ def drop_ignored(words: list, ignore: list[tuple[float, float]]) -> list:
         word for word in words
         if not any(start <= (word.start + word.end) / 2 < end for start, end in ignore)
     ]
+
+
+#: How far, in seconds, an engine word may sit from a set-aside line and still be
+#: taken as that line's words by `drop_set_aside`. Chosen from a measurement on all
+#: of CORAAL (11 November 2026; findings/set-aside/README.md).
+SET_ASIDE_REACH = 10.0
+
+#: Stands in the reference where a set-aside line was. Letters only, so every
+#: normalizer leaves it alone; the line's number is written in letters after it.
+_PLACEHOLDER = "zzsetaside"
+
+
+def _letters(number: int) -> str:
+    out = ""
+    while True:
+        number, digit = divmod(number, 26)
+        out = "abcdefghijklmnopqrstuvwxyz"[digit] + out
+        if not number:
+            return out
+
+
+def _number(letters: str) -> int:
+    number = 0
+    for letter in letters:
+        number = number * 26 + "abcdefghijklmnopqrstuvwxyz".index(letter)
+    return number
+
+
+def drop_set_aside(transcript: Transcript, words: list, reach: float = SET_ASIDE_REACH) -> list:
+    """The engine's words, less the ones that belong to a line set aside from scoring.
+
+    A reference line that cannot be scored fairly (CORAAL's `/uncertain words/` and
+    bleeps, EdAcc's read-aloud passages) keeps only its times in `transcript.ignore`.
+    `drop_ignored` alone goes by the clock: a word whose midpoint is inside the
+    line's time is dropped. That trusts the engine's word times, and they drift.
+    Qwen3 put an interviewer's set-aside "you live on the other side of the river"
+    three seconds early, so half of it fell outside the line, stayed in, and was
+    counted as invented words; and a speaker's real words that drift into an
+    overlapping set-aside line were dropped and charged as missed.
+
+    So the words decide, not the clock. A placeholder goes into the reference where
+    each set-aside line was, in time order among the turns, and the engine's text is
+    lined up against it. Whatever the engine wrote between the matched words on
+    either side of a placeholder is its version of that line, and is dropped, as
+    long as it is within `reach` seconds of the line (so a long unmatched stretch
+    is not swallowed whole). On top of that, a word inside a set-aside line's time
+    that did not match the reference is dropped, as before; one that matched a
+    reference word is kept, because it is the other speaker's word, written right.
+
+    Fillers and other words that make no token under the benchmark rule go with
+    the words around them: anything lying between two dropped words is dropped.
+
+    Args:
+        transcript: The reference, with its turns and set-aside stretches.
+        words: The engine's timed words, in order.
+        reach: Seconds; see `SET_ASIDE_REACH`.
+
+    Returns:
+        The words to score, in order. With no set-aside lines, all of them.
+    """
+    if not transcript.ignore or not words:
+        return list(words)
+
+    items = [(turn.start or 0.0, 0, turn.text.split(), (turn.start or 0.0, turn.end or 0.0))
+             for turn in transcript.turns]
+    items += [(start, 1, [f"{_PLACEHOLDER}{_letters(i)}"], (start, end))
+              for i, (start, end) in enumerate(transcript.ignore)]
+    items.sort(key=lambda item: (item[0], item[1]))
+    reference = [word for _, _, line, _ in items for word in line]
+    # When each reference word was said, as its line's (start, end).
+    said = [when for _, _, line, when in items for _ in line]
+
+    alignment = align_words(reference, [w.text for w in words], "standard", harmonise=True)
+    tokens = alignment.reference.tokens
+    source = alignment.hypothesis.source_index
+    ref_source = alignment.reference.source_index
+    line_at = {i: _number(token[len(_PLACEHOLDER):]) for i, token in enumerate(tokens)
+               if token.startswith(_PLACEHOLDER) and token[len(_PLACEHOLDER):].isalpha()}
+
+    def midpoint(word) -> float:
+        return (word.start + word.end) / 2
+
+    def near(word, spans) -> bool:
+        m = midpoint(word)
+        return any(start - reach <= m <= end + reach for start, end in spans)
+
+    chunks = alignment.chunks
+    # An engine word that matched a reference word said near it in time. A match with
+    # a word said far away is chance (a "the" in a long read-aloud passage lined up
+    # with a "the" before it) and does not count.
+    matched = set()
+    for c in chunks:
+        if c.kind != "equal":
+            continue
+        for k, r in zip(range(c.hyp_start, c.hyp_end), range(c.ref_start, c.ref_end)):
+            start, end = said[ref_source[r]]
+            if start - reach <= midpoint(words[source[k]]) <= end + reach:
+                matched.add(source[k])
+    # The alignment one step at a time: (reference token or None, engine token or None).
+    steps: list[tuple[int | None, int | None]] = []
+    for c in chunks:
+        refs, hyps = list(range(c.ref_start, c.ref_end)), list(range(c.hyp_start, c.hyp_end))
+        if c.kind in ("equal", "substitute"):
+            steps += list(zip(refs, hyps))
+        else:
+            steps += [(r, None) for r in refs] + [(None, k) for k in hyps]
+
+    def anchor(step) -> bool:
+        return step[0] is not None and step[1] is not None and source[step[1]] in matched \
+            and tokens[step[0]] == alignment.hypothesis.tokens[step[1]]
+
+    dropped: set[int] = set()
+    i = 0
+    while i < len(steps):
+        if anchor(steps[i]):
+            i += 1
+            continue
+        j = i
+        while j + 1 < len(steps) and not anchor(steps[j + 1]):
+            j += 1
+        # steps[i..j] is one stretch between two trusted matches.
+        lines = [line_at[r] for r, _ in steps[i:j + 1] if r is not None and r in line_at]
+        if lines:
+            spans = [transcript.ignore[n] for n in lines]
+            region = [source[k] for _, k in steps[i:j + 1] if k is not None]
+            taken = [n for n in region if near(words[n], spans)]
+            if taken:
+                dropped |= set(range(min(taken), max(taken) + 1)) - matched
+        i = j + 1
+
+    for n, word in enumerate(words):
+        if n not in matched and any(start <= midpoint(word) < end for start, end in transcript.ignore):
+            dropped.add(n)
+    return [word for n, word in enumerate(words) if n not in dropped]
 
 
 def _clock(seconds: float | None) -> str:

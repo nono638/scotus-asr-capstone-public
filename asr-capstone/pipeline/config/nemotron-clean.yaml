@@ -1,0 +1,17 @@
+# Nemotron 3.5 Transcribe with the card's clean prompt: fillers and accidental
+# repetitions left out. A second pass, for Earnings-22's two references (verbatim
+# and clean). See nemotron.yaml.
+#
+#   python -m scotus_asr.cli score --config config/nemotron-clean.yaml \
+#       --config config/corpora/earnings22.yaml --run-id run-earnings22-nemotron-clean
+
+paths:
+  sample_dir: "{scotus_corpus}/cases"
+  runs_dir: "{scotus_corpus}/runs"
+
+asr:
+  engine: nemotron
+  model: Nemotron-3.5-Transcribe-30B-A4B-clean
+  device: remote
+  language: en
+  word_timestamps: true

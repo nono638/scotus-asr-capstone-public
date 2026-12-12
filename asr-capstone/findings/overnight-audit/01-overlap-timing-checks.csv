@@ -1,0 +1,357 @@
+check,corpus,group,measure,value,n
+distance,coraal,seconds from nearest overlap second: 0 (overlap),errors per 100 reference tokens,38.695,141479
+distance,coraal,seconds from nearest overlap second: 0 (overlap),"errors above the far rate, % of all the data set's errors",4.277,54745
+distance,coraal,seconds from nearest overlap second: 1,errors per 100 reference tokens,26.52,178323
+distance,coraal,seconds from nearest overlap second: 1,"errors above the far rate, % of all the data set's errors",2.912,47292
+distance,coraal,seconds from nearest overlap second: 2,errors per 100 reference tokens,19.933,150420
+distance,coraal,seconds from nearest overlap second: 2,"errors above the far rate, % of all the data set's errors",1.326,29983
+distance,coraal,seconds from nearest overlap second: 3 to 5,errors per 100 reference tokens,16.437,368875
+distance,coraal,seconds from nearest overlap second: 3 to 5,"errors above the far rate, % of all the data set's errors",1.779,60633
+distance,coraal,seconds from nearest overlap second: 6 or more,errors per 100 reference tokens,12.213,5595052
+distance,coraal,seconds from nearest overlap second: 6 or more,"errors above the far rate, % of all the data set's errors",0.0,683348
+distance,earnings22,seconds from nearest overlap second: 0 (overlap),errors per 100 reference tokens,33.698,5944
+distance,earnings22,seconds from nearest overlap second: 0 (overlap),"errors above the far rate, % of all the data set's errors",0.363,2003
+distance,earnings22,seconds from nearest overlap second: 1,errors per 100 reference tokens,28.108,7948
+distance,earnings22,seconds from nearest overlap second: 1,"errors above the far rate, % of all the data set's errors",0.362,2234
+distance,earnings22,seconds from nearest overlap second: 2,errors per 100 reference tokens,20.871,7235
+distance,earnings22,seconds from nearest overlap second: 2,"errors above the far rate, % of all the data set's errors",0.184,1510
+distance,earnings22,seconds from nearest overlap second: 3 to 5,errors per 100 reference tokens,16.19,21118
+distance,earnings22,seconds from nearest overlap second: 3 to 5,"errors above the far rate, % of all the data set's errors",0.261,3419
+distance,earnings22,seconds from nearest overlap second: 6 or more,errors per 100 reference tokens,11.752,2978004
+distance,earnings22,seconds from nearest overlap second: 6 or more,"errors above the far rate, % of all the data set's errors",0.0,349980
+distance,edacc,seconds from nearest overlap second: 0 (overlap),errors per 100 reference tokens,38.869,38622
+distance,edacc,seconds from nearest overlap second: 0 (overlap),"errors above the far rate, % of all the data set's errors",7.283,15012
+distance,edacc,seconds from nearest overlap second: 1,errors per 100 reference tokens,26.655,49897
+distance,edacc,seconds from nearest overlap second: 1,"errors above the far rate, % of all the data set's errors",5.361,13300
+distance,edacc,seconds from nearest overlap second: 2,errors per 100 reference tokens,15.462,42492
+distance,edacc,seconds from nearest overlap second: 2,"errors above the far rate, % of all the data set's errors",1.405,6570
+distance,edacc,seconds from nearest overlap second: 3 to 5,errors per 100 reference tokens,11.877,111725
+distance,edacc,seconds from nearest overlap second: 3 to 5,"errors above the far rate, % of all the data set's errors",1.034,13270
+distance,edacc,seconds from nearest overlap second: 6 or more,errors per 100 reference tokens,10.485,976321
+distance,edacc,seconds from nearest overlap second: 6 or more,"errors above the far rate, % of all the data set's errors",0.0,102364
+distance,scotus,seconds from nearest overlap second: 0 (overlap),errors per 100 reference tokens,38.296,185420
+distance,scotus,seconds from nearest overlap second: 0 (overlap),"errors above the far rate, % of all the data set's errors",9.744,71008
+distance,scotus,seconds from nearest overlap second: 1,errors per 100 reference tokens,21.897,234244
+distance,scotus,seconds from nearest overlap second: 1,"errors above the far rate, % of all the data set's errors",6.411,51293
+distance,scotus,seconds from nearest overlap second: 2,errors per 100 reference tokens,8.397,185647
+distance,scotus,seconds from nearest overlap second: 2,"errors above the far rate, % of all the data set's errors",1.232,15588
+distance,scotus,seconds from nearest overlap second: 3 to 5,errors per 100 reference tokens,5.64,490343
+distance,scotus,seconds from nearest overlap second: 3 to 5,"errors above the far rate, % of all the data set's errors",1.18,27656
+distance,scotus,seconds from nearest overlap second: 6 or more,errors per 100 reference tokens,4.074,11922316
+distance,scotus,seconds from nearest overlap second: 6 or more,"errors above the far rate, % of all the data set's errors",0.0,485662
+types,scotus,one speaker,"substituted, per 100 reference tokens",1.106,12304580
+types,scotus,one speaker,"inserted, per 100 reference tokens",0.71,12304580
+types,scotus,one speaker,"deleted, time from another engine's correct word, per 100 reference tokens",1.101,12304580
+types,scotus,one speaker,"deleted, time spread over the gap, per 100 reference tokens",1.002,12304580
+types,scotus,one speaker,"all errors, per 100 reference tokens",3.918,12304580
+types,scotus,one speaker,errors per 100 reference tokens with the spread deletions left out of both,2.946,12181344
+types,scotus,one speaker,"substitutions and insertions only, per 100 correct-or-substituted tokens",1.855,12045867
+types,scotus,overlap,"substituted, per 100 reference tokens",7.078,185420
+types,scotus,overlap,"inserted, per 100 reference tokens",3.108,185420
+types,scotus,overlap,"deleted, time from another engine's correct word, per 100 reference tokens",9.62,185420
+types,scotus,overlap,"deleted, time spread over the gap, per 100 reference tokens",18.489,185420
+types,scotus,overlap,"all errors, per 100 reference tokens",38.296,185420
+types,scotus,overlap,errors per 100 reference tokens with the spread deletions left out of both,24.299,151137
+types,scotus,overlap,"substitutions and insertions only, per 100 correct-or-substituted tokens",14.169,133299
+types,scotus,speaker change,"substituted, per 100 reference tokens",3.196,598784
+types,scotus,speaker change,"inserted, per 100 reference tokens",2.299,598784
+types,scotus,speaker change,"deleted, time from another engine's correct word, per 100 reference tokens",4.425,598784
+types,scotus,speaker change,"deleted, time spread over the gap, per 100 reference tokens",6.865,598784
+types,scotus,speaker change,"all errors, per 100 reference tokens",16.784,598784
+types,scotus,speaker change,errors per 100 reference tokens with the spread deletions left out of both,10.651,557680
+types,scotus,speaker change,"substitutions and insertions only, per 100 correct-or-substituted tokens",6.194,531186
+anchored,scotus,one speaker,"4 engines: % of engine-tokens wrong (missed or changed), among words at least one engine got right",2.059,12136348
+anchored,scotus,one speaker,"Nemotron: % wrong, among words at least one engine got right",1.741,3034087
+anchored,scotus,one speaker,"Parakeet: % wrong, among words at least one engine got right",2.177,3034087
+anchored,scotus,one speaker,"Qwen3: % wrong, among words at least one engine got right",1.273,3034087
+anchored,scotus,one speaker,"Whisper: % wrong, among words at least one engine got right",3.047,3034087
+anchored,scotus,overlap,"4 engines: % of engine-tokens wrong (missed or changed), among words at least one engine got right",23.273,163556
+anchored,scotus,overlap,"Nemotron: % wrong, among words at least one engine got right",19.034,40889
+anchored,scotus,overlap,"Parakeet: % wrong, among words at least one engine got right",32.229,40889
+anchored,scotus,overlap,"Qwen3: % wrong, among words at least one engine got right",21.813,40889
+anchored,scotus,overlap,"Whisper: % wrong, among words at least one engine got right",20.018,40889
+anchored,scotus,speaker change,"4 engines: % of engine-tokens wrong (missed or changed), among words at least one engine got right",8.31,578156
+anchored,scotus,speaker change,"Nemotron: % wrong, among words at least one engine got right",7.109,144539
+anchored,scotus,speaker change,"Parakeet: % wrong, among words at least one engine got right",10.704,144539
+anchored,scotus,speaker change,"Qwen3: % wrong, among words at least one engine got right",7.05,144539
+anchored,scotus,speaker change,"Whisper: % wrong, among words at least one engine got right",8.374,144539
+anchored,scotus,all,% of reference words no engine got right (no audio-anchored time),1.61,3272196
+corroborated,scotus,one speaker,% of missed or changed reference words that another engine got right,63.826,394776
+corroborated,scotus,one speaker,% of deleted reference words that another engine got right,67.906,258713
+corroborated,scotus,one speaker,% of substituted reference words that another engine got right,56.067,136063
+corroborated,scotus,one speaker,% of missed or changed reference words that 0 other engines got right,36.174,394776
+corroborated,scotus,one speaker,% of missed or changed reference words that 1 other engines got right,20.358,394776
+corroborated,scotus,one speaker,% of missed or changed reference words that 2 other engines got right,20.085,394776
+corroborated,scotus,one speaker,% of missed or changed reference words that 3 other engines got right,23.382,394776
+corroborated,scotus,overlap,% of missed or changed reference words that another engine got right,54.849,65245
+corroborated,scotus,overlap,% of deleted reference words that another engine got right,54.727,52121
+corroborated,scotus,overlap,% of substituted reference words that another engine got right,55.334,13124
+corroborated,scotus,overlap,% of missed or changed reference words that 0 other engines got right,45.151,65245
+corroborated,scotus,overlap,% of missed or changed reference words that 1 other engines got right,25.527,65245
+corroborated,scotus,overlap,% of missed or changed reference words that 2 other engines got right,17.325,65245
+corroborated,scotus,overlap,% of missed or changed reference words that 3 other engines got right,11.996,65245
+corroborated,scotus,speaker change,% of missed or changed reference words that another engine got right,55.662,86736
+corroborated,scotus,speaker change,% of deleted reference words that another engine got right,55.654,67598
+corroborated,scotus,speaker change,% of substituted reference words that another engine got right,55.69,19138
+corroborated,scotus,speaker change,% of missed or changed reference words that 0 other engines got right,44.338,86736
+corroborated,scotus,speaker change,% of missed or changed reference words that 1 other engines got right,22.398,86736
+corroborated,scotus,speaker change,% of missed or changed reference words that 2 other engines got right,16.776,86736
+corroborated,scotus,speaker change,% of missed or changed reference words that 3 other engines got right,16.488,86736
+reordered,scotus,one speaker,% of deleted words (4+ letters) the same engine inserted within 5 s,1.381,95650
+reordered,scotus,overlap,% of deleted words (4+ letters) the same engine inserted within 5 s,2.958,24405
+reordered,scotus,speaker change,% of deleted words (4+ letters) the same engine inserted within 5 s,1.632,31123
+runs,scotus,one speaker,% of deleted tokens in a run of 1 deleted words,41.991,258713
+runs,scotus,one speaker,% of deleted tokens in a run of 2 or 3 deleted words,35.329,258713
+runs,scotus,one speaker,% of deleted tokens in a run of 4 to 10 deleted words,17.223,258713
+runs,scotus,one speaker,% of deleted tokens in a run of 11 or more deleted words,5.457,258713
+runs,scotus,one speaker,% of deleted tokens whose run spans more than 2 s,4.17,258713
+runs,scotus,one speaker,% of deleted tokens whose run spans more than 5 s,2.253,258713
+runs,scotus,overlap,% of deleted tokens in a run of 1 deleted words,11.817,52121
+runs,scotus,overlap,% of deleted tokens in a run of 2 or 3 deleted words,33.662,52121
+runs,scotus,overlap,% of deleted tokens in a run of 4 to 10 deleted words,49.945,52121
+runs,scotus,overlap,% of deleted tokens in a run of 11 or more deleted words,4.576,52121
+runs,scotus,overlap,% of deleted tokens whose run spans more than 2 s,1.299,52121
+runs,scotus,overlap,% of deleted tokens whose run spans more than 5 s,0.169,52121
+runs,scotus,speaker change,% of deleted tokens in a run of 1 deleted words,27.668,67598
+runs,scotus,speaker change,% of deleted tokens in a run of 2 or 3 deleted words,39.631,67598
+runs,scotus,speaker change,% of deleted tokens in a run of 4 to 10 deleted words,28.783,67598
+runs,scotus,speaker change,% of deleted tokens in a run of 11 or more deleted words,3.917,67598
+runs,scotus,speaker change,% of deleted tokens whose run spans more than 2 s,2.207,67598
+runs,scotus,speaker change,% of deleted tokens whose run spans more than 5 s,0.531,67598
+types,coraal,one speaker,"substituted, per 100 reference tokens",4.432,5792314
+types,coraal,one speaker,"inserted, per 100 reference tokens",1.356,5792314
+types,coraal,one speaker,"deleted, time from another engine's correct word, per 100 reference tokens",2.201,5792314
+types,coraal,one speaker,"deleted, time spread over the gap, per 100 reference tokens",3.851,5792314
+types,coraal,one speaker,"all errors, per 100 reference tokens",11.841,5792314
+types,coraal,one speaker,errors per 100 reference tokens with the spread deletions left out of both,8.31,5569241
+types,coraal,one speaker,"substitutions and insertions only, per 100 correct-or-substituted tokens",6.161,5441736
+types,coraal,overlap,"substituted, per 100 reference tokens",9.535,141479
+types,coraal,overlap,"inserted, per 100 reference tokens",3.954,141479
+types,coraal,overlap,"deleted, time from another engine's correct word, per 100 reference tokens",8.14,141479
+types,coraal,overlap,"deleted, time spread over the gap, per 100 reference tokens",17.065,141479
+types,coraal,overlap,"all errors, per 100 reference tokens",38.695,141479
+types,coraal,overlap,errors per 100 reference tokens with the spread deletions left out of both,26.08,117335
+types,coraal,overlap,"substitutions and insertions only, per 100 correct-or-substituted tokens",18.035,105818
+types,coraal,speaker change,"substituted, per 100 reference tokens",6.378,611187
+types,coraal,speaker change,"inserted, per 100 reference tokens",2.027,611187
+types,coraal,speaker change,"deleted, time from another engine's correct word, per 100 reference tokens",5.378,611187
+types,coraal,speaker change,"deleted, time spread over the gap, per 100 reference tokens",10.399,611187
+types,coraal,speaker change,"all errors, per 100 reference tokens",24.181,611187
+types,coraal,speaker change,errors per 100 reference tokens with the spread deletions left out of both,15.382,547632
+types,coraal,speaker change,"substitutions and insertions only, per 100 correct-or-substituted tokens",9.978,514760
+anchored,coraal,one speaker,"4 engines: % of engine-tokens wrong (missed or changed), among words at least one engine got right",5.595,5484736
+anchored,coraal,one speaker,"Nemotron: % wrong, among words at least one engine got right",3.48,1371184
+anchored,coraal,one speaker,"Parakeet: % wrong, among words at least one engine got right",5.179,1371184
+anchored,coraal,one speaker,"Qwen3: % wrong, among words at least one engine got right",5.341,1371184
+anchored,coraal,one speaker,"Whisper: % wrong, among words at least one engine got right",8.381,1371184
+anchored,coraal,overlap,"4 engines: % of engine-tokens wrong (missed or changed), among words at least one engine got right",22.157,121752
+anchored,coraal,overlap,"Nemotron: % wrong, among words at least one engine got right",15.596,30438
+anchored,coraal,overlap,"Parakeet: % wrong, among words at least one engine got right",25.015,30438
+anchored,coraal,overlap,"Qwen3: % wrong, among words at least one engine got right",21.706,30438
+anchored,coraal,overlap,"Whisper: % wrong, among words at least one engine got right",26.309,30438
+anchored,coraal,speaker change,"4 engines: % of engine-tokens wrong (missed or changed), among words at least one engine got right",12.693,550344
+anchored,coraal,speaker change,"Nemotron: % wrong, among words at least one engine got right",8.39,137586
+anchored,coraal,speaker change,"Parakeet: % wrong, among words at least one engine got right",12.035,137586
+anchored,coraal,speaker change,"Qwen3: % wrong, among words at least one engine got right",12.78,137586
+anchored,coraal,speaker change,"Whisper: % wrong, among words at least one engine got right",17.567,137586
+anchored,coraal,all,% of reference words no engine got right (no audio-anchored time),5.93,1636245
+corroborated,coraal,one speaker,% of missed or changed reference words that another engine got right,50.817,607318
+corroborated,coraal,one speaker,% of deleted reference words that another engine got right,50.207,350578
+corroborated,coraal,one speaker,% of substituted reference words that another engine got right,51.649,256740
+corroborated,coraal,one speaker,% of missed or changed reference words that 0 other engines got right,49.183,607318
+corroborated,coraal,one speaker,% of missed or changed reference words that 1 other engines got right,19.29,607318
+corroborated,coraal,one speaker,% of missed or changed reference words that 2 other engines got right,14.507,607318
+corroborated,coraal,one speaker,% of missed or changed reference words that 3 other engines got right,17.019,607318
+corroborated,coraal,overlap,% of missed or changed reference words that another engine got right,51.739,49151
+corroborated,coraal,overlap,% of deleted reference words that another engine got right,52.693,35661
+corroborated,coraal,overlap,% of substituted reference words that another engine got right,49.214,13490
+corroborated,coraal,overlap,% of missed or changed reference words that 0 other engines got right,48.261,49151
+corroborated,coraal,overlap,% of missed or changed reference words that 1 other engines got right,24.996,49151
+corroborated,coraal,overlap,% of missed or changed reference words that 2 other engines got right,14.551,49151
+corroborated,coraal,overlap,% of missed or changed reference words that 3 other engines got right,12.191,49151
+corroborated,coraal,speaker change,% of missed or changed reference words that another engine got right,51.459,135406
+corroborated,coraal,speaker change,% of deleted reference words that another engine got right,51.262,96427
+corroborated,coraal,speaker change,% of substituted reference words that another engine got right,51.948,38979
+corroborated,coraal,speaker change,% of missed or changed reference words that 0 other engines got right,48.541,135406
+corroborated,coraal,speaker change,% of missed or changed reference words that 1 other engines got right,22.078,135406
+corroborated,coraal,speaker change,% of missed or changed reference words that 2 other engines got right,14.745,135406
+corroborated,coraal,speaker change,% of missed or changed reference words that 3 other engines got right,14.636,135406
+reordered,coraal,one speaker,% of deleted words (4+ letters) the same engine inserted within 5 s,1.753,148678
+reordered,coraal,overlap,% of deleted words (4+ letters) the same engine inserted within 5 s,4.756,17390
+reordered,coraal,speaker change,% of deleted words (4+ letters) the same engine inserted within 5 s,2.314,52625
+runs,coraal,one speaker,% of deleted tokens in a run of 1 deleted words,45.406,350578
+runs,coraal,one speaker,% of deleted tokens in a run of 2 or 3 deleted words,29.553,350578
+runs,coraal,one speaker,% of deleted tokens in a run of 4 to 10 deleted words,19.013,350578
+runs,coraal,one speaker,% of deleted tokens in a run of 11 or more deleted words,6.028,350578
+runs,coraal,one speaker,% of deleted tokens whose run spans more than 2 s,8.197,350578
+runs,coraal,one speaker,% of deleted tokens whose run spans more than 5 s,3.022,350578
+runs,coraal,overlap,% of deleted tokens in a run of 1 deleted words,17.22,35661
+runs,coraal,overlap,% of deleted tokens in a run of 2 or 3 deleted words,29.079,35661
+runs,coraal,overlap,% of deleted tokens in a run of 4 to 10 deleted words,44.006,35661
+runs,coraal,overlap,% of deleted tokens in a run of 11 or more deleted words,9.694,35661
+runs,coraal,overlap,% of deleted tokens whose run spans more than 2 s,6.273,35661
+runs,coraal,overlap,% of deleted tokens whose run spans more than 5 s,1.876,35661
+runs,coraal,speaker change,% of deleted tokens in a run of 1 deleted words,33.433,96427
+runs,coraal,speaker change,% of deleted tokens in a run of 2 or 3 deleted words,29.699,96427
+runs,coraal,speaker change,% of deleted tokens in a run of 4 to 10 deleted words,28.853,96427
+runs,coraal,speaker change,% of deleted tokens in a run of 11 or more deleted words,8.015,96427
+runs,coraal,speaker change,% of deleted tokens whose run spans more than 2 s,8.832,96427
+runs,coraal,speaker change,% of deleted tokens whose run spans more than 5 s,2.404,96427
+types,edacc,one speaker,"substituted, per 100 reference tokens",4.103,1060299
+types,edacc,one speaker,"inserted, per 100 reference tokens",2.059,1060299
+types,edacc,one speaker,"deleted, time from another engine's correct word, per 100 reference tokens",1.464,1060299
+types,edacc,one speaker,"deleted, time spread over the gap, per 100 reference tokens",2.612,1060299
+types,edacc,one speaker,"all errors, per 100 reference tokens",10.239,1060299
+types,edacc,one speaker,errors per 100 reference tokens with the spread deletions left out of both,7.831,1032600
+types,edacc,one speaker,"substitutions and insertions only, per 100 correct-or-substituted tokens",6.424,1017072
+types,edacc,overlap,"substituted, per 100 reference tokens",9.448,38622
+types,edacc,overlap,"inserted, per 100 reference tokens",5.968,38622
+types,edacc,overlap,"deleted, time from another engine's correct word, per 100 reference tokens",7.581,38622
+types,edacc,overlap,"deleted, time spread over the gap, per 100 reference tokens",15.872,38622
+types,edacc,overlap,"all errors, per 100 reference tokens",38.869,38622
+types,edacc,overlap,errors per 100 reference tokens with the spread deletions left out of both,27.336,32492
+types,edacc,overlap,"substitutions and insertions only, per 100 correct-or-substituted tokens",20.139,29564
+types,edacc,speaker change,"substituted, per 100 reference tokens",6.476,121079
+types,edacc,speaker change,"inserted, per 100 reference tokens",3.812,121079
+types,edacc,speaker change,"deleted, time from another engine's correct word, per 100 reference tokens",3.905,121079
+types,edacc,speaker change,"deleted, time spread over the gap, per 100 reference tokens",8.175,121079
+types,edacc,speaker change,"all errors, per 100 reference tokens",22.367,121079
+types,edacc,speaker change,errors per 100 reference tokens with the spread deletions left out of both,15.456,111181
+types,edacc,speaker change,"substitutions and insertions only, per 100 correct-or-substituted tokens",11.701,106453
+anchored,edacc,one speaker,"4 engines: % of engine-tokens wrong (missed or changed), among words at least one engine got right",4.19,1013504
+anchored,edacc,one speaker,"Nemotron: % wrong, among words at least one engine got right",2.861,253376
+anchored,edacc,one speaker,"Parakeet: % wrong, among words at least one engine got right",4.706,253376
+anchored,edacc,one speaker,"Qwen3: % wrong, among words at least one engine got right",3.395,253376
+anchored,edacc,one speaker,"Whisper: % wrong, among words at least one engine got right",5.798,253376
+anchored,edacc,overlap,"4 engines: % of engine-tokens wrong (missed or changed), among words at least one engine got right",21.436,33752
+anchored,edacc,overlap,"Nemotron: % wrong, among words at least one engine got right",14.328,8438
+anchored,edacc,overlap,"Parakeet: % wrong, among words at least one engine got right",24.058,8438
+anchored,edacc,overlap,"Qwen3: % wrong, among words at least one engine got right",18.666,8438
+anchored,edacc,overlap,"Whisper: % wrong, among words at least one engine got right",28.692,8438
+anchored,edacc,speaker change,"4 engines: % of engine-tokens wrong (missed or changed), among words at least one engine got right",10.224,111996
+anchored,edacc,speaker change,"Nemotron: % wrong, among words at least one engine got right",6.311,27999
+anchored,edacc,speaker change,"Parakeet: % wrong, among words at least one engine got right",11.604,27999
+anchored,edacc,speaker change,"Qwen3: % wrong, among words at least one engine got right",8.711,27999
+anchored,edacc,speaker change,"Whisper: % wrong, among words at least one engine got right",14.272,27999
+anchored,edacc,all,% of reference words no engine got right (no audio-anchored time),4.979,305000
+corroborated,edacc,one speaker,% of missed or changed reference words that another engine got right,49.518,86728
+corroborated,edacc,one speaker,% of deleted reference words that another engine got right,52.55,43227
+corroborated,edacc,one speaker,% of substituted reference words that another engine got right,46.505,43501
+corroborated,edacc,one speaker,% of missed or changed reference words that 0 other engines got right,50.482,86728
+corroborated,edacc,one speaker,% of missed or changed reference words that 1 other engines got right,19.331,86728
+corroborated,edacc,one speaker,% of missed or changed reference words that 2 other engines got right,14.547,86728
+corroborated,edacc,one speaker,% of missed or changed reference words that 3 other engines got right,15.641,86728
+corroborated,edacc,overlap,% of missed or changed reference words that another engine got right,52.467,12707
+corroborated,edacc,overlap,% of deleted reference words that another engine got right,54.537,9058
+corroborated,edacc,overlap,% of substituted reference words that another engine got right,47.328,3649
+corroborated,edacc,overlap,% of missed or changed reference words that 0 other engines got right,47.533,12707
+corroborated,edacc,overlap,% of missed or changed reference words that 1 other engines got right,27.481,12707
+corroborated,edacc,overlap,% of missed or changed reference words that 2 other engines got right,13.89,12707
+corroborated,edacc,overlap,% of missed or changed reference words that 3 other engines got right,11.096,12707
+corroborated,edacc,speaker change,% of missed or changed reference words that another engine got right,51.369,22467
+corroborated,edacc,speaker change,% of deleted reference words that another engine got right,53.603,14626
+corroborated,edacc,speaker change,% of substituted reference words that another engine got right,47.201,7841
+corroborated,edacc,speaker change,% of missed or changed reference words that 0 other engines got right,48.631,22467
+corroborated,edacc,speaker change,% of missed or changed reference words that 1 other engines got right,23.323,22467
+corroborated,edacc,speaker change,% of missed or changed reference words that 2 other engines got right,14.728,22467
+corroborated,edacc,speaker change,% of missed or changed reference words that 3 other engines got right,13.317,22467
+reordered,edacc,one speaker,% of deleted words (4+ letters) the same engine inserted within 5 s,2.907,16236
+reordered,edacc,overlap,% of deleted words (4+ letters) the same engine inserted within 5 s,5.24,4408
+reordered,edacc,speaker change,% of deleted words (4+ letters) the same engine inserted within 5 s,3.556,6636
+runs,edacc,one speaker,% of deleted tokens in a run of 1 deleted words,50.825,43227
+runs,edacc,one speaker,% of deleted tokens in a run of 2 or 3 deleted words,30.893,43227
+runs,edacc,one speaker,% of deleted tokens in a run of 4 to 10 deleted words,16.039,43227
+runs,edacc,one speaker,% of deleted tokens in a run of 11 or more deleted words,2.244,43227
+runs,edacc,one speaker,% of deleted tokens whose run spans more than 2 s,2.952,43227
+runs,edacc,one speaker,% of deleted tokens whose run spans more than 5 s,1.208,43227
+runs,edacc,overlap,% of deleted tokens in a run of 1 deleted words,18.856,9058
+runs,edacc,overlap,% of deleted tokens in a run of 2 or 3 deleted words,36.355,9058
+runs,edacc,overlap,% of deleted tokens in a run of 4 to 10 deleted words,41.521,9058
+runs,edacc,overlap,% of deleted tokens in a run of 11 or more deleted words,3.268,9058
+runs,edacc,overlap,% of deleted tokens whose run spans more than 2 s,1.634,9058
+runs,edacc,overlap,% of deleted tokens whose run spans more than 5 s,0.121,9058
+runs,edacc,speaker change,% of deleted tokens in a run of 1 deleted words,32.948,14626
+runs,edacc,speaker change,% of deleted tokens in a run of 2 or 3 deleted words,35.779,14626
+runs,edacc,speaker change,% of deleted tokens in a run of 4 to 10 deleted words,28.634,14626
+runs,edacc,speaker change,% of deleted tokens in a run of 11 or more deleted words,2.639,14626
+runs,edacc,speaker change,% of deleted tokens whose run spans more than 2 s,2.414,14626
+runs,edacc,speaker change,% of deleted tokens whose run spans more than 5 s,0.574,14626
+types,earnings22,one speaker,"substituted, per 100 reference tokens",4.624,3849271
+types,earnings22,one speaker,"inserted, per 100 reference tokens",3.286,3849271
+types,earnings22,one speaker,"deleted, time from another engine's correct word, per 100 reference tokens",1.171,3849271
+types,earnings22,one speaker,"deleted, time spread over the gap, per 100 reference tokens",1.993,3849271
+types,earnings22,one speaker,"all errors, per 100 reference tokens",11.075,3849271
+types,earnings22,one speaker,errors per 100 reference tokens with the spread deletions left out of both,9.266,3772567
+types,earnings22,one speaker,"substitutions and insertions only, per 100 correct-or-substituted tokens",8.169,3727488
+types,earnings22,overlap,"substituted, per 100 reference tokens",9.758,5944
+types,earnings22,overlap,"inserted, per 100 reference tokens",8.866,5944
+types,earnings22,overlap,"deleted, time from another engine's correct word, per 100 reference tokens",5.03,5944
+types,earnings22,overlap,"deleted, time spread over the gap, per 100 reference tokens",10.044,5944
+types,earnings22,overlap,"all errors, per 100 reference tokens",33.698,5944
+types,earnings22,overlap,errors per 100 reference tokens with the spread deletions left out of both,26.295,5347
+types,earnings22,overlap,"substitutions and insertions only, per 100 correct-or-substituted tokens",21.929,5048
+types,earnings22,speaker change,"substituted, per 100 reference tokens",6.306,72565
+types,earnings22,speaker change,"inserted, per 100 reference tokens",5.649,72565
+types,earnings22,speaker change,"deleted, time from another engine's correct word, per 100 reference tokens",1.939,72565
+types,earnings22,speaker change,"deleted, time spread over the gap, per 100 reference tokens",3.622,72565
+types,earnings22,speaker change,"all errors, per 100 reference tokens",17.515,72565
+types,earnings22,speaker change,errors per 100 reference tokens with the spread deletions left out of both,14.416,69937
+types,earnings22,speaker change,"substitutions and insertions only, per 100 correct-or-substituted tokens",12.659,68530
+anchored,earnings22,one speaker,"4 engines: % of engine-tokens wrong (missed or changed), among words at least one engine got right",3.484,3678228
+anchored,earnings22,one speaker,"Nemotron: % wrong, among words at least one engine got right",2.939,919557
+anchored,earnings22,one speaker,"Parakeet: % wrong, among words at least one engine got right",3.288,919557
+anchored,earnings22,one speaker,"Qwen3: % wrong, among words at least one engine got right",2.681,919557
+anchored,earnings22,one speaker,"Whisper: % wrong, among words at least one engine got right",5.026,919557
+anchored,earnings22,overlap,"4 engines: % of engine-tokens wrong (missed or changed), among words at least one engine got right",14.163,5472
+anchored,earnings22,overlap,"Nemotron: % wrong, among words at least one engine got right",14.985,1368
+anchored,earnings22,overlap,"Parakeet: % wrong, among words at least one engine got right",15.716,1368
+anchored,earnings22,overlap,"Qwen3: % wrong, among words at least one engine got right",9.43,1368
+anchored,earnings22,overlap,"Whisper: % wrong, among words at least one engine got right",16.52,1368
+anchored,earnings22,speaker change,"4 engines: % of engine-tokens wrong (missed or changed), among words at least one engine got right",5.79,66996
+anchored,earnings22,speaker change,"Nemotron: % wrong, among words at least one engine got right",5.362,16749
+anchored,earnings22,speaker change,"Parakeet: % wrong, among words at least one engine got right",5.833,16749
+anchored,earnings22,speaker change,"Qwen3: % wrong, among words at least one engine got right",4.788,16749
+anchored,earnings22,speaker change,"Whisper: % wrong, among words at least one engine got right",7.177,16749
+anchored,earnings22,all,% of reference words no engine got right (no audio-anchored time),4.509,981945
+corroborated,earnings22,one speaker,% of missed or changed reference words that another engine got right,42.644,299783
+corroborated,earnings22,one speaker,% of deleted reference words that another engine got right,49.65,121783
+corroborated,earnings22,one speaker,% of substituted reference words that another engine got right,37.851,178000
+corroborated,earnings22,one speaker,% of missed or changed reference words that 0 other engines got right,57.356,299783
+corroborated,earnings22,one speaker,% of missed or changed reference words that 1 other engines got right,13.975,299783
+corroborated,earnings22,one speaker,% of missed or changed reference words that 2 other engines got right,11.797,299783
+corroborated,earnings22,one speaker,% of missed or changed reference words that 3 other engines got right,16.872,299783
+corroborated,earnings22,overlap,% of missed or changed reference words that another engine got right,51.084,1476
+corroborated,earnings22,overlap,% of deleted reference words that another engine got right,53.237,896
+corroborated,earnings22,overlap,% of substituted reference words that another engine got right,47.759,580
+corroborated,earnings22,overlap,% of missed or changed reference words that 0 other engines got right,48.916,1476
+corroborated,earnings22,overlap,% of missed or changed reference words that 1 other engines got right,21.138,1476
+corroborated,earnings22,overlap,% of missed or changed reference words that 2 other engines got right,15.786,1476
+corroborated,earnings22,overlap,% of missed or changed reference words that 3 other engines got right,14.16,1476
+corroborated,earnings22,speaker change,% of missed or changed reference words that another engine got right,48.682,8611
+corroborated,earnings22,speaker change,% of deleted reference words that another engine got right,54.746,4035
+corroborated,earnings22,speaker change,% of substituted reference words that another engine got right,43.335,4576
+corroborated,earnings22,speaker change,% of missed or changed reference words that 0 other engines got right,51.318,8611
+corroborated,earnings22,speaker change,% of missed or changed reference words that 1 other engines got right,15.306,8611
+corroborated,earnings22,speaker change,% of missed or changed reference words that 2 other engines got right,14.296,8611
+corroborated,earnings22,speaker change,% of missed or changed reference words that 3 other engines got right,19.08,8611
+reordered,earnings22,one speaker,% of deleted words (4+ letters) the same engine inserted within 5 s,0.871,37310
+reordered,earnings22,overlap,% of deleted words (4+ letters) the same engine inserted within 5 s,1.266,395
+reordered,earnings22,speaker change,% of deleted words (4+ letters) the same engine inserted within 5 s,0.806,1612
+runs,earnings22,one speaker,% of deleted tokens in a run of 1 deleted words,54.296,121783
+runs,earnings22,one speaker,% of deleted tokens in a run of 2 or 3 deleted words,28.539,121783
+runs,earnings22,one speaker,% of deleted tokens in a run of 4 to 10 deleted words,10.68,121783
+runs,earnings22,one speaker,% of deleted tokens in a run of 11 or more deleted words,6.485,121783
+runs,earnings22,one speaker,% of deleted tokens whose run spans more than 2 s,3.693,121783
+runs,earnings22,one speaker,% of deleted tokens whose run spans more than 5 s,2.603,121783
+runs,earnings22,overlap,% of deleted tokens in a run of 1 deleted words,20.201,896
+runs,earnings22,overlap,% of deleted tokens in a run of 2 or 3 deleted words,33.259,896
+runs,earnings22,overlap,% of deleted tokens in a run of 4 to 10 deleted words,35.826,896
+runs,earnings22,overlap,% of deleted tokens in a run of 11 or more deleted words,10.714,896
+runs,earnings22,overlap,% of deleted tokens whose run spans more than 2 s,7.812,896
+runs,earnings22,overlap,% of deleted tokens whose run spans more than 5 s,2.344,896
+runs,earnings22,speaker change,% of deleted tokens in a run of 1 deleted words,41.784,4035
+runs,earnings22,speaker change,% of deleted tokens in a run of 2 or 3 deleted words,29.814,4035
+runs,earnings22,speaker change,% of deleted tokens in a run of 4 to 10 deleted words,22.255,4035
+runs,earnings22,speaker change,% of deleted tokens in a run of 11 or more deleted words,6.146,4035
+runs,earnings22,speaker change,% of deleted tokens whose run spans more than 2 s,7.063,4035
+runs,earnings22,speaker change,% of deleted tokens whose run spans more than 5 s,3.594,4035

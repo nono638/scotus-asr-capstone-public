@@ -1,0 +1,361 @@
+who,call,reference,rule,errors,sub,del,ins,ref_words
+Whisper,4481952,verbatim,standard,987,341,487,159,9853
+Whisper,4481952,verbatim,lowercase_nopunct,1410,381,841,188,10090
+Whisper,4481952,verbatim,verbatim,2451,1462,837,152,9935
+Whisper,4481952,clean,standard,784,278,106,400,9231
+Whisper,4481952,clean,lowercase_nopunct,825,285,90,450,9096
+Whisper,4481952,clean,verbatim,1572,1029,97,446,8904
+Whisper,4482383,verbatim,standard,881,311,469,101,9810
+Whisper,4482383,verbatim,lowercase_nopunct,938,306,528,104,9737
+Whisper,4482383,verbatim,verbatim,1765,1120,541,104,9497
+Whisper,4482383,clean,standard,616,257,83,276,9249
+Whisper,4482383,clean,lowercase_nopunct,570,229,66,275,9105
+Whisper,4482383,clean,verbatim,1152,802,82,268,8875
+Whisper,4479944,verbatim,standard,1121,547,240,334,10896
+Whisper,4479944,verbatim,lowercase_nopunct,1138,534,270,334,11004
+Whisper,4479944,verbatim,verbatim,2272,1654,251,367,10607
+Whisper,4479944,clean,standard,1040,397,150,493,10647
+Whisper,4479944,clean,lowercase_nopunct,1019,389,137,493,10715
+Whisper,4479944,clean,verbatim,2162,1484,148,530,10355
+Whisper,4482613,verbatim,standard,996,516,320,160,9210
+Whisper,4482613,verbatim,lowercase_nopunct,1248,578,528,142,9487
+Whisper,4482613,verbatim,verbatim,2065,1415,507,143,9265
+Whisper,4482613,clean,standard,796,474,133,189,8994
+Whisper,4482613,clean,lowercase_nopunct,799,502,112,185,9038
+Whisper,4482613,clean,verbatim,1365,1054,116,195,8820
+Whisper,4453225,verbatim,standard,1513,454,877,182,11339
+Whisper,4453225,verbatim,lowercase_nopunct,1977,527,1281,169,11448
+Whisper,4453225,verbatim,verbatim,3261,1820,1277,164,11301
+Whisper,4453225,clean,standard,669,261,90,318,10416
+Whisper,4453225,clean,lowercase_nopunct,690,291,85,314,10128
+Whisper,4453225,clean,verbatim,1456,1050,92,314,9975
+Whisper,4469088,verbatim,standard,1570,360,1060,150,11508
+Whisper,4469088,verbatim,lowercase_nopunct,2215,448,1650,117,11846
+Whisper,4469088,verbatim,verbatim,3621,1872,1644,105,11745
+Whisper,4469088,clean,standard,711,215,70,426,10242
+Whisper,4469088,clean,lowercase_nopunct,729,225,65,439,9937
+Whisper,4469088,clean,verbatim,1609,1112,68,429,9848
+Whisper,4470684,verbatim,standard,816,260,447,109,10930
+Whisper,4470684,verbatim,lowercase_nopunct,1424,271,1080,73,11566
+Whisper,4470684,verbatim,verbatim,2515,1342,1109,64,11362
+Whisper,4470684,clean,standard,491,206,120,165,10547
+Whisper,4470684,clean,lowercase_nopunct,453,189,101,163,10504
+Whisper,4470684,clean,verbatim,1265,1001,104,160,10248
+Whisper,4483937,verbatim,standard,639,240,304,95,8729
+Whisper,4483937,verbatim,lowercase_nopunct,1114,272,771,71,9127
+Whisper,4483937,verbatim,verbatim,2284,1445,771,68,9020
+Whisper,4483937,clean,standard,425,178,81,166,8435
+Whisper,4483937,clean,lowercase_nopunct,440,154,77,209,8297
+Whisper,4483937,clean,verbatim,1191,904,76,211,8181
+Whisper,4474506,verbatim,standard,1077,259,637,181,11627
+Whisper,4474506,verbatim,lowercase_nopunct,1433,290,966,177,11751
+Whisper,4474506,verbatim,verbatim,2522,1378,984,160,11502
+Whisper,4474506,clean,standard,881,185,164,532,10803
+Whisper,4474506,clean,lowercase_nopunct,872,188,152,532,10591
+Whisper,4474506,clean,verbatim,1710,1029,155,526,10311
+Whisper,4485192,verbatim,standard,753,219,440,94,9983
+Whisper,4485192,verbatim,lowercase_nopunct,849,235,512,102,9909
+Whisper,4485192,verbatim,verbatim,1633,1003,554,76,9763
+Whisper,4485192,clean,standard,445,154,52,239,9450
+Whisper,4485192,clean,lowercase_nopunct,435,152,30,253,9282
+Whisper,4485192,clean,verbatim,985,695,51,239,9089
+Qwen3,4481952,verbatim,standard,782,334,270,178,9853
+Qwen3,4481952,verbatim,lowercase_nopunct,1220,369,675,176,10089
+Qwen3,4481952,verbatim,verbatim,2197,1363,669,165,9961
+Qwen3,4481952,clean,standard,941,265,73,603,9231
+Qwen3,4481952,clean,lowercase_nopunct,911,269,64,578,9098
+Qwen3,4481952,clean,verbatim,1478,825,65,588,8913
+Qwen3,4482383,verbatim,standard,669,327,210,132,9810
+Qwen3,4482383,verbatim,lowercase_nopunct,786,362,304,120,9734
+Qwen3,4482383,verbatim,verbatim,1629,1174,301,154,9508
+Qwen3,4482383,clean,standard,866,251,66,549,9249
+Qwen3,4482383,clean,lowercase_nopunct,827,270,54,503,9106
+Qwen3,4482383,clean,verbatim,1333,743,56,534,8885
+Qwen3,4479944,verbatim,standard,1300,543,195,562,10896
+Qwen3,4479944,verbatim,lowercase_nopunct,1272,579,203,490,11013
+Qwen3,4479944,verbatim,verbatim,2064,1325,191,548,10609
+Qwen3,4479944,clean,standard,1245,415,107,723,10647
+Qwen3,4479944,clean,lowercase_nopunct,1177,438,78,661,10716
+Qwen3,4479944,clean,verbatim,2060,1231,102,727,10353
+Qwen3,4482613,verbatim,standard,926,515,211,200,9210
+Qwen3,4482613,verbatim,lowercase_nopunct,1188,606,414,168,9486
+Qwen3,4482613,verbatim,verbatim,2077,1493,391,193,9272
+Qwen3,4482613,clean,standard,865,462,99,304,8994
+Qwen3,4482613,clean,lowercase_nopunct,879,517,75,287,9036
+Qwen3,4482613,clean,verbatim,1428,1031,74,323,8821
+Qwen3,4453225,verbatim,standard,1104,495,425,184,11339
+Qwen3,4453225,verbatim,lowercase_nopunct,1612,602,856,154,11448
+Qwen3,4453225,verbatim,verbatim,3162,2152,840,170,11315
+Qwen3,4453225,clean,standard,1175,333,80,762,10416
+Qwen3,4453225,clean,lowercase_nopunct,1169,385,72,712,10127
+Qwen3,4453225,clean,verbatim,1843,1036,70,737,9983
+Qwen3,4469088,verbatim,standard,932,373,369,190,11508
+Qwen3,4469088,verbatim,lowercase_nopunct,1600,503,970,127,11839
+Qwen3,4469088,verbatim,verbatim,3397,2309,946,142,11759
+Qwen3,4469088,clean,standard,1445,246,56,1143,10242
+Qwen3,4469088,clean,lowercase_nopunct,1443,281,48,1114,9930
+Qwen3,4469088,clean,verbatim,2239,1047,48,1144,9856
+Qwen3,4470684,verbatim,standard,559,254,224,81,10930
+Qwen3,4470684,verbatim,lowercase_nopunct,1234,302,882,50,11568
+Qwen3,4470684,verbatim,verbatim,2441,1493,887,61,11384
+Qwen3,4470684,clean,standard,684,222,111,351,10547
+Qwen3,4470684,clean,lowercase_nopunct,658,237,90,331,10502
+Qwen3,4470684,clean,verbatim,1499,1048,88,363,10253
+Qwen3,4483937,verbatim,standard,476,194,200,82,8729
+Qwen3,4483937,verbatim,lowercase_nopunct,1053,253,735,65,9126
+Qwen3,4483937,verbatim,verbatim,1996,1193,733,70,9043
+Qwen3,4483937,clean,standard,406,128,51,227,8435
+Qwen3,4483937,clean,lowercase_nopunct,397,142,46,209,8296
+Qwen3,4483937,clean,verbatim,887,623,47,217,8202
+Qwen3,4474506,verbatim,standard,806,288,304,214,11627
+Qwen3,4474506,verbatim,lowercase_nopunct,1098,272,683,143,11741
+Qwen3,4474506,verbatim,verbatim,2531,1649,668,214,11524
+Qwen3,4474506,clean,standard,1317,261,161,895,10803
+Qwen3,4474506,clean,lowercase_nopunct,1172,221,161,790,10592
+Qwen3,4474506,clean,verbatim,1997,992,133,872,10321
+Qwen3,4485192,verbatim,standard,509,226,166,117,9983
+Qwen3,4485192,verbatim,lowercase_nopunct,614,242,284,88,9919
+Qwen3,4485192,verbatim,verbatim,1598,1196,297,105,9778
+Qwen3,4485192,clean,standard,717,175,29,513,9450
+Qwen3,4485192,clean,lowercase_nopunct,684,199,24,461,9293
+Qwen3,4485192,clean,verbatim,1197,658,29,510,9099
+Parakeet,4481952,verbatim,standard,707,326,188,193,9853
+Parakeet,4481952,verbatim,lowercase_nopunct,825,399,202,224,10085
+Parakeet,4481952,verbatim,verbatim,2227,1813,199,215,9956
+Parakeet,4481952,clean,standard,1059,288,72,699,9231
+Parakeet,4481952,clean,lowercase_nopunct,1450,302,56,1092,9087
+Parakeet,4481952,clean,verbatim,2186,1024,55,1107,8911
+Parakeet,4482383,verbatim,standard,798,421,219,158,9810
+Parakeet,4482383,verbatim,lowercase_nopunct,710,404,188,118,9752
+Parakeet,4482383,verbatim,verbatim,1785,1435,184,166,9488
+Parakeet,4482383,clean,standard,975,311,82,582,9249
+Parakeet,4482383,clean,lowercase_nopunct,1021,316,72,633,9122
+Parakeet,4482383,clean,verbatim,1611,886,63,662,8867
+Parakeet,4479944,verbatim,standard,1450,645,222,583,10896
+Parakeet,4479944,verbatim,lowercase_nopunct,1856,680,203,973,10992
+Parakeet,4479944,verbatim,verbatim,2669,1475,183,1011,10610
+Parakeet,4479944,clean,standard,1334,478,123,733,10647
+Parakeet,4479944,clean,lowercase_nopunct,1730,481,94,1155,10700
+Parakeet,4479944,clean,verbatim,2598,1333,87,1178,10357
+Parakeet,4482613,verbatim,standard,1160,707,263,190,9210
+Parakeet,4482613,verbatim,lowercase_nopunct,1267,789,244,234,9491
+Parakeet,4482613,verbatim,verbatim,2367,1901,218,248,9273
+Parakeet,4482613,clean,standard,1081,658,140,283,8994
+Parakeet,4482613,clean,lowercase_nopunct,1360,698,106,556,9036
+Parakeet,4482613,clean,verbatim,1966,1287,100,579,8818
+Parakeet,4453225,verbatim,standard,1084,518,356,210,11339
+Parakeet,4453225,verbatim,lowercase_nopunct,1270,606,478,186,11443
+Parakeet,4453225,verbatim,verbatim,3182,2503,470,209,11310
+Parakeet,4453225,clean,standard,1253,326,75,852,10416
+Parakeet,4453225,clean,lowercase_nopunct,1557,378,67,1112,10123
+Parakeet,4453225,clean,verbatim,2356,1163,58,1135,9974
+Parakeet,4469088,verbatim,standard,1072,495,300,277,11508
+Parakeet,4469088,verbatim,lowercase_nopunct,1159,633,261,265,11839
+Parakeet,4469088,verbatim,verbatim,4081,3552,252,277,11758
+Parakeet,4469088,clean,standard,1696,307,73,1316,10242
+Parakeet,4469088,clean,lowercase_nopunct,2443,388,71,1984,9931
+Parakeet,4469088,clean,verbatim,3624,1567,66,1991,9855
+Parakeet,4470684,verbatim,standard,659,287,233,139,10930
+Parakeet,4470684,verbatim,lowercase_nopunct,817,343,336,138,11564
+Parakeet,4470684,verbatim,verbatim,2631,2115,345,171,11379
+Parakeet,4470684,clean,standard,770,251,115,404,10547
+Parakeet,4470684,clean,lowercase_nopunct,1316,281,81,954,10498
+Parakeet,4470684,clean,verbatim,2324,1243,77,1004,10251
+Parakeet,4483937,verbatim,standard,570,244,225,101,8729
+Parakeet,4483937,verbatim,lowercase_nopunct,677,280,294,103,9113
+Parakeet,4483937,verbatim,verbatim,1974,1575,296,103,9034
+Parakeet,4483937,clean,standard,500,182,74,244,8435
+Parakeet,4483937,clean,lowercase_nopunct,937,210,43,684,8284
+Parakeet,4483937,clean,verbatim,1456,727,42,687,8191
+Parakeet,4474506,verbatim,standard,1058,390,232,436,11627
+Parakeet,4474506,verbatim,lowercase_nopunct,1244,518,251,475,11742
+Parakeet,4474506,verbatim,verbatim,3129,2340,234,555,11525
+Parakeet,4474506,clean,standard,1715,319,184,1212,10803
+Parakeet,4474506,clean,lowercase_nopunct,2220,491,171,1558,10593
+Parakeet,4474506,clean,verbatim,3195,1420,129,1646,10315
+Parakeet,4485192,verbatim,standard,531,245,203,83,9983
+Parakeet,4485192,verbatim,lowercase_nopunct,517,239,198,80,9899
+Parakeet,4485192,verbatim,verbatim,1559,1278,201,80,9779
+Parakeet,4485192,clean,standard,753,200,70,483,9450
+Parakeet,4485192,clean,lowercase_nopunct,815,198,50,567,9268
+Parakeet,4485192,clean,verbatim,1346,711,45,590,9097
+Nemotron,4481952,verbatim,standard,1217,443,395,379,9853
+Nemotron,4481952,verbatim,lowercase_nopunct,1238,529,392,317,10089
+Nemotron,4481952,verbatim,verbatim,2360,1594,391,375,9980
+Nemotron,4481952,clean,standard,1561,349,303,909,9231
+Nemotron,4481952,clean,lowercase_nopunct,1962,441,296,1225,9099
+Nemotron,4481952,clean,verbatim,2641,1043,289,1309,8915
+Nemotron,4482383,verbatim,standard,1240,420,428,392,9810
+Nemotron,4482383,verbatim,lowercase_nopunct,1222,514,407,301,9781
+Nemotron,4482383,verbatim,verbatim,2147,1318,401,428,9516
+Nemotron,4482383,clean,standard,1366,329,256,781,9249
+Nemotron,4482383,clean,lowercase_nopunct,1436,439,233,764,9149
+Nemotron,4482383,clean,verbatim,1991,882,227,882,8886
+Nemotron,4479944,verbatim,standard,4001,2037,1059,905,10896
+Nemotron,4479944,verbatim,lowercase_nopunct,4316,2237,1109,970,11013
+Nemotron,4479944,verbatim,verbatim,4866,2687,1000,1179,10611
+Nemotron,4479944,clean,standard,3987,1872,1010,1105,10647
+Nemotron,4479944,clean,lowercase_nopunct,4267,2049,1029,1189,10718
+Nemotron,4479944,clean,verbatim,4881,2565,939,1377,10356
+Nemotron,4482613,verbatim,standard,1451,679,214,558,9210
+Nemotron,4482613,verbatim,lowercase_nopunct,1543,827,186,530,9488
+Nemotron,4482613,verbatim,verbatim,2586,1737,171,678,9275
+Nemotron,4482613,clean,standard,1419,609,125,685,8994
+Nemotron,4482613,clean,lowercase_nopunct,1746,746,104,896,9042
+Nemotron,4482613,clean,verbatim,2421,1262,104,1055,8823
+Nemotron,4453225,verbatim,standard,1271,539,406,326,11339
+Nemotron,4453225,verbatim,lowercase_nopunct,1456,660,522,274,11452
+Nemotron,4453225,verbatim,verbatim,3204,2356,507,341,11319
+Nemotron,4453225,clean,standard,1346,363,70,913,10416
+Nemotron,4453225,clean,lowercase_nopunct,1660,453,61,1146,10128
+Nemotron,4453225,clean,verbatim,2409,1130,56,1223,9981
+Nemotron,4469088,verbatim,standard,1709,418,968,323,11508
+Nemotron,4469088,verbatim,lowercase_nopunct,1753,550,916,287,11843
+Nemotron,4469088,verbatim,verbatim,3819,2576,911,332,11757
+Nemotron,4469088,clean,standard,2313,256,718,1339,10242
+Nemotron,4469088,clean,lowercase_nopunct,2994,340,687,1967,9934
+Nemotron,4469088,clean,verbatim,3792,1107,682,2003,9854
+Nemotron,4470684,verbatim,standard,1010,330,292,388,10930
+Nemotron,4470684,verbatim,lowercase_nopunct,1171,483,408,280,11573
+Nemotron,4470684,verbatim,verbatim,2794,1947,413,434,11381
+Nemotron,4470684,clean,standard,1094,287,164,643,10547
+Nemotron,4470684,clean,lowercase_nopunct,1627,386,147,1094,10504
+Nemotron,4470684,clean,verbatim,2616,1209,142,1265,10254
+Nemotron,4483937,verbatim,standard,1276,529,472,275,8729
+Nemotron,4483937,verbatim,lowercase_nopunct,1442,636,569,237,9125
+Nemotron,4483937,verbatim,verbatim,2391,1540,558,293,9045
+Nemotron,4483937,clean,standard,1301,466,369,466,8435
+Nemotron,4483937,clean,lowercase_nopunct,1765,544,360,861,8294
+Nemotron,4483937,clean,verbatim,2409,1132,355,922,8205
+Nemotron,4474506,verbatim,standard,1194,403,175,616,11627
+Nemotron,4474506,verbatim,lowercase_nopunct,1272,534,194,544,11736
+Nemotron,4474506,verbatim,verbatim,2394,1515,197,682,11518
+Nemotron,4474506,clean,standard,1890,353,136,1401,10803
+Nemotron,4474506,clean,lowercase_nopunct,2296,509,135,1652,10589
+Nemotron,4474506,clean,verbatim,3197,1264,128,1805,10322
+Nemotron,4485192,verbatim,standard,868,313,213,342,9983
+Nemotron,4485192,verbatim,lowercase_nopunct,902,391,251,260,9927
+Nemotron,4485192,verbatim,verbatim,1839,1226,248,365,9793
+Nemotron,4485192,clean,standard,1091,265,82,744,9450
+Nemotron,4485192,clean,lowercase_nopunct,1184,362,89,733,9291
+Nemotron,4485192,clean,verbatim,1837,900,75,862,9100
+Nemotron-clean,4481952,verbatim,standard,1411,408,724,279,9853
+Nemotron-clean,4481952,verbatim,lowercase_nopunct,1839,481,1104,254,10090
+Nemotron-clean,4481952,verbatim,verbatim,2615,1253,1097,265,9974
+Nemotron-clean,4481952,clean,standard,1011,306,264,441,9231
+Nemotron-clean,4481952,clean,lowercase_nopunct,992,338,249,405,9098
+Nemotron-clean,4481952,clean,verbatim,1589,903,241,445,8913
+Nemotron-clean,4482383,verbatim,standard,1255,422,486,347,9810
+Nemotron-clean,4482383,verbatim,lowercase_nopunct,1334,517,559,258,9779
+Nemotron-clean,4482383,verbatim,verbatim,2022,1087,547,388,9514
+Nemotron-clean,4482383,clean,standard,957,327,104,526,9249
+Nemotron-clean,4482383,clean,lowercase_nopunct,954,443,89,422,9147
+Nemotron-clean,4482383,clean,verbatim,1479,833,90,556,8885
+Nemotron-clean,4479944,verbatim,standard,1830,793,245,792,10896
+Nemotron-clean,4479944,verbatim,lowercase_nopunct,1811,998,257,556,11010
+Nemotron-clean,4479944,verbatim,verbatim,2581,1510,243,828,10609
+Nemotron-clean,4479944,clean,standard,1837,611,215,1011,10647
+Nemotron-clean,4479944,clean,lowercase_nopunct,1792,792,201,799,10714
+Nemotron-clean,4479944,clean,verbatim,2626,1379,200,1047,10353
+Nemotron-clean,4482613,verbatim,standard,1574,663,386,525,9210
+Nemotron-clean,4482613,verbatim,lowercase_nopunct,1793,794,598,401,9488
+Nemotron-clean,4482613,verbatim,verbatim,2663,1560,566,537,9273
+Nemotron-clean,4482613,clean,standard,1379,602,211,566,8994
+Nemotron-clean,4482613,clean,lowercase_nopunct,1361,715,198,448,9042
+Nemotron-clean,4482613,clean,verbatim,1959,1167,190,602,8825
+Nemotron-clean,4453225,verbatim,standard,1604,508,819,277,11339
+Nemotron-clean,4453225,verbatim,lowercase_nopunct,2080,613,1236,231,11452
+Nemotron-clean,4453225,verbatim,verbatim,3324,1860,1199,265,11311
+Nemotron-clean,4453225,clean,standard,890,359,75,456,10416
+Nemotron-clean,4453225,clean,lowercase_nopunct,902,438,68,396,10132
+Nemotron-clean,4453225,clean,verbatim,1551,1035,59,457,9981
+Nemotron-clean,4469088,verbatim,standard,2485,421,1839,225,11508
+Nemotron-clean,4469088,verbatim,lowercase_nopunct,3152,535,2441,176,11845
+Nemotron-clean,4469088,verbatim,verbatim,4298,1695,2413,190,11756
+Nemotron-clean,4469088,clean,standard,1627,263,856,508,10242
+Nemotron-clean,4469088,clean,lowercase_nopunct,1621,320,829,472,9938
+Nemotron-clean,4469088,clean,verbatim,2287,962,825,500,9858
+Nemotron-clean,4470684,verbatim,standard,1094,305,494,295,10930
+Nemotron-clean,4470684,verbatim,lowercase_nopunct,1754,436,1140,178,11572
+Nemotron-clean,4470684,verbatim,verbatim,2788,1377,1131,280,11381
+Nemotron-clean,4470684,clean,standard,772,258,165,349,10547
+Nemotron-clean,4470684,clean,lowercase_nopunct,752,339,152,261,10507
+Nemotron-clean,4470684,clean,verbatim,1567,1029,145,393,10258
+Nemotron-clean,4483937,verbatim,standard,1588,254,1085,249,8729
+Nemotron-clean,4483937,verbatim,lowercase_nopunct,2133,363,1587,183,9116
+Nemotron-clean,4483937,verbatim,verbatim,2895,1097,1572,226,9044
+Nemotron-clean,4483937,clean,standard,1311,203,825,283,8435
+Nemotron-clean,4483937,clean,lowercase_nopunct,1297,270,799,228,8285
+Nemotron-clean,4483937,clean,verbatim,1722,641,797,284,8204
+Nemotron-clean,4474506,verbatim,standard,1251,371,511,369,11627
+Nemotron-clean,4474506,verbatim,lowercase_nopunct,1604,472,861,271,11737
+Nemotron-clean,4474506,verbatim,verbatim,2607,1439,862,306,11508
+Nemotron-clean,4474506,clean,standard,1330,322,163,845,10803
+Nemotron-clean,4474506,clean,lowercase_nopunct,1305,403,163,739,10591
+Nemotron-clean,4474506,clean,verbatim,2137,1174,164,799,10320
+Nemotron-clean,4485192,verbatim,standard,1099,276,578,245,9983
+Nemotron-clean,4485192,verbatim,lowercase_nopunct,1235,354,694,187,9927
+Nemotron-clean,4485192,verbatim,verbatim,1960,1025,679,256,9795
+Nemotron-clean,4485192,clean,standard,870,228,221,421,9450
+Nemotron-clean,4485192,clean,lowercase_nopunct,906,313,231,362,9289
+Nemotron-clean,4485192,clean,verbatim,1451,784,210,457,9100
+Clean transcriber,4481952,verbatim,standard,1140,270,746,124,9853
+Clean transcriber,4481952,verbatim,lowercase_nopunct,1567,301,1140,126,10086
+Clean transcriber,4481952,verbatim,verbatim,2322,1059,1149,114,9938
+Clean transcriber,4481952,clean,standard,0,0,0,0,9231
+Clean transcriber,4481952,clean,lowercase_nopunct,0,0,0,0,9105
+Clean transcriber,4481952,clean,verbatim,0,0,0,0,8915
+Clean transcriber,4482383,verbatim,standard,952,287,613,52,9810
+Clean transcriber,4482383,verbatim,lowercase_nopunct,1015,277,687,51,9783
+Clean transcriber,4482383,verbatim,verbatim,1692,941,688,63,9508
+Clean transcriber,4482383,clean,standard,0,0,0,0,9249
+Clean transcriber,4482383,clean,lowercase_nopunct,0,0,0,0,9154
+Clean transcriber,4482383,clean,verbatim,0,0,0,0,8895
+Clean transcriber,4479944,verbatim,standard,1091,510,415,166,10896
+Clean transcriber,4479944,verbatim,lowercase_nopunct,1067,513,423,131,11009
+Clean transcriber,4479944,verbatim,verbatim,1834,1260,416,158,10602
+Clean transcriber,4479944,clean,standard,0,0,0,0,10647
+Clean transcriber,4479944,clean,lowercase_nopunct,0,0,0,0,10729
+Clean transcriber,4479944,clean,verbatim,0,0,0,0,10362
+Clean transcriber,4482613,verbatim,standard,735,285,333,117,9210
+Clean transcriber,4482613,verbatim,lowercase_nopunct,991,356,550,85,9492
+Clean transcriber,4482613,verbatim,verbatim,1658,1043,532,83,9267
+Clean transcriber,4482613,clean,standard,0,0,0,0,8994
+Clean transcriber,4482613,clean,lowercase_nopunct,0,0,0,0,9060
+Clean transcriber,4482613,clean,verbatim,0,0,0,0,8836
+Clean transcriber,4453225,verbatim,standard,1604,421,1053,130,11339
+Clean transcriber,4453225,verbatim,lowercase_nopunct,2099,497,1471,131,11453
+Clean transcriber,4453225,verbatim,verbatim,3377,1781,1466,130,11300
+Clean transcriber,4453225,clean,standard,0,0,0,0,10416
+Clean transcriber,4453225,clean,lowercase_nopunct,0,0,0,0,10134
+Clean transcriber,4453225,clean,verbatim,0,0,0,0,9983
+Clean transcriber,4469088,verbatim,standard,1684,260,1345,79,11508
+Clean transcriber,4469088,verbatim,lowercase_nopunct,2400,351,1978,71,11844
+Clean transcriber,4469088,verbatim,verbatim,3636,1602,1966,68,11750
+Clean transcriber,4469088,clean,standard,0,0,0,0,10242
+Clean transcriber,4469088,clean,lowercase_nopunct,0,0,0,0,9940
+Clean transcriber,4469088,clean,verbatim,0,0,0,0,9859
+Clean transcriber,4470684,verbatim,standard,685,174,447,64,10930
+Clean transcriber,4470684,verbatim,lowercase_nopunct,1363,208,1113,42,11574
+Clean transcriber,4470684,verbatim,verbatim,2562,1390,1138,34,11350
+Clean transcriber,4470684,clean,standard,0,0,0,0,10547
+Clean transcriber,4470684,clean,lowercase_nopunct,0,0,0,0,10514
+Clean transcriber,4470684,clean,verbatim,0,0,0,0,10259
+Clean transcriber,4483937,verbatim,standard,538,140,346,52,8729
+Clean transcriber,4483937,verbatim,lowercase_nopunct,1110,180,881,49,9128
+Clean transcriber,4483937,verbatim,verbatim,1942,1009,883,50,9037
+Clean transcriber,4483937,clean,standard,0,0,0,0,8435
+Clean transcriber,4483937,clean,lowercase_nopunct,0,0,0,0,8299
+Clean transcriber,4483937,clean,verbatim,0,0,0,0,8205
+Clean transcriber,4474506,verbatim,standard,1305,211,959,135,11627
+Clean transcriber,4474506,verbatim,lowercase_nopunct,1706,268,1303,135,11752
+Clean transcriber,4474506,verbatim,verbatim,2618,1195,1309,114,11512
+Clean transcriber,4474506,clean,standard,0,0,0,0,10803
+Clean transcriber,4474506,clean,lowercase_nopunct,0,0,0,0,10609
+Clean transcriber,4474506,clean,verbatim,0,0,0,0,10325
+Clean transcriber,4485192,verbatim,standard,756,135,577,44,9983
+Clean transcriber,4485192,verbatim,lowercase_nopunct,885,166,676,43,9919
+Clean transcriber,4485192,verbatim,verbatim,1620,889,701,30,9768
+Clean transcriber,4485192,clean,standard,0,0,0,0,9450
+Clean transcriber,4485192,clean,lowercase_nopunct,0,0,0,0,9293
+Clean transcriber,4485192,clean,verbatim,0,0,0,0,9102

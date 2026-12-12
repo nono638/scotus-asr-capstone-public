@@ -1,0 +1,61 @@
+{
+ "features": [
+  "gap",
+  "groups",
+  "wrote_nothing",
+  "by_qwen3",
+  "by_whisper",
+  "by_parakeet",
+  "by_nemotron",
+  "backers",
+  "biggest_rival",
+  "is_nothing",
+  "words",
+  "letters",
+  "digit",
+  "common",
+  "like_qwen3",
+  "qwen3_letters",
+  "qwen3_common",
+  "near_whisper",
+  "near_parakeet",
+  "near_nemotron",
+  "backers_near",
+  "near_disputed",
+  "near_gaps",
+  "rate"
+ ],
+ "trained_on": "Supreme Court explore half",
+ "recordings": 130,
+ "candidates": 261399,
+ "seed": 1201,
+ "model": {
+  "name": "forest min_samples_leaf=50",
+  "family": "forest",
+  "setting": {
+   "min_samples_leaf": 50
+  },
+  "margin": 0.0,
+  "cross_validated_error_rate": 3.6797382756093215,
+  "file": "model.joblib",
+  "in_repository": false,
+  "sha256": "4f17c071f1a93017a1f7f9b4e8d364155024356bce621da9c37597b4901760cd",
+  "megabytes": 34.34,
+  "explore_predictions_sha256": "018ef690c8ebac052b162ac477806262af7ea25125d70aa66b788f4d8aa569b0"
+ },
+ "tree": {
+  "name": "tree max_depth=4",
+  "family": "tree",
+  "setting": {
+   "max_depth": 4
+  },
+  "margin": 0.0,
+  "cross_validated_error_rate": 3.763992684963997,
+  "file": "tree.joblib",
+  "in_repository": true,
+  "sha256": "28643026aa4f19b380684b9ad6164a59168e17675344bc6c7fdc926b4066422d",
+  "megabytes": 0.0,
+  "explore_predictions_sha256": "097e546ade4c0f6188048e4bac9ef16175ab2d71cc21d4a73c463f46d77b2ccb"
+ },
+ "word_counts_sha256": "4e1fab322797f97cca910455da9ed3e8ce079680a4cab5d7cda773c23ba83452"
+}

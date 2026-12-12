@@ -1,0 +1,5 @@
+factors,log_loss,within_one,same_level,auc_serious
+the frozen model's factors,0.7754,0.9581,0.6615,0.7455
+with MiniCheck added,0.7315,0.9657,0.6897,0.8604
+"with MiniCheck, without the embedding distances",0.7324,0.9679,0.6954,0.8636
+MiniCheck's three scores alone,0.859,0.922,0.6342,0.7181

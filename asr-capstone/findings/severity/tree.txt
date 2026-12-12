@@ -1,0 +1,43 @@
+|--- words swapped <= 0.50
+|   |--- content words missing <= 0.50
+|   |   |--- passage distance <= 0.02
+|   |   |   |--- sentence distance <= 0.01
+|   |   |   |   |--- class: 0
+|   |   |   |--- sentence distance >  0.01
+|   |   |   |   |--- class: 0
+|   |   |--- passage distance >  0.02
+|   |   |   |--- length of the sentence <= 1.50
+|   |   |   |   |--- class: 0
+|   |   |   |--- length of the sentence >  1.50
+|   |   |   |   |--- class: 0
+|   |--- content words missing >  0.50
+|   |   |--- Supreme Court <= 0.50
+|   |   |   |--- words missing <= 2.50
+|   |   |   |   |--- class: 0
+|   |   |   |--- words missing >  2.50
+|   |   |   |   |--- class: 2
+|   |   |--- Supreme Court >  0.50
+|   |   |   |--- class: 1
+|--- words swapped >  0.50
+|   |--- sentence distance <= 0.06
+|   |   |--- length of the sentence <= 20.50
+|   |   |   |--- sentence distance <= 0.03
+|   |   |   |   |--- class: 0
+|   |   |   |--- sentence distance >  0.03
+|   |   |   |   |--- class: 0
+|   |   |--- length of the sentence >  20.50
+|   |   |   |--- sentence distance <= 0.02
+|   |   |   |   |--- class: 0
+|   |   |   |--- sentence distance >  0.02
+|   |   |   |   |--- class: 1
+|   |--- sentence distance >  0.06
+|   |   |--- words swapped <= 1.50
+|   |   |   |--- sentence distance <= 0.17
+|   |   |   |   |--- class: 1
+|   |   |   |--- sentence distance >  0.17
+|   |   |   |   |--- class: 1
+|   |   |--- words swapped >  1.50
+|   |   |   |--- content words missing <= 0.50
+|   |   |   |   |--- class: 1
+|   |   |   |--- content words missing >  0.50
+|   |   |   |   |--- class: 3

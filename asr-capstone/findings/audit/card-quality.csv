@@ -1,0 +1,72 @@
+corpus,section,recording,engine,title,where,speech_dbfs,gain_db,other_differences,reference_words,shown,why_not
+scotus,opposite,09-1233,Whisper,The court reporter wrote “wouldn't”; Whisper wrote “would”,"Schwarzenegger v Plata, No. 09-1233, 2010 term, 1:12:19 into the recording",-25.3,3.9,0.13,54,yes,
+scotus,opposite,16-1495,Qwen3,The court reporter wrote “can't”; Qwen3 wrote “can”,"City of Hays v Vogt, No. 16-1495, 2017 term, 3:41 into the recording",-23.2,2.2,0.083,48,yes,
+scotus,opposite,09-1272,Parakeet,The court reporter wrote “can't just”; Parakeet wrote “can”,"Kentucky v King, No. 09-1272, 2010 term, 13:40 into the recording",-20.2,0.0,0.173,52,yes,
+scotus,opposite,24-1063,Parakeet,The court reporter wrote “can't”; Parakeet wrote “can”,"Hunter v United States, No. 24-1063, 2025 term, 32:38 into the recording",-23.8,3.6,0.016,62,yes,
+scotus,opposite,09-400,Qwen3,The court reporter wrote “not”; Qwen3 wrote nothing there,"Staub v Proctor Hospital, No. 09-400, 2010 term, 14:22 into the recording",-23.5,3.3,0.064,47,yes,
+scotus,opposite,16-1454,Whisper,The court reporter wrote “interbrand”; Whisper wrote “intra-brand”,"Ohio v American Express Co, No. 16-1454, 2017 term, 5:10 into the recording",-23.2,3.0,0.018,56,yes,
+scotus,opposite,16-1067,Nemotron,The court reporter wrote “aren't”; Nemotron wrote “are”,"Murphy v Smith, No. 16-1067, 2017 term, 50:58 into the recording",-26.2,3.6,0.02,49,yes,
+scotus,opposite,20-603,Nemotron,The court reporter wrote “can't”; Nemotron wrote “can”,"Torres v Texas Dept of Public Safety, No. 20-603, 2021 term, 14:38 into the recording",-20.4,0.0,0.061,49,yes,
+scotus,opposite,09-1403,Whisper,"The court reporter wrote “can't”; Whisper wrote “can,”","Erica P John Fund Inc v Halliburton Co, No. 09-1403, 2010 term, 8:45 into the recording",-26.9,5.8,0.062,32,yes,
+scotus,fact,08-1314,Whisper,The court reporter wrote “always”; Whisper wrote “only”,"Williamson v Mazda Motor of America Inc, No. 08-1314, 2010 term, 34:19 into the recording",-20.1,-0.1,0.0,52,yes,
+scotus,fact,24-1238,Qwen3,The court reporter wrote “intrastate”; Qwen3 wrote “interstate”,"Montgomery v Caribe Transport II LLC, No. 24-1238, 2025 term, 21:19 into the recording",-25.0,4.5,0.024,82,yes,
+scotus,fact,20-807,Qwen3,The court reporter wrote “intrastate”; Qwen3 wrote “interstate”,"LeDure v Union Pacific Railroad Co, No. 20-807, 2021 term, 1:21:10 into the recording",-23.2,1.4,0.038,78,yes,
+scotus,fact,24-935,Qwen3,The court reporter wrote “intrastate”; Qwen3 wrote “interstate”,"Flowers Foods Inc v Brock, No. 24-935, 2025 term, 37:58 into the recording",-18.4,-2.7,0.015,68,yes,
+scotus,fact,16-285,Parakeet,The court reporter wrote “concerted”; Parakeet wrote “conservative”,"Epic Systems Corp v Lewis, No. 16-285, 2017 term, 20:11 into the recording",-19.8,-0.5,0.088,68,yes,
+scotus,fact,10-277,Nemotron,"The court reporter wrote “thrived.”; Nemotron wrote “were fired,”","Wal Mart Stores Inc v Dukes, No. 10-277, 2010 term, 59:38 into the recording",-20.0,-0.1,0.065,46,yes,
+scotus,fact,20-1088,Whisper,The court reporter wrote “a tax”; Whisper wrote “attacks”,"Carson v Makin, No. 20-1088, 2021 term, 1:36:59 into the recording",-18.2,-3.3,0.077,65,yes,
+scotus,fact,10-179,Parakeet,The court reporter wrote “core”; Parakeet wrote “court”,"Stern v Marshall, No. 10-179, 2010 term, 13:14 into the recording",-22.4,2.8,0.0,18,yes,
+scotus,invented,24-758,Parakeet,"Parakeet wrote “of the question?” in a pause, where the court reporter wrote nothing","GEO Group Inc v Menocal, No. 24-758, 2025 term, 52:44 into the recording",-15.5,-3.8,0.0,44,yes,
+scotus,invented,16-1435,Parakeet,"Parakeet wrote “to be a question?” in a pause, where the court reporter wrote nothing","Minnesota Voters Alliance v Mansky, No. 16-1435, 2017 term, 54:37 into the recording",-26.2,4.6,0.167,42,yes,
+scotus,invented,20-1114,Parakeet,"Parakeet wrote “the United States.” in a pause, where the court reporter wrote nothing","American Hospital Assn v Becerra, No. 20-1114, 2021 term, 38:41 into the recording",-17.8,-2.1,0.0,36,yes,
+edacc,opposite,EDACC-C50,Granite,The transcriber wrote “DON'T”; Granite wrote nothing there,"EdAcc conversation EDACC-C50 (dev split), 7:07 into the recording",-24.1,3.3,0.611,72,no,too many other differences (61% of 72 reference words besides its own error)
+edacc,opposite,EDACC-C63,Whisper,The transcriber wrote “SHOULD”; Whisper wrote “shouldn't”,"EdAcc conversation EDACC-C63 (test split), 1:51 into the recording",-26.6,6.2,0.076,79,yes,
+edacc,opposite,EDACC-C35_P1,Canary,The transcriber wrote “CAN'T”; Canary wrote “can”,"EdAcc conversation EDACC-C35_P1 (test split), 8:32 into the recording",-22.3,2.2,0.061,49,yes,
+edacc,opposite,EDACC-C13,Canary,The transcriber wrote “NOW”; Canary wrote “not”,"EdAcc conversation EDACC-C13 (dev split), 16:30 into the recording",-23.2,3.3,0.17,53,yes,
+edacc,opposite,EDACC-C50,Qwen3,The transcriber wrote “DON'T”; Qwen3 wrote nothing there,"EdAcc conversation EDACC-C50 (dev split), 21:18 into the recording",-27.5,6.2,0.039,51,yes,
+edacc,opposite,EDACC-C09,Granite,The transcriber wrote “DIDN'T”; Granite wrote nothing there,"EdAcc conversation EDACC-C09 (dev split), 12:17 into the recording",-22.0,1.5,0.104,67,yes,
+edacc,opposite,EDACC-C29_P2,Parakeet,The transcriber wrote “DIDN'T”; Parakeet wrote “did”,"EdAcc conversation EDACC-C29_P2 (test split), 1:36 into the recording",-24.1,3.4,0.265,68,yes,
+edacc,opposite,EDACC-C33_P1,Qwen3,The transcriber wrote “ISN'T”; Qwen3 wrote “is”,"EdAcc conversation EDACC-C33_P1 (dev split), 12:56 into the recording",-24.5,2.7,0.339,56,no,too many other differences (34% of 56 reference words besides its own error)
+edacc,opposite,EDACC-C23_P2,Canary,The transcriber wrote “ANOTHER”; Canary wrote “not a”,"EdAcc conversation EDACC-C23_P2 (dev split), 19:25 into the recording",-21.6,1.2,0.111,54,yes,
+edacc,opposite,EDACC-C31_P2,Nemotron,The transcriber wrote “CAN'T”; Nemotron wrote “can”,"EdAcc conversation EDACC-C31_P2 (test split), 30:35 into the recording",-24.4,2.7,0.111,45,yes,
+edacc,fact,EDACC-C61,Canary,The transcriber wrote “QUARTER TO ELEVEN”; Canary wrote “11:45”,"EdAcc conversation EDACC-C61 (dev split), 25:35 into the recording",-25.1,4.7,0.145,69,yes,
+edacc,fact,EDACC-C53,Qwen3,The transcriber wrote “SAW”; Qwen3 wrote “thought”,"EdAcc conversation EDACC-C53 (dev split), 6:50 into the recording",-23.3,3.0,0.036,55,yes,
+edacc,fact,EDACC-C55,Whisper,The transcriber wrote “MUSLIM”; Whisper wrote “missing”,"EdAcc conversation EDACC-C55 (dev split), 4:33 into the recording",-22.7,3.4,0.043,46,yes,
+edacc,fact,EDACC-C45,Whisper,The transcriber wrote “NOT THERE”; Whisper wrote “more”,"EdAcc conversation EDACC-C45 (test split), 8:16 into the recording",-23.9,4.0,0.222,27,yes,
+edacc,fact,EDACC-C30,Parakeet,"The transcriber wrote “AN OTTER”; Parakeet wrote “another,”","EdAcc conversation EDACC-C30 (dev split), 16:12 into the recording",-22.5,2.1,0.102,49,yes,
+edacc,fact,EDACC-C06,Granite,The transcriber wrote “ARE NOT”; Granite wrote “adult”,"EdAcc conversation EDACC-C06 (dev split), 12:20 into the recording",-21.5,0.1,0.194,67,yes,
+edacc,fact,EDACC-C18,Nemotron,The transcriber wrote “FIFTEEN”; Nemotron wrote “fifty”,"EdAcc conversation EDACC-C18 (dev split), 13:21 into the recording",-22.2,2.2,0.2,40,yes,
+edacc,fact,EDACC-C48,Granite,The transcriber wrote “NINE BUT”; Granite wrote “10.”,"EdAcc conversation EDACC-C48 (test split), 6:49 into the recording",-21.7,1.5,0.176,85,yes,
+edacc,fact,EDACC-C57_P2,Parakeet,The transcriber wrote “NOT ANSWERING”; Parakeet wrote “requesting”,"EdAcc conversation EDACC-C57_P2 (test split), 30:20 into the recording",-24.3,4.4,0.179,56,yes,
+edacc,fact,EDACC-C08,Canary,"The transcriber wrote “INSANE”; Canary wrote “be the same,”","EdAcc conversation EDACC-C08 (test split), 15:41 into the recording",-23.4,2.9,0.137,51,yes,
+edacc,fact,EDACC-C32_P2,Canary,The transcriber wrote “FIFTY”; Canary wrote “15”,"EdAcc conversation EDACC-C32_P2 (dev split), 18:08 into the recording",-27.1,6.5,0.2,20,yes,
+coraal,opposite,DCB_se1_ag1_m_01_1,Whisper,The research assistant wrote “shouldn't”; Whisper wrote “should”,"Washington DC interview DCB_se1_ag1_m_01_1, 1:11 into the recording",-58.6,22.7,0.182,33,no,too quiet to hear (-58.6 dBFS speech; needs -42 or louder)
+coraal,opposite,PRV_se0_ag3_f_03_1,Qwen3,The research assistant wrote “can't”; Qwen3 wrote “can”,"Princeville interview PRV_se0_ag3_f_03_1, 6:26 into the recording",-32.6,12.1,0.312,64,yes,
+coraal,opposite,ROC_se0_ag1_f_02_1,Qwen3,The research assistant wrote “don't”; Qwen3 wrote nothing there,"Rochester interview ROC_se0_ag1_f_02_1, 36:08 into the recording",-37.9,17.8,0.085,47,yes,
+coraal,opposite,DCB_se1_ag1_f_02_1,Whisper,The research assistant wrote “haven't”; Whisper wrote “have”,"Washington DC interview DCB_se1_ag1_f_02_1, 30:34 into the recording",-38.9,16.9,0.057,35,yes,
+coraal,opposite,ROC_se0_ag2_f_04_1,Whisper,The research assistant wrote “did”; Whisper wrote “didn't”,"Rochester interview ROC_se0_ag2_f_04_1, 14:25 into the recording",-35.7,16.1,0.078,77,yes,
+coraal,opposite,PRV_se0_ag3_m_02_1,Qwen3,The research assistant wrote “won't”; Qwen3 wrote “want to”,"Princeville interview PRV_se0_ag3_m_02_1, 10:30 into the recording",-33.2,12.6,0.2,80,yes,
+coraal,opposite,DCA_se2_ag1_m_05_1,Nemotron,The research assistant wrote “wouldn't”; Nemotron wrote “would”,"Washington DC 1968 interview DCA_se2_ag1_m_05_1, 30:22 into the recording",-31.4,11.1,0.327,55,yes,
+coraal,fact,PRV_se0_ag2_f_02_2,Parakeet,The research assistant wrote “lived”; Parakeet wrote “left”,"Princeville interview PRV_se0_ag2_f_02_2, 0:58 into the recording",-31.8,11.3,0.229,70,yes,
+coraal,fact,PRV_se0_ag1_f_01_1,Qwen3,The research assistant wrote “feet.”; Qwen3 wrote “face.”,"Princeville interview PRV_se0_ag1_f_01_1, 11:20 into the recording",-34.2,14.5,0.09,67,yes,
+coraal,fact,DCA_se1_ag1_m_02_1,Qwen3,The research assistant wrote “rob”; Qwen3 wrote “ride”,"Washington DC 1968 interview DCA_se1_ag1_m_02_1, 6:51 into the recording",-27.0,7.4,0.121,58,yes,
+coraal,fact,DCA_se1_ag1_m_08_1,Qwen3,The research assistant wrote “care.”; Qwen3 wrote “kill.”,"Washington DC 1968 interview DCA_se1_ag1_m_08_1, 5:27 into the recording",-29.5,9.4,0.091,55,yes,
+coraal,fact,LES_se0_ag2_f_01_2,Parakeet,The research assistant wrote “forty-five”; Parakeet wrote “five”,"Lower East Side interview LES_se0_ag2_f_01_2, 17:48 into the recording",-35.4,14.8,0.094,53,yes,
+coraal,fact,DCB_se3_ag3_m_02_1,Whisper,The research assistant wrote “not your”; Whisper wrote “a natural”,"Washington DC interview DCB_se3_ag3_m_02_1, 49:45 into the recording",-40.6,18.9,0.113,53,yes,
+coraal,fact,DCB_se1_ag1_f_03_1,Nemotron,The research assistant wrote “I'm on”; Nemotron wrote “I don't want”,"Washington DC interview DCB_se1_ag1_f_03_1, 38:23 into the recording",-36.8,17.8,0.185,54,yes,
+coraal,fact,DCB_se1_ag2_m_01_1,Nemotron,"The research assistant wrote “hands down.”; Nemotron wrote “can't stand,”","Washington DC interview DCB_se1_ag2_m_01_1, 38:53 into the recording",-41.6,21.5,0.053,76,yes,
+coraal,fact,DTA_se2_ag4_f_01_1,Nemotron,The research assistant wrote “kill”; Nemotron wrote “care”,"Detroit interview DTA_se2_ag4_f_01_1, 35:14 into the recording",-37.2,15.6,0.123,65,yes,
+coraal,invented,ATL_se0_ag1_m_01_1,Parakeet,"Parakeet wrote “my girl been through summer.” in a pause, where the research assistant wrote nothing","Atlanta interview ATL_se0_ag1_m_01_1, 16:02 into the recording",-31.3,11.1,0.231,39,yes,
+coraal,invented,DTA_se3_ag1_m_02_1,Parakeet,"Parakeet wrote “to New York?” in a pause, where the research assistant wrote nothing","Detroit interview DTA_se3_ag1_m_02_1, 30:26 into the recording",-39.2,18.7,0.019,53,yes,
+coraal,edits,ROC_se0_ag1_m_02_1,Whisper,The research assistant wrote “we be”; Whisper wrote “we'd be”,"Rochester interview ROC_se0_ag1_m_02_1, 0:45 into the recording",-37.3,16.9,0.257,70,yes,
+coraal,edits,PRV_se0_ag2_m_02_1,Parakeet,The research assistant wrote “we was”; Parakeet wrote “we were”,"Princeville interview PRV_se0_ag2_m_02_1, 19:59 into the recording",-31.7,12.0,0.132,53,yes,
+coraal,edits,PRV_se0_ag2_f_02_2,Whisper,The research assistant wrote “he go”; Whisper wrote “he goes”,"Princeville interview PRV_se0_ag2_f_02_2, 6:31 into the recording",-39.4,18.2,0.366,41,no,too many other differences (37% of 41 reference words besides its own error)
+coraal,edits,DTA_se1_ag3_m_01_1,Nemotron,The research assistant wrote “wasn't no”; Nemotron wrote “no infection”,"Detroit interview DTA_se1_ag3_m_01_1, 8:06 into the recording",-39.4,18.0,0.188,64,yes,
+earnings22,opposite,4468679,Parakeet,Rev’s transcriber wrote “can't”; Parakeet wrote “can”,"Earnings call 4468679 (Spanish/Portuguese region), 4:35 into the recording",,,0.091,22,no,no audio
+earnings22,opposite,4483733,Parakeet,Rev’s transcriber wrote “can't”; Parakeet wrote “can”,"Earnings call 4483733 (Germanic region), 1:25:01 into the recording",,,0.163,43,no,no audio
+earnings22,opposite,4466718,Parakeet,Rev’s transcriber wrote “can”; Parakeet wrote “can't”,"Earnings call 4466718 (Spanish/Portuguese region), 1:20:24 into the recording",,,0.132,38,no,no audio
+earnings22,opposite,4471606,Qwen3,Rev’s transcriber wrote “not”; Qwen3 wrote “now”,"Earnings call 4471606 (Asian region), 49:40 into the recording",,,0.178,45,no,no audio
+earnings22,fact,4468647,Parakeet,Rev’s transcriber wrote “130”; Parakeet wrote “on thirty”,"Earnings call 4468647 (Other Romance region), 17:05 into the recording",,,0.263,57,no,no audio
+earnings22,fact,4468919,Parakeet,Rev’s transcriber wrote “third”; Parakeet wrote “first”,"Earnings call 4468919 (Spanish/Portuguese region), 9:25 into the recording",,,0.312,32,no,no audio
+earnings22,fact,4482609,Qwen3,"Rev’s transcriber wrote “The merger,”; Qwen3 wrote “Deleveraging”","Earnings call 4482609 (Spanish/Portuguese region), 4:26 into the recording",,,0.049,41,no,no audio
+earnings22,fact,4482613,Whisper,Rev’s transcriber wrote “board matter.”; Whisper wrote “bold measure”,"Earnings call 4482613 (Asian region), 40:49 into the recording",,,0.083,36,no,no audio

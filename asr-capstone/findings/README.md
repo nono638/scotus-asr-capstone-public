@@ -7,6 +7,104 @@ because a run saves a word-timed transcription per case and that comes to
 gigabytes. But the tables those runs produce are small — a few hundred kilobytes
 for everything here — and they are the point of the exercise, so they stay.
 
+Two kinds of folder sit here. The `run-...` folders hold one run's tables each, and the
+rest of this file is mostly about them. The named folders hold one question's results each.
+
+## What is in each folder
+
+Nearly every named folder has its own `README.md` with the question, the tool that made it,
+the result and the cautions. Read that first; this table only says which folder to open. A
+new folder gets a `README.md` of its own and a line here (`pipeline/tests/test_repo_map.py`
+fails when a folder is missing from this file).
+
+**Error rates, by data set and by scoring rule**
+
+| Folder | What it holds |
+|---|---|
+| `run-...` (13 folders) | One run's tables: see "Which run is which" below. The early Supreme Court work, seven engines on OT2017. |
+| `corpus/` | How much audio and record each Supreme Court term holds, and what the two October record fixes changed. |
+| `edacc/` | EdAcc, the first data set after the Supreme Court: error rates, speeds and the comparison across engines. |
+| `coraal/`, `earnings22/` | CORAAL and Earnings-22: error rates by engine, by part and by recording (`tools/benchmark_tables.py`). Earnings-22 also has each engine against two human references. |
+| `harmonise/` | Before and after the October scoring fixes (described below). |
+| `numbers/` | Before and after a fourth rule that compares numbers as numbers. |
+| `set-aside/` | How much leaving out the stretches a reference marks as unscorable moves each error rate (`tools/measure_set_aside.py`). |
+| `normalizer/` | Where OpenAI's normalizer counts the same words as an error. |
+| `flip/` | The winner depends on the scoring rule, argument by argument (Figure 1). |
+| `nemotron/`, `with-nemotron/` | Nemotron, the engine run on rented cards; and the failure searches with it added (superseded once it joined the main line-up). |
+| `models/` | The engines as their makers describe them: the fact sheet behind the site's Models page. |
+| `experiment-conditioning/` | Whisper with its own previous output fed back in (20 September): the hypothesis was wrong. |
+
+**Engines compared with each other**
+
+| Folder | What it holds |
+|---|---|
+| `crowd/` | Every engine lined up word by word: what all hear, what all miss, whether a vote helps (described below). |
+| `error-model/` | Which words go wrong: the conditions around a word explain more than the engine does. |
+| `combine/` | Hypotheses 8 to 12: several engines combined, and what their disagreement shows. |
+| `panel/` | One fixed set of short clips that every engine transcribes. |
+
+**Failures, and what AI judges say about them**
+
+| Folder | What it holds |
+|---|---|
+| `failures/` | The five searches: meaning changes, invented words, edits, skips, breakdowns. |
+| `invented-words/` | Words an engine wrote where nobody said anything, including Parakeet's stray speaker names. |
+| `smoothing/` | Does a strong language model "smooth" what was said? |
+| `typos/` | Likely typos in the human records. |
+| `judge/` | The language-model judges on the failure cases: their answers, the samples, the checks on the judges. |
+| `context-judge/` | How far the surrounding text alone settles a disputed spot. |
+| `semantic/` | How far each engine moves the meaning of a sentence, by embedding distance. |
+| `severity/` | How serious the errors are: two measures beside word error rate, and Noah's 100 held-out sentences. |
+| `error-meaning/` | Do the record's errors change the meaning less than the engines' do? |
+| `llm-format/` | A local language model fixing the formatting (described below). |
+
+**Hypothesis tests** (plans in `../hypothesis-tests.md`, written before anything was counted)
+
+| Folder | What it holds |
+|---|---|
+| `negation-errors/` | Hypothesis 1: do people make fewer negation errors than engines? |
+| `error-kinds/`, `error-kinds-by-engine/` | Hypotheses 2 and 2b: do errors differ in kind, between people and engines and between engine designs? |
+| `concealment/` | Hypothesis 3, a pilot: do machines hide their errors better than people? |
+| `human-value/` | Hypotheses 4 to 7: what a person adds that an engine does not. |
+| `speed-bands/` | Hypothesis 13: the engines at the speeds court reporters certify at. An estimate. |
+| `accuracy-bars/` | How often an engine reaches the accuracy vendors advertise. A description, no test. |
+
+**Checks of our own pipeline**
+
+| Folder | What it holds |
+|---|---|
+| `audit/` | Is each left-out stretch the engine's doing, or ours? |
+| `integrity/` | The same question for every kind of error on the site. |
+| `parakeet-stall/` | Why Parakeet left minutes of clear speech blank, and the fix. |
+| `word-times/` | Where the engines' word times were wrong, and how they were repaired. |
+| `audio-conditions/` | What the audio is like, second by second, labelled from the audio alone (pilot, 9 Dec 2026; full run, master tables and the all-conditions model `adjusted.csv`, 10 Dec; `heldout/`: hypothesis 15, the Supreme Court findings confirmed on two terms never looked at). |
+| `overnight-audit/` | The audit of the paper's figures (10 to 11 Dec 2026): seven reports, the tables they recomputed, and the corrections to the technical record. The summary is `final-paper/overnight-audit.md`. |
+| `overnight-2/` | The second overnight job (11 Dec 2026), six parts: the gap between data sets with measured audio quality held equal, a random set of 300 cards (local page), the normalizer's quirks, the NCRA rule beside the benchmark rule, Noah's severity ratings weighted back, and other raters (not done: needs Noah's download). The summary is `final-paper/overnight-2.md`. |
+| `followup-11dec/` | Follow-up to the two overnight jobs (11 Dec 2026): Whisper is still lowest on the Supreme Court per hour of audio; the Earnings-22 gap stays against the clean reference but the engine order turns over; suggested paper wording on the judge's standard and the 95% bar. |
+
+**People listening and rating**
+
+| Folder | What it holds |
+|---|---|
+| `whose-error/` | The blind listening sample: where engines and record disagree, who is right? |
+| `only-one-right/` | Spots where only one version can be right: a first look. |
+| `screening/` | Noah's screening of spots before others rate them, and the card models fitted to it. |
+| `spots/` | The spots the site's rating page shows (`tools/build_spots.py`). |
+
+**The website**
+
+| Folder | What it holds |
+|---|---|
+| `site/` | The site's lasting addresses: every card ever published and its number. |
+| `literature-vs-ours/` | What the literature found, and whether we see it. |
+
+The loose CSV files beside this README are from September and October: the final
+seven-engine table, the chunk-length sweeps, the seam fix and the aligner control. Each is
+named where it is used below. `recordings.csv` is newer: one row per recording and engine
+on all four data sets, written by `tools/build_data.py`.
+
+## The run folders
+
 One folder per run. What is in each:
 
 | File | One row per | What it holds |
@@ -237,7 +335,7 @@ written for any number ("all but one", "a majority").
 | `interruptions.csv` | how often each kind of word sits within two words of a dash, the reporter's mark for one speaker cutting in on another |
 | `hard-passages.csv` | stretches of 3+ words that at most three models got: where a person has to listen |
 | `against-the-record.csv` | stretches where six or more models agree with each other and not with the record, both ways round, with a rough first sort |
-| `judge.csv` | a language model's labels for each of the 819 spots in the two lists above that the rules left as "other": the kinds of difference, primary and secondary (several are separated by "; "), and one sentence why |
+| `judge.csv` | a language model's labels for each of the 819 spots in `hard-passages.csv` and `against-the-record.csv` that the rules left as "other": the kinds of difference, primary and secondary (several are separated by "; "), and one sentence why |
 | `judge-bench.csv` | the judge's answers to the eight questions of `labelling-guidelines.md` for the listening bench's 200 spots, from the text alone: the official and model sentences (made by `judge_spots.py --bench`; not yet run) |
 | `label-agreement.csv` | one row per spot labelled on the bench: each side's ticks, the clips played, who was right (made by `compare_labels.py`) |
 | `bench-pilot-0/` | the four spots labelled under the primary/secondary scheme before the guidelines were written, kept as a record |

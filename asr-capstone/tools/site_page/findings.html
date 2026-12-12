@@ -1,0 +1,48 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>/*TITLE*/</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+<style>
+/*TOKENS*/
+/*SITECSS*/
+.statement { border-top: 1px solid var(--rule); padding: 22px 0; max-width: 46rem; }
+.statement h2 { font-size: clamp(1.35rem, 2.4vw, 1.75rem); margin: 0; }
+.statement h2 a { text-decoration: none; color: var(--ink); }
+.statement h2 a:hover { color: var(--accent); }
+.statement p { margin: 8px 0 0; }
+</style>
+
+<!-- The findings, each a statement with a page of its own (25 Nov 2026; tools/finding_pages.py). -->
+<div class="wrap">
+  <nav class="site-nav" id="nav" aria-label="Pages"></nav>
+  <h1>Findings</h1>
+  <p class="lede">Each one opens with something to hear, then the charts, then the detail.</p>
+  <div id="statements" style="margin-top: 34px"></div>
+  <p class="source" id="fact-checks"></p>
+  <footer><p id="built"></p></footer>
+</div>
+
+<script>
+/*SITEJS*/
+</script>
+<script>
+const D = /*DATA*/{};
+// An address of one finding on the old page (#error-rates) opens the page it is on now.
+const old = location.hash.slice(1);
+if (D.moved[old]) location.replace(D.moved[old] + (D.moved[old].startsWith("finding-") && old !== "literature" ? "#" + old : ""));
+siteNav($("#nav"), D.pages, "findings.html");
+D.statements.forEach(s => {
+  const p = el("p");
+  p.textContent = s.short;
+  $("#statements").append(el("section", { class: "statement" }, el("h2", {}, el("a", { href: s.file }, s.title)), p));
+});
+$("#fact-checks").append("The fact-checks, claim by claim: ",
+  el("a", { href: D.factChecks[0], download: "" }, "this website's claims"), " and ",
+  el("a", { href: D.factChecks[1], download: "" }, "the paper draft's claims"),
+  " (CSV, 12 November 2026), and ",
+  el("a", { href: D.factChecks[2], download: "" }, "this page's and the Models page's claims"),
+  " (fn- rows, 13 November). A claim marked “was wrong” was checked as it stood before that day's corrections; the number shown here is the corrected one.");
+$("#built").textContent = `Built ${D.built}.`;
+</script>

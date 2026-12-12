@@ -1,0 +1,243 @@
+condition,corpus,engine,seconds_with,ref_tokens_with,err_pct_with,err_pct_without,ratio
+overlap,coraal,4 engines pooled,8851,141479,38.69,13.01,2.97
+overlap,coraal,Whisper,8851,36542,38.91,15.8,2.46
+overlap,coraal,Qwen3,8851,35421,34.73,12.26,2.83
+overlap,coraal,Parakeet,8851,34463,38.79,12.49,3.1
+overlap,coraal,Nemotron,8851,35053,42.39,11.49,3.69
+overlap,earnings22,4 engines pooled,524,5944,33.7,11.19,3.01
+overlap,earnings22,Whisper,524,1593,33.21,12.19,2.72
+overlap,earnings22,Qwen3,524,1513,30.27,10.74,2.82
+overlap,earnings22,Parakeet,524,1416,34.96,11.39,3.07
+overlap,earnings22,Nemotron,524,1422,36.64,10.45,3.51
+overlap,edacc,4 engines pooled,2587,38622,38.87,11.48,3.39
+overlap,edacc,Whisper,2587,9921,37.66,12.41,3.03
+overlap,edacc,Qwen3,2587,9658,32.1,10.15,3.16
+overlap,edacc,Parakeet,2587,9453,38.36,11.75,3.26
+overlap,edacc,Nemotron,2587,9590,47.45,11.6,4.09
+overlap,edacc,Canary,2587,9950,40.09,14.48,2.77
+overlap,edacc,Granite,2587,9816,43.45,16.4,2.65
+overlap,scotus,4 engines pooled,8557,185420,38.3,4.52,8.48
+overlap,scotus,Whisper,8557,49301,34.2,5.08,6.74
+overlap,scotus,Qwen3,8557,47912,35.44,3.65,9.71
+overlap,scotus,Parakeet,8557,43616,47.64,4.9,9.72
+overlap,scotus,Nemotron,8557,44591,36.75,4.43,8.29
+speaker change,coraal,4 engines pooled,68838,700348,26.11,12.06,2.16
+speaker change,coraal,Whisper,68838,176841,30.34,14.62,2.07
+speaker change,coraal,Qwen3,68838,172877,24.38,11.37,2.15
+speaker change,coraal,Parakeet,68838,174928,24.85,11.63,2.14
+speaker change,coraal,Nemotron,68838,175702,24.79,10.63,2.33
+speaker change,earnings22,4 engines pooled,11412,74596,18.18,11.09,1.64
+speaker change,earnings22,Whisper,11412,18645,18.87,12.1,1.56
+speaker change,earnings22,Qwen3,11412,18476,18.35,10.63,1.73
+speaker change,earnings22,Parakeet,11412,18715,18.42,11.29,1.63
+speaker change,earnings22,Nemotron,11412,18760,17.09,10.35,1.65
+speaker change,edacc,4 engines pooled,16434,144168,25.14,10.63,2.36
+speaker change,edacc,Whisper,16434,36516,26.57,11.42,2.33
+speaker change,edacc,Qwen3,16434,35848,21.9,9.38,2.34
+speaker change,edacc,Parakeet,16434,35802,24.6,10.98,2.24
+speaker change,edacc,Nemotron,16434,36002,27.45,10.76,2.55
+speaker change,edacc,Canary,16434,35489,27.76,13.68,2.03
+speaker change,edacc,Granite,16434,35653,31.57,15.37,2.05
+speaker change,scotus,4 engines pooled,56010,714333,20.17,4.12,4.9
+speaker change,scotus,Whisper,56010,185696,19.08,4.7,4.06
+speaker change,scotus,Qwen3,56010,182937,17.68,3.31,5.34
+speaker change,scotus,Parakeet,56010,170658,23.88,4.46,5.36
+speaker change,scotus,Nemotron,56010,175042,20.33,4.0,5.08
+low or very low SNR,coraal,4 engines pooled,59269,645142,21.67,12.68,1.71
+low or very low SNR,coraal,Whisper,59269,161211,24.48,15.43,1.59
+low or very low SNR,coraal,Qwen3,59269,160584,20.45,11.9,1.72
+low or very low SNR,coraal,Parakeet,59269,161957,21.25,12.14,1.75
+low or very low SNR,coraal,Nemotron,59269,161390,20.49,11.24,1.82
+low or very low SNR,earnings22,4 engines pooled,3778,33886,25.59,11.1,2.31
+low or very low SNR,earnings22,Whisper,3778,8527,25.66,12.11,2.12
+low or very low SNR,earnings22,Qwen3,3778,8528,24.0,10.66,2.25
+low or very low SNR,earnings22,Parakeet,3778,8414,26.18,11.29,2.32
+low or very low SNR,earnings22,Nemotron,3778,8417,26.54,10.34,2.57
+low or very low SNR,edacc,4 engines pooled,4515,52680,30.54,11.53,2.65
+low or very low SNR,edacc,Whisper,4515,13330,31.19,12.42,2.51
+low or very low SNR,edacc,Qwen3,4515,13177,25.54,10.19,2.51
+low or very low SNR,edacc,Parakeet,4515,13041,30.39,11.78,2.58
+low or very low SNR,edacc,Nemotron,4515,13132,35.04,11.72,2.99
+low or very low SNR,edacc,Canary,4515,13083,32.56,14.54,2.24
+low or very low SNR,edacc,Granite,4515,13090,35.91,16.43,2.19
+low or very low SNR,scotus,4 engines pooled,6467,100588,29.73,4.8,6.19
+low or very low SNR,scotus,Whisper,6467,26091,27.91,5.34,5.23
+low or very low SNR,scotus,Qwen3,6467,25254,27.57,3.93,7.01
+low or very low SNR,scotus,Parakeet,6467,24390,35.35,5.25,6.74
+low or very low SNR,scotus,Nemotron,6467,24853,28.34,4.69,6.04
+reverberant speaker,coraal,4 engines pooled,6150,82088,21.67,13.46,1.61
+reverberant speaker,coraal,Whisper,6150,20422,26.13,16.2,1.61
+reverberant speaker,coraal,Qwen3,6150,20329,20.36,12.65,1.61
+reverberant speaker,coraal,Parakeet,6150,20752,21.09,12.94,1.63
+reverberant speaker,coraal,Nemotron,6150,20585,19.11,12.06,1.58
+reverberant speaker,earnings22,4 engines pooled,3187,27530,21.53,11.15,1.93
+reverberant speaker,earnings22,Whisper,3187,6887,21.61,12.16,1.78
+reverberant speaker,earnings22,Qwen3,3187,6856,19.98,10.71,1.87
+reverberant speaker,earnings22,Parakeet,3187,6872,22.53,11.34,1.99
+reverberant speaker,earnings22,Nemotron,3187,6915,21.98,10.4,2.11
+reverberant speaker,edacc,4 engines pooled,165,1214,15.82,12.34,1.28
+reverberant speaker,edacc,Whisper,165,321,17.13,13.23,1.29
+reverberant speaker,edacc,Qwen3,165,296,11.82,10.85,1.09
+reverberant speaker,edacc,Parakeet,165,311,18.33,12.57,1.46
+reverberant speaker,edacc,Nemotron,165,286,15.73,12.72,1.24
+reverberant speaker,edacc,Canary,165,328,16.77,15.31,1.1
+reverberant speaker,edacc,Granite,165,318,22.01,17.26,1.28
+reverberant speaker,scotus,4 engines pooled,0,0,,4.99,
+reverberant speaker,scotus,Whisper,0,0,,5.52,
+reverberant speaker,scotus,Qwen3,0,0,,4.12,
+reverberant speaker,scotus,Parakeet,0,0,,5.47,
+reverberant speaker,scotus,Nemotron,0,0,,4.87,
+music,coraal,4 engines pooled,1496,11668,24.96,13.54,1.84
+music,coraal,Whisper,1496,2846,27.97,16.3,1.72
+music,coraal,Qwen3,1496,2882,23.84,12.72,1.87
+music,coraal,Parakeet,1496,2957,24.96,13.02,1.92
+music,coraal,Nemotron,1496,2983,23.16,12.13,1.91
+music,earnings22,4 engines pooled,995,1606,20.92,11.22,1.86
+music,earnings22,Whisper,995,395,29.37,12.22,2.4
+music,earnings22,Qwen3,995,398,13.07,10.77,1.21
+music,earnings22,Parakeet,995,405,26.42,11.42,2.31
+music,earnings22,Nemotron,995,408,14.95,10.48,1.43
+music,edacc,4 engines pooled,119,624,13.14,12.35,1.06
+music,edacc,Whisper,119,148,10.81,13.24,0.82
+music,edacc,Qwen3,119,158,9.49,10.85,0.87
+music,edacc,Parakeet,119,160,18.12,12.58,1.44
+music,edacc,Nemotron,119,158,13.92,12.73,1.09
+music,edacc,Canary,119,166,19.28,15.31,1.26
+music,edacc,Granite,119,172,24.42,17.26,1.41
+music,scotus,4 engines pooled,1287,11815,7.08,4.99,1.42
+music,scotus,Whisper,1287,2909,7.56,5.51,1.37
+music,scotus,Qwen3,1287,2900,5.79,4.11,1.41
+music,scotus,Parakeet,1287,2999,7.34,5.47,1.34
+music,scotus,Nemotron,1287,3007,7.62,4.87,1.56
+laughter,coraal,4 engines pooled,480,3484,40.07,13.55,2.96
+laughter,coraal,Whisper,480,898,44.21,16.3,2.71
+laughter,coraal,Qwen3,480,878,35.42,12.73,2.78
+laughter,coraal,Parakeet,480,812,34.73,13.04,2.66
+laughter,coraal,Nemotron,480,896,45.31,12.13,3.73
+laughter,earnings22,4 engines pooled,12,50,68.0,11.23,6.06
+laughter,earnings22,Whisper,12,14,57.14,12.23,4.67
+laughter,earnings22,Qwen3,12,11,63.64,10.77,5.91
+laughter,earnings22,Parakeet,12,11,72.73,11.42,6.37
+laughter,earnings22,Nemotron,12,14,78.57,10.48,7.5
+laughter,edacc,4 engines pooled,76,566,36.04,12.34,2.92
+laughter,edacc,Whisper,76,152,32.89,13.23,2.49
+laughter,edacc,Qwen3,76,138,27.54,10.84,2.54
+laughter,edacc,Parakeet,76,131,38.93,12.57,3.1
+laughter,edacc,Nemotron,76,145,44.83,12.71,3.53
+laughter,edacc,Canary,76,122,38.52,15.31,2.52
+laughter,edacc,Granite,76,128,39.06,17.26,2.26
+laughter,scotus,4 engines pooled,150,729,17.42,4.99,3.49
+laughter,scotus,Whisper,150,199,16.58,5.51,3.01
+laughter,scotus,Qwen3,150,188,18.09,4.12,4.39
+laughter,scotus,Parakeet,150,168,19.05,5.47,3.48
+laughter,scotus,Nemotron,150,174,16.09,4.87,3.3
+not English,coraal,4 engines pooled,172,2830,14.73,13.56,1.09
+not English,coraal,Whisper,172,710,17.89,16.32,1.1
+not English,coraal,Qwen3,172,684,11.99,12.74,0.94
+not English,coraal,Parakeet,172,726,15.7,13.04,1.2
+not English,coraal,Nemotron,172,710,13.24,12.15,1.09
+not English,earnings22,4 engines pooled,10614,63730,32.1,10.88,2.95
+not English,earnings22,Whisper,10614,16623,28.5,11.95,2.39
+not English,earnings22,Qwen3,10614,15921,49.07,10.14,4.84
+not English,earnings22,Parakeet,10614,15271,35.96,11.03,3.26
+not English,earnings22,Nemotron,10614,15915,15.18,10.41,1.46
+not English,edacc,4 engines pooled,681,7590,12.75,12.35,1.03
+not English,edacc,Whisper,681,1942,14.98,13.22,1.13
+not English,edacc,Qwen3,681,1889,10.75,10.85,0.99
+not English,edacc,Parakeet,681,1880,12.82,12.58,1.02
+not English,edacc,Nemotron,681,1879,12.4,12.73,0.97
+not English,edacc,Canary,681,1912,16.11,15.31,1.05
+not English,edacc,Granite,681,1901,16.52,17.27,0.96
+not English,scotus,4 engines pooled,32,357,3.08,4.99,0.62
+not English,scotus,Whisper,32,88,0.0,5.52,0.0
+not English,scotus,Qwen3,32,89,4.49,4.12,1.09
+not English,scotus,Parakeet,32,90,6.67,5.47,1.22
+not English,scotus,Nemotron,32,90,1.11,4.87,0.23
+fast speech,coraal,4 engines pooled,31265,469613,11.8,13.7,0.86
+fast speech,coraal,Whisper,31265,118638,14.29,16.48,0.87
+fast speech,coraal,Qwen3,31265,118114,10.86,12.89,0.84
+fast speech,coraal,Parakeet,31265,116430,11.32,13.18,0.86
+fast speech,coraal,Nemotron,31265,116431,10.69,12.26,0.87
+fast speech,earnings22,4 engines pooled,29324,330648,11.11,11.24,0.99
+fast speech,earnings22,Whisper,29324,83376,12.07,12.24,0.99
+fast speech,earnings22,Qwen3,29324,82921,10.92,10.76,1.02
+fast speech,earnings22,Parakeet,29324,82247,11.43,11.42,1.0
+fast speech,earnings22,Nemotron,29324,82104,10.01,10.53,0.95
+fast speech,edacc,4 engines pooled,8621,109430,12.92,12.29,1.05
+fast speech,edacc,Whisper,8621,27546,13.66,13.19,1.04
+fast speech,edacc,Qwen3,8621,27375,11.57,10.78,1.07
+fast speech,edacc,Parakeet,8621,27269,13.02,12.54,1.04
+fast speech,edacc,Nemotron,8621,27240,13.41,12.66,1.06
+fast speech,edacc,Canary,8621,27526,16.26,15.22,1.07
+fast speech,edacc,Granite,8621,27524,17.44,17.25,1.01
+fast speech,scotus,4 engines pooled,91307,1295427,5.77,4.91,1.18
+fast speech,scotus,Whisper,91307,324841,6.28,5.43,1.16
+fast speech,scotus,Qwen3,91307,324542,4.81,4.04,1.19
+fast speech,scotus,Parakeet,91307,323169,6.35,5.38,1.18
+fast speech,scotus,Nemotron,91307,322875,5.64,4.79,1.18
+slow speech,coraal,4 engines pooled,31515,350104,12.33,13.64,0.9
+slow speech,coraal,Whisper,31515,88363,15.23,16.38,0.93
+slow speech,coraal,Qwen3,31515,87985,11.34,12.82,0.88
+slow speech,coraal,Parakeet,31515,86898,11.88,13.11,0.91
+slow speech,coraal,Nemotron,31515,86858,10.83,12.23,0.89
+slow speech,earnings22,4 engines pooled,29447,257467,11.05,11.24,0.98
+slow speech,earnings22,Whisper,29447,64237,12.41,12.22,1.02
+slow speech,earnings22,Qwen3,29447,64355,10.29,10.81,0.95
+slow speech,earnings22,Parakeet,29447,64339,10.88,11.46,0.95
+slow speech,earnings22,Nemotron,29447,64536,10.64,10.47,1.02
+slow speech,edacc,4 engines pooled,8747,71821,10.5,12.46,0.84
+slow speech,edacc,Whisper,8747,18154,11.45,13.35,0.86
+slow speech,edacc,Qwen3,8747,18020,9.02,10.96,0.82
+slow speech,edacc,Parakeet,8747,17850,10.94,12.68,0.86
+slow speech,edacc,Nemotron,8747,17797,10.6,12.86,0.82
+slow speech,edacc,Canary,8747,18010,13.81,15.41,0.9
+slow speech,edacc,Granite,8747,17938,15.57,17.37,0.9
+slow speech,scotus,4 engines pooled,83428,790904,4.14,5.05,0.82
+slow speech,scotus,Whisper,83428,198167,4.73,5.57,0.85
+slow speech,scotus,Qwen3,83428,198139,3.14,4.18,0.75
+slow speech,scotus,Parakeet,83428,197701,4.46,5.54,0.81
+slow speech,scotus,Nemotron,83428,196897,4.23,4.91,0.86
+narrowband,coraal,4 engines pooled,206,1919,13.65,13.57,1.01
+narrowband,coraal,Whisper,206,475,17.05,16.32,1.04
+narrowband,coraal,Qwen3,206,486,13.37,12.74,1.05
+narrowband,coraal,Parakeet,206,477,11.95,13.05,0.92
+narrowband,coraal,Nemotron,206,481,12.27,12.15,1.01
+narrowband,earnings22,4 engines pooled,100820,946013,13.74,10.43,1.32
+narrowband,earnings22,Whisper,100820,236556,14.49,11.51,1.26
+narrowband,earnings22,Qwen3,100820,236686,13.38,9.95,1.34
+narrowband,earnings22,Parakeet,100820,236495,14.09,10.57,1.33
+narrowband,earnings22,Nemotron,100820,236276,12.99,9.69,1.34
+narrowband,edacc,4 engines pooled,2305,18697,16.24,12.29,1.32
+narrowband,edacc,Whisper,2305,4648,18.65,13.15,1.42
+narrowband,edacc,Qwen3,2305,4669,14.63,10.79,1.36
+narrowband,edacc,Parakeet,2305,4687,16.81,12.51,1.34
+narrowband,edacc,Nemotron,2305,4693,14.87,12.69,1.17
+narrowband,edacc,Canary,2305,4664,20.13,15.24,1.32
+narrowband,edacc,Granite,2305,4717,28.22,17.1,1.65
+narrowband,scotus,4 engines pooled,1254,12564,3.41,5.0,0.68
+narrowband,scotus,Whisper,1254,3139,5.1,5.52,0.92
+narrowband,scotus,Qwen3,1254,3145,2.26,4.12,0.55
+narrowband,scotus,Parakeet,1254,3140,3.15,5.47,0.58
+narrowband,scotus,Nemotron,1254,3140,3.15,4.87,0.65
+poor quality,coraal,4 engines pooled,47280,602142,15.61,13.36,1.17
+poor quality,coraal,Whisper,47280,150646,18.87,16.06,1.17
+poor quality,coraal,Qwen3,47280,150488,14.12,12.6,1.12
+poor quality,coraal,Parakeet,47280,150476,15.08,12.84,1.17
+poor quality,coraal,Nemotron,47280,150532,14.37,11.93,1.21
+poor quality,earnings22,4 engines pooled,30470,263220,19.07,10.66,1.79
+poor quality,earnings22,Whisper,30470,65871,19.55,11.7,1.67
+poor quality,earnings22,Qwen3,30470,65868,19.12,10.17,1.88
+poor quality,earnings22,Parakeet,30470,65680,19.55,10.84,1.8
+poor quality,earnings22,Nemotron,30470,65801,18.07,9.94,1.82
+poor quality,edacc,4 engines pooled,7350,76344,16.49,12.07,1.37
+poor quality,edacc,Whisper,7350,19073,18.35,12.89,1.42
+poor quality,edacc,Qwen3,7350,19079,13.97,10.64,1.31
+poor quality,edacc,Parakeet,7350,19093,16.5,12.32,1.34
+poor quality,edacc,Nemotron,7350,19099,17.15,12.43,1.38
+poor quality,edacc,Canary,7350,19074,19.83,15.01,1.32
+poor quality,edacc,Granite,7350,19078,23.01,16.88,1.36
+poor quality,scotus,4 engines pooled,32710,416793,6.38,4.95,1.29
+poor quality,scotus,Whisper,32710,104275,6.96,5.47,1.27
+poor quality,scotus,Qwen3,32710,104250,5.3,4.08,1.3
+poor quality,scotus,Parakeet,32710,104264,6.84,5.43,1.26
+poor quality,scotus,Nemotron,32710,104004,6.43,4.82,1.33

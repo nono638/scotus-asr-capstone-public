@@ -1,0 +1,17 @@
+recording,corpus,part,file,audio,duration_s,excerpt_start,excerpt_end,native_rate,recording_dbfs,why
+09-1163,scotus,OT2010,09-1163,D:\scotus-corpus\cases\OT2010_09-1163_Milner_v_Department_of_Navy\09-1163_audio.mp3,3480.2,1044.1,1644.1,44100,-22.0,"random, term OT2010"
+16-1435,scotus,OT2017,16-1435,D:\scotus-corpus\cases\OT2017_16-1435_Minnesota_Voters_Alliance_v_Mansky\16-1435_audio.mp3,3698.7,1109.6,1709.6,48000,-23.4,"random, term OT2017"
+20-7622,scotus,OT2021,20-7622,D:\scotus-corpus\cases\OT2021_20-7622_Denezpi_v_United_States\20-7622_audio.mp3,3932.4,1179.7,1779.7,48000,-20.9,"random, term OT2021"
+24-781,scotus,OT2025,24-781,D:\scotus-corpus\cases\OT2025_24-781_First_Choice_Women_s_Resource_Centers_v_Platkin\24-781_audio.mp3,4947.0,1484.1,2084.1,48000,-19.2,"random, term OT2025"
+PRV_se0_ag1_m_01_2,coraal,PRV,PRV_se0_ag1_m_01_2,D:\asr-corpora\coraal\unpacked\PRV_audio_part01_2018.10.06\PRV_se0_ag1_m_01_2.wav,123.4,0.0,123.4,44100,-33.0,"random, CORAAL PRV (tape recording)"
+DCA_se2_ag1_f_07_1,coraal,DCA,DCA_se2_ag1_f_07_1,D:\asr-corpora\coraal\unpacked\DCA_audio_part04_2018.10.06\DCA_se2_ag1_f_07_1.wav,1778.3,533.5,1133.5,44100,-35.0,"random, CORAAL DCA (tape recording)"
+ROC_se0_ag3_f_02_2,coraal,ROC,ROC_se0_ag3_f_02_2,D:\asr-corpora\coraal\unpacked\ROC_audio_part05_2020.05\ROC_se0_ag3_f_02_2.wav,253.2,0.0,253.2,44100,-36.0,"random, CORAAL ROC (digital recording)"
+ATL_se0_ag1_m_04_1,coraal,ATL,ATL_se0_ag1_m_04_1,D:\asr-corpora\coraal\unpacked\ATL_audio_part02_2020.05\ATL_se0_ag1_m_04_1.wav,1131.0,339.3,939.3,44100,-35.0,"random, CORAAL ATL (digital recording)"
+4463693,earnings22,Asian,4463693,D:\asr-corpora\earnings22\media\4463693.mp3,4125.4,1237.6,1837.6,16000,-36.7,chosen: the call with the most Korean speech
+4485244,earnings22,English,4485244,D:\asr-corpora\earnings22\media\4485244.mp3,3688.6,1106.6,1706.6,24000,-27.2,"random, region English"
+4468307,earnings22,Spanish/Portuguese,4468307,D:\asr-corpora\earnings22\media\4468307.mp3,4318.0,1295.4,1895.4,24000,-22.0,"random, region Spanish/Portuguese"
+MP3-A,earnings22,African,MP3-A,D:\asr-corpora\earnings22\media\MP3-A.mp3,3783.6,1135.1,1735.1,32000,-28.0,"random, region African"
+EDACC-C48,edacc,test,EDACC-C48,D:\asr-corpora\edacc\unpacked\edacc_v1.0\data\EDACC-C48.wav,1381.6,414.5,1014.5,32000,-23.5,"random, EdAcc test"
+EDACC-C63,edacc,test,EDACC-C63,D:\asr-corpora\edacc\unpacked\edacc_v1.0\data\EDACC-C63.wav,1930.0,579.0,1179.0,32000,-25.5,"random, EdAcc test"
+EDACC-C49,edacc,dev,EDACC-C49,D:\asr-corpora\edacc\unpacked\edacc_v1.0\data\EDACC-C49.wav,1780.6,534.2,1134.2,32000,-23.4,"random, EdAcc dev"
+EDACC-C04,edacc,dev,EDACC-C04,D:\asr-corpora\edacc\unpacked\edacc_v1.0\data\EDACC-C04.wav,1029.0,308.7,908.7,32000,-21.2,"random, EdAcc dev"

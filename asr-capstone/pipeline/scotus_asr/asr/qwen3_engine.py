@@ -66,6 +66,16 @@ from .parakeet_engine import keep_window
 #: 188 words a minute, where real argument sits. No sign of the collapse that
 #: caught Granite at 100 seconds or Parakeet at 600.
 #:
+#: **That check looked at the words, not at their times, and the times do go wrong.**
+#: Found 12 November 2026: late in a 280 s piece the aligner often puts a run of words
+#: on one instant (20 or more words in about three pieces in four) or squeezes the rest
+#: of the piece into a few seconds. 2% to 6% of this engine's words were more than 2 s
+#: from where Parakeet has the same word. The text is unaffected. The words said in
+#: the last four seconds of a piece are then kept when the join rule should drop them,
+#: which is the main source of the repeats `scoring/seams.py` removes. The saved
+#: runs' times were repaired by `tools/retime_aligned.py`; a new run needs that step
+#: too, or shorter pieces for the aligner. See findings/word-times/README.md.
+#:
 #: Worth re-checking if the model or the aligner is ever changed. Being inside
 #: a documented maximum is not evidence of anything - Granite had no published
 #: limit at all and broke at seventy seconds.

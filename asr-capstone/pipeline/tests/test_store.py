@@ -138,6 +138,17 @@ class TestRunStore:
         assert lines[0] == "docket,wer"
         assert len(lines) == 3
 
+    def test_a_new_column_rewrites_an_older_table_first(self, tmp_path):
+        """Rows appended after a column is added land under the right headings."""
+        store = RunStore(tmp_path / "run-1")
+        table = store.results_path("cases.csv")
+        store.append_csv_row(table, {"docket": "a", "wer": 0.1}, fieldnames=["docket", "wer"])
+        store.append_csv_row(table, {"docket": "b", "wer": 0.2, "wer_new": 0.3},
+                             fieldnames=["docket", "wer", "wer_new"])
+
+        lines = table.read_text(encoding="utf-8").strip().splitlines()
+        assert lines == ["docket,wer,wer_new", "a,0.1,", "b,0.2,0.3"]
+
     def test_each_row_is_on_disk_before_the_next_one_starts(self, tmp_path):
         """A run killed partway through still leaves the rows it finished."""
         store = RunStore(tmp_path / "run-1")

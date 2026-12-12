@@ -1,0 +1,320 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>/*TITLE*/</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+<style>
+/*TOKENS*/
+/*SITECSS*/
+/* The four kinds of second: one grey for ordinary audio and three hues, checked for colour-blind
+   separation in both modes (the dataviz validator, all pairs; 10 Dec 2026). */
+:root { --k-clean: #b6bfcd; --k-change: #257de0; --k-overlap: #f47230; --k-other: #00b894; --one: #2d4bd6; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --k-clean: #4f5b73; --k-change: #338ced; --k-overlap: #e76624; --k-other: #00a888; --one: #9db0ff; } }
+:root[data-theme="dark"] { --k-clean: #4f5b73; --k-change: #338ced; --k-overlap: #e76624; --k-other: #00a888; --one: #9db0ff; }
+
+section > h2:first-child { margin-top: 64px; }
+details.more { max-width: var(--measure); }
+details.more ul { padding-left: 1.2em; }
+details.more li { margin-top: 6px; }
+.panel { background: var(--card); border: 1px solid var(--rule); border-radius: 12px; padding: 18px clamp(12px, 2vw, 22px) 16px; margin-top: 18px; }
+.panel h2, section.panel > h2:first-child { font-size: clamp(1.3rem, 2.2vw, 1.6rem); margin: 0 0 6px; }
+.panel .sub { font-size: 15px; color: var(--muted); margin: 0 0 12px; max-width: var(--measure); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 14px; color: var(--muted); margin: 0 0 10px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 5px; }
+.legend i.ring { border-radius: 50%; background: var(--card) !important; box-shadow: inset 0 0 0 2.5px var(--muted); }
+.legend i.disc { border-radius: 50%; background: var(--muted); }
+.rows { display: grid; grid-template-columns: minmax(140px, 290px) minmax(0, 1fr); column-gap: 14px; }
+.grp { grid-column: 1 / -1; font-size: 14px; font-weight: 700; color: var(--muted); margin: 10px 0 2px; border-top: 1px solid var(--rule); padding-top: 8px; }
+.grp:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
+.grp small { font-weight: 400; margin-left: 8px; }
+.lab { font-size: 15px; display: flex; align-items: center; gap: 7px; min-height: 30px; }
+.lab small { color: var(--muted); font-size: 12.5px; white-space: nowrap; font-variant-numeric: tabular-nums; margin-left: auto; }
+.sw { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+.stack { display: flex; gap: 2px; height: 22px; align-self: center; border-radius: 4px; overflow: hidden; }
+.stack div { height: 100%; }
+.track { position: relative; height: 30px; }
+.track .rng { position: absolute; top: 14px; height: 2px; border-radius: 1px; }
+.track .dot { position: absolute; top: 9px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; box-shadow: 0 0 0 2px var(--card); }
+.track .dot.ring { background: var(--card) !important; box-shadow: inset 0 0 0 2.5px var(--c), 0 0 0 2px var(--card); }
+.track .val { position: absolute; top: 5px; font-size: 12.5px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.track .one { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1.5px dashed var(--muted); }
+.axis { position: relative; height: 22px; margin-top: 2px; }
+.axis span { position: absolute; transform: translateX(-50%); font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gridlines { position: absolute; inset: 0; pointer-events: none; }
+.gridlines b { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--rule); }
+.lab:focus-visible, .track:focus-visible, .stack:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#tip { position: fixed; z-index: 9; pointer-events: none; background: var(--ink); color: var(--bg); font-size: 13.5px; line-height: 1.45;
+       padding: 7px 10px; border-radius: 6px; max-width: 300px; display: none; }
+.scroll { overflow-x: auto; }
+table.numbers { border-collapse: collapse; font-size: 13.5px; margin-top: 10px; width: 100%; }
+table.numbers th, table.numbers td { padding: 5px 8px; border-bottom: 1px solid var(--rule); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+table.numbers th:nth-child(-n+2), table.numbers td:nth-child(-n+2) { text-align: left; }
+table.numbers.wrap-first td:first-child { white-space: normal; min-width: 220px; }
+.cautions { max-width: var(--measure); padding-left: 1.2em; }
+.cautions li { margin-top: 8px; }
+@media (max-width: 600px) { .rows { grid-template-columns: minmax(0, 1fr); } .lab { min-height: 22px; margin-top: 4px; } }
+</style>
+
+<!-- Where in the audio the engines' errors are (Noah, 10 Dec 2026: today's audio findings on the
+     site, "yes"). Filled by tools/build_site.py from tools/audio_page.py, which reads
+     findings/audio-conditions/ (tools/audio_conditions/). -->
+<div class="wrap">
+  <nav class="site-nav" id="nav" aria-label="Pages"></nav>
+  <p class="hint"><a href="findings.html">All findings</a></p>
+  <h1>A small part of the audio holds a large part of the errors</h1>
+  <p class="lede" id="lede"></p>
+  <p class="column" id="second"></p>
+  <details class="more"><summary>How the audio was labelled</summary>
+    <ul>
+      <li>Software listened to every recording and labelled each second, using the audio alone. It never saw a transcript, an engine's text or an error count.</li>
+      <li><b>Talking at once</b> and <b>the speaker changes</b> come from pyannote, a program that works out who is speaking when. <b>Speech not much louder than the background</b> means a signal-to-noise ratio under <span id="snr-low"></span> decibels, as estimated by a program called Brouhaha. <b>Fast</b> and <b>slow</b> speech are stretches of about five seconds where the speaking rate is well above or well below the average for that same recording (more than 1.28 standard deviations, roughly its fastest and slowest tenth). So a speaker who is fast all the way through a recording is not labelled fast.</li>
+      <li><b>Ordinary audio</b> is every second with one speaker, no change of speaker and no flag of any kind (noise, music, laughter, another language, an echoing room, or sound quality a program scored as poor).</li>
+      <li>Each word of the human transcript, and each error, was then placed in the second it was spoken in. The four main engines (Qwen3, Whisper, Parakeet and Nemotron) are counted together unless a chart says otherwise.</li>
+      <li>“Times higher” figures come from one statistical model per data set, which weighs every condition at once, so that each figure is for that condition with the others held equal. Each range is a 95% range from drawing the recordings again at random, many times.</li>
+    </ul>
+  </details>
+
+  <section class="panel">
+    <h2>Where the words are, and where the errors are</h2>
+    <p class="sub">Two bars for each data set: how the spoken words divide among four kinds of second, and how the engines' errors do. Each bar is 100%.</p>
+    <div class="legend no-tags" id="legend-kinds"></div>
+    <div class="rows no-tags" id="chart-shares"></div>
+  </section>
+
+  <section class="panel">
+    <h2>How many times higher the error rate is</h2>
+    <p class="sub">The error rate in seconds with each condition, as a multiple of the rate in seconds without it, the other conditions held equal. The dashed line is 1: no difference. Earnings-22 has too little overlapping speech to measure.</p>
+    <div class="rows no-tags" id="chart-ratios"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Noise looks worse than it is</h2>
+    <p class="sub" id="noise-sub"></p>
+    <div class="legend no-tags"><span><i class="ring"></i>Measured on its own</span><span><i class="disc"></i>With overlap, speaker changes and the other conditions held equal</span></div>
+    <div class="rows no-tags" id="chart-noise"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Each engine on ordinary audio, and on the rest</h2>
+    <p class="sub">Word error rate: the share of the human transcript's words an engine got wrong, left out or added to. Lower is better.</p>
+    <div class="legend no-tags"><span><i class="disc"></i>Ordinary audio</span><span><i class="ring"></i>Every other second</span></div>
+    <div class="rows no-tags" id="chart-clean"></div>
+  </section>
+
+  <section id="heldout" hidden>
+    <h2 class="column">Checked on recordings the results were not found on</h2>
+    <p class="column" id="heldout-text"></p>
+    <div class="scroll"><table class="numbers wrap-first" id="heldout-table"></table></div>
+  </section>
+
+  <section>
+    <h2 class="column">Read with care</h2>
+    <ul class="cautions">
+      <li id="caution-posthoc"></li>
+      <li id="caution-listening"></li>
+      <li>The labels are a program's, not a person's. It mislabels some seconds, most often very short turns and brief overlaps such as “mm-hm”.</li>
+      <li>The human transcript is the yardstick. Where two people talk at once, a human transcriber has to choose whose words to write and in what order, so an engine can be marked wrong for a different, fair choice.</li>
+      <li>That engines struggle when people talk over each other is well known. What this page adds is how much of the total it accounts for, and that background noise, measured alone, takes the blame for some of it.</li>
+      <li>These are associations. The model holds the labelled conditions equal, but anything unlabelled that goes with overlap, such as a heated exchange, is counted with it.</li>
+    </ul>
+    <details class="more"><summary>Every number in the charts, as tables</summary>
+      <div class="scroll"><table class="numbers" id="table-shares"></table></div>
+      <div class="scroll"><table class="numbers" id="table-ratios"></table></div>
+      <div class="scroll"><table class="numbers" id="table-clean"></table></div>
+    </details>
+  </section>
+
+  <section>
+    <h2 class="column">How AI was used on this page</h2>
+    <p class="column">The project's author asked for labels of the audio's condition and for one model of all the conditions together, and listened to the clips. Claude Code, Anthropic's AI coding assistant, chose the labelling tools and the model, wrote the code and drafted this page. <a href="ai.html">How AI was used</a></p>
+  </section>
+
+  <footer><p id="credit" class="source"></p><p id="built" class="source"></p></footer>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script>
+/*SITEJS*/
+</script>
+<script>
+const D = /*DATA*/{};
+siteNav($("#nav"), D.pages, "audio.html");
+{
+const H = D.headline, L = D.listening;
+const CORPORA = [["scotus", "Supreme Court"], ["coraal", "CORAAL"], ["edacc", "EdAcc"], ["earnings22", "Earnings-22"]];
+const NOTE = {scotus: "oral arguments", coraal: "interviews, African American English", edacc: "conversations, accented English", earnings22: "company earnings calls"};
+const KINDS = [["clean", "Ordinary audio", "--k-clean"], ["speaker change", "The speaker changes", "--k-change"],
+               ["overlap", "Two people talking at once", "--k-overlap"], ["other flagged", "Other flags (noise, music, laughter and so on)", "--k-other"]];
+const ENGINES = ["Qwen3", "Whisper", "Parakeet", "Nemotron", "Canary", "Granite"];
+const name = Object.fromEntries(CORPORA);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const pct = (v, d = 1) => v.toFixed(d) + "%";
+const times = v => v.toFixed(v >= 10 ? 0 : 1) + "×";
+const whole = v => Math.round(v);
+
+// The sentences, every number from findings/audio-conditions/ (tools/audio_page.py).
+$("#lede").textContent = `Seconds where two people talk at once, or where one speaker hands over to another, hold ${whole(H.words)}% of the spoken words ` +
+  `in the four data sets and ${whole(H.errors)}% of the speech engines' errors. In ordinary audio, with one speaker and nothing else going on, ` +
+  `the engines get about ${whole(H.cleanWer)} words in 100 wrong. Where two people talk at once, it is about ${whole(H.overlapWer)} in 100.`;
+$("#second").textContent = `With everything else held equal, talking at once multiplies the error rate by ${times(H.overlapLow)} to ${times(H.overlapHigh)}, ` +
+  `depending on the data set. Background noise matters much less than it first appears, because the noisiest seconds are often the ones where people talk over each other.`;
+$("#noise-sub").textContent = `On the Supreme Court recordings, seconds where the speech is not much louder than the background have ${times(H.noiseRaw)} the error rate of other seconds. ` +
+  `Once talking at once and speaker changes are held equal, that falls to ${times(H.noiseAdjusted)}. The same thing happens, less sharply, in the other data sets.`;
+$("#caution-posthoc").textContent = D.heldout
+  ? "These results were found by looking at the data, not predicted beforehand. The section above reports a test of them on recordings they were not found on."
+  : "These results were found by looking at the data, not predicted beforehand. They have not yet been tested on recordings they were not found on.";
+const decided = L.engineWrong + L.referenceWrong + L.both + L.other;
+$("#caution-listening").textContent = `Not every error in overlapping speech is the engine's. The author listened to ${L.heard} such errors drawn at random: ` +
+  `the engine was wrong in ${L.engineWrong}, the human transcript was wrong in ${L.referenceWrong}, both words were said by different voices in ${L.both}, ` +
+  `${L.other} ${L.other === 1 ? "was" : "were"} something else, and ${L.cannotTell} couldn't be told by ear. That is too few to put a number on, but enough to say the multiples above overstate the engines' own mistakes.`;
+$("#snr-low").textContent = whole(H.snrLow);
+$("#credit").textContent = D.credit;
+$("#credit").append(" ", el("a", { href: "licences.html" }, "Full credits and licences."));
+$("#built").textContent = `Built ${D.built} by tools/build_site.py from findings/audio-conditions/ (tools/audio_conditions/).`;
+
+const tip = $("#tip");
+function hover(node, html) {
+  node.addEventListener("pointermove", ev => {
+    tip.innerHTML = html; tip.style.display = "block";
+    tip.style.left = Math.min(ev.clientX + 14, innerWidth - tip.offsetWidth - 8) + "px"; tip.style.top = (ev.clientY + 16) + "px";
+  });
+  node.addEventListener("pointerleave", () => { tip.style.display = "none"; });
+  node.tabIndex = 0;
+  node.addEventListener("focus", () => {
+    tip.innerHTML = html; tip.style.display = "block";
+    const b = node.getBoundingClientRect();
+    tip.style.left = Math.min(b.left, innerWidth - tip.offsetWidth - 8) + "px"; tip.style.top = (b.bottom + 6) + "px";
+  });
+  node.addEventListener("blur", () => { tip.style.display = "none"; });
+}
+addEventListener("scroll", () => { tip.style.display = "none"; }, {passive: true});
+function group(label, note) { const g = el("div", {class: "grp"}, label); if (note) g.append(el("small", {}, note)); return g; }
+function table(id, head, body) {
+  $(id).innerHTML = `<thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>` +
+    body.map(cells => `<tr>${cells.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("") + "</tbody>";
+}
+function axis(box, top, fmt, steps = [0, 0.25, 0.5, 0.75, 1]) {
+  const a = el("div", {class: "axis"});
+  a.innerHTML = steps.map(f => `<span style="left:${f * 100}%">${fmt(top * f)}</span>`).join("");
+  box.append(el("div"), a);
+}
+function track() {
+  const t = el("div", {class: "track"});
+  const grid = el("div", {class: "gridlines"});
+  grid.innerHTML = [0, 0.25, 0.5, 0.75, 1].map(f => `<b style="left:${f * 100}%"></b>`).join("");
+  t.append(grid);
+  return t;
+}
+function dot(left, colour, ring) {
+  const d = el("div", {class: "dot" + (ring ? " ring" : "")});
+  d.style.left = left + "%"; d.style.background = colour; d.style.setProperty("--c", colour);
+  return d;
+}
+
+// 1. Words and errors by kind of second.
+$("#legend-kinds").innerHTML = KINDS.map(k => `<span><i style="background:var(${k[2]})"></i>${esc(k[1])}</span>`).join("");
+{
+  const box = $("#chart-shares");
+  for (const [c, label] of [["all", "All four data sets"], ...CORPORA]) {
+    box.append(group(label, NOTE[c]));
+    for (const [key, words] of [["words", "Spoken words"], ["errors", "Engines' errors"]]) {
+      box.append(el("div", {class: "lab"}, words));
+      const bar = el("div", {class: "stack"});
+      for (const [kind, kindName, colour] of KINDS) {
+        const r = D.shares.find(s => s.corpus === c && s.kind === kind);
+        if (!r || !(r[key] > 0)) continue;
+        const seg = el("div"); seg.style.width = r[key] + "%"; seg.style.background = `var(${colour})`;
+        hover(seg, `<b>${esc(label)}</b><br>${esc(kindName)}<br>${pct(r.words)} of the words, ${pct(r.errors)} of the errors<br>Word error rate there: ${pct(r.wer)}`);
+        bar.append(seg);
+      }
+      box.append(bar);
+    }
+  }
+  table("#table-shares", ["Data set", "Kind of second", "Share of words", "Share of errors", "Word error rate"],
+    D.shares.map(r => [r.corpus === "all" ? "All four" : name[r.corpus], KINDS.find(k => k[0] === r.kind)[1], pct(r.words, 2), pct(r.errors, 2), pct(r.wer, 2)]));
+}
+
+// 2. The model's multiples, one axis for every data set.
+{
+  const box = $("#chart-ratios");
+  const top = Math.ceil(Math.max(...D.ratios.map(r => r.hi)));
+  const x = v => Math.max(0, Math.min(100, v / top * 100));
+  for (const [c, label] of CORPORA) {
+    const list = D.ratios.filter(r => r.corpus === c);
+    if (!list.length) continue;
+    box.append(group(label, NOTE[c]));
+    for (const r of list) {
+      box.append(el("div", {class: "lab"}, r.label));
+      const t = track();
+      const one = el("div", {class: "one"}); one.style.left = x(1) + "%";
+      const rng = el("div", {class: "rng"}); rng.style.left = x(r.lo) + "%"; rng.style.width = Math.max(0.5, x(r.hi) - x(r.lo)) + "%"; rng.style.background = "var(--one)";
+      const val = el("div", {class: "val"}, r.ratio.toFixed(2) + "×"); val.style.left = `calc(${x(r.hi)}% + 10px)`;
+      if (x(r.hi) > 75) { val.style.left = "auto"; val.style.right = `calc(${100 - x(r.lo)}% + 10px)`; }
+      t.append(one, rng, dot(x(r.ratio), "var(--one)"), val);
+      hover(t, `<b>${esc(label)}</b><br>${esc(r.label)}: ${r.ratio.toFixed(2)} times the error rate<br>95% range ${r.lo.toFixed(2)} to ${r.hi.toFixed(2)}<br>Found in ${r.recordings} recordings`);
+      box.append(t);
+    }
+  }
+  axis(box, top, v => (+v.toFixed(2)) + "×");
+  table("#table-ratios", ["Data set", "Condition", "Times the error rate", "95% range", "Measured on its own", "Recordings with it"],
+    D.ratios.map(r => [name[r.corpus], r.label, r.ratio.toFixed(2), `${r.lo.toFixed(2)} to ${r.hi.toFixed(2)}`, r.raw.toFixed(2), r.recordings]));
+}
+
+// 3. Noise, on its own and with the rest held equal.
+{
+  const box = $("#chart-noise");
+  const list = D.ratios.filter(r => r.term === "low or very low SNR");
+  const top = Math.ceil(Math.max(...list.map(r => Math.max(r.raw, r.hi))));
+  const x = v => Math.max(0, Math.min(100, v / top * 100));
+  for (const r of list) {
+    const lab = el("div", {class: "lab"}, name[r.corpus]); lab.append(el("small", {}, `${r.raw.toFixed(2)}× → ${r.ratio.toFixed(2)}×`));
+    box.append(lab);
+    const t = track();
+    const one = el("div", {class: "one"}); one.style.left = x(1) + "%";
+    const link = el("div", {class: "rng"}); link.style.left = x(Math.min(r.raw, r.ratio)) + "%"; link.style.width = Math.abs(x(r.raw) - x(r.ratio)) + "%"; link.style.background = "var(--rule)";
+    t.append(one, link, dot(x(r.raw), "var(--one)", true), dot(x(r.ratio), "var(--one)"));
+    hover(t, `<b>${esc(name[r.corpus])}</b><br>Measured on its own: ${r.raw.toFixed(2)} times the error rate<br>With the other conditions held equal: ${r.ratio.toFixed(2)} times (95% range ${r.lo.toFixed(2)} to ${r.hi.toFixed(2)})`);
+    box.append(t);
+  }
+  axis(box, top, v => (+v.toFixed(2)) + "×");
+}
+
+// 4. Each engine: ordinary audio against the rest.
+{
+  const box = $("#chart-clean");
+  const top = Math.ceil(Math.max(...D.clean.map(r => r.rest)) / 5) * 5;
+  const x = v => Math.max(0, Math.min(100, v / top * 100));
+  for (const [c, label] of CORPORA) {
+    box.append(group(label, NOTE[c]));
+    for (const e of ENGINES) {
+      const r = D.clean.find(s => s.corpus === c && s.engine === e);
+      if (!r) continue;
+      const colour = `var(--${e.toLowerCase()})`;
+      const lab = el("div", {class: "lab"}); const s = el("i", {class: "sw"}); s.style.background = colour; lab.append(s, e, el("small", {}, `${pct(r.clean)} and ${pct(r.rest)}`));
+      box.append(lab);
+      const t = track();
+      const link = el("div", {class: "rng"}); link.style.left = x(r.clean) + "%"; link.style.width = (x(r.rest) - x(r.clean)) + "%"; link.style.background = colour; link.style.opacity = 0.45;
+      t.append(link, dot(x(r.clean), colour), dot(x(r.rest), colour, true));
+      hover(t, `<b>${esc(label)} · ${esc(e)}</b><br>Ordinary audio (${pct(r.cleanWords, 0)} of the words): ${pct(r.clean)} word error rate<br>Every other second: ${pct(r.rest)}<br>All of it: ${pct(r.all)}`);
+      box.append(t);
+    }
+  }
+  axis(box, top, v => (+v.toFixed(1)) + "%");
+  table("#table-clean", ["Data set", "Engine", "Words in ordinary audio", "Error rate, ordinary audio", "Error rate, the rest", "Error rate, all"],
+    D.clean.map(r => [name[r.corpus], r.engine, pct(r.cleanWords), pct(r.clean, 2), pct(r.rest, 2), pct(r.all, 2)]));
+}
+
+// The held-out test (hypothesis 15), once its verdicts exist.
+if (D.heldout) {
+  $("#heldout").hidden = false;
+  const main = D.heldout.filter(r => r.kind === "main");
+  const held = main.filter(r => r.verdict === "confirmed").length;
+  $("#heldout-text").textContent = `Before looking, we wrote down what the same model should show on Supreme Court arguments the results above were not found on ` +
+    `(October Terms 2016 and 2018) if the results are real. Of the ${main.length} main predictions, ${held} held.`;
+  const num = v => v === "" || v == null ? "" : (isNaN(+v) ? v : (+v).toFixed(2));
+  table("#heldout-table", ["Prediction", "Where it was found", "On the two new terms", "95% range", "Result"],
+    D.heldout.map(r => [r.prediction, num(r.original), num(r.heldout), r.heldout_lo ? `${num(r.heldout_lo)} to ${num(r.heldout_hi)}` : "", r.verdict]));
+}
+}
+</script>

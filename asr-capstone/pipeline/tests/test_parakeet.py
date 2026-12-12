@@ -272,3 +272,95 @@ def test_the_engine_restores_words_with_a_space_before_the_first():
     assert restored == 2
     assert segments[0].text == "grow. uh the"
     assert engine.words_restored == 2 and engine.gap_rereads >= 1
+
+
+# --- the guarded re-read (15 Nov 2026) -------------------------------------------
+
+from scotus_asr.asr.parakeet_engine import agreement, guarded_fill, lead_in_cut  # noqa: E402
+
+
+def _w(text, start, end=None):
+    return Word(" " + text, start, start + 0.3 if end is None else end, None)
+
+
+def test_a_lead_in_is_cut_after_the_words_already_written_even_when_stamped_late():
+    before = [_w("the", 9.0), _w("state.", 9.6)]
+    # Parakeet stamps "state." late in the re-read too; the question starts right after it
+    got = [_w("the", 8.9), _w("state.", 9.9), _w("what", 10.05), _w("about", 10.4)]
+    kept = lead_in_cut(got, before, 10.0, 13.0)
+    assert [w.text for w in kept] == [" what", " about"]
+    assert kept[0].start >= 10.0
+
+
+def test_with_no_repeat_found_words_before_the_stretch_are_dropped():
+    kept = lead_in_cut([_w("um", 8.0), _w("yes", 10.2)], [_w("no", 5.0)], 10.0, 13.0)
+    assert [w.text for w in kept] == [" yes"]
+
+
+def test_words_at_the_end_of_the_stretch_belong_to_what_follows():
+    kept = lead_in_cut([_w("yes", 10.2), _w("next", 12.97)], [], 10.0, 13.0)
+    assert [w.text for w in kept] == [" yes"]
+
+
+def test_a_lead_in_stamped_at_one_moment_is_dropped():
+    # CORAAL DCB_se1_ag3_m_02_2 at 338.8 s: the words before end "can't stand it", the
+    # reading has "can't stand them", so no repeat is found; the reading put the whole
+    # repeated sentence on one moment, and the time cut kept it.
+    before = [_w(t, 337.0 + i * 0.3) for i, t in enumerate("I just can't stand it.".split())]
+    got = [_w(t, 338.72, 338.72) for t in "We understand. I'm a cowboy fan, I just can't stand them.".split()]
+    got.append(_w("So", 341.7))
+    assert [w.text for w in lead_in_cut(got, before, 338.8, 341.6 + 0.3)] == [" So"]
+
+
+def test_three_words_at_one_moment_are_kept():
+    got = [_w("so", 10.0), _w("uh", 10.0), _w("yes", 10.0), _w("then", 10.5)]
+    assert len(lead_in_cut(got, [], 10.0, 13.0)) == 4
+
+
+def test_agreement_counts_shared_words_in_order_against_the_longer_reading():
+    a = [_w(t, i) for i, t in enumerate("what about the second claim".split())]
+    b = [_w(t, i) for i, t in enumerate("what about the claim".split())]
+    assert agreement(a, b) == 4 / 5
+    assert agreement(a, []) == 0.0
+
+
+def _speech(text, lo, hi):
+    """A fake decoder: the same words whatever the lead-in, spread over lo..hi."""
+    words = text.split()
+    step = (hi - lo) / len(words)
+    return lambda start, end: [_w(t, lo + i * step) for i, t in enumerate(words) if start <= lo + i * step < end]
+
+
+def test_speech_every_reading_agrees_on_is_kept():
+    existing = [_w("hello", 0.0, 0.5), _w("there", 5.0, 5.5)]
+    added, stats = guarded_fill(_speech("a question for you", 1.0, 4.0), existing, 5.5)
+    assert [w.text for w in added] == [" a", " question", " for", " you"]
+    assert stats["decodes"] == 2 and stats["rejected"] == 0
+
+
+def test_a_stretch_whose_readings_all_disagree_stays_blank():
+    calls = iter(range(100))
+
+    def guess(start, end):                     # a different invented word every time
+        return [_w(f"gibberish{next(calls)}", 2.0)]
+
+    added, stats = guarded_fill(guess, [_w("hello", 0.0, 0.5), _w("there", 5.0, 5.5)], 5.5)
+    assert added == [] and stats["rejected"] == 1
+    assert stats["decodes"] == 7               # every lead-in tried, the wide ones too
+
+
+def test_a_pause_shorter_than_two_seconds_is_not_read():
+    added, stats = guarded_fill(_speech("x", 1.0, 2.0), [_w("a", 0.0, 0.5), _w("b", 2.0, 2.5)], 2.5)
+    assert added == [] and stats["decodes"] == 0
+
+
+def test_when_the_first_two_readings_find_nothing_only_the_wide_ones_are_tried():
+    seen = []
+
+    def silent(start, end):
+        seen.append((start, end))
+        return []
+
+    guarded_fill(silent, [_w("a", 0.0, 0.5), _w("b", 5.0, 5.5)], 5.5)
+    assert len(seen) == 4                      # 1.5 s, 0.75 s, then 8 s and 10 s either side
+    assert seen[2] == (0.0, 5.5)               # the wide reading, clipped to the recording

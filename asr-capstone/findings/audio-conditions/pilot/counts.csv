@@ -1,0 +1,106 @@
+family,label,corpus,spans,seconds,uncertain
+events,busy signal,coraal,6,11.0,6
+events,clicking,coraal,1,2.0,1
+events,clicking,earnings22,1,2.0,1
+events,clicking,edacc,25,47.0,21
+events,cough,edacc,1,2.0,1
+events,dtmf,edacc,1,1.0,1
+events,inside small room,coraal,2,3.0,2
+events,inside small room,earnings22,1,1.0,1
+events,laughter,coraal,1,1.0,1
+events,laughter,edacc,1,1.0,1
+events,music,coraal,2,3.0,2
+events,music,edacc,1,2.0,1
+events,sine wave,coraal,6,12.0,5
+events,sneeze,edacc,3,4.0,3
+events,telephone,earnings22,3,6.0,3
+events,telephone,edacc,1,1.0,1
+events,throat clearing,edacc,1,2.0,1
+events,vehicle,coraal,1,1.0,1
+events,whispering,coraal,4,8.0,4
+events,whispering,edacc,2,4.0,1
+language,not English,coraal,1,3.3,1
+language,not English,earnings22,29,216.6,19
+language,not English,edacc,4,14.6,4
+language,not English,scotus,2,8.7,2
+language,uncertain language,coraal,47,345.4,47
+language,uncertain language,earnings22,50,446.1,50
+language,uncertain language,edacc,48,235.1,48
+language,uncertain language,scotus,21,110.2,21
+noise,low SNR,coraal,44,97.0,35
+noise,low SNR,edacc,91,316.0,45
+noise,low SNR,scotus,8,11.0,8
+noise,reverberant,coraal,8,51.0,3
+noise,very low SNR,coraal,19,32.0,17
+noise,very low SNR,edacc,56,141.0,35
+noise,very low SNR,scotus,1,1.0,1
+pause,brief gap,coraal,164,50.8,3
+pause,brief gap,earnings22,254,79.6,1
+pause,brief gap,edacc,294,87.7,1
+pause,brief gap,scotus,422,120.3,0
+pause,brief gap (not quiet),coraal,55,16.8,55
+pause,brief gap (not quiet),earnings22,108,35.1,108
+pause,brief gap (not quiet),edacc,126,37.8,126
+pause,brief gap (not quiet),scotus,44,11.9,44
+pause,long pause,coraal,21,59.9,0
+pause,long pause,earnings22,6,17.7,0
+pause,long pause,edacc,14,39.7,0
+pause,long pause,scotus,2,4.2,0
+pause,long pause (not quiet),coraal,16,41.5,16
+pause,long pause (not quiet),earnings22,39,119.8,39
+pause,long pause (not quiet),edacc,18,53.3,18
+pause,long pause (not quiet),scotus,1,2.0,1
+pause,long silence,coraal,5,36.1,0
+pause,long silence,earnings22,1,6.3,0
+pause,long silence,edacc,2,11.4,0
+pause,long silence (not quiet),coraal,8,62.5,8
+pause,long silence (not quiet),earnings22,19,394.4,19
+pause,long silence (not quiet),edacc,2,11.7,2
+pause,long silence (not quiet),scotus,2,21.5,2
+pause,pause,coraal,203,186.6,2
+pause,pause,earnings22,123,100.2,1
+pause,pause,edacc,276,254.3,0
+pause,pause,scotus,180,147.9,2
+pause,pause (not quiet),coraal,95,88.5,95
+pause,pause (not quiet),earnings22,154,147.5,154
+pause,pause (not quiet),edacc,139,133.3,139
+pause,pause (not quiet),scotus,21,15.9,21
+quality,poor quality,coraal,23,310.0,21
+quality,poor quality,earnings22,42,550.0,39
+quality,poor quality,edacc,26,590.0,25
+quality,poor quality,scotus,7,80.0,7
+speakers,overlap,coraal,72,45.5,29
+speakers,overlap,earnings22,10,3.5,5
+speakers,overlap,edacc,112,63.1,26
+speakers,overlap,scotus,45,17.3,22
+speakers,speaker change,coraal,220,101.2,112
+speakers,speaker change,earnings22,80,70.4,40
+speakers,speaker change,edacc,458,166.3,336
+speakers,speaker change,scotus,182,67.0,90
+speakers,speakers in excerpt,coraal,4,1576.6,0
+speakers,speakers in excerpt,earnings22,4,2400.0,0
+speakers,speakers in excerpt,edacc,4,2400.0,0
+speakers,speakers in excerpt,scotus,4,2400.0,1
+speakers,turn,coraal,607,1253.3,111
+speakers,turn,earnings22,583,2074.6,49
+speakers,turn,edacc,1075,1864.4,270
+speakers,turn,scotus,912,2026.7,160
+speech,speech,coraal,565,1034.0,322
+speech,speech,earnings22,702,1499.4,430
+speech,speech,edacc,872,1770.9,423
+speech,speech,scotus,673,2076.4,141
+voice,clipping,edacc,1,1.0,1
+voice,clipping,scotus,30,78.0,18
+voice,fast speech,coraal,17,106.7,17
+voice,fast speech,earnings22,24,161.8,24
+voice,fast speech,edacc,28,185.5,28
+voice,fast speech,scotus,28,197.7,28
+voice,narrowband,earnings22,11,1494.0,4
+voice,recording band,coraal,4,1576.0,0
+voice,recording band,earnings22,4,2400.0,0
+voice,recording band,edacc,4,2400.0,0
+voice,recording band,scotus,4,2400.0,0
+voice,slow speech,coraal,16,89.9,16
+voice,slow speech,earnings22,24,134.2,24
+voice,slow speech,edacc,28,165.9,28
+voice,slow speech,scotus,28,204.6,28

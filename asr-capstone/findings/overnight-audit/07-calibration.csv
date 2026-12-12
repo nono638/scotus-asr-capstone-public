@@ -1,0 +1,631 @@
+sample,corpus,engine,level,sentences,judged at this level (count),sonnet_share,sonnet_lo,sonnet_hi,model_share,model_minus_sonnet,difference_lo,difference_hi,model_over_sonnet,difference_range_excludes_zero,model_share_on_every_error_sentence
+"first draw, explore half (the model was trained on these)",all,all,0,1504,692,0.61379,0.57996,0.64707,0.61371,-7e-05,-0.03019,0.03004,0.99988,False,
+"first draw, explore half (the model was trained on these)",all,all,1,1504,523,0.29201,0.26069,0.32395,0.29206,5e-05,-0.02812,0.02741,1.00016,False,
+"first draw, explore half (the model was trained on these)",all,all,2,1504,202,0.07083,0.05609,0.0902,0.07079,-3e-05,-0.01517,0.01383,0.99951,False,
+"first draw, explore half (the model was trained on these)",all,all,3,1504,74,0.02213,0.01455,0.03261,0.02213,0.0,-0.00887,0.00695,1.00002,False,
+"first draw, explore half (the model was trained on these)",all,all,4,1504,13,0.00125,0.00063,0.00202,0.00131,6e-05,-0.00062,0.00068,1.04823,False,
+"first draw, explore half (the model was trained on these)",all,all,serious,1504,87,0.02338,0.01556,0.03352,0.02344,6e-05,-0.00886,0.0072,1.00259,False,
+"first draw, explore half (the model was trained on these)",scotus,all,0,376,182,0.63062,0.56906,0.68641,0.63078,0.00016,-0.0473,0.05157,1.00025,False,
+"first draw, explore half (the model was trained on these)",scotus,all,1,376,131,0.29804,0.24229,0.35693,0.29807,3e-05,-0.05619,0.04984,1.0001,False,
+"first draw, explore half (the model was trained on these)",scotus,all,2,376,50,0.05957,0.03751,0.09139,0.05938,-0.00019,-0.02706,0.02022,0.99674,False,
+"first draw, explore half (the model was trained on these)",scotus,all,3,376,8,0.01033,0.00151,0.02538,0.01039,7e-05,-0.01456,0.00902,1.00664,False,
+"first draw, explore half (the model was trained on these)",scotus,all,4,376,5,0.00144,0.00032,0.00309,0.00137,-6e-05,-0.00129,0.00078,0.95533,False,
+"first draw, explore half (the model was trained on these)",scotus,all,serious,376,13,0.01176,0.00274,0.02633,0.01177,0.0,-0.01425,0.00904,1.00036,False,
+"first draw, explore half (the model was trained on these)",coraal,all,0,376,189,0.62347,0.56658,0.67727,0.62341,-6e-05,-0.04642,0.04923,0.99991,False,
+"first draw, explore half (the model was trained on these)",coraal,all,1,376,124,0.2832,0.23176,0.33465,0.28334,0.00015,-0.04244,0.04393,1.00052,False,
+"first draw, explore half (the model was trained on these)",coraal,all,2,376,40,0.06619,0.04021,0.09611,0.06626,8e-05,-0.02554,0.0224,1.00117,False,
+"first draw, explore half (the model was trained on these)",coraal,all,3,376,18,0.02568,0.01106,0.0426,0.02551,-0.00017,-0.01434,0.01211,0.99349,False,
+"first draw, explore half (the model was trained on these)",coraal,all,4,376,5,0.00147,0.00047,0.00284,0.00147,-0.0,-0.00119,0.00105,0.99992,False,
+"first draw, explore half (the model was trained on these)",coraal,all,serious,376,23,0.02715,0.01252,0.04395,0.02698,-0.00017,-0.01516,0.0123,0.99384,False,
+"first draw, explore half (the model was trained on these)",edacc,all,0,376,143,0.50823,0.43428,0.57586,0.50784,-0.00039,-0.03638,0.03756,0.99923,False,
+"first draw, explore half (the model was trained on these)",edacc,all,1,376,148,0.35866,0.30809,0.40631,0.35782,-0.00084,-0.04407,0.03763,0.99766,False,
+"first draw, explore half (the model was trained on these)",edacc,all,2,376,62,0.11443,0.07698,0.16755,0.1136,-0.00083,-0.03536,0.03021,0.99277,False,
+"first draw, explore half (the model was trained on these)",edacc,all,3,376,20,0.01739,0.00702,0.03379,0.01881,0.00141,-0.01046,0.00968,1.08127,False,
+"first draw, explore half (the model was trained on these)",edacc,all,4,376,3,0.00128,0.0,0.00292,0.00193,0.00064,-0.00106,0.00197,1.50088,False,
+"first draw, explore half (the model was trained on these)",edacc,all,serious,376,23,0.01867,0.0076,0.03562,0.02073,0.00206,-0.01137,0.01104,1.1101,False,
+"first draw, explore half (the model was trained on these)",earnings22,all,0,376,178,0.577,0.50281,0.65214,0.57644,-0.00056,-0.05628,0.05204,0.99903,False,
+"first draw, explore half (the model was trained on these)",earnings22,all,1,376,120,0.28534,0.22616,0.34741,0.28538,4e-05,-0.04826,0.04757,1.00014,False,
+"first draw, explore half (the model was trained on these)",earnings22,all,2,376,50,0.09847,0.06407,0.1407,0.0987,0.00023,-0.04219,0.03327,1.0023,False,
+"first draw, explore half (the model was trained on these)",earnings22,all,3,376,28,0.03919,0.0231,0.06128,0.03912,-7e-05,-0.0185,0.01452,0.99827,False,
+"first draw, explore half (the model was trained on these)",earnings22,all,4,376,0,0.0,0.0,0.0,0.00036,0.00036,0.00022,0.00055,,True,
+"first draw, explore half (the model was trained on these)",earnings22,all,serious,376,28,0.03919,0.0231,0.06128,0.03948,0.00029,-0.01831,0.01477,1.00749,False,
+"first draw, explore half (the model was trained on these)",scotus,Qwen3,0,94,50,0.6525,0.53973,0.77765,0.62328,-0.02921,-0.1272,0.05725,0.95523,False,0.6089
+"first draw, explore half (the model was trained on these)",scotus,Qwen3,1,94,36,0.31061,0.1895,0.42105,0.2953,-0.0153,-0.1121,0.0927,0.95073,False,0.3147
+"first draw, explore half (the model was trained on these)",scotus,Qwen3,2,94,6,0.0345,0.0036,0.09602,0.06369,0.02919,-0.0173,0.06337,1.84611,False,0.064
+"first draw, explore half (the model was trained on these)",scotus,Qwen3,3,94,0,0.0,0.0,0.0,0.01597,0.01597,0.00675,0.03181,,True,0.0107
+"first draw, explore half (the model was trained on these)",scotus,Qwen3,4,94,2,0.0024,0.0,0.00626,0.00175,-0.00064,-0.00335,0.00143,0.73244,False,0.0016
+"first draw, explore half (the model was trained on these)",scotus,Qwen3,serious,94,2,0.0024,0.0,0.00626,0.01772,0.01533,0.00506,0.03211,7.39931,True,0.01235
+"first draw, explore half (the model was trained on these)",scotus,Whisper,0,94,51,0.71212,0.58098,0.81863,0.6798,-0.03232,-0.1298,0.09175,0.95462,False,0.6276
+"first draw, explore half (the model was trained on these)",scotus,Whisper,1,94,29,0.24106,0.14016,0.36796,0.26669,0.02564,-0.09222,0.11218,1.10635,False,0.3
+"first draw, explore half (the model was trained on these)",scotus,Whisper,2,94,10,0.0386,0.00767,0.09793,0.04487,0.00626,-0.05478,0.04485,1.16223,False,0.0607
+"first draw, explore half (the model was trained on these)",scotus,Whisper,3,94,3,0.00728,0.0,0.01716,0.00746,0.00018,-0.01,0.00859,1.02535,False,0.0104
+"first draw, explore half (the model was trained on these)",scotus,Whisper,4,94,1,0.00094,0.0,0.00354,0.00118,0.00023,-0.00182,0.00147,1.24906,False,0.0013
+"first draw, explore half (the model was trained on these)",scotus,Whisper,serious,94,4,0.00822,0.00085,0.01935,0.00864,0.00042,-0.01007,0.00875,1.05095,False,0.01172
+"first draw, explore half (the model was trained on these)",scotus,Nemotron,0,94,46,0.59319,0.46683,0.71884,0.62286,0.02967,-0.07511,0.1246,1.05002,False,0.5876
+"first draw, explore half (the model was trained on these)",scotus,Nemotron,1,94,33,0.33517,0.221,0.44129,0.30645,-0.02872,-0.12659,0.07481,0.91431,False,0.3227
+"first draw, explore half (the model was trained on these)",scotus,Nemotron,2,94,14,0.07031,0.03208,0.12539,0.06028,-0.01004,-0.0498,0.02573,0.85727,False,0.0729
+"first draw, explore half (the model was trained on these)",scotus,Nemotron,3,94,1,0.00132,0.0,0.00502,0.00955,0.00823,0.00442,0.01219,7.21479,True,0.0152
+"first draw, explore half (the model was trained on these)",scotus,Nemotron,4,94,0,0.0,0.0,0.0,0.00086,0.00086,0.0003,0.00162,,True,0.0016
+"first draw, explore half (the model was trained on these)",scotus,Nemotron,serious,94,1,0.00132,0.0,0.00502,0.01041,0.00909,0.00545,0.01312,7.86326,True,0.01678
+"first draw, explore half (the model was trained on these)",scotus,Parakeet,0,94,35,0.56679,0.43219,0.68621,0.59685,0.03005,-0.06229,0.12794,1.05303,False,0.5687
+"first draw, explore half (the model was trained on these)",scotus,Parakeet,1,94,33,0.31039,0.20505,0.42674,0.32319,0.0128,-0.09132,0.10934,1.04123,False,0.3353
+"first draw, explore half (the model was trained on these)",scotus,Parakeet,2,94,20,0.09101,0.04255,0.15708,0.06893,-0.02208,-0.07956,0.02144,0.75741,False,0.081
+"first draw, explore half (the model was trained on these)",scotus,Parakeet,3,94,4,0.02944,0.00082,0.08077,0.00934,-0.02011,-0.07014,0.00737,0.31715,False,0.0134
+"first draw, explore half (the model was trained on these)",scotus,Parakeet,4,94,2,0.00236,0.0,0.00641,0.00169,-0.00067,-0.00337,0.00119,0.7172,False,0.0016
+"first draw, explore half (the model was trained on these)",scotus,Parakeet,serious,94,6,0.0318,0.00253,0.08338,0.01103,-0.02077,-0.06918,0.00738,0.34684,False,0.01494
+"first draw, explore half (the model was trained on these)",coraal,Whisper,0,94,49,0.65122,0.5295,0.75825,0.63516,-0.01606,-0.11023,0.08861,0.97534,False,0.6341
+"first draw, explore half (the model was trained on these)",coraal,Whisper,1,94,26,0.21665,0.11912,0.32105,0.26879,0.05214,-0.05329,0.13753,1.24065,False,0.2785
+"first draw, explore half (the model was trained on these)",coraal,Whisper,2,94,10,0.08523,0.02357,0.15946,0.06374,-0.02149,-0.08765,0.03611,0.74791,False,0.0618
+"first draw, explore half (the model was trained on these)",coraal,Whisper,3,94,5,0.04261,0.00125,0.09599,0.03081,-0.01181,-0.04185,0.01063,0.7229,False,0.0241
+"first draw, explore half (the model was trained on these)",coraal,Whisper,4,94,4,0.00428,0.001,0.00909,0.0015,-0.00278,-0.00686,4e-05,0.35007,False,0.0015
+"first draw, explore half (the model was trained on these)",coraal,Whisper,serious,94,9,0.04689,0.00655,0.10102,0.0323,-0.01459,-0.04416,0.00862,0.68887,False,0.02556
+"first draw, explore half (the model was trained on these)",coraal,Parakeet,0,94,45,0.61261,0.50634,0.71227,0.60165,-0.01096,-0.08893,0.07333,0.98211,False,0.6016
+"first draw, explore half (the model was trained on these)",coraal,Parakeet,1,94,32,0.29401,0.19866,0.39155,0.29815,0.00414,-0.08156,0.0962,1.01409,False,0.3001
+"first draw, explore half (the model was trained on these)",coraal,Parakeet,2,94,11,0.05592,0.01909,0.10139,0.07447,0.01855,-0.01954,0.04936,1.33167,False,0.0699
+"first draw, explore half (the model was trained on these)",coraal,Parakeet,3,94,6,0.03746,0.00293,0.08699,0.02409,-0.01337,-0.05689,0.02011,0.64297,False,0.0265
+"first draw, explore half (the model was trained on these)",coraal,Parakeet,4,94,0,0.0,0.0,0.0,0.00164,0.00164,0.00087,0.00292,,True,0.0018
+"first draw, explore half (the model was trained on these)",coraal,Parakeet,serious,94,6,0.03746,0.00293,0.08699,0.02573,-0.01173,-0.05581,0.02181,0.68686,False,0.02836
+"first draw, explore half (the model was trained on these)",coraal,Nemotron,0,94,49,0.59678,0.47516,0.71463,0.63198,0.0352,-0.04806,0.11435,1.05899,False,0.6073
+"first draw, explore half (the model was trained on these)",coraal,Nemotron,1,94,33,0.33038,0.23296,0.43871,0.28905,-0.04133,-0.12428,0.04304,0.8749,False,0.2959
+"first draw, explore half (the model was trained on these)",coraal,Nemotron,2,94,10,0.059,0.02131,0.11194,0.05569,-0.00331,-0.04574,0.02988,0.94387,False,0.0691
+"first draw, explore half (the model was trained on these)",coraal,Nemotron,3,94,2,0.01384,0.0,0.04315,0.0224,0.00857,-0.01035,0.02238,1.61909,False,0.0258
+"first draw, explore half (the model was trained on these)",coraal,Nemotron,4,94,0,0.0,0.0,0.0,0.00087,0.00087,0.00021,0.0019,,True,0.0019
+"first draw, explore half (the model was trained on these)",coraal,Nemotron,serious,94,2,0.01384,0.0,0.04315,0.02328,0.00944,-0.0095,0.02354,1.68228,False,0.02772
+"first draw, explore half (the model was trained on these)",coraal,Qwen3,0,94,46,0.62831,0.52057,0.72863,0.62372,-0.00459,-0.08399,0.07407,0.9927,False,0.6425
+"first draw, explore half (the model was trained on these)",coraal,Qwen3,1,94,33,0.30331,0.19892,0.41057,0.27956,-0.02375,-0.10831,0.05571,0.92169,False,0.2765
+"first draw, explore half (the model was trained on these)",coraal,Qwen3,2,94,9,0.06161,0.02006,0.12979,0.07103,0.00942,-0.0351,0.04613,1.15294,False,0.0571
+"first draw, explore half (the model was trained on these)",coraal,Qwen3,3,94,5,0.00565,0.00129,0.01157,0.02387,0.01823,0.00598,0.0349,4.22645,True,0.0222
+"first draw, explore half (the model was trained on these)",coraal,Qwen3,4,94,1,0.00113,0.0,0.00407,0.00182,0.00069,-0.00185,0.00262,1.60995,False,0.0016
+"first draw, explore half (the model was trained on these)",coraal,Qwen3,serious,94,6,0.00678,0.00166,0.01424,0.02569,0.01892,0.00608,0.03609,3.79037,True,0.02388
+"first draw, explore half (the model was trained on these)",edacc,Whisper,0,94,36,0.55302,0.41314,0.67771,0.53722,-0.0158,-0.08945,0.06733,0.97143,False,0.5246
+"first draw, explore half (the model was trained on these)",edacc,Whisper,1,94,36,0.31964,0.22795,0.42067,0.33586,0.01622,-0.05456,0.08894,1.05075,False,0.3458
+"first draw, explore half (the model was trained on these)",edacc,Whisper,2,94,16,0.09602,0.03548,0.1711,0.10555,0.00953,-0.0624,0.07222,1.09925,False,0.1075
+"first draw, explore half (the model was trained on these)",edacc,Whisper,3,94,6,0.03132,0.00256,0.0858,0.01968,-0.01164,-0.0535,0.01518,0.62848,False,0.0206
+"first draw, explore half (the model was trained on these)",edacc,Whisper,4,94,0,0.0,0.0,0.0,0.00168,0.00168,0.00095,0.00249,,True,0.0016
+"first draw, explore half (the model was trained on these)",edacc,Whisper,serious,94,6,0.03132,0.00256,0.0858,0.02137,-0.00995,-0.05241,0.01659,0.68223,False,0.02214
+"first draw, explore half (the model was trained on these)",edacc,Nemotron,0,94,41,0.5208,0.38519,0.64732,0.51539,-0.00541,-0.08938,0.07878,0.98961,False,0.4654
+"first draw, explore half (the model was trained on these)",edacc,Nemotron,1,94,40,0.40885,0.28877,0.53145,0.35928,-0.04957,-0.1441,0.05299,0.87876,False,0.386
+"first draw, explore half (the model was trained on these)",edacc,Nemotron,2,94,10,0.05608,0.01697,0.11374,0.10979,0.0537,0.0056,0.10729,1.95762,True,0.1257
+"first draw, explore half (the model was trained on these)",edacc,Nemotron,3,94,3,0.01427,0.0,0.04274,0.01329,-0.00098,-0.02958,0.01365,0.9312,False,0.0212
+"first draw, explore half (the model was trained on these)",edacc,Nemotron,4,94,0,0.0,0.0,0.0,0.00226,0.00226,0.00095,0.00394,,True,0.0018
+"first draw, explore half (the model was trained on these)",edacc,Nemotron,serious,94,3,0.01427,0.0,0.04274,0.01554,0.00127,-0.0279,0.01637,1.0893,False,0.02293
+"first draw, explore half (the model was trained on these)",edacc,Parakeet,0,94,29,0.41326,0.29415,0.52775,0.47675,0.06349,-0.02535,0.14732,1.15362,False,0.4909
+"first draw, explore half (the model was trained on these)",edacc,Parakeet,1,94,36,0.36691,0.24479,0.4927,0.36146,-0.00545,-0.1304,0.12002,0.98515,False,0.3627
+"first draw, explore half (the model was trained on these)",edacc,Parakeet,2,94,23,0.20901,0.12349,0.32179,0.13621,-0.07279,-0.15691,0.00301,0.65172,False,0.124
+"first draw, explore half (the model was trained on these)",edacc,Parakeet,3,94,4,0.00722,0.00175,0.01781,0.02415,0.01693,0.00857,0.02701,3.34659,True,0.0207
+"first draw, explore half (the model was trained on these)",edacc,Parakeet,4,94,2,0.00361,0.0,0.01014,0.00143,-0.00217,-0.00917,0.0018,0.39725,False,0.0016
+"first draw, explore half (the model was trained on these)",edacc,Parakeet,serious,94,6,0.01082,0.00376,0.0222,0.02558,0.01476,0.00623,0.02576,2.36348,True,0.02238
+"first draw, explore half (the model was trained on these)",edacc,Qwen3,0,94,37,0.5486,0.42412,0.67405,0.50128,-0.04732,-0.12244,0.03395,0.91375,False,0.5281
+"first draw, explore half (the model was trained on these)",edacc,Qwen3,1,94,36,0.33895,0.2367,0.4403,0.37639,0.03744,-0.0414,0.1102,1.11046,False,0.3516
+"first draw, explore half (the model was trained on these)",edacc,Qwen3,2,94,13,0.09442,0.02943,0.18477,0.10201,0.00759,-0.06466,0.06295,1.08041,False,0.1013
+"first draw, explore half (the model was trained on these)",edacc,Qwen3,3,94,7,0.01649,0.00362,0.03693,0.01795,0.00145,-0.019,0.0152,1.08822,False,0.0173
+"first draw, explore half (the model was trained on these)",edacc,Qwen3,4,94,1,0.00154,0.0,0.00537,0.00237,0.00083,-0.00278,0.0034,1.54079,False,0.0017
+"first draw, explore half (the model was trained on these)",edacc,Qwen3,serious,94,8,0.01803,0.00482,0.03738,0.02032,0.00229,-0.01732,0.01627,1.12687,False,0.01903
+"first draw, explore half (the model was trained on these)",earnings22,Qwen3,0,94,48,0.63934,0.51913,0.74548,0.59609,-0.04326,-0.12218,0.03467,0.93234,False,0.5758
+"first draw, explore half (the model was trained on these)",earnings22,Qwen3,1,94,27,0.22189,0.12492,0.33437,0.25955,0.03766,-0.07083,0.13446,1.1697,False,0.2929
+"first draw, explore half (the model was trained on these)",earnings22,Qwen3,2,94,11,0.08804,0.03086,0.15781,0.10651,0.01847,-0.05255,0.08765,1.20982,False,0.092
+"first draw, explore half (the model was trained on these)",earnings22,Qwen3,3,94,8,0.05073,0.01136,0.11252,0.03747,-0.01326,-0.0709,0.02241,0.73868,False,0.0385
+"first draw, explore half (the model was trained on these)",earnings22,Qwen3,4,94,0,0.0,0.0,0.0,0.00038,0.00038,0.00013,0.00074,,True,0.0008
+"first draw, explore half (the model was trained on these)",earnings22,Qwen3,serious,94,8,0.05073,0.01136,0.11252,0.03786,-0.01287,-0.0703,0.02284,0.74624,False,0.0393
+"first draw, explore half (the model was trained on these)",earnings22,Parakeet,0,94,41,0.5315,0.38152,0.67027,0.52991,-0.00159,-0.10958,0.11197,0.99701,False,0.5477
+"first draw, explore half (the model was trained on these)",earnings22,Parakeet,1,94,25,0.26855,0.16897,0.37102,0.31591,0.04735,-0.05583,0.14305,1.17632,False,0.2973
+"first draw, explore half (the model was trained on these)",earnings22,Parakeet,2,94,19,0.13921,0.06468,0.23403,0.11554,-0.02368,-0.09235,0.03021,0.82992,False,0.1102
+"first draw, explore half (the model was trained on these)",earnings22,Parakeet,3,94,9,0.06073,0.01827,0.12064,0.03805,-0.02268,-0.07848,0.01671,0.62649,False,0.044
+"first draw, explore half (the model was trained on these)",earnings22,Parakeet,4,94,0,0.0,0.0,0.0,0.0006,0.0006,0.00017,0.00132,,True,0.0009
+"first draw, explore half (the model was trained on these)",earnings22,Parakeet,serious,94,9,0.06073,0.01827,0.12064,0.03864,-0.02209,-0.07773,0.01716,0.6363,False,0.04484
+"first draw, explore half (the model was trained on these)",earnings22,Nemotron,0,94,42,0.54379,0.41772,0.68532,0.5227,-0.0211,-0.11735,0.07892,0.96121,False,0.5636
+"first draw, explore half (the model was trained on these)",earnings22,Nemotron,1,94,35,0.34147,0.20042,0.45224,0.34216,0.00069,-0.08893,0.10957,1.00202,False,0.294
+"first draw, explore half (the model was trained on these)",earnings22,Nemotron,2,94,13,0.09426,0.03634,0.18298,0.09082,-0.00344,-0.09186,0.05697,0.96352,False,0.1001
+"first draw, explore half (the model was trained on these)",earnings22,Nemotron,3,94,4,0.02048,0.00444,0.04469,0.04399,0.02351,0.00022,0.03992,2.14821,True,0.0416
+"first draw, explore half (the model was trained on these)",earnings22,Nemotron,4,94,0,0.0,0.0,0.0,0.00033,0.00033,0.00016,0.00062,,True,0.0008
+"first draw, explore half (the model was trained on these)",earnings22,Nemotron,serious,94,4,0.02048,0.00444,0.04469,0.04432,0.02385,0.00035,0.0405,2.16454,True,0.04238
+"first draw, explore half (the model was trained on these)",earnings22,Whisper,0,94,47,0.59526,0.45492,0.72965,0.65402,0.05876,-0.0475,0.16601,1.09872,False,0.5955
+"first draw, explore half (the model was trained on these)",earnings22,Whisper,1,94,33,0.3086,0.19871,0.43219,0.22653,-0.08207,-0.18819,0.02148,0.73405,False,0.2701
+"first draw, explore half (the model was trained on these)",earnings22,Whisper,2,94,7,0.07163,0.01752,0.14302,0.0821,0.01047,-0.04756,0.06193,1.14619,False,0.0934
+"first draw, explore half (the model was trained on these)",earnings22,Whisper,3,94,7,0.02451,0.00895,0.04409,0.03721,0.01271,-0.00835,0.03234,1.51848,False,0.0405
+"first draw, explore half (the model was trained on these)",earnings22,Whisper,4,94,0,0.0,0.0,0.0,0.00013,0.00013,0.0001,0.00018,,True,0.0006
+"first draw, explore half (the model was trained on these)",earnings22,Whisper,serious,94,7,0.02451,0.00895,0.04409,0.03735,0.01284,-0.00819,0.03249,1.52396,False,0.04111
+"first draw, confirm half (the model's one check)",all,all,0,1504,658,0.60048,0.56223,0.63457,0.60447,0.00398,-0.02513,0.03479,1.00663,False,
+"first draw, confirm half (the model's one check)",all,all,1,1504,526,0.28888,0.25608,0.32502,0.30474,0.01586,-0.01585,0.04779,1.05492,False,
+"first draw, confirm half (the model's one check)",all,all,2,1504,232,0.09399,0.0784,0.11184,0.0691,-0.02489,-0.04139,-0.0085,0.73519,True,
+"first draw, confirm half (the model's one check)",all,all,3,1504,77,0.01495,0.00963,0.02163,0.02014,0.00519,-0.00208,0.01106,1.34737,False,
+"first draw, confirm half (the model's one check)",all,all,4,1504,11,0.00171,0.00063,0.00299,0.00156,-0.00015,-0.00133,0.00097,0.91284,False,
+"first draw, confirm half (the model's one check)",all,all,serious,1504,88,0.01665,0.01135,0.02313,0.0217,0.00504,-0.0019,0.01057,1.30282,False,
+"first draw, confirm half (the model's one check)",scotus,all,0,376,154,0.56746,0.4967,0.63212,0.57741,0.00995,-0.05085,0.06544,1.01753,False,
+"first draw, confirm half (the model's one check)",scotus,all,1,376,149,0.3514,0.28408,0.41492,0.33869,-0.01271,-0.07173,0.04791,0.96384,False,
+"first draw, confirm half (the model's one check)",scotus,all,2,376,55,0.06742,0.04309,0.09669,0.06949,0.00207,-0.02382,0.02577,1.03066,False,
+"first draw, confirm half (the model's one check)",scotus,all,3,376,16,0.01257,0.00525,0.02184,0.01288,0.00032,-0.00745,0.00633,1.02506,False,
+"first draw, confirm half (the model's one check)",scotus,all,4,376,2,0.00115,0.0,0.00346,0.00153,0.00038,-0.0018,0.00182,1.32964,False,
+"first draw, confirm half (the model's one check)",scotus,all,serious,376,18,0.01372,0.00658,0.02383,0.01442,0.0007,-0.00677,0.00702,1.05068,False,
+"first draw, confirm half (the model's one check)",coraal,all,0,376,199,0.65835,0.60744,0.70658,0.64245,-0.0159,-0.05504,0.02638,0.97584,False,
+"first draw, confirm half (the model's one check)",coraal,all,1,376,95,0.22259,0.17152,0.2721,0.28153,0.05895,0.01582,0.09928,1.26482,True,
+"first draw, confirm half (the model's one check)",coraal,all,2,376,60,0.10423,0.07722,0.13489,0.05487,-0.04937,-0.07816,-0.02449,0.52639,True,
+"first draw, confirm half (the model's one check)",coraal,all,3,376,15,0.01254,0.00383,0.02365,0.01938,0.00683,-0.0046,0.01797,1.54464,False,
+"first draw, confirm half (the model's one check)",coraal,all,4,376,7,0.00228,0.00066,0.00446,0.00177,-0.00051,-0.00247,0.00117,0.77689,False,
+"first draw, confirm half (the model's one check)",coraal,all,serious,376,22,0.01483,0.00625,0.02582,0.02115,0.00632,-0.00508,0.01686,1.42646,False,
+"first draw, confirm half (the model's one check)",edacc,all,0,376,148,0.50922,0.42379,0.58036,0.5214,0.01219,-0.0425,0.06378,1.02393,False,
+"first draw, confirm half (the model's one check)",edacc,all,1,376,146,0.3695,0.3085,0.43301,0.34496,-0.02454,-0.0736,0.02692,0.93359,False,
+"first draw, confirm half (the model's one check)",edacc,all,2,376,63,0.10482,0.06765,0.14962,0.11445,0.00963,-0.02705,0.03993,1.09189,False,
+"first draw, confirm half (the model's one check)",edacc,all,3,376,18,0.016,0.00582,0.02866,0.01776,0.00176,-0.0107,0.01216,1.10984,False,
+"first draw, confirm half (the model's one check)",edacc,all,4,376,1,0.00046,0.0,0.00157,0.00142,0.00096,-0.00021,0.00172,3.09199,False,
+"first draw, confirm half (the model's one check)",edacc,all,serious,376,19,0.01647,0.00632,0.02926,0.01919,0.00272,-0.00981,0.01329,1.16529,False,
+"first draw, confirm half (the model's one check)",earnings22,all,0,376,157,0.50531,0.42097,0.59397,0.56497,0.05966,-0.00891,0.12327,1.11807,False,
+"first draw, confirm half (the model's one check)",earnings22,all,1,376,136,0.34787,0.27266,0.42045,0.29089,-0.05699,-0.12093,0.00872,0.83618,False,
+"first draw, confirm half (the model's one check)",earnings22,all,2,376,54,0.11617,0.07388,0.15785,0.10162,-0.01456,-0.05417,0.02402,0.8747,False,
+"first draw, confirm half (the model's one check)",earnings22,all,3,376,28,0.02919,0.01758,0.04208,0.04165,0.01246,-8e-05,0.02319,1.42687,False,
+"first draw, confirm half (the model's one check)",earnings22,all,4,376,1,0.00145,0.0,0.00555,0.00088,-0.00058,-0.00464,0.0014,0.60369,False,
+"first draw, confirm half (the model's one check)",earnings22,all,serious,376,29,0.03064,0.01769,0.04585,0.04252,0.01188,-0.00076,0.02274,1.38779,False,
+"first draw, confirm half (the model's one check)",scotus,Nemotron,0,94,39,0.56166,0.43527,0.67164,0.55743,-0.00423,-0.09547,0.08931,0.99247,False,0.5876
+"first draw, confirm half (the model's one check)",scotus,Nemotron,1,94,36,0.32808,0.23266,0.46329,0.33841,0.01033,-0.10625,0.09875,1.0315,False,0.3227
+"first draw, confirm half (the model's one check)",scotus,Nemotron,2,94,14,0.08055,0.02348,0.15703,0.08531,0.00476,-0.06346,0.06358,1.05906,False,0.0729
+"first draw, confirm half (the model's one check)",scotus,Nemotron,3,94,5,0.02971,0.00331,0.0639,0.01672,-0.01299,-0.0392,0.0079,0.56263,False,0.0152
+"first draw, confirm half (the model's one check)",scotus,Nemotron,4,94,0,0.0,0.0,0.0,0.00214,0.00214,0.00043,0.00464,,True,0.0016
+"first draw, confirm half (the model's one check)",scotus,Nemotron,serious,94,5,0.02971,0.00331,0.0639,0.01885,-0.01086,-0.03795,0.0094,0.6345,False,0.01678
+"first draw, confirm half (the model's one check)",scotus,Qwen3,0,94,44,0.58704,0.46887,0.71534,0.62932,0.04228,-0.07114,0.16012,1.07202,False,0.6089
+"first draw, confirm half (the model's one check)",scotus,Qwen3,1,94,37,0.35766,0.24353,0.47298,0.30945,-0.04821,-0.16535,0.06387,0.8652,False,0.3147
+"first draw, confirm half (the model's one check)",scotus,Qwen3,2,94,10,0.05116,0.00925,0.11302,0.05014,-0.00102,-0.05907,0.03811,0.98007,False,0.064
+"first draw, confirm half (the model's one check)",scotus,Qwen3,3,94,2,0.00276,0.0,0.00695,0.00964,0.00688,0.00245,0.01129,3.49555,True,0.0107
+"first draw, confirm half (the model's one check)",scotus,Qwen3,4,94,1,0.00138,0.0,0.00493,0.00145,7e-05,-0.0029,0.00192,1.05316,False,0.0016
+"first draw, confirm half (the model's one check)",scotus,Qwen3,serious,94,3,0.00414,0.0,0.00888,0.01109,0.00695,0.00285,0.01183,2.68142,True,0.01235
+"first draw, confirm half (the model's one check)",scotus,Whisper,0,94,38,0.57048,0.43063,0.70644,0.56475,-0.00573,-0.13788,0.11334,0.98996,False,0.6276
+"first draw, confirm half (the model's one check)",scotus,Whisper,1,94,39,0.34979,0.2122,0.47833,0.3524,0.00261,-0.13226,0.14999,1.00747,False,0.3
+"first draw, confirm half (the model's one check)",scotus,Whisper,2,94,11,0.06701,0.01283,0.13991,0.07059,0.00357,-0.06297,0.0533,1.05329,False,0.0607
+"first draw, confirm half (the model's one check)",scotus,Whisper,3,94,5,0.00948,0.0017,0.02028,0.01139,0.00192,-0.00884,0.01047,1.20223,False,0.0104
+"first draw, confirm half (the model's one check)",scotus,Whisper,4,94,1,0.00323,0.0,0.01164,0.00086,-0.00237,-0.01087,0.0013,0.26694,False,0.0013
+"first draw, confirm half (the model's one check)",scotus,Whisper,serious,94,6,0.01271,0.0032,0.02775,0.01226,-0.00045,-0.01564,0.00906,0.96431,False,0.01172
+"first draw, confirm half (the model's one check)",scotus,Parakeet,0,94,33,0.55351,0.39862,0.69286,0.56414,0.01063,-0.1106,0.11752,1.0192,False,0.5687
+"first draw, confirm half (the model's one check)",scotus,Parakeet,1,94,37,0.36817,0.23197,0.52276,0.34998,-0.01819,-0.14007,0.1082,0.95059,False,0.3353
+"first draw, confirm half (the model's one check)",scotus,Parakeet,2,94,20,0.06971,0.03765,0.11447,0.07054,0.00082,-0.04183,0.03452,1.01182,False,0.081
+"first draw, confirm half (the model's one check)",scotus,Parakeet,3,94,4,0.0086,0.00135,0.02313,0.01363,0.00502,-0.00939,0.01443,1.58394,False,0.0134
+"first draw, confirm half (the model's one check)",scotus,Parakeet,4,94,0,0.0,0.0,0.0,0.00172,0.00172,0.0008,0.00292,,True,0.0016
+"first draw, confirm half (the model's one check)",scotus,Parakeet,serious,94,4,0.0086,0.00135,0.02313,0.01534,0.00674,-0.0078,0.01663,1.78349,False,0.01494
+"first draw, confirm half (the model's one check)",coraal,Qwen3,0,94,48,0.61444,0.50092,0.71615,0.64651,0.03207,-0.06208,0.13449,1.05219,False,0.6425
+"first draw, confirm half (the model's one check)",coraal,Qwen3,1,94,31,0.292,0.18076,0.41161,0.28689,-0.00512,-0.12373,0.09491,0.98248,False,0.2765
+"first draw, confirm half (the model's one check)",coraal,Qwen3,2,94,10,0.07449,0.02486,0.12808,0.04998,-0.02451,-0.08064,0.02736,0.67101,False,0.0571
+"first draw, confirm half (the model's one check)",coraal,Qwen3,3,94,5,0.01907,0.00113,0.05308,0.01515,-0.00391,-0.03879,0.01546,0.79469,False,0.0222
+"first draw, confirm half (the model's one check)",coraal,Qwen3,4,94,0,0.0,0.0,0.0,0.00147,0.00147,0.00067,0.00236,,True,0.0016
+"first draw, confirm half (the model's one check)",coraal,Qwen3,serious,94,5,0.01907,0.00113,0.05308,0.01662,-0.00245,-0.03725,0.01723,0.87166,False,0.02388
+"first draw, confirm half (the model's one check)",coraal,Parakeet,0,94,45,0.61734,0.49941,0.70974,0.63232,0.01497,-0.05033,0.08646,1.02426,False,0.6016
+"first draw, confirm half (the model's one check)",coraal,Parakeet,1,94,23,0.21612,0.14237,0.29571,0.27621,0.06009,-0.01141,0.13891,1.27802,False,0.3001
+"first draw, confirm half (the model's one check)",coraal,Parakeet,2,94,20,0.1581,0.09571,0.25023,0.06239,-0.09571,-0.18611,-0.0335,0.39463,True,0.0699
+"first draw, confirm half (the model's one check)",coraal,Parakeet,3,94,2,0.00281,0.0,0.00753,0.02709,0.02428,0.01141,0.04477,9.63596,True,0.0265
+"first draw, confirm half (the model's one check)",coraal,Parakeet,4,94,4,0.00562,0.0,0.01448,0.00199,-0.00363,-0.01192,0.00193,0.35434,False,0.0018
+"first draw, confirm half (the model's one check)",coraal,Parakeet,serious,94,6,0.00843,0.00143,0.01948,0.02908,0.02065,0.00851,0.0392,3.44821,True,0.02836
+"first draw, confirm half (the model's one check)",coraal,Nemotron,0,94,54,0.65722,0.54114,0.75586,0.61338,-0.04384,-0.12495,0.04057,0.9333,False,0.6073
+"first draw, confirm half (the model's one check)",coraal,Nemotron,1,94,18,0.18336,0.10717,0.26858,0.29691,0.11355,0.03688,0.18601,1.61925,True,0.2959
+"first draw, confirm half (the model's one check)",coraal,Nemotron,2,94,19,0.144,0.08341,0.21776,0.06225,-0.08175,-0.14692,-0.02713,0.43227,True,0.0691
+"first draw, confirm half (the model's one check)",coraal,Nemotron,3,94,3,0.01541,0.0,0.04488,0.0259,0.01049,-0.01867,0.03265,1.68098,False,0.0258
+"first draw, confirm half (the model's one check)",coraal,Nemotron,4,94,0,0.0,0.0,0.0,0.00155,0.00155,0.00049,0.00298,,True,0.0019
+"first draw, confirm half (the model's one check)",coraal,Nemotron,serious,94,3,0.01541,0.0,0.04488,0.02746,0.01205,-0.01687,0.03453,1.78162,False,0.02772
+"first draw, confirm half (the model's one check)",coraal,Whisper,0,94,52,0.73225,0.6369,0.83165,0.67165,-0.0606,-0.13673,0.02007,0.91724,False,0.6341
+"first draw, confirm half (the model's one check)",coraal,Whisper,1,94,23,0.20121,0.11152,0.28718,0.26893,0.06772,-0.00735,0.13556,1.33658,False,0.2785
+"first draw, confirm half (the model's one check)",coraal,Whisper,2,94,11,0.05027,0.01512,0.09164,0.04645,-0.00382,-0.03647,0.02239,0.92398,False,0.0618
+"first draw, confirm half (the model's one check)",coraal,Whisper,3,94,5,0.01305,0.00194,0.03177,0.01094,-0.00212,-0.0177,0.00787,0.83786,False,0.0241
+"first draw, confirm half (the model's one check)",coraal,Whisper,4,94,3,0.00321,0.0,0.00714,0.00203,-0.00119,-0.00437,0.00155,0.63079,False,0.0015
+"first draw, confirm half (the model's one check)",coraal,Whisper,serious,94,8,0.01627,0.00398,0.03525,0.01296,-0.0033,-0.01813,0.00727,0.79696,False,0.02556
+"first draw, confirm half (the model's one check)",edacc,Whisper,0,94,42,0.60228,0.45273,0.73517,0.52835,-0.07393,-0.17353,0.03535,0.87724,False,0.5246
+"first draw, confirm half (the model's one check)",edacc,Whisper,1,94,32,0.31993,0.19584,0.45278,0.35289,0.03296,-0.07628,0.12527,1.10302,False,0.3458
+"first draw, confirm half (the model's one check)",edacc,Whisper,2,94,16,0.07178,0.02544,0.12637,0.09891,0.02713,-0.01969,0.06877,1.37791,False,0.1075
+"first draw, confirm half (the model's one check)",edacc,Whisper,3,94,4,0.00601,0.00132,0.01389,0.01839,0.01238,0.00275,0.02092,3.06018,True,0.0206
+"first draw, confirm half (the model's one check)",edacc,Whisper,4,94,0,0.0,0.0,0.0,0.00147,0.00147,0.00055,0.00282,,True,0.0016
+"first draw, confirm half (the model's one check)",edacc,Whisper,serious,94,4,0.00601,0.00132,0.01389,0.01986,0.01385,0.00445,0.02217,3.30467,True,0.02214
+"first draw, confirm half (the model's one check)",edacc,Nemotron,0,94,33,0.39561,0.22911,0.55421,0.48778,0.09217,-0.01197,0.21371,1.23297,False,0.4654
+"first draw, confirm half (the model's one check)",edacc,Nemotron,1,94,40,0.43734,0.3012,0.58412,0.35867,-0.07867,-0.19909,0.02367,0.82012,False,0.386
+"first draw, confirm half (the model's one check)",edacc,Nemotron,2,94,17,0.14726,0.07429,0.24432,0.13415,-0.0131,-0.10883,0.06243,0.91101,False,0.1257
+"first draw, confirm half (the model's one check)",edacc,Nemotron,3,94,4,0.01979,0.0,0.0502,0.01775,-0.00204,-0.03804,0.02031,0.8969,False,0.0212
+"first draw, confirm half (the model's one check)",edacc,Nemotron,4,94,0,0.0,0.0,0.0,0.00165,0.00165,0.00067,0.00265,,True,0.0018
+"first draw, confirm half (the model's one check)",edacc,Nemotron,serious,94,4,0.01979,0.0,0.0502,0.0194,-0.00039,-0.0361,0.02176,0.98023,False,0.02293
+"first draw, confirm half (the model's one check)",edacc,Parakeet,0,94,37,0.53191,0.40463,0.64275,0.50545,-0.02646,-0.09979,0.04219,0.95026,False,0.4909
+"first draw, confirm half (the model's one check)",edacc,Parakeet,1,94,37,0.3462,0.24303,0.4576,0.34273,-0.00347,-0.08521,0.08671,0.98997,False,0.3627
+"first draw, confirm half (the model's one check)",edacc,Parakeet,2,94,16,0.11471,0.05305,0.1962,0.13428,0.01957,-0.03448,0.07589,1.1706,False,0.124
+"first draw, confirm half (the model's one check)",edacc,Parakeet,3,94,3,0.00539,0.0,0.01342,0.0163,0.01091,0.00353,0.01801,3.02537,True,0.0207
+"first draw, confirm half (the model's one check)",edacc,Parakeet,4,94,1,0.0018,0.0,0.00681,0.00125,-0.00055,-0.00489,0.00157,0.69466,False,0.0016
+"first draw, confirm half (the model's one check)",edacc,Parakeet,serious,94,4,0.00718,0.0,0.01627,0.01754,0.01036,0.00192,0.01786,2.44269,True,0.02238
+"first draw, confirm half (the model's one check)",edacc,Qwen3,0,94,36,0.50349,0.40772,0.59366,0.56665,0.06315,-0.0254,0.15405,1.12543,False,0.5281
+"first draw, confirm half (the model's one check)",edacc,Qwen3,1,94,37,0.37698,0.2711,0.46798,0.32431,-0.05266,-0.14971,0.07104,0.8603,False,0.3516
+"first draw, confirm half (the model's one check)",edacc,Qwen3,2,94,14,0.08516,0.03226,0.16153,0.08903,0.00386,-0.06221,0.06096,1.04538,False,0.1013
+"first draw, confirm half (the model's one check)",edacc,Qwen3,3,94,7,0.03437,0.00463,0.07934,0.01869,-0.01568,-0.05923,0.01676,0.54366,False,0.0173
+"first draw, confirm half (the model's one check)",edacc,Qwen3,4,94,0,0.0,0.0,0.0,0.00133,0.00133,0.00049,0.00267,,True,0.0017
+"first draw, confirm half (the model's one check)",edacc,Qwen3,serious,94,7,0.03437,0.00463,0.07934,0.02002,-0.01435,-0.0568,0.01801,0.58236,False,0.01903
+"first draw, confirm half (the model's one check)",earnings22,Nemotron,0,94,41,0.57332,0.45137,0.69,0.53804,-0.03528,-0.13002,0.0627,0.93846,False,0.5636
+"first draw, confirm half (the model's one check)",earnings22,Nemotron,1,94,33,0.26589,0.17139,0.38037,0.31697,0.05108,-0.06464,0.14035,1.19209,False,0.294
+"first draw, confirm half (the model's one check)",earnings22,Nemotron,2,94,13,0.13309,0.05815,0.21528,0.10002,-0.03306,-0.10543,0.03846,0.75156,False,0.1001
+"first draw, confirm half (the model's one check)",earnings22,Nemotron,3,94,7,0.0277,0.00775,0.05111,0.0448,0.0171,-0.00312,0.03599,1.61736,False,0.0416
+"first draw, confirm half (the model's one check)",earnings22,Nemotron,4,94,0,0.0,0.0,0.0,0.00017,0.00017,0.00013,0.00021,,True,0.0008
+"first draw, confirm half (the model's one check)",earnings22,Nemotron,serious,94,7,0.0277,0.00775,0.05111,0.04497,0.01727,-0.00296,0.03615,1.6235,False,0.04238
+"first draw, confirm half (the model's one check)",earnings22,Whisper,0,94,47,0.68678,0.5339,0.80687,0.62577,-0.061,-0.15896,0.05179,0.91117,False,0.5955
+"first draw, confirm half (the model's one check)",earnings22,Whisper,1,94,25,0.21518,0.10752,0.34445,0.24586,0.03068,-0.07269,0.11728,1.14258,False,0.2701
+"first draw, confirm half (the model's one check)",earnings22,Whisper,2,94,14,0.06799,0.03341,0.11112,0.09215,0.02415,-0.01769,0.06957,1.35523,False,0.0934
+"first draw, confirm half (the model's one check)",earnings22,Whisper,3,94,8,0.03005,0.01326,0.05692,0.03581,0.00576,-0.01906,0.02931,1.1917,False,0.0405
+"first draw, confirm half (the model's one check)",earnings22,Whisper,4,94,0,0.0,0.0,0.0,0.00041,0.00041,0.00011,0.00109,,True,0.0006
+"first draw, confirm half (the model's one check)",earnings22,Whisper,serious,94,8,0.03005,0.01326,0.05692,0.03622,0.00617,-0.01846,0.03007,1.20533,False,0.04111
+"first draw, confirm half (the model's one check)",earnings22,Qwen3,0,94,35,0.40665,0.2814,0.55283,0.56336,0.15671,0.01161,0.29384,1.38537,True,0.5758
+"first draw, confirm half (the model's one check)",earnings22,Qwen3,1,94,39,0.42162,0.29867,0.56792,0.28887,-0.13275,-0.2753,-0.00109,0.68515,True,0.2929
+"first draw, confirm half (the model's one check)",earnings22,Qwen3,2,94,14,0.13927,0.05613,0.23127,0.10044,-0.03883,-0.13414,0.05192,0.7212,False,0.092
+"first draw, confirm half (the model's one check)",earnings22,Qwen3,3,94,5,0.02638,0.00747,0.04764,0.04564,0.01927,-0.01175,0.05733,1.73041,False,0.0385
+"first draw, confirm half (the model's one check)",earnings22,Qwen3,4,94,1,0.00608,0.0,0.02205,0.00168,-0.0044,-0.02151,0.00354,0.27647,False,0.0008
+"first draw, confirm half (the model's one check)",earnings22,Qwen3,serious,94,6,0.03246,0.01044,0.0595,0.04732,0.01486,-0.01597,0.04305,1.45794,False,0.0393
+"first draw, confirm half (the model's one check)",earnings22,Parakeet,0,94,34,0.3473,0.21659,0.46137,0.52973,0.18243,0.07069,0.31109,1.52527,True,0.5477
+"first draw, confirm half (the model's one check)",earnings22,Parakeet,1,94,39,0.49244,0.33988,0.63972,0.31417,-0.17827,-0.31381,-0.03726,0.63799,True,0.2973
+"first draw, confirm half (the model's one check)",earnings22,Parakeet,2,94,13,0.12792,0.0528,0.22329,0.11391,-0.01401,-0.09122,0.04312,0.8905,False,0.1102
+"first draw, confirm half (the model's one check)",earnings22,Parakeet,3,94,8,0.03233,0.01237,0.05839,0.0409,0.00857,-0.01878,0.0281,1.26501,False,0.044
+"first draw, confirm half (the model's one check)",earnings22,Parakeet,4,94,0,0.0,0.0,0.0,0.00128,0.00128,0.00015,0.00315,,True,0.0009
+"first draw, confirm half (the model's one check)",earnings22,Parakeet,serious,94,8,0.03233,0.01237,0.05839,0.04218,0.00985,-0.01673,0.02889,1.30454,False,0.04484
+"first draw, all",all,all,0,3008,1350,0.60707,0.58113,0.63162,0.60904,0.00197,-0.0188,0.0228,1.00325,False,
+"first draw, all",all,all,1,3008,1049,0.29043,0.26767,0.31398,0.29846,0.00803,-0.01143,0.02784,1.02766,False,
+"first draw, all",all,all,2,3008,434,0.08252,0.07054,0.09648,0.06994,-0.01258,-0.02539,-0.00293,0.84751,True,
+"first draw, all",all,all,3,3008,151,0.0185,0.01366,0.02486,0.02112,0.00262,-0.00274,0.00718,1.14168,False,
+"first draw, all",all,all,4,3008,24,0.00148,0.00085,0.00228,0.00143,-5e-05,-0.00077,0.00061,0.96932,False,
+"first draw, all",all,all,serious,3008,175,0.01998,0.0152,0.0262,0.02256,0.00258,-0.00275,0.00709,1.12892,False,
+"first draw, all",scotus,all,0,752,336,0.59893,0.5529,0.64541,0.604,0.00507,-0.02983,0.04185,1.00847,False,
+"first draw, all",scotus,all,1,752,280,0.32482,0.28132,0.36767,0.31845,-0.00636,-0.04451,0.03054,0.98041,False,
+"first draw, all",scotus,all,2,752,105,0.06351,0.04595,0.08291,0.06445,0.00094,-0.01603,0.01662,1.0148,False,
+"first draw, all",scotus,all,3,752,24,0.01145,0.00501,0.01991,0.01164,0.00019,-0.00779,0.0059,1.01679,False,
+"first draw, all",scotus,all,4,752,7,0.0013,0.00032,0.00261,0.00145,0.00016,-0.001,0.00102,1.12266,False,
+"first draw, all",scotus,all,serious,752,31,0.01275,0.00633,0.02137,0.0131,0.00035,-0.00807,0.00613,1.02755,False,
+"first draw, all",coraal,all,0,752,388,0.64112,0.60087,0.67879,0.63305,-0.00808,-0.03774,0.02446,0.9874,False,
+"first draw, all",coraal,all,1,752,219,0.25253,0.21721,0.29014,0.28243,0.0299,-0.00504,0.06079,1.11841,False,
+"first draw, all",coraal,all,2,752,100,0.08544,0.06783,0.10767,0.0605,-0.02494,-0.04535,-0.00769,0.70806,True,
+"first draw, all",coraal,all,3,752,33,0.01903,0.01096,0.02946,0.02241,0.00337,-0.00646,0.012,1.17731,False,
+"first draw, all",coraal,all,4,752,12,0.00188,0.00089,0.00321,0.00162,-0.00026,-0.00146,0.00072,0.86284,False,
+"first draw, all",coraal,all,serious,752,45,0.02091,0.01231,0.03103,0.02403,0.00312,-0.00648,0.012,1.14905,False,
+"first draw, all",edacc,all,0,752,291,0.50876,0.44886,0.5654,0.51517,0.00641,-0.02989,0.04327,1.0126,False,
+"first draw, all",edacc,all,1,752,294,0.36452,0.32619,0.40833,0.35087,-0.01365,-0.04492,0.01882,0.96254,False,
+"first draw, all",edacc,all,2,752,125,0.10923,0.08122,0.14355,0.11406,0.00483,-0.0184,0.02863,1.0442,False,
+"first draw, all",edacc,all,3,752,38,0.01664,0.00927,0.02635,0.01824,0.0016,-0.0071,0.00882,1.09612,False,
+"first draw, all",edacc,all,4,752,4,0.00084,0.00015,0.00176,0.00165,0.00082,-0.00013,0.00163,1.97355,False,
+"first draw, all",edacc,all,serious,752,42,0.01748,0.00992,0.02782,0.0199,0.00242,-0.00642,0.0097,1.13821,False,
+"first draw, all",earnings22,all,0,752,335,0.54156,0.48567,0.60474,0.57077,0.02921,-0.01911,0.07043,1.05394,False,
+"first draw, all",earnings22,all,1,752,256,0.31626,0.26521,0.36584,0.2881,-0.02815,-0.06783,0.01831,0.91098,False,
+"first draw, all",earnings22,all,2,752,104,0.10722,0.08063,0.13264,0.10014,-0.00708,-0.03188,0.01703,0.93395,False,
+"first draw, all",earnings22,all,3,752,56,0.03424,0.02427,0.04701,0.04037,0.00613,-0.00429,0.01576,1.17888,False,
+"first draw, all",earnings22,all,4,752,1,0.00072,0.0,0.00257,0.00062,-0.0001,-0.00193,0.00091,0.85777,False,
+"first draw, all",earnings22,all,serious,752,57,0.03496,0.02442,0.04824,0.04099,0.00602,-0.00442,0.01553,1.17227,False,
+"first draw, all",scotus,Nemotron,0,188,85,0.57724,0.49186,0.66339,0.58977,0.01252,-0.06142,0.0794,1.0217,False,0.5876
+"first draw, all",scotus,Nemotron,1,188,69,0.33159,0.2512,0.41675,0.32262,-0.00897,-0.07797,0.06145,0.97295,False,0.3227
+"first draw, all",scotus,Nemotron,2,188,28,0.07549,0.04088,0.12157,0.07294,-0.00255,-0.04358,0.03512,0.96617,False,0.0729
+"first draw, all",scotus,Nemotron,3,188,6,0.01568,0.00223,0.03566,0.01318,-0.0025,-0.0164,0.00807,0.84026,False,0.0152
+"first draw, all",scotus,Nemotron,4,188,0,0.0,0.0,0.0,0.0015,0.0015,0.00053,0.00268,,True,0.0016
+"first draw, all",scotus,Nemotron,serious,188,6,0.01568,0.00223,0.03566,0.01468,-0.001,-0.01534,0.00941,0.93619,False,0.01678
+"first draw, all",scotus,Qwen3,0,188,94,0.61967,0.54199,0.71166,0.62631,0.00664,-0.07414,0.08387,1.01071,False,0.6089
+"first draw, all",scotus,Qwen3,1,188,73,0.3342,0.24665,0.4115,0.3024,-0.03181,-0.10596,0.05256,0.90483,False,0.3147
+"first draw, all",scotus,Qwen3,2,188,16,0.04286,0.01258,0.08465,0.0569,0.01404,-0.02135,0.0402,1.32764,False,0.064
+"first draw, all",scotus,Qwen3,3,188,2,0.00138,0.0,0.0036,0.01279,0.01141,0.00595,0.01939,9.25248,True,0.0107
+"first draw, all",scotus,Qwen3,4,188,3,0.00189,0.0,0.00414,0.0016,-0.00028,-0.00206,0.00128,0.85005,False,0.0016
+"first draw, all",scotus,Qwen3,serious,188,5,0.00327,0.00064,0.00619,0.0144,0.01113,0.00538,0.01983,4.40511,True,0.01235
+"first draw, all",scotus,Whisper,0,188,89,0.64136,0.55288,0.73944,0.62233,-0.01904,-0.10104,0.05508,0.97032,False,0.6276
+"first draw, all",scotus,Whisper,1,188,68,0.29538,0.2068,0.38023,0.30951,0.01413,-0.07168,0.09497,1.04785,False,0.3
+"first draw, all",scotus,Whisper,2,188,21,0.0528,0.01877,0.09372,0.05771,0.00492,-0.03233,0.03932,1.09315,False,0.0607
+"first draw, all",scotus,Whisper,3,188,8,0.00838,0.00273,0.01537,0.00943,0.00105,-0.0067,0.0071,1.12531,False,0.0104
+"first draw, all",scotus,Whisper,4,188,2,0.00209,0.0,0.00656,0.00102,-0.00107,-0.00534,0.00116,0.48865,False,0.0013
+"first draw, all",scotus,Whisper,serious,188,10,0.01046,0.0044,0.01995,0.01045,-2e-05,-0.00951,0.00628,0.99838,False,0.01172
+"first draw, all",scotus,Parakeet,0,188,68,0.56014,0.46495,0.65193,0.58047,0.02033,-0.06282,0.08864,1.03629,False,0.5687
+"first draw, all",scotus,Parakeet,1,188,70,0.33932,0.2484,0.42255,0.3366,-0.00272,-0.07019,0.0891,0.99198,False,0.3353
+"first draw, all",scotus,Parakeet,2,188,40,0.08035,0.04747,0.12456,0.06974,-0.01061,-0.04707,0.01759,0.86794,False,0.081
+"first draw, all",scotus,Parakeet,3,188,8,0.01901,0.00283,0.04652,0.01149,-0.00752,-0.03305,0.00825,0.60426,False,0.0134
+"first draw, all",scotus,Parakeet,4,188,2,0.00118,0.0,0.00322,0.0017,0.00053,-0.001,0.00166,1.4468,False,0.0016
+"first draw, all",scotus,Parakeet,serious,188,10,0.02019,0.00353,0.04801,0.01319,-0.007,-0.0323,0.00876,0.65344,False,0.01494
+"first draw, all",coraal,Whisper,0,188,101,0.6925,0.61403,0.77127,0.65375,-0.03875,-0.10009,0.02347,0.94405,False,0.6341
+"first draw, all",coraal,Whisper,1,188,49,0.20879,0.14649,0.27546,0.26886,0.06008,-0.00334,0.11627,1.28774,False,0.2785
+"first draw, all",coraal,Whisper,2,188,21,0.06742,0.03218,0.11111,0.05494,-0.01249,-0.04918,0.01996,0.81478,False,0.0618
+"first draw, all",coraal,Whisper,3,188,10,0.02756,0.00708,0.05484,0.02069,-0.00687,-0.0229,0.00537,0.75063,False,0.0241
+"first draw, all",coraal,Whisper,4,188,7,0.00374,0.00139,0.0064,0.00177,-0.00197,-0.00437,0.00011,0.47301,False,0.0015
+"first draw, all",coraal,Whisper,serious,188,17,0.03129,0.01043,0.06021,0.02245,-0.00884,-0.0249,0.00391,0.71749,False,0.02556
+"first draw, all",coraal,Parakeet,0,188,90,0.615,0.5416,0.68561,0.61713,0.00213,-0.05101,0.05659,1.00347,False,0.6016
+"first draw, all",coraal,Parakeet,1,188,55,0.25469,0.19256,0.31437,0.28708,0.03238,-0.01922,0.09284,1.12714,False,0.3001
+"first draw, all",coraal,Parakeet,2,188,31,0.1075,0.07378,0.16292,0.06837,-0.03913,-0.08281,-0.00376,0.63602,True,0.0699
+"first draw, all",coraal,Parakeet,3,188,8,0.01997,0.00257,0.04373,0.0256,0.00563,-0.01485,0.02546,1.28205,False,0.0265
+"first draw, all",coraal,Parakeet,4,188,4,0.00284,0.0,0.00728,0.00182,-0.00102,-0.00506,0.00189,0.64118,False,0.0018
+"first draw, all",coraal,Parakeet,serious,188,12,0.02281,0.0065,0.0469,0.02742,0.00461,-0.01654,0.0239,1.2023,False,0.02836
+"first draw, all",coraal,Qwen3,0,188,94,0.6213,0.54586,0.6955,0.63523,0.01392,-0.04833,0.0749,1.02241,False,0.6425
+"first draw, all",coraal,Qwen3,1,188,64,0.2976,0.22276,0.37905,0.28326,-0.01434,-0.08877,0.04853,0.95181,False,0.2765
+"first draw, all",coraal,Qwen3,2,188,19,0.06811,0.03257,0.11004,0.0604,-0.00771,-0.04307,0.02425,0.88681,False,0.0571
+"first draw, all",coraal,Qwen3,3,188,10,0.01242,0.00316,0.02916,0.01947,0.00705,-0.01222,0.02114,1.56711,False,0.0222
+"first draw, all",coraal,Qwen3,4,188,1,0.00056,0.0,0.00197,0.00164,0.00108,-0.00029,0.00213,2.93496,False,0.0016
+"first draw, all",coraal,Qwen3,serious,188,11,0.01298,0.00344,0.0299,0.02111,0.00813,-0.01072,0.02254,1.62603,False,0.02388
+"first draw, all",coraal,Nemotron,0,188,103,0.62727,0.54812,0.70036,0.6226,-0.00467,-0.06248,0.05725,0.99255,False,0.6073
+"first draw, all",coraal,Nemotron,1,188,51,0.25621,0.19063,0.32481,0.29302,0.0368,-0.02338,0.09761,1.14365,False,0.2959
+"first draw, all",coraal,Nemotron,2,188,29,0.10188,0.06149,0.14773,0.059,-0.04289,-0.08248,-0.0078,0.57908,True,0.0691
+"first draw, all",coraal,Nemotron,3,188,5,0.01463,0.00095,0.03418,0.02417,0.00954,-0.00967,0.02391,1.65197,False,0.0258
+"first draw, all",coraal,Nemotron,4,188,0,0.0,0.0,0.0,0.00122,0.00122,0.00056,0.00196,,True,0.0019
+"first draw, all",coraal,Nemotron,serious,188,5,0.01463,0.00095,0.03418,0.02539,0.01075,-0.00799,0.02574,1.73507,False,0.02772
+"first draw, all",edacc,Whisper,0,188,78,0.5796,0.47524,0.67316,0.53243,-0.04717,-0.10937,0.02741,0.91861,False,0.5246
+"first draw, all",edacc,Whisper,1,188,68,0.3198,0.24594,0.40992,0.34505,0.02525,-0.03588,0.07963,1.07897,False,0.3458
+"first draw, all",edacc,Whisper,2,188,32,0.08294,0.04239,0.12901,0.10197,0.01903,-0.02163,0.05707,1.2294,False,0.1075
+"first draw, all",edacc,Whisper,3,188,10,0.01766,0.00387,0.04099,0.01898,0.00133,-0.01628,0.01475,1.07506,False,0.0206
+"first draw, all",edacc,Whisper,4,188,0,0.0,0.0,0.0,0.00157,0.00157,0.00099,0.00237,,True,0.0016
+"first draw, all",edacc,Whisper,serious,188,10,0.01766,0.00387,0.04099,0.02055,0.00289,-0.01465,0.01641,1.16384,False,0.02214
+"first draw, all",edacc,Nemotron,0,188,74,0.45329,0.34581,0.56232,0.5005,0.04721,-0.02181,0.12247,1.10414,False,0.4654
+"first draw, all",edacc,Nemotron,1,188,80,0.42421,0.32967,0.52108,0.35895,-0.06526,-0.14101,0.00326,0.84616,False,0.386
+"first draw, all",edacc,Nemotron,2,188,27,0.10525,0.06286,0.16186,0.12293,0.01768,-0.03665,0.06391,1.16797,False,0.1257
+"first draw, all",edacc,Nemotron,3,188,7,0.01725,0.00355,0.03746,0.01569,-0.00155,-0.02286,0.01383,0.90997,False,0.0212
+"first draw, all",edacc,Nemotron,4,188,0,0.0,0.0,0.0,0.00193,0.00193,0.00114,0.00287,,True,0.0018
+"first draw, all",edacc,Nemotron,serious,188,7,0.01725,0.00355,0.03746,0.01762,0.00038,-0.02007,0.01617,1.0218,False,0.02293
+"first draw, all",edacc,Parakeet,0,188,66,0.47758,0.38822,0.55819,0.49231,0.01473,-0.04282,0.06418,1.03084,False,0.4909
+"first draw, all",edacc,Parakeet,1,188,73,0.35568,0.27255,0.43539,0.3513,-0.00438,-0.07083,0.06631,0.98769,False,0.3627
+"first draw, all",edacc,Parakeet,2,188,39,0.15789,0.10674,0.21767,0.13517,-0.02272,-0.07095,0.02881,0.85608,False,0.124
+"first draw, all",edacc,Parakeet,3,188,7,0.00622,0.00218,0.01207,0.01989,0.01367,0.00856,0.01923,3.19589,True,0.0207
+"first draw, all",edacc,Parakeet,4,188,3,0.00263,0.0,0.00658,0.00133,-0.00129,-0.00526,0.00113,0.50752,False,0.0016
+"first draw, all",edacc,Parakeet,serious,188,10,0.00885,0.00381,0.01556,0.02122,0.01237,0.00622,0.01835,2.39833,True,0.02238
+"first draw, all",edacc,Qwen3,0,188,73,0.52416,0.4407,0.60047,0.5367,0.01254,-0.05294,0.07132,1.02392,False,0.5281
+"first draw, all",edacc,Qwen3,1,188,73,0.35955,0.29293,0.41616,0.34817,-0.01138,-0.07589,0.05808,0.96835,False,0.3516
+"first draw, all",edacc,Qwen3,2,188,27,0.0894,0.04415,0.14751,0.09498,0.00557,-0.04714,0.04681,1.06233,False,0.1013
+"first draw, all",edacc,Qwen3,3,188,14,0.02618,0.00891,0.04968,0.01835,-0.00783,-0.03264,0.01089,0.70084,False,0.0173
+"first draw, all",edacc,Qwen3,4,188,1,0.00071,0.0,0.00257,0.00181,0.0011,-0.00075,0.00245,2.56225,False,0.0017
+"first draw, all",edacc,Qwen3,serious,188,15,0.02688,0.00938,0.05007,0.02015,-0.00673,-0.03111,0.01239,0.74968,False,0.01903
+"first draw, all",earnings22,Nemotron,0,188,83,0.55844,0.47996,0.64411,0.53031,-0.02813,-0.09319,0.03254,0.94962,False,0.5636
+"first draw, all",earnings22,Nemotron,1,188,68,0.30398,0.22418,0.37479,0.32966,0.02569,-0.03936,0.09617,1.0845,False,0.294
+"first draw, all",earnings22,Nemotron,2,188,26,0.11352,0.06389,0.16369,0.09539,-0.01814,-0.06936,0.02848,0.84025,False,0.1001
+"first draw, all",earnings22,Nemotron,3,188,11,0.02406,0.01163,0.04043,0.04439,0.02033,0.00566,0.03262,1.84501,True,0.0416
+"first draw, all",earnings22,Nemotron,4,188,0,0.0,0.0,0.0,0.00025,0.00025,0.00016,0.0004,,True,0.0008
+"first draw, all",earnings22,Nemotron,serious,188,11,0.02406,0.01163,0.04043,0.04464,0.02058,0.00585,0.03285,1.85552,True,0.04238
+"first draw, all",earnings22,Whisper,0,188,94,0.64064,0.53791,0.73452,0.64002,-0.00062,-0.07751,0.07827,0.99903,False,0.5955
+"first draw, all",earnings22,Whisper,1,188,58,0.26228,0.1794,0.34616,0.23612,-0.02617,-0.09638,0.04623,0.90024,False,0.2701
+"first draw, all",earnings22,Whisper,2,188,21,0.06983,0.03679,0.11003,0.08708,0.01726,-0.02106,0.05062,1.24712,False,0.0934
+"first draw, all",earnings22,Whisper,3,188,15,0.02725,0.01572,0.04134,0.03652,0.00926,-0.00556,0.02534,1.33984,False,0.0405
+"first draw, all",earnings22,Whisper,4,188,0,0.0,0.0,0.0,0.00027,0.00027,0.00012,0.00058,,True,0.0006
+"first draw, all",earnings22,Whisper,serious,188,15,0.02725,0.01572,0.04134,0.03679,0.00953,-0.0053,0.02586,1.34977,False,0.04111
+"first draw, all",earnings22,Qwen3,0,188,83,0.52456,0.43347,0.61833,0.57994,0.05538,-0.03737,0.14705,1.10557,False,0.5758
+"first draw, all",earnings22,Qwen3,1,188,66,0.32041,0.23223,0.40633,0.27401,-0.0464,-0.13444,0.04626,0.8552,False,0.2929
+"first draw, all",earnings22,Qwen3,2,188,25,0.11331,0.06158,0.16907,0.10352,-0.00979,-0.06518,0.04198,0.91358,False,0.092
+"first draw, all",earnings22,Qwen3,3,188,13,0.03872,0.0155,0.07255,0.0415,0.00279,-0.03129,0.02752,1.07194,False,0.0385
+"first draw, all",earnings22,Qwen3,4,188,1,0.003,0.0,0.0106,0.00102,-0.00198,-0.00953,0.00196,0.34124,False,0.0008
+"first draw, all",earnings22,Qwen3,serious,188,14,0.04172,0.0166,0.07561,0.04253,0.00081,-0.03039,0.0258,1.01939,False,0.0393
+"first draw, all",earnings22,Parakeet,0,188,75,0.4408,0.3431,0.54028,0.52982,0.08903,0.00547,0.17926,1.20197,True,0.5477
+"first draw, all",earnings22,Parakeet,1,188,64,0.3788,0.2852,0.46949,0.31505,-0.06375,-0.15568,0.01947,0.83171,False,0.2973
+"first draw, all",earnings22,Parakeet,2,188,32,0.13365,0.07873,0.1965,0.11474,-0.01892,-0.06704,0.02225,0.85847,False,0.1102
+"first draw, all",earnings22,Parakeet,3,188,17,0.04675,0.02255,0.08167,0.03945,-0.00729,-0.03691,0.01557,0.84397,False,0.044
+"first draw, all",earnings22,Parakeet,4,188,0,0.0,0.0,0.0,0.00093,0.00093,0.00029,0.00175,,True,0.0009
+"first draw, all",earnings22,Parakeet,serious,188,17,0.04675,0.02255,0.08167,0.04039,-0.00636,-0.0358,0.01623,0.86391,False,0.04484
+second draw (fresh: no model has seen it),all,all,0,12885,5804,0.6045,0.59029,0.61872,0.60099,-0.00351,-0.01313,0.00727,0.9942,False,
+second draw (fresh: no model has seen it),all,all,1,12885,4335,0.28602,0.27415,0.29822,0.30316,0.01714,0.00651,0.02849,1.05993,True,
+second draw (fresh: no model has seen it),all,all,2,12885,1988,0.09069,0.08345,0.09871,0.07215,-0.01854,-0.02517,-0.01207,0.79553,True,
+second draw (fresh: no model has seen it),all,all,3,12885,651,0.01729,0.01461,0.02014,0.02218,0.00489,0.00256,0.00716,1.28263,True,
+second draw (fresh: no model has seen it),all,all,4,12885,107,0.0015,0.00111,0.0019,0.00152,2e-05,-0.00039,0.0004,1.01504,False,
+second draw (fresh: no model has seen it),all,all,serious,12885,758,0.01879,0.0159,0.02178,0.0237,0.00491,0.00261,0.00741,1.26128,True,
+second draw (fresh: no model has seen it),scotus,all,0,3216,1449,0.60789,0.58512,0.63076,0.60203,-0.00586,-0.02525,0.01199,0.99036,False,
+second draw (fresh: no model has seen it),scotus,all,1,3216,1148,0.3027,0.27965,0.32328,0.31617,0.01347,-0.00635,0.034,1.04449,False,
+second draw (fresh: no model has seen it),scotus,all,2,3216,473,0.0757,0.06575,0.08627,0.06802,-0.00768,-0.0183,0.0019,0.89852,False,
+second draw (fresh: no model has seen it),scotus,all,3,3216,118,0.01268,0.00925,0.01689,0.01232,-0.00035,-0.00452,0.00296,0.97229,False,
+second draw (fresh: no model has seen it),scotus,all,4,3216,28,0.00103,0.00066,0.00146,0.00146,0.00043,8e-05,0.00079,1.41225,True,
+second draw (fresh: no model has seen it),scotus,all,serious,3216,146,0.01371,0.0102,0.01782,0.01378,7e-05,-0.00424,0.00338,1.00546,False,
+second draw (fresh: no model has seen it),coraal,all,0,3229,1641,0.63082,0.60872,0.65336,0.61883,-0.012,-0.0271,0.0038,0.98098,False,
+second draw (fresh: no model has seen it),coraal,all,1,3229,889,0.2547,0.23504,0.27249,0.2913,0.0366,0.02043,0.05386,1.14372,True,
+second draw (fresh: no model has seen it),coraal,all,2,3229,471,0.09519,0.0832,0.10763,0.06372,-0.03148,-0.04126,-0.0226,0.66934,True,
+second draw (fresh: no model has seen it),coraal,all,3,3229,182,0.01733,0.0134,0.02181,0.02443,0.0071,0.00318,0.01085,1.40986,True,
+second draw (fresh: no model has seen it),coraal,all,4,3229,46,0.00196,0.00126,0.00277,0.00173,-0.00023,-0.00102,0.00047,0.88132,False,
+second draw (fresh: no model has seen it),coraal,all,serious,3229,228,0.01929,0.01516,0.02408,0.02616,0.00687,0.00285,0.01067,1.35614,True,
+second draw (fresh: no model has seen it),edacc,all,0,3237,1236,0.49286,0.46176,0.52215,0.49702,0.00416,-0.01584,0.022,1.00845,False,
+second draw (fresh: no model has seen it),edacc,all,1,3237,1233,0.37347,0.34954,0.3965,0.36528,-0.00818,-0.02816,0.01266,0.97809,False,
+second draw (fresh: no model has seen it),edacc,all,2,3237,584,0.1141,0.09737,0.1316,0.11632,0.00222,-0.00939,0.01394,1.01943,False,
+second draw (fresh: no model has seen it),edacc,all,3,3237,160,0.01837,0.01441,0.02371,0.01973,0.00135,-0.00319,0.00563,1.07367,False,
+second draw (fresh: no model has seen it),edacc,all,4,3237,24,0.0012,0.00079,0.00178,0.00164,0.00045,-7e-05,0.0009,1.37471,False,
+second draw (fresh: no model has seen it),edacc,all,serious,3237,184,0.01957,0.01557,0.02489,0.02137,0.0018,-0.00282,0.006,1.09208,False,
+second draw (fresh: no model has seen it),earnings22,all,0,3203,1478,0.54448,0.5105,0.57891,0.57438,0.0299,0.00905,0.05089,1.05492,True,
+second draw (fresh: no model has seen it),earnings22,all,1,3203,1065,0.32535,0.30045,0.35297,0.29068,-0.03467,-0.05803,-0.01461,0.89343,True,
+second draw (fresh: no model has seen it),earnings22,all,2,3203,460,0.10127,0.08655,0.11496,0.0954,-0.00587,-0.01784,0.00633,0.94207,False,
+second draw (fresh: no model has seen it),earnings22,all,3,3203,191,0.02784,0.02192,0.03395,0.03866,0.01083,0.00505,0.01636,1.38891,True,
+second draw (fresh: no model has seen it),earnings22,all,4,3203,9,0.00106,0.00041,0.00191,0.00088,-0.00019,-0.001,0.00044,0.8232,False,
+second draw (fresh: no model has seen it),earnings22,all,serious,3203,200,0.0289,0.02324,0.03493,0.03954,0.01064,0.00474,0.01625,1.36807,True,
+second draw (fresh: no model has seen it),scotus,Nemotron,0,781,362,0.62017,0.57322,0.66328,0.58671,-0.03346,-0.06931,0.00667,0.94604,False,0.5876
+second draw (fresh: no model has seen it),scotus,Nemotron,1,781,275,0.30717,0.26532,0.35053,0.32044,0.01327,-0.02596,0.04966,1.0432,False,0.3227
+second draw (fresh: no model has seen it),scotus,Nemotron,2,781,108,0.05424,0.04074,0.06901,0.07423,0.01999,0.00409,0.03297,1.36863,True,0.0729
+second draw (fresh: no model has seen it),scotus,Nemotron,3,781,28,0.01698,0.00886,0.02698,0.01712,0.00014,-0.00785,0.00718,1.00814,False,0.0152
+second draw (fresh: no model has seen it),scotus,Nemotron,4,781,8,0.00144,0.00055,0.00252,0.0015,6e-05,-0.00078,0.00089,1.0418,False,0.0016
+second draw (fresh: no model has seen it),scotus,Nemotron,serious,781,36,0.01842,0.01026,0.02828,0.01862,0.0002,-0.00793,0.00738,1.01076,False,0.01678
+second draw (fresh: no model has seen it),scotus,Parakeet,0,812,322,0.55861,0.52077,0.60133,0.57216,0.01355,-0.02635,0.04682,1.02426,False,0.5687
+second draw (fresh: no model has seen it),scotus,Parakeet,1,812,287,0.31039,0.27107,0.34522,0.33575,0.02536,-0.00944,0.06204,1.0817,False,0.3353
+second draw (fresh: no model has seen it),scotus,Parakeet,2,812,153,0.11471,0.09078,0.13909,0.07818,-0.03653,-0.06258,-0.01485,0.68155,True,0.081
+second draw (fresh: no model has seen it),scotus,Parakeet,3,812,41,0.01504,0.0097,0.02164,0.01244,-0.0026,-0.00942,0.00316,0.8272,False,0.0134
+second draw (fresh: no model has seen it),scotus,Parakeet,4,812,9,0.00125,0.00046,0.00226,0.00146,0.00022,-0.00067,0.00093,1.17431,False,0.0016
+second draw (fresh: no model has seen it),scotus,Parakeet,serious,812,50,0.01629,0.01112,0.02336,0.01391,-0.00238,-0.00959,0.00329,0.85374,False,0.01494
+second draw (fresh: no model has seen it),scotus,Whisper,0,811,411,0.67219,0.62636,0.71699,0.63869,-0.03351,-0.07096,0.00242,0.95015,False,0.6276
+second draw (fresh: no model has seen it),scotus,Whisper,1,811,273,0.28364,0.23858,0.32946,0.29413,0.01049,-0.02874,0.05156,1.03699,False,0.3
+second draw (fresh: no model has seen it),scotus,Whisper,2,811,99,0.03971,0.02878,0.05286,0.05689,0.01718,0.00352,0.02968,1.43267,True,0.0607
+second draw (fresh: no model has seen it),scotus,Whisper,3,811,23,0.00389,0.00211,0.00594,0.00903,0.00514,0.00293,0.00758,2.32115,True,0.0104
+second draw (fresh: no model has seen it),scotus,Whisper,4,811,5,0.00057,0.00011,0.0011,0.00126,0.00069,0.00024,0.00117,2.22048,True,0.0013
+second draw (fresh: no model has seen it),scotus,Whisper,serious,811,28,0.00446,0.00259,0.00651,0.01029,0.00583,0.00355,0.0084,2.30836,True,0.01172
+second draw (fresh: no model has seen it),scotus,Qwen3,0,812,354,0.58028,0.53493,0.62786,0.61194,0.03166,-0.00638,0.06906,1.05455,False,0.6089
+second draw (fresh: no model has seen it),scotus,Qwen3,1,812,313,0.31076,0.27112,0.34945,0.31344,0.00268,-0.03751,0.03922,1.00862,False,0.3147
+second draw (fresh: no model has seen it),scotus,Qwen3,2,812,113,0.09261,0.06967,0.11726,0.06202,-0.03059,-0.05348,-0.00847,0.66971,True,0.064
+second draw (fresh: no model has seen it),scotus,Qwen3,3,812,26,0.01545,0.00657,0.02541,0.01094,-0.0045,-0.01407,0.00448,0.70842,False,0.0107
+second draw (fresh: no model has seen it),scotus,Qwen3,4,812,6,0.0009,0.00016,0.0018,0.00165,0.00076,-0.00013,0.00145,1.84698,False,0.0016
+second draw (fresh: no model has seen it),scotus,Qwen3,serious,812,32,0.01634,0.0073,0.02648,0.0126,-0.00375,-0.01347,0.00519,0.77077,False,0.01235
+second draw (fresh: no model has seen it),coraal,Nemotron,0,803,426,0.61767,0.57973,0.65248,0.60331,-0.01436,-0.04088,0.01291,0.97675,False,0.6073
+second draw (fresh: no model has seen it),coraal,Nemotron,1,803,240,0.28534,0.25322,0.31693,0.29759,0.01225,-0.01739,0.0402,1.04294,False,0.2959
+second draw (fresh: no model has seen it),coraal,Nemotron,2,803,93,0.07935,0.06191,0.10061,0.07175,-0.00759,-0.02614,0.00996,0.90429,False,0.0691
+second draw (fresh: no model has seen it),coraal,Nemotron,3,803,36,0.01592,0.00976,0.02443,0.02565,0.00973,0.00217,0.01581,1.61146,True,0.0258
+second draw (fresh: no model has seen it),coraal,Nemotron,4,803,8,0.00173,0.00063,0.00312,0.0017,-3e-05,-0.00131,0.00101,0.98232,False,0.0019
+second draw (fresh: no model has seen it),coraal,Nemotron,serious,803,44,0.01765,0.011,0.02644,0.02735,0.0097,0.00262,0.01603,1.54984,True,0.02772
+second draw (fresh: no model has seen it),coraal,Parakeet,0,809,365,0.57425,0.52962,0.61762,0.59584,0.02159,-0.01187,0.05349,1.03759,False,0.6016
+second draw (fresh: no model has seen it),coraal,Parakeet,1,809,226,0.26452,0.22923,0.29814,0.30809,0.04357,0.01161,0.07391,1.1647,True,0.3001
+second draw (fresh: no model has seen it),coraal,Parakeet,2,809,160,0.13844,0.11384,0.16431,0.06844,-0.06999,-0.09113,-0.0478,0.4944,True,0.0699
+second draw (fresh: no model has seen it),coraal,Parakeet,3,809,48,0.02118,0.01308,0.0309,0.02591,0.00473,-0.00284,0.01178,1.22305,False,0.0265
+second draw (fresh: no model has seen it),coraal,Parakeet,4,809,10,0.00161,0.00067,0.00257,0.00173,0.00012,-0.00078,0.00095,1.0714,False,0.0018
+second draw (fresh: no model has seen it),coraal,Parakeet,serious,809,58,0.0228,0.01451,0.03258,0.02764,0.00484,-0.00317,0.01216,1.21234,False,0.02836
+second draw (fresh: no model has seen it),coraal,Qwen3,0,810,420,0.65559,0.61959,0.69479,0.63778,-0.01781,-0.04384,0.00963,0.97283,False,0.6425
+second draw (fresh: no model has seen it),coraal,Qwen3,1,810,223,0.25383,0.22696,0.28491,0.28174,0.02791,-0.00285,0.05569,1.10995,False,0.2765
+second draw (fresh: no model has seen it),coraal,Qwen3,2,810,95,0.07298,0.05377,0.09378,0.05652,-0.01646,-0.03382,-0.00069,0.77452,True,0.0571
+second draw (fresh: no model has seen it),coraal,Qwen3,3,810,55,0.0144,0.00883,0.02122,0.02227,0.00787,0.00187,0.01352,1.5467,True,0.0222
+second draw (fresh: no model has seen it),coraal,Qwen3,4,810,17,0.0032,0.00128,0.0061,0.00168,-0.00151,-0.00425,0.00026,0.52658,False,0.0016
+second draw (fresh: no model has seen it),coraal,Qwen3,serious,810,72,0.0176,0.0116,0.02562,0.02396,0.00636,-0.00034,0.01258,1.36126,False,0.02388
+second draw (fresh: no model has seen it),coraal,Whisper,0,807,430,0.66986,0.62929,0.70863,0.63548,-0.03438,-0.06729,-0.00501,0.94868,True,0.6341
+second draw (fresh: no model has seen it),coraal,Whisper,1,807,200,0.22143,0.18699,0.25781,0.27965,0.05821,0.02708,0.08898,1.26289,True,0.2785
+second draw (fresh: no model has seen it),coraal,Whisper,2,807,123,0.08967,0.07244,0.11165,0.0591,-0.03057,-0.0471,-0.01522,0.65912,True,0.0618
+second draw (fresh: no model has seen it),coraal,Whisper,3,807,43,0.01764,0.01021,0.02685,0.02397,0.00633,-0.00245,0.01399,1.35879,False,0.0241
+second draw (fresh: no model has seen it),coraal,Whisper,4,807,11,0.00139,0.00071,0.00219,0.00179,0.0004,-0.00036,0.00114,1.28651,False,0.0015
+second draw (fresh: no model has seen it),coraal,Whisper,serious,807,54,0.01904,0.0115,0.028,0.02577,0.00673,-0.00157,0.01508,1.35351,False,0.02556
+second draw (fresh: no model has seen it),edacc,Whisper,0,810,297,0.50171,0.45583,0.5532,0.5163,0.01459,-0.02027,0.04281,1.02907,False,0.5246
+second draw (fresh: no model has seen it),edacc,Whisper,1,810,318,0.37808,0.32894,0.42775,0.34851,-0.02957,-0.06803,0.01229,0.92178,False,0.3458
+second draw (fresh: no model has seen it),edacc,Whisper,2,810,144,0.1045,0.07867,0.13098,0.11272,0.00822,-0.01155,0.03107,1.07866,False,0.1075
+second draw (fresh: no model has seen it),edacc,Whisper,3,810,42,0.01411,0.00752,0.02309,0.02085,0.00674,-0.00204,0.01412,1.47754,False,0.0206
+second draw (fresh: no model has seen it),edacc,Whisper,4,810,9,0.00159,0.00055,0.00271,0.00162,3e-05,-0.00101,0.0009,1.01636,False,0.0016
+second draw (fresh: no model has seen it),edacc,Whisper,serious,810,51,0.0157,0.0088,0.0247,0.02247,0.00677,-0.00194,0.01437,1.43085,False,0.02214
+second draw (fresh: no model has seen it),edacc,Parakeet,0,812,285,0.44396,0.37873,0.49701,0.46443,0.02047,-0.0135,0.05829,1.0461,False,0.4909
+second draw (fresh: no model has seen it),edacc,Parakeet,1,812,307,0.37988,0.34434,0.41674,0.37938,-0.00051,-0.03274,0.0311,0.99867,False,0.3627
+second draw (fresh: no model has seen it),edacc,Parakeet,2,812,171,0.14857,0.11806,0.18545,0.13243,-0.01614,-0.04106,0.00629,0.89136,False,0.124
+second draw (fresh: no model has seen it),edacc,Parakeet,3,812,46,0.02694,0.01787,0.0398,0.02228,-0.00467,-0.01695,0.00464,0.82681,False,0.0207
+second draw (fresh: no model has seen it),edacc,Parakeet,4,812,3,0.00064,0.0,0.00143,0.00149,0.00085,5e-05,0.00152,2.31838,True,0.0016
+second draw (fresh: no model has seen it),edacc,Parakeet,serious,812,49,0.02759,0.01853,0.04025,0.02377,-0.00382,-0.01576,0.00559,0.86153,False,0.02238
+second draw (fresh: no model has seen it),edacc,Qwen3,0,812,323,0.51896,0.47134,0.57258,0.52527,0.00631,-0.02406,0.03573,1.01215,False,0.5281
+second draw (fresh: no model has seen it),edacc,Qwen3,1,812,310,0.37211,0.32681,0.41282,0.35803,-0.01408,-0.04982,0.02352,0.96217,False,0.3516
+second draw (fresh: no model has seen it),edacc,Qwen3,2,812,137,0.09493,0.07133,0.1222,0.09945,0.00453,-0.0142,0.0243,1.04768,False,0.1013
+second draw (fresh: no model has seen it),edacc,Qwen3,3,812,34,0.01253,0.00721,0.0191,0.01553,0.003,-0.0038,0.00909,1.23898,False,0.0173
+second draw (fresh: no model has seen it),edacc,Qwen3,4,812,8,0.00147,0.00052,0.0024,0.00172,0.00025,-0.00058,0.00109,1.16947,False,0.0017
+second draw (fresh: no model has seen it),edacc,Qwen3,serious,812,42,0.014,0.00814,0.02095,0.01725,0.00324,-0.00362,0.00966,1.23169,False,0.01903
+second draw (fresh: no model has seen it),edacc,Nemotron,0,803,331,0.5091,0.46337,0.55346,0.48388,-0.02522,-0.06579,0.00572,0.95046,False,0.4654
+second draw (fresh: no model has seen it),edacc,Nemotron,1,803,298,0.36345,0.32259,0.4007,0.37496,0.01151,-0.02337,0.05032,1.03168,False,0.386
+second draw (fresh: no model has seen it),edacc,Nemotron,2,803,132,0.10684,0.08029,0.13333,0.11946,0.01262,-0.01001,0.03409,1.11815,False,0.1257
+second draw (fresh: no model has seen it),edacc,Nemotron,3,803,38,0.0195,0.01253,0.02825,0.01992,0.00042,-0.00728,0.00835,1.02155,False,0.0212
+second draw (fresh: no model has seen it),edacc,Nemotron,4,803,4,0.0011,0.00029,0.00235,0.00176,0.00066,-0.00061,0.00153,1.60235,False,0.0018
+second draw (fresh: no model has seen it),edacc,Nemotron,serious,803,42,0.02061,0.01414,0.0294,0.02169,0.00108,-0.0064,0.00847,1.0526,False,0.02293
+second draw (fresh: no model has seen it),earnings22,Parakeet,0,812,316,0.46024,0.41197,0.51113,0.54082,0.08058,0.03981,0.11741,1.17507,True,0.5477
+second draw (fresh: no model has seen it),earnings22,Parakeet,1,812,287,0.36819,0.32428,0.41869,0.30372,-0.06447,-0.10456,-0.02799,0.8249,True,0.2973
+second draw (fresh: no model has seen it),earnings22,Parakeet,2,812,150,0.13549,0.10572,0.16581,0.11041,-0.02508,-0.05278,-0.00047,0.81488,True,0.1102
+second draw (fresh: no model has seen it),earnings22,Parakeet,3,812,55,0.03417,0.02319,0.04697,0.04408,0.00992,-0.0012,0.02074,1.29031,False,0.044
+second draw (fresh: no model has seen it),earnings22,Parakeet,4,812,4,0.0019,0.00017,0.00432,0.00096,-0.00094,-0.00315,0.00061,0.50492,False,0.0009
+second draw (fresh: no model has seen it),earnings22,Parakeet,serious,812,59,0.03607,0.02558,0.04871,0.04505,0.00898,-0.00237,0.01989,1.24887,False,0.04484
+second draw (fresh: no model has seen it),earnings22,Qwen3,0,812,389,0.56154,0.49869,0.61253,0.58472,0.02319,-0.01478,0.06655,1.04129,False,0.5758
+second draw (fresh: no model has seen it),earnings22,Qwen3,1,812,267,0.31834,0.27473,0.37072,0.29522,-0.02311,-0.06535,0.01399,0.92739,False,0.2929
+second draw (fresh: no model has seen it),earnings22,Qwen3,2,812,103,0.08792,0.06616,0.11455,0.08473,-0.0032,-0.02877,0.01993,0.96364,False,0.092
+second draw (fresh: no model has seen it),earnings22,Qwen3,3,812,51,0.03128,0.02088,0.04472,0.03467,0.00339,-0.00953,0.01402,1.10837,False,0.0385
+second draw (fresh: no model has seen it),earnings22,Qwen3,4,812,2,0.00093,0.0,0.00239,0.00066,-0.00026,-0.00154,0.00066,0.71461,False,0.0008
+second draw (fresh: no model has seen it),earnings22,Qwen3,serious,812,53,0.0322,0.02189,0.04518,0.03533,0.00313,-0.00989,0.01338,1.09705,False,0.0393
+second draw (fresh: no model has seen it),earnings22,Nemotron,0,767,354,0.53989,0.4866,0.59225,0.56585,0.02595,-0.01598,0.06927,1.04807,False,0.5636
+second draw (fresh: no model has seen it),earnings22,Nemotron,1,767,270,0.35622,0.31261,0.40341,0.30027,-0.05594,-0.10027,-0.01494,0.84295,True,0.294
+second draw (fresh: no model has seen it),earnings22,Nemotron,2,767,101,0.0817,0.05906,0.10562,0.09451,0.01281,-0.00594,0.03424,1.15683,False,0.1001
+second draw (fresh: no model has seen it),earnings22,Nemotron,3,767,40,0.02121,0.01292,0.03339,0.03825,0.01704,0.0057,0.02573,1.80352,True,0.0416
+second draw (fresh: no model has seen it),earnings22,Nemotron,4,767,2,0.00099,0.0,0.00259,0.00112,0.00014,-0.00135,0.00121,1.13881,False,0.0008
+second draw (fresh: no model has seen it),earnings22,Nemotron,serious,767,42,0.02219,0.01362,0.03427,0.03937,0.01718,0.0052,0.02566,1.77401,True,0.04238
+second draw (fresh: no model has seen it),earnings22,Whisper,0,812,419,0.61594,0.5705,0.65915,0.6058,-0.01014,-0.04793,0.02886,0.98354,False,0.5955
+second draw (fresh: no model has seen it),earnings22,Whisper,1,812,241,0.26113,0.22073,0.30253,0.26482,0.00369,-0.03522,0.04019,1.01413,False,0.2701
+second draw (fresh: no model has seen it),earnings22,Whisper,2,812,106,0.09792,0.07257,0.12694,0.09125,-0.00667,-0.03351,0.01968,0.93189,False,0.0934
+second draw (fresh: no model has seen it),earnings22,Whisper,3,812,45,0.02458,0.01611,0.0335,0.03737,0.01279,0.0024,0.02305,1.52052,True,0.0405
+second draw (fresh: no model has seen it),earnings22,Whisper,4,812,1,0.00044,0.0,0.00143,0.00076,0.00032,-0.00068,0.00098,1.73294,False,0.0006
+second draw (fresh: no model has seen it),earnings22,Whisper,serious,812,46,0.02502,0.01666,0.03477,0.03813,0.01312,0.00264,0.02321,1.52426,True,0.04111
+both draws,all,all,0,15893,7154,0.60497,0.5919,0.61845,0.6025,-0.00247,-0.01126,0.00724,0.99592,False,
+both draws,all,all,1,15893,5384,0.28684,0.27645,0.29777,0.30229,0.01545,0.00651,0.0251,1.05385,True,
+both draws,all,all,2,15893,2422,0.08918,0.08309,0.09571,0.07173,-0.01745,-0.02301,-0.01224,0.80429,True,
+both draws,all,all,3,15893,802,0.01752,0.01499,0.02011,0.02198,0.00446,0.00222,0.00657,1.25466,True,
+both draws,all,all,4,15893,131,0.00149,0.00113,0.0019,0.0015,1e-05,-0.00039,0.00037,1.0069,False,
+both draws,all,all,serious,15893,933,0.01901,0.01648,0.02167,0.02349,0.00447,0.00216,0.00662,1.23518,True,
+both draws,scotus,all,0,3968,1785,0.60613,0.58621,0.6273,0.6024,-0.00373,-0.02092,0.01305,0.99384,False,
+both draws,scotus,all,1,3968,1428,0.30686,0.28796,0.32582,0.31661,0.00975,-0.00833,0.02706,1.03178,False,
+both draws,scotus,all,2,3968,578,0.07348,0.0645,0.08237,0.06734,-0.00614,-0.01454,0.00216,0.91639,False,
+both draws,scotus,all,3,3968,142,0.01245,0.00945,0.01649,0.01219,-0.00025,-0.00438,0.00273,0.97958,False,
+both draws,scotus,all,4,3968,35,0.00108,0.00069,0.00151,0.00146,0.00038,-1e-05,0.00072,1.34953,False,
+both draws,scotus,all,serious,3968,177,0.01353,0.01051,0.01757,0.01365,0.00012,-0.00391,0.00313,1.00915,False,
+both draws,coraal,all,0,3981,2029,0.63277,0.61139,0.65473,0.6215,-0.01127,-0.02585,0.00278,0.9822,False,
+both draws,coraal,all,1,3981,1108,0.25429,0.23851,0.26995,0.28964,0.03534,0.0222,0.0482,1.13898,True,
+both draws,coraal,all,2,3981,571,0.09335,0.08253,0.10496,0.06311,-0.03024,-0.03969,-0.02191,0.67603,True,
+both draws,coraal,all,3,3981,215,0.01764,0.01381,0.02132,0.02405,0.0064,0.00274,0.00978,1.36298,True,
+both draws,coraal,all,4,3981,58,0.00195,0.00123,0.0028,0.00171,-0.00024,-0.00105,0.00042,0.87775,False,
+both draws,coraal,all,serious,3981,273,0.01959,0.01576,0.02384,0.02575,0.00617,0.00244,0.00963,1.31479,True,
+both draws,edacc,all,0,3989,1527,0.49585,0.46112,0.52818,0.50044,0.00459,-0.01525,0.02104,1.00925,False,
+both draws,edacc,all,1,3989,1527,0.3718,0.35167,0.39193,0.36257,-0.00923,-0.02753,0.00744,0.97518,False,
+both draws,edacc,all,2,3989,709,0.11318,0.09463,0.13252,0.11589,0.00272,-0.00923,0.01428,1.02401,False,
+both draws,edacc,all,3,3989,198,0.01804,0.01413,0.0232,0.01945,0.0014,-0.00294,0.00506,1.07769,False,
+both draws,edacc,all,4,3989,28,0.00113,0.00076,0.00163,0.00165,0.00052,5e-05,0.00091,1.46079,True,
+both draws,edacc,all,serious,3989,226,0.01917,0.01517,0.0244,0.02109,0.00192,-0.00245,0.00569,1.10022,False,
+both draws,earnings22,all,0,3955,1813,0.54394,0.51408,0.57539,0.57364,0.0297,0.0097,0.04808,1.0546,True,
+both draws,earnings22,all,1,3955,1321,0.32356,0.29848,0.34942,0.29024,-0.03332,-0.05306,-0.01516,0.89702,True,
+both draws,earnings22,all,2,3955,564,0.10245,0.0888,0.11628,0.0963,-0.00615,-0.01645,0.00455,0.94,False,
+both draws,earnings22,all,3,3955,247,0.02905,0.02343,0.03431,0.03899,0.00994,0.00494,0.01495,1.34222,True,
+both draws,earnings22,all,4,3955,10,0.001,0.00038,0.00173,0.00083,-0.00017,-0.00097,0.00043,0.82766,False,
+both draws,earnings22,all,serious,3955,257,0.03005,0.02444,0.03562,0.03982,0.00977,0.00474,0.0146,1.32513,True,
+both draws,scotus,Nemotron,0,969,447,0.61178,0.56733,0.65143,0.58728,-0.0245,-0.05764,0.01088,0.95996,False,0.5876
+both draws,scotus,Nemotron,1,969,344,0.31176,0.27597,0.34803,0.32089,0.00913,-0.0267,0.03962,1.02928,False,0.3227
+both draws,scotus,Nemotron,2,969,136,0.05857,0.04456,0.07414,0.07397,0.0154,-0.00037,0.02876,1.26294,False,0.0729
+both draws,scotus,Nemotron,3,969,34,0.01673,0.00961,0.02505,0.01636,-0.00037,-0.00727,0.00548,0.97781,False,0.0152
+both draws,scotus,Nemotron,4,969,8,0.00116,0.00044,0.00203,0.0015,0.00034,-0.00041,0.00105,1.2935,False,0.0016
+both draws,scotus,Nemotron,serious,969,42,0.01789,0.01087,0.02627,0.01786,-3e-05,-0.00675,0.00591,0.99824,False,0.01678
+both draws,scotus,Qwen3,0,1000,448,0.58769,0.54824,0.6314,0.61464,0.02695,-0.00873,0.05941,1.04587,False,0.6089
+both draws,scotus,Qwen3,1,1000,386,0.31517,0.27846,0.35149,0.31136,-0.00381,-0.03733,0.03041,0.98792,False,0.3147
+both draws,scotus,Qwen3,2,1000,129,0.08326,0.06435,0.10259,0.06106,-0.0222,-0.04041,-0.00317,0.73337,True,0.064
+both draws,scotus,Qwen3,3,1000,28,0.0128,0.00564,0.02092,0.01129,-0.00151,-0.00927,0.00591,0.88201,False,0.0107
+both draws,scotus,Qwen3,4,1000,9,0.00108,0.0004,0.00189,0.00164,0.00056,-0.00019,0.00118,1.52007,False,0.0016
+both draws,scotus,Qwen3,serious,1000,37,0.01388,0.00661,0.02202,0.01294,-0.00095,-0.00867,0.00629,0.9317,False,0.01235
+both draws,scotus,Whisper,0,999,500,0.6664,0.62362,0.70632,0.63561,-0.03078,-0.06356,0.00209,0.9538,False,0.6276
+both draws,scotus,Whisper,1,999,341,0.28584,0.24897,0.32769,0.29703,0.01118,-0.02439,0.044,1.03912,False,0.3
+both draws,scotus,Whisper,2,999,120,0.04217,0.02998,0.0588,0.05704,0.01487,-0.00029,0.02696,1.35268,False,0.0607
+both draws,scotus,Whisper,3,999,31,0.00474,0.00293,0.00684,0.00911,0.00437,0.00232,0.00669,1.92187,True,0.0104
+both draws,scotus,Whisper,4,999,7,0.00085,0.00025,0.00168,0.00121,0.00036,-0.00046,0.00099,1.42349,False,0.0013
+both draws,scotus,Whisper,serious,999,38,0.00559,0.00366,0.00797,0.01032,0.00473,0.00246,0.00731,1.84593,True,0.01172
+both draws,scotus,Parakeet,0,1000,390,0.55891,0.52404,0.59618,0.57373,0.01482,-0.01874,0.04402,1.02652,False,0.5687
+both draws,scotus,Parakeet,1,1000,357,0.31582,0.28154,0.34807,0.3359,0.02008,-0.01159,0.05615,1.06359,False,0.3353
+both draws,scotus,Parakeet,2,1000,193,0.10824,0.08773,0.13132,0.07659,-0.03165,-0.05446,-0.01182,0.70759,True,0.081
+both draws,scotus,Parakeet,3,1000,49,0.01579,0.00979,0.02315,0.01226,-0.00353,-0.01124,0.00252,0.77647,False,0.0134
+both draws,scotus,Parakeet,4,1000,11,0.00123,0.00054,0.00203,0.00151,0.00028,-0.00041,0.00088,1.22327,False,0.0016
+both draws,scotus,Parakeet,serious,1000,60,0.01703,0.01119,0.02386,0.01377,-0.00326,-0.01102,0.00271,0.80883,False,0.01494
+both draws,coraal,Whisper,0,995,531,0.67411,0.64121,0.70969,0.63891,-0.0352,-0.06441,-0.006,0.94779,True,0.6341
+both draws,coraal,Whisper,1,995,249,0.21908,0.18856,0.24912,0.27763,0.05855,0.02796,0.08622,1.26726,True,0.2785
+both draws,coraal,Whisper,2,995,144,0.08547,0.06968,0.10402,0.05832,-0.02715,-0.04176,-0.01299,0.68235,True,0.0618
+both draws,coraal,Whisper,3,995,53,0.0195,0.01199,0.02705,0.02335,0.00385,-0.00312,0.01039,1.19754,False,0.0241
+both draws,coraal,Whisper,4,995,18,0.00184,0.00111,0.00263,0.00179,-6e-05,-0.00082,0.00067,0.97006,False,0.0015
+both draws,coraal,Whisper,serious,995,71,0.02134,0.01373,0.02878,0.02514,0.0038,-0.00317,0.0105,1.1779,False,0.02556
+both draws,coraal,Parakeet,0,997,455,0.58193,0.54454,0.62078,0.59985,0.01792,-0.01107,0.04343,1.03079,False,0.6016
+both draws,coraal,Parakeet,1,997,281,0.26268,0.23112,0.29241,0.30413,0.04145,0.01481,0.06624,1.15779,True,0.3001
+both draws,coraal,Parakeet,2,997,191,0.1326,0.11002,0.15828,0.06843,-0.06417,-0.08521,-0.04497,0.51606,True,0.0699
+both draws,coraal,Parakeet,3,997,56,0.02096,0.01398,0.03035,0.02585,0.0049,-0.00305,0.01182,1.2337,False,0.0265
+both draws,coraal,Parakeet,4,997,14,0.00184,0.00093,0.00281,0.00174,-0.0001,-0.0011,0.00077,0.94715,False,0.0018
+both draws,coraal,Parakeet,serious,997,70,0.0228,0.0151,0.03226,0.0276,0.0048,-0.00377,0.01193,1.21056,False,0.02836
+both draws,coraal,Qwen3,0,998,514,0.64917,0.61486,0.68513,0.6373,-0.01187,-0.03569,0.01638,0.98171,False,0.6425
+both draws,coraal,Qwen3,1,998,287,0.26205,0.23539,0.28836,0.28203,0.01997,-0.00471,0.04327,1.07622,False,0.2765
+both draws,coraal,Qwen3,2,998,114,0.07205,0.05463,0.08912,0.05725,-0.0148,-0.02928,-0.00081,0.79462,True,0.0571
+both draws,coraal,Qwen3,3,998,65,0.01402,0.00894,0.01983,0.02174,0.00772,0.00222,0.013,1.55049,True,0.0222
+both draws,coraal,Qwen3,4,998,18,0.0027,0.00113,0.00515,0.00168,-0.00102,-0.00323,0.00041,0.62091,False,0.0016
+both draws,coraal,Qwen3,serious,998,83,0.01672,0.01096,0.02354,0.02342,0.0067,0.00024,0.0126,1.40038,True,0.02388
+both draws,coraal,Nemotron,0,991,529,0.61948,0.5819,0.65181,0.60695,-0.01253,-0.03485,0.00948,0.97978,False,0.6073
+both draws,coraal,Nemotron,1,991,291,0.27985,0.25427,0.30728,0.29673,0.01688,-0.00708,0.04316,1.0603,False,0.2959
+both draws,coraal,Nemotron,2,991,122,0.08361,0.06777,0.10326,0.06935,-0.01426,-0.03283,0.00188,0.82943,False,0.0691
+both draws,coraal,Nemotron,3,991,41,0.01567,0.00952,0.02332,0.02537,0.0097,0.00337,0.01519,1.61914,True,0.0258
+both draws,coraal,Nemotron,4,991,8,0.0014,0.00052,0.00252,0.00161,0.00021,-0.00088,0.00104,1.14972,False,0.0019
+both draws,coraal,Nemotron,serious,991,49,0.01707,0.01122,0.0248,0.02698,0.00991,0.00365,0.01537,1.58073,True,0.02772
+both draws,edacc,Whisper,0,998,375,0.51635,0.46745,0.56651,0.51932,0.00297,-0.02754,0.03276,1.00575,False,0.5246
+both draws,edacc,Whisper,1,998,386,0.36712,0.32753,0.41347,0.34787,-0.01925,-0.05746,0.01594,0.94755,False,0.3458
+both draws,edacc,Whisper,2,998,176,0.10046,0.07784,0.12617,0.1107,0.01025,-0.00765,0.02818,1.10199,False,0.1075
+both draws,edacc,Whisper,3,998,52,0.01478,0.00742,0.02489,0.0205,0.00572,-0.00339,0.01312,1.38707,False,0.0206
+both draws,edacc,Whisper,4,998,9,0.00129,0.00043,0.00222,0.00161,0.00032,-0.00047,0.00103,1.24704,False,0.0016
+both draws,edacc,Whisper,serious,998,61,0.01607,0.00874,0.02607,0.02211,0.00604,-0.00288,0.01384,1.37584,False,0.02214
+both draws,edacc,Nemotron,0,991,405,0.49862,0.45292,0.53812,0.48702,-0.0116,-0.04432,0.01787,0.97674,False,0.4654
+both draws,edacc,Nemotron,1,991,378,0.37494,0.33844,0.41158,0.37195,-0.00299,-0.03387,0.03123,0.99203,False,0.386
+both draws,edacc,Nemotron,2,991,159,0.10649,0.08168,0.13107,0.12011,0.01362,-0.00754,0.03432,1.12791,False,0.1257
+both draws,edacc,Nemotron,3,991,45,0.01906,0.01241,0.02744,0.01912,6e-05,-0.00803,0.00788,1.00316,False,0.0212
+both draws,edacc,Nemotron,4,991,4,0.00089,0.00023,0.00186,0.0018,0.00091,-0.00011,0.00159,2.01904,False,0.0018
+both draws,edacc,Nemotron,serious,991,49,0.01995,0.01363,0.02838,0.02092,0.00097,-0.00677,0.00822,1.04847,False,0.02293
+both draws,edacc,Parakeet,0,1000,351,0.45029,0.39457,0.49776,0.46968,0.01939,-0.01092,0.05382,1.04306,False,0.4909
+both draws,edacc,Parakeet,1,1000,380,0.37533,0.34485,0.40912,0.37409,-0.00124,-0.02789,0.02681,0.9967,False,0.3627
+both draws,edacc,Parakeet,2,1000,210,0.15032,0.12032,0.18271,0.13294,-0.01738,-0.04075,0.00446,0.8844,False,0.124
+both draws,edacc,Parakeet,3,1000,53,0.02305,0.01564,0.03399,0.02183,-0.00122,-0.01097,0.00622,0.94713,False,0.0207
+both draws,edacc,Parakeet,4,1000,6,0.00101,0.00029,0.00195,0.00146,0.00044,-0.00041,0.00117,1.43767,False,0.0016
+both draws,edacc,Parakeet,serious,1000,59,0.02406,0.01654,0.03523,0.02329,-0.00077,-0.01066,0.00706,0.96782,False,0.02238
+both draws,edacc,Qwen3,0,1000,396,0.51993,0.47777,0.56287,0.52742,0.00749,-0.01827,0.03393,1.0144,False,0.5281
+both draws,edacc,Qwen3,1,1000,383,0.36975,0.33041,0.40358,0.35618,-0.01358,-0.04527,0.01741,0.96329,False,0.3516
+both draws,edacc,Qwen3,2,1000,164,0.09389,0.07012,0.12139,0.09861,0.00472,-0.01727,0.02447,1.05028,False,0.1013
+both draws,edacc,Qwen3,3,1000,48,0.0151,0.00919,0.02145,0.01606,0.00096,-0.00564,0.00714,1.06331,False,0.0173
+both draws,edacc,Qwen3,4,1000,9,0.00133,0.00045,0.00218,0.00173,0.00041,-0.0004,0.00124,1.30889,False,0.0017
+both draws,edacc,Qwen3,serious,1000,57,0.01643,0.0101,0.02339,0.01779,0.00137,-0.0055,0.00777,1.08312,False,0.01903
+both draws,earnings22,Nemotron,0,955,437,0.54343,0.49727,0.5896,0.5589,0.01546,-0.02443,0.05358,1.02845,False,0.5636
+both draws,earnings22,Nemotron,1,955,338,0.34605,0.30524,0.38831,0.30599,-0.04006,-0.07755,-0.00096,0.88423,True,0.294
+both draws,earnings22,Nemotron,2,955,127,0.08794,0.06521,0.10954,0.09472,0.00678,-0.01057,0.02768,1.0771,False,0.1001
+both draws,earnings22,Nemotron,3,955,51,0.02178,0.01355,0.03312,0.03945,0.01766,0.00728,0.02583,1.81071,True,0.0416
+both draws,earnings22,Nemotron,4,955,2,0.00079,0.0,0.00206,0.00095,0.00016,-0.001,0.00103,1.20055,False,0.0008
+both draws,earnings22,Nemotron,serious,955,53,0.02258,0.0141,0.03412,0.0404,0.01782,0.00703,0.02613,1.78929,True,0.04238
+both draws,earnings22,Whisper,0,1000,513,0.62059,0.58087,0.65959,0.61224,-0.00835,-0.0421,0.02506,0.98655,False,0.5955
+both draws,earnings22,Whisper,1,1000,299,0.26134,0.22709,0.29554,0.25941,-0.00193,-0.03383,0.02653,0.99262,False,0.2701
+both draws,earnings22,Whisper,2,1000,127,0.09263,0.07294,0.11739,0.09046,-0.00217,-0.02449,0.01733,0.9766,False,0.0934
+both draws,earnings22,Whisper,3,1000,60,0.02508,0.0177,0.03395,0.03721,0.01213,0.00222,0.0207,1.48369,True,0.0405
+both draws,earnings22,Whisper,4,1000,1,0.00036,0.0,0.00116,0.00067,0.00031,-0.0005,0.00085,1.87532,False,0.0006
+both draws,earnings22,Whisper,serious,1000,61,0.02544,0.01805,0.03445,0.03788,0.01244,0.00258,0.02096,1.48919,True,0.04111
+both draws,earnings22,Qwen3,0,1000,472,0.55458,0.50188,0.59452,0.58382,0.02924,-0.00259,0.06747,1.05273,False,0.5758
+both draws,earnings22,Qwen3,1,1000,333,0.31872,0.28552,0.3615,0.29123,-0.02749,-0.06292,0.0062,0.91375,False,0.2929
+both draws,earnings22,Qwen3,2,1000,128,0.0927,0.07374,0.1164,0.08826,-0.00444,-0.02669,0.01727,0.95207,False,0.092
+both draws,earnings22,Qwen3,3,1000,64,0.03268,0.02196,0.04524,0.03595,0.00327,-0.00906,0.01411,1.10022,False,0.0385
+both draws,earnings22,Qwen3,4,1000,3,0.00132,0.0,0.00294,0.00073,-0.00059,-0.00215,0.00066,0.55464,False,0.0008
+both draws,earnings22,Qwen3,serious,1000,67,0.03399,0.02288,0.04675,0.03668,0.00269,-0.00903,0.01296,1.0791,False,0.0393
+both draws,earnings22,Parakeet,0,1000,391,0.45658,0.41117,0.50395,0.53875,0.08217,0.04683,0.1158,1.17996,True,0.5477
+both draws,earnings22,Parakeet,1,1000,351,0.37019,0.32925,0.41763,0.30586,-0.06434,-0.10625,-0.02887,0.82621,True,0.2973
+both draws,earnings22,Parakeet,2,1000,182,0.13515,0.1083,0.16322,0.11122,-0.02392,-0.04947,0.00035,0.82299,False,0.1102
+both draws,earnings22,Parakeet,3,1000,72,0.03653,0.02679,0.04801,0.04321,0.00668,-0.00463,0.01618,1.18285,False,0.044
+both draws,earnings22,Parakeet,4,1000,4,0.00155,0.00014,0.00352,0.00096,-0.00059,-0.00246,0.00063,0.61825,False,0.0009
+both draws,earnings22,Parakeet,serious,1000,76,0.03808,0.02841,0.04971,0.04417,0.00609,-0.0049,0.01536,1.15994,False,0.04484

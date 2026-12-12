@@ -117,10 +117,20 @@ def sonnet_labels():
     for k in ["meaning", "severity", "reference_doubt"]:
         a[k] = got.map(lambda d: d.get(k))
     cases = pd.read_csv(FIND / "judge" / "full-v1.csv")
+    # Rows marked not_counted were dropped by later repairs (Nemotron joining, the
+    # set-aside fix, re-timing, the aligner repair); every count leaves them out, as
+    # site/data/recordings.csv's judged_* columns do (found by the 12 Nov fact-check).
+    cases = cases[cases.not_counted.isna() | (cases.not_counted.astype(str).str.strip() == "")]
     return cases.merge(a[["case", "meaning", "severity", "reference_doubt"]], on="case", how="inner")
 
 
 judged = sonnet_labels()
+#: Spots where every engine wrote the same thing against the record (findings/failures/
+#: meaning/all-agree.csv) are filed under one engine, Qwen3, only so they can be shown
+#: once. They are not that engine's errors, so a count by engine must leave them out
+#: (found 12 Nov 2026: 54 of the 150 "Qwen3 reversals" were such spots, which made the
+#: lowest-error engine look like the one that reverses meaning most).
+own = judged[judged.source != "all-agree"]
 check("cases judged", "37,354", f"{len(judged):,}")
 
 
@@ -232,7 +242,7 @@ def fig04():
 
 
 def fig05():
-    s = judged[(judged.corpus == "scotus") & (judged.meaning == "opposite")]
+    s = own[(own.corpus == "scotus") & (own.meaning == "opposite")]
     neg = s[s.subkind == "negation"].groupby("engine").size()
     tot = s.groupby("engine").size()
     order = tot.sort_values().index.tolist()
@@ -260,7 +270,9 @@ def fig05():
 
 def fig05b():
     """05 with the error rates beside it, so the reader sees which engine is the benchmark winner."""
-    s = judged[(judged.corpus == "scotus") & (judged.meaning == "opposite")]
+    s = own[(own.corpus == "scotus") & (own.meaning == "opposite")]
+    shared = ((judged.corpus == "scotus") & (judged.meaning == "opposite") & (judged.source == "all-agree")).sum()
+    nem = int(((own.corpus == "scotus") & (own.meaning == "opposite") & (own.engine == "Nemotron")).sum())
     opp = s.groupby("engine").size()
     neg = s[s.subkind == "negation"].groupby("engine").size()
     wer = {e: flip[f"{e}_benchmark"].mean() for e in ENGINE}
@@ -283,14 +295,17 @@ def fig05b():
     best = order[-1]
     a1.text(wer[best] / 2, len(order) - 1, "best", ha="center", va="center", fontsize=8.5,
             color="white", weight="bold")
-    a2.text(opp[best] / 2, len(order) - 1, "most", ha="center", va="center", fontsize=8.5,
-            color="white", weight="bold")
+    if opp.idxmax() == best:
+        a2.text(opp[best] / 2, len(order) - 1, "most", ha="center", va="center", fontsize=8.5,
+                color="white", weight="bold")
+    most = opp.idxmax()
     finish(fig, "05b", "best-score-most-reversals",
-           f"The engine with the lowest error rate, {best}, reverses the meaning most often",
+           f"Error rate and reversals of meaning: {most} reverses the meaning most often",
            "Same 258 Supreme Court arguments (310 hours) for each engine. Error rate: mean of per-argument "
-           "rates. Reversals: cases Claude Sonnet 5.5 judged \"the opposite of the record\" from the text alone, "
-           f"not yet checked by ear; most are a \"not\" lost or added ({neg['Qwen3']} / {neg['Parakeet']} / "
-           f"{neg['Whisper']} for Qwen3 / Parakeet / Whisper). "
+           "rates. Reversals: each engine's own cases that Claude Sonnet 5.5 judged \"the opposite of the record\" "
+           f"from the text alone, not yet checked by ear; most are a \"not\" lost or added ({neg['Qwen3']} / {neg['Parakeet']} / "
+           f"{neg['Whisper']} for Qwen3 / Parakeet / Whisper). Nemotron, same arguments: {nem}. Not counted: {shared} spots "
+           "where every engine wrote the same thing against the record. "
            "Source: findings/flip/per-argument.csv; findings/judge/ (full-v1, Sonnet answers)")
 
 
@@ -378,7 +393,7 @@ def fig03c():
 
 
 def meaning_shares():
-    m = judged[(judged.kind == "meaning") & judged.engine.isin(ENGINE)]
+    m = own[(own.kind == "meaning") & own.engine.isin(ENGINE)]
     t = pd.crosstab([m.corpus, m.engine], m.meaning, normalize="index") * 100
     t["fluent"] = t.reworded + t.opposite
     return t

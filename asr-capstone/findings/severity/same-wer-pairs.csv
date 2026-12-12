@@ -1,0 +1,13 @@
+corpus,fewer,fewer_wer,fewer_serious_per_hour,more,more_wer,more_serious_per_hour
+scotus,16-1144 (Whisper),6.15,2.07,09-1533 (Nemotron),6.13,9.18
+scotus,16-1435 (Whisper),7.28,2.17,09-115 (Nemotron),7.34,9.13
+scotus,10-5258 (Whisper),5.35,1.57,16-1348 (Nemotron),5.36,7.73
+coraal,PRV_se0_ag3_f_04_2 (Whisper),27.75,7.55,PRV_se0_ag3_f_03_1 (Parakeet),27.8,72.93
+coraal,PRV_se0_ag3_m_01_1 (Whisper),21.99,13.09,DCB_se1_ag2_m_01_1 (Whisper),21.99,69.74
+coraal,PRV_se0_ag3_m_01_2 (Whisper),18.5,10.98,DCB_se1_ag2_f_02_1 (Parakeet),18.63,56.99
+edacc,EDACC-C39 (Qwen3),16.92,3.41,EDACC-C50 (Whisper),16.87,23.2
+edacc,EDACC-C31_P1 (Parakeet),14.99,3.16,EDACC-C13 (Parakeet),15.1,15.94
+edacc,EDACC-C32_P2 (Qwen3),15.91,4.78,EDACC-C29_P1 (Whisper),15.78,14.93
+earnings22,4430051 (Qwen3),61.33,6.42,4453076 (Qwen3),61.32,37.03
+earnings22,4471586 (Nemotron),20.73,14.71,4483046 (Parakeet),20.88,35.22
+earnings22,4481766 (Whisper),26.1,4.4,4470595 (Nemotron),25.97,24.35

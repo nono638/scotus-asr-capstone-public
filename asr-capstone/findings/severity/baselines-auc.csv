@@ -1,0 +1,28 @@
+sentences,task,measure,n,of them in the higher group,auc,low,high
+all judged sentences,levels 3 and 4 from level 2,word error rate of the sentence,609,175,0.4837,0.3938,0.5706
+all judged sentences,levels 3 and 4 from level 2,character error rate of the sentence,609,175,0.5104,0.4193,0.6022
+all judged sentences,levels 3 and 4 from level 2,count of wrong words,609,175,0.621,0.5251,0.7047
+all judged sentences,levels 3 and 4 from level 2,embedding distance,609,175,0.5426,0.4466,0.6361
+all judged sentences,levels 3 and 4 from all others,word error rate of the sentence,3008,175,0.5803,0.5213,0.6336
+all judged sentences,levels 3 and 4 from all others,character error rate of the sentence,3008,175,0.5824,0.5272,0.6341
+all judged sentences,levels 3 and 4 from all others,count of wrong words,3008,175,0.794,0.7193,0.8523
+all judged sentences,levels 3 and 4 from all others,embedding distance,3008,175,0.6849,0.6441,0.7241
+all judged sentences,level 2 and up from levels 0 and 1,word error rate of the sentence,3008,609,0.5941,0.5542,0.6347
+all judged sentences,level 2 and up from levels 0 and 1,character error rate of the sentence,3008,609,0.5827,0.5422,0.6244
+all judged sentences,level 2 and up from levels 0 and 1,count of wrong words,3008,609,0.75,0.7103,0.7878
+all judged sentences,level 2 and up from levels 0 and 1,embedding distance,3008,609,0.6795,0.6484,0.7122
+not left out wholly,levels 3 and 4 from level 2,word error rate of the sentence,592,171,0.5047,0.4085,0.5963
+not left out wholly,levels 3 and 4 from level 2,character error rate of the sentence,592,171,0.5349,0.4391,0.6279
+not left out wholly,levels 3 and 4 from level 2,count of wrong words,592,171,0.6145,0.5174,0.6996
+not left out wholly,levels 3 and 4 from level 2,embedding distance,592,171,0.5704,0.4683,0.6668
+not left out wholly,levels 3 and 4 from level 2,"MiniCheck (RoBERTa, joined, lower of two)",592,171,0.6329,0.5476,0.7137
+not left out wholly,levels 3 and 4 from all others,word error rate of the sentence,2601,171,0.6876,0.6215,0.7437
+not left out wholly,levels 3 and 4 from all others,character error rate of the sentence,2601,171,0.6938,0.6304,0.7497
+not left out wholly,levels 3 and 4 from all others,count of wrong words,2601,171,0.7795,0.7044,0.8398
+not left out wholly,levels 3 and 4 from all others,embedding distance,2601,171,0.8252,0.7801,0.8658
+not left out wholly,levels 3 and 4 from all others,"MiniCheck (RoBERTa, joined, lower of two)",2601,171,0.8895,0.8418,0.922
+not left out wholly,level 2 and up from levels 0 and 1,word error rate of the sentence,2601,592,0.6921,0.6508,0.7308
+not left out wholly,level 2 and up from levels 0 and 1,character error rate of the sentence,2601,592,0.682,0.6418,0.7191
+not left out wholly,level 2 and up from levels 0 and 1,count of wrong words,2601,592,0.7355,0.6942,0.7762
+not left out wholly,level 2 and up from levels 0 and 1,embedding distance,2601,592,0.8183,0.7886,0.8454
+not left out wholly,level 2 and up from levels 0 and 1,"MiniCheck (RoBERTa, joined, lower of two)",2601,592,0.8675,0.8383,0.8934

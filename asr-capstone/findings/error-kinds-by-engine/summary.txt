@@ -1,0 +1,175 @@
+Hypothesis 2b, error kinds by engine and design (30 Nov 2026). 154,129 cleaned engine spots; 10,000 shuffles within recordings; ranges from 2,000 resamples of recordings; Holm across the four data sets for planned tests.
+Sanity check passed: the engines pooled reproduce findings/error-kinds/counts.csv.
+
+Supreme Court: share of each engine's spots (slip and fluent with 95% ranges)
+  engine    design                 n not_a_wor one_lette plover_cl word_form other_swa   omitted     added                 slips                fluent  mean l
+  Parakeet  transducer        18,203      4.1%      4.7%      5.3%     13.3%     31.3%     18.9%     22.4%     8.8% [8.2%, 9.4%]  33.2% [32.1%, 34.3%]   -2.61
+  Whisper   encoder-decoder   13,154      1.1%      2.9%      2.8%     11.0%     21.5%     43.4%     17.4%     4.0% [3.6%, 4.4%]  41.4% [40.0%, 42.8%]   -1.20
+  Qwen3     LLM-based         12,054      2.1%      3.6%      1.7%     13.0%     25.3%     42.0%     12.2%     5.7% [5.2%, 6.4%]  41.6% [40.0%, 43.1%]   -1.04
+  Nemotron  LLM-based         10,387      1.6%      3.2%      1.8%     14.5%     23.2%     19.6%     36.1%     4.8% [4.2%, 5.5%]  42.5% [40.9%, 44.2%]   -1.02
+
+CORAAL: share of each engine's spots (slip and fluent with 95% ranges)
+  engine    design                 n not_a_wor one_lette plover_cl word_form other_swa   omitted     added                 slips                fluent  mean l
+  Parakeet  transducer        14,459      0.8%      4.6%      2.5%     18.4%     41.3%     21.5%     11.0%     5.4% [5.0%, 5.8%]  36.5% [35.4%, 37.6%]   -1.51
+  Whisper   encoder-decoder   15,922      0.2%      2.6%      1.5%     16.6%     28.6%     33.6%     17.0%     2.8% [2.5%, 3.1%]  48.9% [47.5%, 50.2%]   -0.20
+  Qwen3     LLM-based         13,239      0.3%      2.3%      1.5%     15.5%     28.0%     47.6%      4.7%     2.7% [2.4%, 3.0%]  46.3% [44.8%, 47.7%]   -0.44
+  Nemotron  LLM-based         11,454      0.2%      2.6%      1.4%     17.3%     31.0%     23.8%     23.7%     2.8% [2.5%, 3.1%]  41.3% [40.1%, 42.6%]   -0.79
+
+EdAcc: share of each engine's spots (slip and fluent with 95% ranges)
+  engine    design                 n not_a_wor one_lette plover_cl word_form other_swa   omitted     added                 slips                fluent  mean l
+  Parakeet  transducer         2,900      2.8%      4.7%      2.4%     14.5%     40.8%     21.4%     13.4%     7.5% [6.6%, 8.5%]  32.1% [29.6%, 34.8%]   -2.11
+  Whisper   encoder-decoder    2,501      0.7%      3.7%      1.6%     13.1%     33.2%     35.3%     12.3%     4.4% [3.6%, 5.4%]  41.9% [39.0%, 44.9%]   -1.02
+  Canary    encoder-decoder    4,503      1.1%      2.5%      2.6%     16.1%     31.0%     35.8%     10.8%     3.6% [3.0%, 4.3%]  54.7% [52.2%, 57.1%]   -0.14
+  Qwen3     LLM-based          1,950      0.9%      3.0%      1.3%     17.1%     29.2%     38.8%      9.7%     3.9% [2.9%, 4.9%]  37.2% [33.9%, 40.1%]   -1.15
+  Nemotron  LLM-based          2,870      0.6%      2.6%      0.8%     14.1%     28.2%     20.7%     33.2%     3.2% [2.5%, 3.9%]  42.1% [39.5%, 44.4%]   -1.04
+  Granite   LLM-based          3,600      1.3%      2.9%      2.1%     12.8%     31.4%     41.2%      8.4%     4.2% [3.2%, 5.3%]  46.8% [44.4%, 49.3%]   -0.47
+
+Earnings-22: share of each engine's spots (slip and fluent with 95% ranges)
+  engine    design                 n not_a_wor one_lette plover_cl word_form other_swa   omitted     added                 slips                fluent  mean l
+  Parakeet  transducer         9,107      4.0%      6.5%      1.9%     17.2%     39.1%     13.6%     17.7%   10.5% [9.3%, 11.8%]  32.4% [30.4%, 34.2%]   -2.65
+  Whisper   encoder-decoder    6,972      1.4%      4.1%      1.5%     19.2%     28.4%     28.2%     17.1%     5.4% [4.7%, 6.2%]  48.7% [46.2%, 51.0%]   -0.50
+  Qwen3     LLM-based          5,693      2.3%      4.6%      1.5%     22.2%     30.0%     27.7%     11.5%     7.0% [6.0%, 8.0%]  41.0% [38.9%, 43.0%]   -1.03
+  Nemotron  LLM-based          5,161      1.9%      4.5%      1.7%     23.5%     30.3%     15.1%     22.9%     6.4% [5.4%, 7.3%]  42.3% [40.2%, 44.3%]   -0.86
+
+Planned tests
+  Supreme Court
+    mix_engine   chi2 5,316, V 0.181, p 0.0001 (Holm 0.0004)
+    mix_design   chi2 2,883, V 0.164, p 0.0001 (Holm 0.0004)
+    fluent  LLM-based vs transducer: 42.0% vs 33.2%, diff +8.8 points [+7.3, +10.3], p (a higher) 0.0001 (Holm 0.0004)
+    fluent  LLM-based vs encoder-decoder: 42.0% vs 41.4%, diff +0.7 points [-1.2, +2.4], p (a higher) 0.3193 (Holm 1.0000)
+    fluent  encoder-decoder vs transducer: 41.4% vs 33.2%, diff +8.2 points [+6.6, +9.8], p (a higher) 0.0001 (Holm 0.0004)
+    slip    transducer vs LLM-based: 8.8% vs 5.3%, diff +3.5 points [+2.8, +4.2], p (a higher) 0.0001 (Holm 0.0004)
+  CORAAL
+    mix_engine   chi2 4,422, V 0.164, p 0.0001 (Holm 0.0004)
+    mix_design   chi2 1,692, V 0.124, p 0.0001 (Holm 0.0004)
+    fluent  LLM-based vs transducer: 43.9% vs 36.5%, diff +7.4 points [+6.0, +8.8], p (a higher) 0.0001 (Holm 0.0004)
+    fluent  LLM-based vs encoder-decoder: 43.9% vs 48.9%, diff -5.0 points [-6.5, -3.4], p (a higher) 1.0000 (Holm 1.0000)
+    fluent  encoder-decoder vs transducer: 48.9% vs 36.5%, diff +12.4 points [+10.9, +14.0], p (a higher) 0.0001 (Holm 0.0004)
+    slip    transducer vs LLM-based: 5.4% vs 2.7%, diff +2.6 points [+2.2, +3.0], p (a higher) 0.0001 (Holm 0.0004)
+  EdAcc
+    mix_engine   chi2 1,506, V 0.128, p 0.0001 (Holm 0.0004)
+    mix_design   chi2 418, V 0.107, p 0.0001 (Holm 0.0004)
+    fluent  LLM-based vs transducer: 43.0% vs 32.1%, diff +10.9 points [+8.0, +13.7], p (a higher) 0.0001 (Holm 0.0004)
+    fluent  LLM-based vs encoder-decoder: 43.0% vs 50.2%, diff -7.2 points [-9.3, -5.3], p (a higher) 1.0000 (Holm 1.0000)
+    fluent  encoder-decoder vs transducer: 50.2% vs 32.1%, diff +18.0 points [+15.3, +20.8], p (a higher) 0.0001 (Holm 0.0004)
+    slip    transducer vs LLM-based: 7.5% vs 3.8%, diff +3.7 points [+2.6, +4.7], p (a higher) 0.0001 (Holm 0.0004)
+  Earnings-22
+    mix_engine   chi2 1,272, V 0.125, p 0.0001 (Holm 0.0004)
+    mix_design   chi2 854, V 0.126, p 0.0001 (Holm 0.0004)
+    fluent  LLM-based vs transducer: 41.6% vs 32.4%, diff +9.2 points [+6.9, +11.7], p (a higher) 0.0001 (Holm 0.0004)
+    fluent  LLM-based vs encoder-decoder: 41.6% vs 48.7%, diff -7.1 points [-9.5, -4.5], p (a higher) 1.0000 (Holm 1.0000)
+    fluent  encoder-decoder vs transducer: 48.7% vs 32.4%, diff +16.3 points [+13.6, +19.1], p (a higher) 0.0001 (Holm 0.0004)
+    slip    transducer vs LLM-based: 10.5% vs 6.7%, diff +3.8 points [+2.6, +5.2], p (a higher) 0.0001 (Holm 0.0004)
+
+EdAcc: within a design and between designs (description)
+  mix_within_encoder-decoder       Whisper+Canary           n  7,004  chi2     33  V 0.069  p 0.0002
+  mix_within_LLM-based             Qwen3+Nemotron+Granite   n  8,420  chi2    928  V 0.235  p 0.0001
+  mix_between_designs_one_each     Parakeet+Whisper+Qwen3   n  7,351  chi2    278  V 0.138  p 0.0001
+
+Pairs of engines (description; two-sided, Holm across pairs within a data set)
+  Supreme Court, fluent
+     Parakeet  33.2% vs Whisper    41.4%  diff  -8.2  p 0.0002 (Holm 0.0012)
+     Parakeet  33.2% vs Qwen3      41.6%  diff  -8.4  p 0.0002 (Holm 0.0012)
+     Parakeet  33.2% vs Nemotron   42.5%  diff  -9.4  p 0.0002 (Holm 0.0012)
+      Whisper  41.4% vs Qwen3      41.6%  diff  -0.2  p 0.9389 (Holm 0.9389)
+      Whisper  41.4% vs Nemotron   42.5%  diff  -1.2  p 0.2204 (Holm 0.6611)
+        Qwen3  41.6% vs Nemotron   42.5%  diff  -1.0  p 0.2530 (Holm 0.6611)
+  Supreme Court, slip
+     Parakeet   8.8% vs Whisper     4.0%  diff  +4.8  p 0.0002 (Holm 0.0012)
+     Parakeet   8.8% vs Qwen3       5.7%  diff  +3.1  p 0.0002 (Holm 0.0012)
+     Parakeet   8.8% vs Nemotron    4.8%  diff  +4.0  p 0.0002 (Holm 0.0012)
+      Whisper   4.0% vs Qwen3       5.7%  diff  -1.8  p 0.0002 (Holm 0.0012)
+      Whisper   4.0% vs Nemotron    4.8%  diff  -0.9  p 0.0016 (Holm 0.0032)
+        Qwen3   5.7% vs Nemotron    4.8%  diff  +0.9  p 0.0058 (Holm 0.0058)
+  CORAAL, fluent
+     Parakeet  36.5% vs Whisper    48.9%  diff -12.4  p 0.0002 (Holm 0.0012)
+     Parakeet  36.5% vs Qwen3      46.3%  diff  -9.8  p 0.0002 (Holm 0.0012)
+     Parakeet  36.5% vs Nemotron   41.3%  diff  -4.9  p 0.0002 (Holm 0.0012)
+      Whisper  48.9% vs Qwen3      46.3%  diff  +2.6  p 0.0060 (Holm 0.0060)
+      Whisper  48.9% vs Nemotron   41.3%  diff  +7.5  p 0.0002 (Holm 0.0012)
+        Qwen3  46.3% vs Nemotron   41.3%  diff  +4.9  p 0.0002 (Holm 0.0012)
+  CORAAL, slip
+     Parakeet   5.4% vs Whisper     2.8%  diff  +2.6  p 0.0002 (Holm 0.0012)
+     Parakeet   5.4% vs Qwen3       2.7%  diff  +2.7  p 0.0002 (Holm 0.0012)
+     Parakeet   5.4% vs Nemotron    2.8%  diff  +2.6  p 0.0002 (Holm 0.0012)
+      Whisper   2.8% vs Qwen3       2.7%  diff  +0.1  p 0.7783 (Holm 1.0000)
+      Whisper   2.8% vs Nemotron    2.8%  diff  +0.0  p 0.8419 (Holm 1.0000)
+        Qwen3   2.7% vs Nemotron    2.8%  diff  -0.1  p 0.7619 (Holm 1.0000)
+  EdAcc, fluent
+     Parakeet  32.1% vs Whisper    41.9%  diff  -9.8  p 0.0002 (Holm 0.0030)
+     Parakeet  32.1% vs Canary     54.7%  diff -22.5  p 0.0002 (Holm 0.0030)
+     Parakeet  32.1% vs Qwen3      37.2%  diff  -5.0  p 0.0126 (Holm 0.0392)
+     Parakeet  32.1% vs Nemotron   42.1%  diff -10.0  p 0.0002 (Holm 0.0030)
+     Parakeet  32.1% vs Granite    46.8%  diff -14.7  p 0.0002 (Holm 0.0030)
+      Whisper  41.9% vs Canary     54.7%  diff -12.8  p 0.0002 (Holm 0.0030)
+      Whisper  41.9% vs Qwen3      37.2%  diff  +4.8  p 0.0128 (Holm 0.0392)
+      Whisper  41.9% vs Nemotron   42.1%  diff  -0.2  p 0.9531 (Holm 0.9531)
+      Whisper  41.9% vs Granite    46.8%  diff  -4.9  p 0.0048 (Holm 0.0288)
+       Canary  54.7% vs Qwen3      37.2%  diff +17.5  p 0.0002 (Holm 0.0030)
+       Canary  54.7% vs Nemotron   42.1%  diff +12.5  p 0.0002 (Holm 0.0030)
+       Canary  54.7% vs Granite    46.8%  diff  +7.9  p 0.0004 (Holm 0.0030)
+        Qwen3  37.2% vs Nemotron   42.1%  diff  -5.0  p 0.0098 (Holm 0.0392)
+        Qwen3  37.2% vs Granite    46.8%  diff  -9.7  p 0.0002 (Holm 0.0030)
+     Nemotron  42.1% vs Granite    46.8%  diff  -4.7  p 0.0048 (Holm 0.0288)
+  EdAcc, slip
+     Parakeet   7.5% vs Whisper     4.4%  diff  +3.0  p 0.0002 (Holm 0.0030)
+     Parakeet   7.5% vs Canary      3.6%  diff  +3.9  p 0.0002 (Holm 0.0030)
+     Parakeet   7.5% vs Qwen3       3.9%  diff  +3.6  p 0.0002 (Holm 0.0030)
+     Parakeet   7.5% vs Nemotron    3.2%  diff  +4.3  p 0.0002 (Holm 0.0030)
+     Parakeet   7.5% vs Granite     4.2%  diff  +3.3  p 0.0002 (Holm 0.0030)
+      Whisper   4.4% vs Canary      3.6%  diff  +0.8  p 0.0502 (Holm 0.4016)
+      Whisper   4.4% vs Qwen3       3.9%  diff  +0.5  p 0.3870 (Holm 1.0000)
+      Whisper   4.4% vs Nemotron    3.2%  diff  +1.3  p 0.0178 (Holm 0.1780)
+      Whisper   4.4% vs Granite     4.2%  diff  +0.2  p 0.6763 (Holm 1.0000)
+       Canary   3.6% vs Qwen3       3.9%  diff  -0.3  p 0.6759 (Holm 1.0000)
+       Canary   3.6% vs Nemotron    3.2%  diff  +0.4  p 0.3286 (Holm 1.0000)
+       Canary   3.6% vs Granite     4.2%  diff  -0.6  p 0.1968 (Holm 1.0000)
+        Qwen3   3.9% vs Nemotron    3.2%  diff  +0.7  p 0.2486 (Holm 1.0000)
+        Qwen3   3.9% vs Granite     4.2%  diff  -0.3  p 0.6971 (Holm 1.0000)
+     Nemotron   3.2% vs Granite     4.2%  diff  -1.1  p 0.0306 (Holm 0.2754)
+  Earnings-22, fluent
+     Parakeet  32.4% vs Whisper    48.7%  diff -16.3  p 0.0002 (Holm 0.0012)
+     Parakeet  32.4% vs Qwen3      41.0%  diff  -8.6  p 0.0002 (Holm 0.0012)
+     Parakeet  32.4% vs Nemotron   42.3%  diff  -9.9  p 0.0002 (Holm 0.0012)
+      Whisper  48.7% vs Qwen3      41.0%  diff  +7.7  p 0.0002 (Holm 0.0012)
+      Whisper  48.7% vs Nemotron   42.3%  diff  +6.4  p 0.0002 (Holm 0.0012)
+        Qwen3  41.0% vs Nemotron   42.3%  diff  -1.3  p 0.2134 (Holm 0.2134)
+  Earnings-22, slip
+     Parakeet  10.5% vs Whisper     5.4%  diff  +5.1  p 0.0002 (Holm 0.0012)
+     Parakeet  10.5% vs Qwen3       7.0%  diff  +3.5  p 0.0002 (Holm 0.0012)
+     Parakeet  10.5% vs Nemotron    6.4%  diff  +4.1  p 0.0002 (Holm 0.0012)
+      Whisper   5.4% vs Qwen3       7.0%  diff  -1.5  p 0.0016 (Holm 0.0048)
+      Whisper   5.4% vs Nemotron    6.4%  diff  -1.0  p 0.0626 (Holm 0.1252)
+        Qwen3   7.0% vs Nemotron    6.4%  diff  +0.6  p 0.2476 (Holm 0.2476)
+
+Exploratory, after the planned tests: strict slips (sound-alikes out) and sound-alike swaps
+  Supreme Court: Parakeet 7.1% / 18.4%; Whisper 3.4% / 15.8%; Qwen3 4.6% / 14.2%; Nemotron 3.9% / 11.4%
+  CORAAL: Parakeet 5.1% / 6.4%; Whisper 2.7% / 4.7%; Qwen3 2.5% / 6.1%; Nemotron 2.7% / 4.6%
+  EdAcc: Parakeet 6.3% / 12.8%; Whisper 4.0% / 9.5%; Canary 3.0% / 7.3%; Qwen3 3.3% / 9.8%; Nemotron 2.9% / 6.8%; Granite 3.5% / 10.0%
+  Earnings-22: Parakeet 9.0% / 11.7%; Whisper 5.0% / 9.2%; Qwen3 5.7% / 10.5%; Nemotron 5.6% / 8.8%
+
+Exploratory, after the planned tests: the mix of the five swap kinds only (omitted and added left out), engine against kind
+  Supreme Court: engines V 0.081 (p 0.0001); designs V 0.097 (p 0.0001)
+  CORAAL: engines V 0.044 (p 0.0001); designs V 0.053 (p 0.0001)
+  EdAcc: engines V 0.062 (p 0.0001); designs V 0.064 (p 0.0001); within encoder-decoder V 0.090 (p 0.0001); within LLM-based V 0.072 (p 0.0001); one of each design V 0.092 (p 0.0001)
+  Earnings-22: engines V 0.077 (p 0.0001); designs V 0.094 (p 0.0001)
+
+Exploratory: the two primary directional tests without the swaps that recur in 3+ recordings (the 'repeated' flag, as in hypothesis 2)
+  Supreme Court: fluent LLM-based 41.0% vs transducer 29.7%, p 0.0001; slip transducer 16.6% vs LLM-based 11.3%, p 0.0001
+  CORAAL: fluent LLM-based 42.0% vs transducer 33.2%, p 0.0001; slip transducer 7.8% vs LLM-based 5.5%, p 0.0002
+  EdAcc: fluent LLM-based 42.9% vs transducer 30.4%, p 0.0001; slip transducer 12.1% vs LLM-based 7.1%, p 0.0001
+  Earnings-22: fluent LLM-based 42.1% vs transducer 31.2%, p 0.0001; slip transducer 16.2% vs LLM-based 11.9%, p 0.0001
+
+Exploratory: top word pairs per engine, Supreme Court (engine's word / majority's word, count)
+  Parakeet  slip               is/as 91, as/is 50, an/in 34, i/it 29, in/an 26, amiki/amici 23, affirmants/affirmance 21, a/at 18
+  Parakeet  other_swap         and/in 354, in/and 235, is/has 97, the/that 85, this/the 73, that/the 60, it/that 60, ii/2 59
+  Parakeet  fluent other_swap  and/in 126, in/and 67, that/the 47, the/this 38, the/that 28, that/it 20, cartilage/curtilage 19, is/has 18
+  Whisper   slip               is/as 34, as/is 26, in/an 20, on/in 14, an/in 12, mind/mine 12, of/or 11, an/at 10
+  Whisper   other_swap         and/in 193, in/and 134, this/the 51, that/the 44, the/that 32, that/it 30, told/tolled 25, it/that 24
+  Whisper   fluent other_swap  and/in 92, in/and 58, that/the 22, the/that 18, told/tolled 18, the/this 18, that/it 17, fila/fela 15
+  Qwen3     slip               is/as 52, as/is 28, in/on 20, aca/acca 12, steammen/seamen 11, erca/irca 11, i/it 11, an/at 10
+  Qwen3     other_swap         and/in 190, in/and 123, that/the 105, the/this 81, that/it 58, this/the 54, miss/ms 51, the/that 41
+  Qwen3     fluent other_swap  and/in 84, the/this 73, that/the 63, in/and 51, miss/ms 31, interstate/intrastate 23, that/it 19, arissa/erisa 11
+  Nemotron  slip               is/as 37, nitsa/nhtsa 20, on/in 16, as/is 11, a/at 11, in/an 8, an/in 8, amiki/amici 8
+  Nemotron  other_swap         and/in 131, in/and 92, this/the 62, that/the 55, the/that 54, that/it 44, they/there 36, the/this 35
+  Nemotron  fluent other_swap  and/in 53, that/the 34, in/and 34, the/this 32, that/it 19, miss/ms 17, the/that 13, it/that 8

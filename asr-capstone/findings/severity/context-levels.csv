@@ -1,0 +1,45 @@
+group,sentences,context,mean level,low,high,serious (3 or 4)
+"drawn by level (even over levels 0 to 3, every 4)",264,"a minute, the first reading",1.7273,1.5741,1.8737,84
+"drawn by level (even over levels 0 to 3, every 4)",264,"a minute, read again",1.7008,1.5508,1.8417,81
+"drawn by level (even over levels 0 to 3, every 4)",264,6 words either side,1.6667,1.5095,1.8196,73
+"drawn by level (even over levels 0 to 3, every 4)",264,a minute and the whole transcript,1.5189,1.374,1.6654,69
+first reading level 0,60,"a minute, the first reading",0.0,0.0,0.0,0
+first reading level 0,60,"a minute, read again",0.0333,0.0,0.0847,0
+first reading level 0,60,6 words either side,0.1667,0.0794,0.2712,0
+first reading level 0,60,a minute and the whole transcript,0.0167,0.0,0.0517,0
+first reading level 1,60,"a minute, the first reading",1.0,1.0,1.0,0
+first reading level 1,60,"a minute, read again",1.05,0.95,1.1475,0
+first reading level 1,60,6 words either side,1.1333,1.0,1.2586,0
+first reading level 1,60,a minute and the whole transcript,0.8333,0.7069,0.95,0
+first reading level 2,60,"a minute, the first reading",2.0,2.0,2.0,0
+first reading level 2,60,"a minute, read again",2.0,1.8966,2.1111,5
+first reading level 2,60,6 words either side,1.8333,1.6724,1.9848,8
+first reading level 2,60,a minute and the whole transcript,1.75,1.6128,1.9,5
+first reading level 3,60,"a minute, the first reading",3.0,3.0,3.0,60
+first reading level 3,60,"a minute, read again",2.8667,2.7857,2.9483,52
+first reading level 3,60,6 words either side,2.6833,2.5357,2.8281,41
+first reading level 3,60,a minute and the whole transcript,2.6667,2.5323,2.8104,40
+first reading level 4,24,"a minute, the first reading",4.0,4.0,4.0,24
+first reading level 4,24,"a minute, read again",3.8333,3.6667,3.96,24
+first reading level 4,24,6 words either side,3.7917,3.6087,3.9565,24
+first reading level 4,24,a minute and the whole transcript,3.5417,3.3478,3.7391,24
+short and left out,40,"a minute, the first reading",0.2,0.0714,0.3571,0
+short and left out,40,"a minute, read again",0.2,0.0789,0.3333,0
+short and left out,40,6 words either side,0.3,0.15,0.4634,0
+short and left out,40,a minute and the whole transcript,0.125,0.0263,0.2368,0
+"Supreme Court, drawn by level",67,"a minute, the first reading",1.7612,1.4412,2.1015,22
+"Supreme Court, drawn by level",67,"a minute, read again",1.6866,1.375,2.0149,19
+"Supreme Court, drawn by level",67,6 words either side,1.7164,1.4062,2.0486,21
+"Supreme Court, drawn by level",67,a minute and the whole transcript,1.5075,1.2222,1.8194,16
+"CORAAL, drawn by level",72,"a minute, the first reading",1.9167,1.5945,2.2175,27
+"CORAAL, drawn by level",72,"a minute, read again",1.9167,1.6087,2.2105,28
+"CORAAL, drawn by level",72,6 words either side,1.8889,1.5526,2.2025,24
+"CORAAL, drawn by level",72,a minute and the whole transcript,1.7083,1.3824,2.0121,24
+"EdAcc, drawn by level",64,"a minute, the first reading",1.6562,1.339,1.9445,19
+"EdAcc, drawn by level",64,"a minute, read again",1.625,1.3393,1.8929,17
+"EdAcc, drawn by level",64,6 words either side,1.5938,1.2931,1.8907,16
+"EdAcc, drawn by level",64,a minute and the whole transcript,1.5312,1.2238,1.8168,17
+"Earnings-22, drawn by level",61,"a minute, the first reading",1.541,1.2712,1.806,16
+"Earnings-22, drawn by level",61,"a minute, read again",1.541,1.2632,1.8033,17
+"Earnings-22, drawn by level",61,6 words either side,1.4262,1.1636,1.6568,12
+"Earnings-22, drawn by level",61,a minute and the whole transcript,1.2951,1.0339,1.5294,12

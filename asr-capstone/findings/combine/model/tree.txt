@@ -1,0 +1,46 @@
+|--- like_qwen3 <= 0.97
+|   |--- backers <= 1.50
+|   |   |--- wrote_nothing <= 1.50
+|   |   |   |--- near_disputed <= 1.06
+|   |   |   |   |--- weights: [29876.00, 3669.00] class: 0
+|   |   |   |--- near_disputed >  1.06
+|   |   |   |   |--- weights: [39441.00, 2157.00] class: 0
+|   |   |--- wrote_nothing >  1.50
+|   |   |   |--- common <= 7.86
+|   |   |   |   |--- weights: [7085.00, 729.00] class: 0
+|   |   |   |--- common >  7.86
+|   |   |   |   |--- weights: [13210.00, 3401.00] class: 0
+|   |--- backers >  1.50
+|   |   |--- common <= 1.50
+|   |   |   |--- backers <= 2.50
+|   |   |   |   |--- weights: [13882.00, 3608.00] class: 0
+|   |   |   |--- backers >  2.50
+|   |   |   |   |--- weights: [4555.00, 2971.00] class: 0
+|   |   |--- common >  1.50
+|   |   |   |--- backers <= 2.50
+|   |   |   |   |--- weights: [5976.00, 3878.00] class: 0
+|   |   |   |--- backers >  2.50
+|   |   |   |   |--- weights: [1606.00, 2269.00] class: 1
+|--- like_qwen3 >  0.97
+|   |--- backers <= 1.50
+|   |   |--- wrote_nothing <= 1.50
+|   |   |   |--- wrote_nothing <= 0.50
+|   |   |   |   |--- weights: [4585.00, 1024.00] class: 0
+|   |   |   |--- wrote_nothing >  0.50
+|   |   |   |   |--- weights: [2608.00, 1103.00] class: 0
+|   |   |--- wrote_nothing >  1.50
+|   |   |   |--- common <= 6.32
+|   |   |   |   |--- weights: [804.00, 226.00] class: 0
+|   |   |   |--- common >  6.32
+|   |   |   |   |--- weights: [3254.00, 3945.00] class: 1
+|   |--- backers >  1.50
+|   |   |--- qwen3_common <= 2.80
+|   |   |   |--- backers <= 2.50
+|   |   |   |   |--- weights: [4431.00, 3631.00] class: 0
+|   |   |   |--- backers >  2.50
+|   |   |   |   |--- weights: [6177.00, 15181.00] class: 1
+|   |   |--- qwen3_common >  2.80
+|   |   |   |--- backers <= 2.50
+|   |   |   |   |--- weights: [6091.00, 16130.00] class: 1
+|   |   |   |--- backers >  2.50
+|   |   |   |   |--- weights: [5314.00, 48582.00] class: 1

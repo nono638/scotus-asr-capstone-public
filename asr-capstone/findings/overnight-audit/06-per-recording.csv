@@ -1,0 +1,17 @@
+corpus,engine,recordings,spearman: WER with the model's serious per hour (the README's figure),spearman: WER with error sentences per hour,spearman: WER with the model's serious share of error sentences,spearman: WER with Sonnet's judged serious per hour (noisy),judged sentences per recording (mean)
+scotus,Qwen3,258,0.812,0.884,0.464,0.107,3.876
+scotus,Whisper,258,0.643,0.834,0.308,-0.088,3.872
+scotus,Parakeet,258,0.788,0.837,0.542,0.123,3.876
+scotus,Nemotron,258,0.799,0.793,0.566,0.169,3.756
+coraal,Whisper,271,0.825,0.832,0.533,0.152,3.672
+coraal,Qwen3,271,0.858,0.871,0.608,0.204,3.683
+coraal,Parakeet,271,0.892,0.87,0.676,0.237,3.679
+coraal,Nemotron,271,0.875,0.884,0.622,0.207,3.657
+edacc,Whisper,76,0.768,0.542,0.607,0.398,13.132
+edacc,Qwen3,76,0.666,0.561,0.45,0.427,13.158
+edacc,Parakeet,76,0.748,0.488,0.57,0.475,13.158
+edacc,Nemotron,76,0.699,0.475,0.598,0.407,13.039
+earnings22,Whisper,125,0.807,0.51,0.775,0.171,8.0
+earnings22,Qwen3,125,0.886,0.59,0.871,0.368,8.0
+earnings22,Parakeet,125,0.885,0.481,0.876,0.417,8.0
+earnings22,Nemotron,125,0.918,0.604,0.848,0.293,7.64

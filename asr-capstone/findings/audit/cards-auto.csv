@@ -1,0 +1,193 @@
+card,corpus,section,source,recording,engine,kind,start,end,title,flags
+scotus-01,scotus,opposite,hand,09-1233,Whisper,meaning,4339.3,4339.76,Whisper substituted “would” for “wouldn't”,
+scotus-02,scotus,opposite,hand,16-1495,Qwen3,meaning,221.6,221.92,Qwen3 substituted “can” for “can't”,
+scotus-03,scotus,opposite,hand,09-1272,Parakeet,meaning,820.24,820.32,Parakeet substituted “can” for “can't just”,
+scotus-04,scotus,opposite,hand,21-588,Qwen3,meaning,907.36,907.52,Qwen3 substituted “can” for “can't”,
+scotus-05,scotus,opposite,hand,24-1234,Whisper,meaning,362.28,362.58,Whisper substituted “did” for “didn't”,
+scotus-06,scotus,opposite,hand,20-1800,Qwen3,meaning,2942.4,2942.4,Qwen3 substituted “won't” for “will”,
+scotus-07,scotus,opposite,hand,24-1063,Parakeet,meaning,1958.64,1958.72,Parakeet substituted “can” for “can't”,
+scotus-08,scotus,opposite,hand,20-804,Whisper,meaning,5000.2,5000.6,Whisper substituted “can't” for “can”,
+scotus-09,scotus,opposite,judge,09-525,Qwen3,meaning,3475.84,3476.0,Qwen3 substituted “can” for “can't”,
+scotus-10,scotus,opposite,judge,24-993,Whisper,meaning,2863.6,2864.62,Whisper substituted “unlawfully” for “lawfully”,
+scotus-11,scotus,opposite,judge,16-499,Qwen3,meaning,1669.84,1670.16,Qwen3 substituted “can't” for “can”,
+scotus-12,scotus,opposite,judge,16-1220,Parakeet,meaning,1423.6,1424.0,"Parakeet substituted “irrelevant,” for “relevant”",
+scotus-13,scotus,fact,hand,09-1233,Qwen3,meaning,4188.56,4189.12,Qwen3 substituted “seventeen” for “70”,
+scotus-14,scotus,fact,hand,17-530,Parakeet,meaning,446.0,446.72,"Parakeet substituted “$2000” for “$200,000”",
+scotus-15,scotus,fact,hand,08-1314,Whisper,meaning,2059.12,2059.28,Whisper substituted “only” for “always”,
+scotus-16,scotus,fact,judge,25-197,Parakeet,meaning,405.84,405.92,Parakeet substituted “not a couple” for “true that many”,
+scotus-17,scotus,fact,judge,24-935,Qwen3,meaning,2278.16,2279.12,Qwen3 substituted “interstate” for “intrastate”,
+scotus-18,scotus,fact,judge,09-837,Parakeet,meaning,385.6,385.92,"Parakeet substituted “$50” for “$50,000”",
+scotus-19,scotus,fact,judge,09-1454,Whisper,meaning,1868.2,1868.38,Whisper substituted “moved.” for “moot.”,
+scotus-20,scotus,fact,judge,16-111,Qwen3,meaning,3231.28,3231.28,Qwen3 deleted “not”,
+scotus-21,scotus,fact,judge,09-115,Parakeet,meaning,1801.36,1801.76,Parakeet substituted “till 2008.” for “until 2007.”,
+scotus-22,scotus,fact,judge,24-1238,Qwen3,meaning,635.04,635.68,Qwen3 substituted “interstate” for “intrastate”,
+scotus-23,scotus,fact,judge,10-6,Nemotron,meaning,3229.76,3230.56,Nemotron substituted “didn't occur.” for “is affirmed.”,
+scotus-24,scotus,fact,judge,09-1227,Whisper,meaning,1883.2,1884.2,Whisper substituted “violating the statute.” for “a chemical weapon.”,
+scotus-25,scotus,invented,hand,20-1410,Parakeet,invented,1707.76,1725.28,Parakeet inserted “I've already said that.” where nobody spoke,
+scotus-26,scotus,invented,hand,21-511,Parakeet,invented,1214.16,1214.24,Parakeet inserted “Trevor Burrus” where nobody spoke,
+scotus-27,scotus,invented,hand,24-1063,Whisper,invented,5560.82,5568.94,"Whisper inserted “Thank you, counsel.” where nobody spoke",
+scotus-28,scotus,invented,hand,16-534,Whisper,invented,1523.48,1531.84,"Whisper inserted “Thank you, Counsel.” where nobody spoke",
+scotus-29,scotus,invented,hand,24-758,Parakeet,invented,3164.4,3165.04,Parakeet inserted “of the question?” where nobody spoke,
+scotus-30,scotus,invented,hand,25-466,Qwen3,invented,2425.04,2430.32,Qwen3 inserted “Thank you.” where nobody spoke,
+scotus-31,scotus,invented,hand,16-1435,Parakeet,invented,3277.28,3277.28,Parakeet inserted “to be a question?” where nobody spoke,
+scotus-32,scotus,invented,hand,17-155,Parakeet,invented,2924.96,2925.28,"Parakeet inserted “Yes, sir.” where nobody spoke",near join
+scotus-33,scotus,invented,judge,20-1114,Parakeet,invented,2321.6,2321.68,Parakeet inserted “the United States.” where nobody spoke,
+scotus-34,scotus,invented,judge,16-299,Nemotron,invented,1401.79,1402.19,Nemotron inserted “can't” where nobody spoke,
+scotus-35,scotus,skips,hand,09-1476,Whisper,skips,696.32,699.92,Whisper deleted 12 words of clear speech,not counted (gone after Nemotron was re-timed); recovered alone; stale
+scotus-36,scotus,skips,hand,21-588,Whisper,skips,552.0,555.28,Whisper deleted 14 words of clear speech,recovered alone
+scotus-37,scotus,skips,hand,16-1161,Parakeet,skips,3046.56,3053.37,Parakeet deleted 21 words of clear speech,stale
+scotus-38,scotus,skips,hand,17-5639,Whisper,skips,937.68,942.4,Whisper deleted 12 words of clear speech,recovered alone
+scotus-39,scotus,skips,hand,10-277,Qwen3,skips,219.9,220.84,Qwen3 deleted 6 words of clear speech,not counted (gone after Nemotron was re-timed); stale
+scotus-40,scotus,skips,hand,25-332,Whisper,skips,6959.04,6965.64,Whisper deleted 14 words of clear speech,recovered alone; stale
+scotus-41,scotus,skips,judge,09-1343,Parakeet,skips,3346.62,3348.46,Parakeet deleted 6 words of clear speech,
+scotus-42,scotus,skips,judge,10-174,Parakeet,skips,757.54,760.94,Parakeet deleted 15 words of clear speech,
+scotus-43,scotus,skips,judge,24-5438,Parakeet,skips,5145.56,5151.7,Parakeet deleted 20 words of clear speech,
+scotus-44,scotus,skips,judge,24-38,Whisper,skips,1558.04,1558.76,Whisper deleted 6 words of clear speech,
+scotus-45,scotus,skips,judge,09-11556,Nemotron,skips,3219.6,3225.2,Nemotron deleted 17 words of clear speech,piece length
+scotus-46,scotus,skips,judge,24-813,Nemotron,skips,2033.6,2040.4,Nemotron deleted 10 words of clear speech,piece length
+scotus-47,scotus,edits,hand,08-1448,Whisper,edits,1466.48,1467.68,Whisper standardized “we -- we” to “we”,stale
+edacc-01,edacc,opposite,hand,EDACC-C50,Granite,meaning,427.2,427.2,Granite deleted “DON'T”,near join
+edacc-02,edacc,opposite,hand,EDACC-C63,Whisper,meaning,111.38,111.54,Whisper substituted “shouldn't” for “SHOULD”,
+edacc-03,edacc,opposite,hand,EDACC-C35_P1,Canary,meaning,512.08,512.24,Canary substituted “can” for “CAN'T”,near join
+edacc-04,edacc,opposite,hand,EDACC-C13,Canary,meaning,990.64,990.88,Canary substituted “not” for “NOW”,near join
+edacc-05,edacc,opposite,hand,EDACC-C50,Qwen3,meaning,1278.88,1278.88,Qwen3 deleted “DON'T”,
+edacc-06,edacc,opposite,hand,EDACC-C09,Granite,meaning,737.04,737.04,Granite deleted “DIDN'T”,near join
+edacc-07,edacc,opposite,hand,EDACC-C29_P2,Parakeet,meaning,96.64,96.8,Parakeet substituted “did” for “DIDN'T”,
+edacc-08,edacc,opposite,hand,EDACC-C33_P1,Qwen3,meaning,776.72,776.72,Qwen3 substituted “is” for “ISN'T”,
+edacc-09,edacc,opposite,judge,EDACC-C22,Canary,meaning,548.0,548.16,Canary deleted “NOT”,near join
+edacc-10,edacc,opposite,judge,EDACC-C39,Parakeet,meaning,752.32,752.8,Parakeet substituted “rarely” for “BADLY”,
+edacc-11,edacc,opposite,judge,EDACC-C60,Granite,meaning,334.4,335.2,Granite substituted “Dying” for “UNDYING”,
+edacc-12,edacc,opposite,judge,EDACC-C35_P2,Qwen3,meaning,921.76,922.24,Qwen3 substituted “and paid” for “UNPAID”,
+edacc-13,edacc,fact,hand,EDACC-C61,Canary,meaning,1535.68,1536.08,Canary substituted “11:45” for “QUARTER TO ELEVEN”,near join
+edacc-14,edacc,fact,hand,EDACC-C47_P2,Parakeet,meaning,118.56,119.12,Parakeet substituted “30” for “FORTY”,
+edacc-15,edacc,fact,hand,EDACC-C53,Qwen3,meaning,410.72,411.12,Qwen3 substituted “thought” for “SAW”,
+edacc-16,edacc,fact,judge,EDACC-C48,Granite,meaning,409.92,409.92,Granite substituted “10.” for “NINE BUT”,
+edacc-17,edacc,fact,judge,EDACC-C42,Granite,meaning,1563.85,1570.0,Granite deleted “DON'T REMEMBER”,near join
+edacc-18,edacc,fact,judge,EDACC-C38_P2,Whisper,meaning,202.48,202.84,Whisper substituted “two” for “THREE”,
+edacc-19,edacc,fact,judge,EDACC-C57_P2,Parakeet,meaning,1820.96,1821.28,Parakeet substituted “requesting” for “NOT ANSWERING”,
+edacc-20,edacc,fact,judge,EDACC-C45,Parakeet,meaning,1754.8,1755.2,Parakeet substituted “sixty” for “SIX”,near join
+edacc-21,edacc,fact,judge,EDACC-C32_P2,Canary,meaning,1088.48,1088.48,Canary substituted “15” for “FIFTY”,near join
+edacc-22,edacc,fact,judge,EDACC-C03,Canary,meaning,532.48,533.04,Canary substituted “180” for “TEN”,
+edacc-23,edacc,fact,judge,EDACC-C06,Nemotron,meaning,884.8,885.04,Nemotron substituted “fifty” for “FIFTEEN”,
+edacc-24,edacc,fact,judge,EDACC-C18,Nemotron,meaning,801.92,802.16,Nemotron substituted “fifty” for “FIFTEEN”,
+edacc-25,edacc,invented,hand,EDACC-C40_P2,Whisper,invented,411.66,413.36,Whisper inserted “Thank you” where nobody spoke,
+edacc-26,edacc,invented,hand,EDACC-C20,Parakeet,invented,882.24,882.72,Parakeet inserted “like that.” where nobody spoke,near join
+edacc-27,edacc,invented,hand,EDACC-C53,Whisper,invented,252.18,252.98,Whisper inserted “times” where nobody spoke,
+edacc-28,edacc,invented,hand,EDACC-C46_P2,Whisper,invented,799.5,800.02,Whisper inserted “book” where nobody spoke,
+edacc-29,edacc,invented,judge,EDACC-C62,Nemotron,invented,368.13,368.53,Nemotron inserted “egg.” where nobody spoke,
+edacc-30,edacc,invented,judge,EDACC-C14,Nemotron,invented,1266.83,1267.23,Nemotron inserted “Morocco.” where nobody spoke,
+edacc-31,edacc,skips,hand,EDACC-C46_P2,Whisper,skips,971.36,972.48,Whisper deleted 9 words of clear speech,recovered alone
+edacc-32,edacc,skips,hand,EDACC-C29_P1,Whisper,skips,763.24,764.68,Whisper deleted 7 words of clear speech,
+edacc-33,edacc,skips,hand,EDACC-C57_P1,Whisper,skips,616.56,623.84,Whisper deleted 17 words of clear speech,recovered alone
+edacc-34,edacc,skips,hand,EDACC-C40_P3,Granite,skips,1538.4,1541.92,Granite deleted 8 words of clear speech,recovered alone
+edacc-35,edacc,skips,hand,EDACC-C49,Granite,skips,246.11,248.24,Granite deleted 6 words of clear speech,
+edacc-36,edacc,skips,hand,EDACC-C41,Canary,skips,1455.33,1456.5,Canary deleted 7 words of clear speech,not counted (gone after Nemotron was re-timed); stale
+edacc-37,edacc,skips,judge,EDACC-C43_P1,Parakeet,skips,2084.88,2087.84,Parakeet deleted 9 words of clear speech,recovered alone
+edacc-38,edacc,skips,judge,EDACC-C01,Nemotron,skips,998.48,1000.4,Nemotron deleted 5 words of clear speech,piece length
+edacc-39,edacc,skips,judge,EDACC-C38_P1,Granite,skips,600.88,603.52,Granite deleted 9 words of clear speech,recovered alone
+edacc-40,edacc,skips,judge,EDACC-C36_P1,Nemotron,skips,1343.36,1346.16,Nemotron deleted 8 words of clear speech,piece length
+edacc-41,edacc,skips,judge,EDACC-C54,Whisper,skips,1276.08,1278.88,Whisper deleted 7 words of clear speech,
+edacc-42,edacc,skips,judge,EDACC-C34,Parakeet,skips,468.24,469.84,Parakeet deleted 5 words of clear speech,
+edacc-43,edacc,edits,hand,EDACC-C26,Canary,edits,717.12,717.44,Canary standardized “I I” to “I”,near join; stale
+edacc-44,edacc,edits,hand,EDACC-C30,Qwen3,edits,1644.0,1645.28,Qwen3 standardized “THE THE” to “the”,near join; stale
+coraal-01,coraal,opposite,hand,DCB_se1_ag1_m_01_1,Whisper,meaning,71.76,72.12,Whisper substituted “should” for “shouldn't”,
+coraal-02,coraal,opposite,hand,PRV_se0_ag3_f_03_1,Qwen3,meaning,386.64,386.96,Qwen3 substituted “can” for “can't”,near set-aside
+coraal-03,coraal,opposite,hand,ROC_se0_ag1_f_02_1,Qwen3,meaning,2168.93,2169.23,Qwen3 deleted “don't”,near set-aside
+coraal-04,coraal,opposite,hand,DCB_se1_ag1_f_02_1,Whisper,meaning,1834.24,1834.46,Whisper substituted “have” for “haven't”,
+coraal-05,coraal,opposite,hand,PRV_se0_ag2_f_01_4,Whisper,meaning,377.02,377.14,Whisper substituted “would” for “wouldn't”,
+coraal-06,coraal,opposite,hand,PRV_se0_ag2_f_01_1,Parakeet,meaning,349.44,349.6,Parakeet substituted “had” for “didn't have”,
+coraal-07,coraal,opposite,hand,PRV_se0_ag1_m_01_1,Parakeet,meaning,1904.32,1904.64,Parakeet substituted “doesn't” for “does”,near set-aside
+coraal-08,coraal,opposite,hand,ROC_se0_ag2_f_04_1,Whisper,meaning,865.68,865.9,Whisper substituted “didn't” for “did”,near set-aside
+coraal-09,coraal,opposite,judge,DCB_se1_ag1_f_03_1,Qwen3,meaning,2520.88,2521.12,Qwen3 substituted “stayed” for “ain't stay”,
+coraal-10,coraal,opposite,judge,ATL_se0_ag1_m_01_1,Whisper,meaning,790.34,790.5,Whisper substituted “started” for “stopped”,
+coraal-11,coraal,opposite,judge,DCB_se3_ag3_f_02_1,Parakeet,meaning,1265.36,1265.52,Parakeet substituted “I'm gonna” for “I don't wanna”,
+coraal-12,coraal,opposite,judge,ROC_se0_ag2_f_01_1,Parakeet,meaning,2905.36,2905.68,Parakeet substituted “a lot of” for “without a”,near set-aside
+coraal-13,coraal,fact,hand,PRV_se0_ag2_f_02_2,Parakeet,meaning,58.08,58.32,Parakeet substituted “left” for “lived”,near set-aside
+coraal-14,coraal,fact,hand,ROC_se0_ag3_f_01_1,Parakeet,meaning,1363.6,1364.4,Parakeet substituted “1700” for “seventeen thousand”,near set-aside
+coraal-15,coraal,fact,hand,PRV_se0_ag1_f_01_1,Qwen3,meaning,680.96,681.12,Qwen3 substituted “face.” for “feet.”,
+coraal-16,coraal,fact,judge,DCA_se2_ag1_f_02_1,Whisper,meaning,927.14,927.84,Whisper substituted “borrow a knife.” for “ball tonight!”,
+coraal-17,coraal,fact,judge,DCB_se1_ag4_m_02_1,Qwen3,meaning,546.64,546.64,Qwen3 substituted “want to know” for “won't acknowledge”,near join
+coraal-18,coraal,fact,judge,LES_se0_ag2_m_01_1,Whisper,meaning,809.68,809.82,Whisper substituted “eyes” for “asthma”,
+coraal-19,coraal,fact,judge,DCB_se1_ag2_m_01_1,Whisper,meaning,422.24,422.56,Whisper substituted “don't care” for “bump heads”,
+coraal-20,coraal,fact,judge,DCA_se3_ag1_f_01_1,Parakeet,meaning,1795.6,1796.16,Parakeet substituted “I said.” for “I'm not sad.”,
+coraal-21,coraal,fact,judge,DTA_se2_ag4_m_01_1,Parakeet,meaning,1955.6,1956.16,Parakeet substituted “alcohol.” for “agriculture.”,
+coraal-22,coraal,fact,judge,DCB_se1_ag4_f_01_2,Qwen3,meaning,557.44,557.68,Qwen3 substituted “only” for “don't even”,near join
+coraal-23,coraal,fact,judge,DTA_se2_ag3_m_02_1,Parakeet,meaning,1798.0,1798.48,Parakeet substituted “50” for “Fifteen”,near set-aside
+coraal-24,coraal,fact,judge,PRV_se0_ag3_f_04_1,Qwen3,meaning,1447.67,1448.05,Qwen3 substituted “film” for “funeral”,
+coraal-25,coraal,invented,hand,PRV_se0_ag3_f_02_2,Parakeet,invented,1179.04,1182.08,Parakeet inserted “here since 1989 as he was going over to…” where nobody spoke,near join; near set-aside
+coraal-26,coraal,invented,hand,ROC_se0_ag2_m_01_3,Parakeet,invented,319.68,320.88,"Parakeet inserted “anyway, um you maybe start.” where nobody spoke",
+coraal-27,coraal,invented,hand,DCB_se2_ag4_f_01_1,Qwen3,invented,3945.7,3946.4,Qwen3 inserted “Because you live on the” where nobody spoke,not counted (gone after the set-aside fix)
+coraal-28,coraal,invented,hand,PRV_se0_ag3_f_02_2,Parakeet,invented,49.28,49.92,Parakeet inserted “that's the case.” where nobody spoke,
+coraal-29,coraal,invented,hand,PRV_se0_ag2_f_03_1,Whisper,invented,552.78,553.72,Whisper inserted “I've been going there.” where nobody spoke,
+coraal-30,coraal,invented,hand,PRV_se0_ag3_f_02_1,Parakeet,invented,2123.36,2123.84,Parakeet inserted “pretty clear” where nobody spoke,near set-aside
+coraal-31,coraal,invented,hand,DCB_se1_ag3_f_02_1,Qwen3,invented,268.85,271.03,Qwen3 inserted “ain't got. Do” where nobody spoke,near join; not counted (gone after the set-aside fix)
+coraal-32,coraal,invented,hand,PRV_se0_ag2_f_03_1,Parakeet,invented,290.16,290.56,Parakeet inserted “People” where nobody spoke,near join; near set-aside; not counted (gone after the set-aside fix)
+coraal-33,coraal,invented,judge,DTA_se1_ag4_f_03_1,Parakeet,invented,2051.52,2052.96,Parakeet inserted “rhymber doesn't look like a little bit…” where nobody spoke,near join
+coraal-34,coraal,invented,judge,DTA_se3_ag1_f_03_1,Parakeet,invented,1461.84,1462.4,Parakeet inserted “departments and” where nobody spoke,near join
+coraal-35,coraal,invented,judge,DTA_se3_ag2_m_01_1,Parakeet,invented,2160.4,2161.12,Parakeet inserted “large is it is” where nobody spoke,
+coraal-36,coraal,invented,judge,PRV_se0_ag1_f_02_1,Nemotron,invented,106.02,106.4,Nemotron inserted “trying” where nobody spoke,near set-aside
+coraal-37,coraal,skips,hand,PRV_se0_ag2_m_01_1,Whisper,skips,1856.04,1859.44,Whisper deleted 16 words of clear speech,stale
+coraal-38,coraal,skips,hand,ROC_se0_ag2_f_03_1,Whisper,skips,73.76,77.2,Whisper deleted 11 words of clear speech,recovered alone
+coraal-39,coraal,skips,hand,DCB_se3_ag1_m_01_1,Whisper,skips,2932.84,2937.44,Whisper deleted 18 words of clear speech,recovered alone; stale
+coraal-40,coraal,skips,hand,PRV_se0_ag1_m_01_1,Whisper,skips,1982.89,1985.84,Whisper deleted 13 words of clear speech,near set-aside; recovered alone; stale
+coraal-41,coraal,skips,hand,DCB_se1_ag1_m_03_1,Whisper,skips,1099.15,1102.11,Whisper deleted 17 words of clear speech,near set-aside; recovered alone; stale
+coraal-42,coraal,skips,hand,DCB_se1_ag2_f_02_1,Qwen3,skips,2263.32,2266.31,Qwen3 deleted 20 words of clear speech,near set-aside; not counted (gone after the set-aside fix); stale
+coraal-43,coraal,skips,hand,PRV_se0_ag1_m_02_1,Whisper,skips,261.83,264.67,Whisper deleted 11 words of clear speech,recovered alone; stale
+coraal-44,coraal,skips,hand,PRV_se0_ag1_f_01_2,Qwen3,skips,222.64,223.39,Qwen3 deleted 6 words of clear speech,near set-aside; not counted (gone after the set-aside fix); stale
+coraal-45,coraal,skips,judge,DCA_se1_ag4_m_02_1,Parakeet,skips,1822.16,1824.08,Parakeet deleted 6 words of clear speech,
+coraal-46,coraal,skips,judge,LES_se0_ag3_m_02_1,Whisper,skips,2024.64,2030.08,Whisper deleted 22 words of clear speech,recovered alone
+coraal-47,coraal,skips,judge,VLD_se0_ag2_f_02_1,Parakeet,skips,2738.22,2740.9,Parakeet deleted 9 words of clear speech,recovered alone
+coraal-48,coraal,skips,judge,DCB_se1_ag3_f_01_1,Whisper,skips,849.12,852.96,Whisper deleted 13 words of clear speech,recovered alone
+coraal-49,coraal,edits,hand,ROC_se0_ag1_m_02_1,Whisper,edits,45.5,46.0,Whisper standardized “we be” to “we'd be”,near set-aside
+coraal-50,coraal,edits,hand,PRV_se0_ag2_m_01_1,Parakeet,edits,2635.44,2635.68,Parakeet standardized “she help” to “she helped”,near join
+coraal-51,coraal,edits,hand,DCB_se1_ag1_f_01_1,Whisper,edits,218.36,218.56,Whisper standardized “I be” to “I've been”,near set-aside
+coraal-52,coraal,edits,hand,PRV_se0_ag1_f_01_1,Qwen3,edits,306.56,307.12,Qwen3 standardized “everybody be” to “everybody was”,
+coraal-53,coraal,edits,hand,PRV_se0_ag2_f_01_1,Whisper,edits,523.24,523.52,Whisper standardized “we was” to “we were”,
+coraal-54,coraal,edits,hand,PRV_se0_ag2_m_02_1,Parakeet,edits,1199.04,1199.36,Parakeet standardized “we was” to “we were”,
+coraal-55,coraal,edits,hand,PRV_se0_ag2_f_02_2,Whisper,edits,391.18,394.2,Whisper standardized “he go” to “he goes”,
+coraal-56,coraal,edits,hand,PRV_se0_ag1_m_01_1,Whisper,edits,103.14,103.58,Whisper standardized “It's” to “there's”,near set-aside
+coraal-57,coraal,edits,judge,ATL_se0_ag2_m_03_1,Parakeet,edits,1777.12,1777.12,Parakeet deleted “ain't”,near set-aside
+coraal-58,coraal,edits,judge,VLD_se0_ag4_m_02_1,Qwen3,edits,1860.08,1860.32,Qwen3 standardized “don't want no” to “want no”,
+coraal-59,coraal,edits,judge,DTA_se3_ag3_f_02_1,Whisper,edits,1676.28,1676.3,Whisper standardized “You wasn't” to “You were”,near set-aside
+coraal-60,coraal,edits,judge,ATL_se0_ag1_m_04_1,Qwen3,edits,932.0,932.48,Qwen3 standardized “I done” to “haven't”,
+earnings22-01,earnings22,opposite,hand,4470595,Whisper,meaning,591.14,591.32,Whisper substituted “don't” for “also”,
+earnings22-02,earnings22,opposite,hand,4481952,Whisper,meaning,1888.7,1888.78,Whisper substituted “might” for “won't”,
+earnings22-03,earnings22,opposite,hand,4468307,Qwen3,meaning,4073.53,4073.66,Qwen3 substituted “were” for “weren't”,
+earnings22-04,earnings22,opposite,hand,4468679,Parakeet,meaning,275.12,275.28,Parakeet substituted “can” for “can't”,
+earnings22-05,earnings22,opposite,judge,4479944,Qwen3,meaning,528.84,529.21,Qwen3 substituted “did grow” for “degrew”,
+earnings22-06,earnings22,opposite,judge,4471606,Qwen3,meaning,2980.0,2980.0,Qwen3 substituted “now” for “not”,
+earnings22-07,earnings22,opposite,judge,4468678,Nemotron,meaning,4240.62,4241.58,Nemotron substituted “unsustainable” for “as sustainable.”,
+earnings22-08,earnings22,opposite,judge,4483733,Parakeet,meaning,5101.36,5101.44,Parakeet substituted “can” for “can't”,
+earnings22-09,earnings22,opposite,judge,4443920,Whisper,meaning,2550.16,2550.76,Whisper substituted “and competitive” for “uncompetitive.”,
+earnings22-10,earnings22,opposite,judge,4481552,Parakeet,meaning,3105.12,3105.76,Parakeet substituted “deficiency” for “efficiency”,
+earnings22-11,earnings22,opposite,judge,4466718,Parakeet,meaning,4824.48,4824.88,Parakeet substituted “can't” for “can”,
+earnings22-12,earnings22,opposite,judge,4483589,Whisper,meaning,4579.62,4580.58,Whisper substituted “qualitative” for “call it quantitative”,
+earnings22-13,earnings22,fact,judge,4468647,Parakeet,meaning,1025.36,1025.92,Parakeet substituted “on thirty” for “130”,
+earnings22-14,earnings22,fact,judge,4470570,Whisper,meaning,1116.12,1116.38,Whisper substituted “vision” for “lithium”,
+earnings22-15,earnings22,fact,judge,4468919,Parakeet,meaning,565.44,565.6,Parakeet substituted “first” for “third”,
+earnings22-16,earnings22,fact,judge,4482609,Qwen3,meaning,266.72,266.72,"Qwen3 substituted “Deleveraging” for “The merger,”",near join
+earnings22-17,earnings22,fact,judge,4466607,Parakeet,meaning,3474.96,3474.96,Parakeet deleted “not”,
+earnings22-18,earnings22,fact,judge,4482613,Whisper,meaning,2449.7,2450.18,Whisper substituted “bold measure” for “board matter.”,
+earnings22-19,earnings22,fact,judge,4463259,Nemotron,meaning,2277.36,2278.08,"Nemotron substituted “I note” for “I'm not,”",
+earnings22-20,earnings22,fact,judge,4463693,Qwen3,meaning,2681.36,2681.36,Qwen3 substituted “easy” for “able”,
+earnings22-21,earnings22,fact,judge,4469528,Whisper,meaning,1394.18,1395.24,Whisper substituted “billion” for “million”,
+earnings22-22,earnings22,fact,judge,MP3-A,Qwen3,meaning,2878.24,2878.24,Qwen3 substituted “7.1” for “701”,
+earnings22-23,earnings22,fact,judge,4481766,Nemotron,meaning,2467.81,2467.94,Nemotron substituted “allowed to speak” for “finished the response”,
+earnings22-24,earnings22,fact,judge,4481967,Nemotron,meaning,4253.52,4257.4,Nemotron substituted “driven mainly by” for “able to supply”,
+earnings22-25,earnings22,invented,hand,4446796,Whisper,invented,501.04,502.68,Whisper inserted “Fernando Alíviar with Bank of America.…” where nobody spoke,
+earnings22-26,earnings22,invented,judge,4470253,Parakeet,invented,685.52,690.08,"Parakeet inserted “uwagę na to, że jest marginalnie znaczn…” where nobody spoke",
+earnings22-27,earnings22,invented,judge,4467079,Parakeet,invented,797.36,840.64,"Parakeet inserted “It is important to be properly. Yeah, b…” where nobody spoke",
+earnings22-28,earnings22,invented,judge,2020-03-0230487MTN-Ghana-2019-Annual-Results-Call,Nemotron,invented,1182.3,1182.7,Nemotron inserted “put” where nobody spoke,
+earnings22-29,earnings22,invented,judge,4473238,Nemotron,invented,488.05,488.35,Nemotron inserted “News” where nobody spoke,
+earnings22-30,earnings22,skips,hand,4471809,Parakeet,skips,2052.72,2063.3,Parakeet deleted 34 words of clear speech,near join; recovered alone
+earnings22-31,earnings22,skips,hand,4483680,Whisper,skips,3390.56,3395.56,Whisper deleted 14 words of clear speech,
+earnings22-32,earnings22,skips,judge,4483912,Parakeet,skips,153.44,165.1,Parakeet deleted 32 words of clear speech,
+earnings22-33,earnings22,skips,judge,mtngh_fy18_call_audio_04032019,Nemotron,skips,2936.68,2956.48,Nemotron deleted 52 words of clear speech,piece length
+earnings22-34,earnings22,skips,judge,4453085,Whisper,skips,3490.48,3494.24,Whisper deleted 10 words of clear speech,recovered alone
+earnings22-35,earnings22,skips,judge,4472895,Nemotron,skips,1161.6,1194.0,Nemotron deleted 72 words of clear speech,piece length
+earnings22-36,earnings22,skips,judge,4430051,Nemotron,skips,1443.12,1521.04,Nemotron deleted 138 words of clear speech,piece length
+earnings22-37,earnings22,skips,judge,4475486,Parakeet,skips,325.4,328.48,Parakeet deleted 7 words of clear speech,
+earnings22-38,earnings22,skips,judge,4474506,Parakeet,skips,977.52,979.24,Parakeet deleted 7 words of clear speech,
+earnings22-39,earnings22,skips,judge,4483320,Whisper,skips,1642.48,1648.24,Whisper deleted 16 words of clear speech,recovered alone
+earnings22-40,earnings22,skips,judge,4482264,Whisper,skips,4638.24,4642.32,Whisper deleted 13 words of clear speech,recovered alone
+earnings22-41,earnings22,edits,hand,4470663,Whisper,edits,3050.86,3051.72,"Whisper standardized “I will read, I will read” to “I will read”",stale
