@@ -16,6 +16,7 @@ import pandas as pd
 
 import examples
 import findings_page
+import site_charts
 
 CAPSTONE = Path(__file__).resolve().parent.parent
 FINDINGS = CAPSTONE / "findings"
@@ -27,6 +28,8 @@ CARDS = {
     "best-engine": (["scotus-002"], ("scotus", "opposite")),
     "speech-types": (["coraal-010"], ("coraal", "opposite")),
     "tidying": (["coraal-028"], ("coraal", "edits")),     # after the "done changed" moment
+    # Qwen3's own errors where most of the other engines wrote the record's word: the flagged case.
+    "cross-check": (["scotus-039", "scotus-024"], ("scotus", "opposite")),
 }
 #: "See more examples" (Noah, 1 Dec 2026: "each finding should have a see more examples button ...
 #: The cards should be a little bit from each dataset, and they should be the best examples of what's
@@ -46,8 +49,8 @@ MORE = {
     "tidying": {"sections": ["edits"],
                 "intro": "More non-verbatim transcription: where the human transcript keeps the speech word for word, the engine tidies it."},
 }
-#: Left without a button, because no shown card exemplifies them: "normalization" (no card is about the
-#: scoring rule), "human-errors" (a card is shown only when most engines back the human transcript,
+#: Left without a button, because no shown card exemplifies them: "normalization" and "accuracy-bar"
+#: (no card is about the scoring rule), "cross-check" (the cards are not grouped by which engines agree), "human-errors" (a card is shown only when most engines back the human transcript,
 #: 20 Nov), "disagreement" (cards are not picked for ambiguity; its examples are moments Noah left open)
 #: and "other-studies" (the literature).
 MORE_EACH = 2
@@ -67,6 +70,11 @@ HUMANS = [
     ("Quick transcripts of phone calls", 9.63, 9.63, "Glenn et al. 2010", "http://www.lrec-conf.org/proceedings/lrec2010/pdf/849_Paper.pdf"),
     ("Professionals, phone calls between family", 11.3, 11.3, "Xiong et al. 2016", "https://arxiv.org/abs/1610.05256"),
 ]
+
+
+def fv_table(name: str) -> list[dict]:
+    """A results table under findings/, as rows."""
+    return pd.read_csv(FINDINGS / name).to_dict("records")
 
 
 def all_cards(pages: dict) -> dict[str, dict]:
@@ -168,6 +176,27 @@ def build(findings: dict, pages: dict) -> tuple[list[dict], dict]:
     bars = sorted([{"label": f"{n} ({s})", "value": (lo + hi) / 2, "text": f"{lo}–{hi}%" if lo != hi else f"{lo:.1f}%", "href": u} for n, lo, hi, s, u in HUMANS]
                   + [{"label": "Earnings-22: one person word for word, one tidied up (counted here)", "value": round(apart, 1), "text": f"{apart:.1f}%"}],
                   key=lambda b: b["value"])
+    CHARTS = ["All the charts", "charts.html"]
+    import build_site     # here, not at the top: build_site imports this module
+    doubted = build_site.doubt_cases()
+
+    def doubt(corpus: str, every_engine: bool) -> str:
+        """The share of a data set's cases where the judge says the human transcript looks wrong, among
+        the places every engine agreed against it or among the rest."""
+        g = doubted[(doubted.corpus == corpus) & ((doubted.source == "all-agree") == every_engine)]
+        share = 100 * (g.s_reference_doubt == "yes").mean()
+        return f"{share:.0f}%" if share >= 10 else f"{share:.1f}%"
+    # Where the engines disagree (hypothesis 10) and the 95% bar: worked out in tools/site_charts.py.
+    flag, passes = site_charts.flags(), site_charts.bar()
+    sc, others = flag["scotus"], [flag[c] for c in ("coraal", "earnings22", "edacc")]
+    span = lambda key: f"{min(o[key] for o in others):.0f}% to {max(o[key] for o in others):.0f}%"
+    half = "More than half" if min(f["caught"] for f in [sc, *others]) > 50 else "About half"
+    at = lambda rule, bar_, e: f"{passes[rule][bar_][e]:.0f}%"
+    low90 = min(passes[r][90][e] for r in ("benchmark", "ncra") for e in passes[r][90])
+    top98 = max(passes[r][98][e] for r in ("benchmark", "ncra") for e in passes[r][98])
+    written = passes["written"]
+    as_written = (f"none of the {written['of']} transcripts checked reaches 95%" if written["reached"] == 0
+                  else f"{written['reached']} of the {written['of']} transcripts checked reach 95%")
     out = [
         {"slug": "opposite", "title": f"A sentence can have {sentence['share']}% of its words right and say the opposite of what the speaker said",
          "short": "Mistakes differ in kind, not only in number. One lost “not” turns a sentence around, and one wrong word can change the point.",
@@ -209,10 +238,16 @@ def build(findings: dict, pages: dict) -> tuple[list[dict], dict]:
                    "The rule also decides whether capitals, punctuation and “um” count at all. In the Supreme Court, that choice changes the winner in most arguments, as the first chart shows."],
          "limits": ["The first chart compares only Qwen3 and Whisper, and only in the Supreme Court."],
          "how": [["The scoring rule, with examples to hear", "normalizer.html"], BASICS]},
-        {"slug": "human-errors", "title": "The human transcript can be wrong too", "short": "Reading the text, an AI judge doubts the human transcript in "
-         "{stat:reference-doubt-scotus} of the cases it read on the Supreme Court, and in {stat:reference-doubt-earnings22} on Earnings-22.",
+        {"slug": "human-errors", "title": "The human transcript can be wrong too",
+         # 12 Dec 2026: like for like. The overall shares (3% and 24%) mixed two kinds of case, and
+         # Earnings-22 has far more of the kind where every engine agrees against the transcript.
+         "short": f"Where every engine agreed against the human transcript, an AI judge reading the text doubts the transcript in {doubt('scotus', True)} "
+                  f"of the cases on the Supreme Court and {doubt('earnings22', True)} on Earnings-22. Where only some engines differed from it, "
+                  f"the judge doubts it in {doubt('scotus', False)} and {doubt('earnings22', False)}.",
          "cards": [moments["grand-injuries"]], "findings": ["reference-doubt"],
-         "limits": ["The judge reads text and hears nothing. Its doubts haven't been checked by ear."],
+         "limits": ["The judge reads text and hears nothing. Its doubts haven't been checked by ear.",
+                    "These are places the searches turned up, not a random sample of the transcript. They say where the human transcript is "
+                    "doubtful, not how often it is wrong."],
          "how": [BASICS, AI]},
         {"slug": "disagreement", "title": "People can reasonably disagree about what was said, so no engine can be held to one person's version",
          "short": "Sometimes the sound supports more than one reading. Play these and decide for yourself.",
@@ -224,14 +259,73 @@ def build(findings: dict, pages: dict) -> tuple[list[dict], dict]:
          "limits": ["These four were picked because the author listened and found them ambiguous. They show that it happens, not how often.",
                     "One listener isn't enough to call a moment ambiguous. [Raters' answers](rate.html) will show more."],
          "how": [BASICS, ["The human transcript can be wrong too", "finding-human-errors.html"]]},
+        {"slug": "cross-check", "title": f"{half} of an engine's errors are where another engine disagrees with it",
+         "short": f"On the Supreme Court, another engine wrote something else on {sc['flagged']:.1f}% of Qwen3's words, and {sc['caught']:.1f}% of "
+                  f"Qwen3's errors are on those words. On the other three data sets it is {span('flagged')} of the words and {span('caught')} of the errors.",
+         "note": "In each of these, Qwen3 made the error and most of the other engines wrote what the human transcript has. "
+                 "Someone checking only where the engines disagree would have been sent here.",
+         "cards": cards_for("cross-check", pages, cards), "findings": [], "figures": site_charts.figures(["x1", "x2", "36"]),
+         "write": ["For someone correcting a machine draft, this says where to look first. If a proofreader checked only those words on the Supreme Court "
+                   f"and fixed every error there, {sc['rate_left']:.1f} errors in every 100 words would be left, against {sc['rate']:.1f} before.",
+                   f"The other side matters as much. About {100 - sc['caught']:.0f} in 100 of Qwen3's errors there are in places where every engine wrote "
+                   "the same thing, so comparing engines can't find them.",
+                   "What counts as a disagreement, and which half of the recordings to count, were fixed before anything was counted. The same count on a "
+                   f"Supreme Court term kept aside until the end (2018, {flag['ot2018']['recordings']} arguments) gave {flag['ot2018']['flagged']:.1f}% of "
+                   f"the words and {flag['ot2018']['caught']:.1f}% of the errors.",
+                   "The engines' transcripts can also be joined into one by a fixed rule. The last chart shows how many errors that removes."],
+         "limits": ["An error here is a difference from the human transcript, and [sometimes the human transcript is the one that's wrong](finding-human-errors.html).",
+                    "It measures one engine, Qwen3, against the other three.",
+                    "It doesn't say how serious the flagged errors are. The cases the AI judge read were chosen by whether the engines agreed, so they can't answer that.",
+                    f"Where another engine wrote words and Qwen3 wrote none is also a place to check. With those, the work on the Supreme Court is {sc['work']:.1f} places for every 100 words.",
+                    "The counts are from 2 December, before Nemotron's transcripts were repaired on 8 December, and haven't been made again."],
+         "how": [BASICS, ["What each engine is", "models.html"], CHARTS]},
+        {"slug": "accuracy-bar",
+         "title": f"At a 95% accuracy bar, the best engine passes {at('benchmark', 95, 'Qwen3')} of Supreme Court arguments under one scoring rule and {at('ncra', 95, 'Qwen3')} under another",
+         "short": f"The same transcripts pass or fail depending on how the words are counted. Scored exactly as the Court's transcript is written, punctuation and capitals included, {as_written}.",
+         "note": "How the words are counted decides cases like these. The benchmark rule treats “gonna” and “going to” as the same words. "
+                 "A rule built from the court reporters' grading guide counts the difference as an error.",
+         "cards": [moments["gonna"], moments["id-heard"]], "findings": [], "figures": site_charts.figures(["27", "x3", "05", "25"]),
+         "write": ["A figure such as “95% accurate” means little until it says how the words were counted, and on what recordings.",
+                   f"Where the bar is set matters as much as the rule. At 90%, every engine passes at least {low90:.0f}% of the arguments under either rule. "
+                   f"At 98%, no engine passes more than {top98:.1f}%.",
+                   f"Parakeet falls furthest between the two rules, from {at('benchmark', 95, 'Parakeet')} of arguments to {at('ncra', 95, 'Parakeet')}. "
+                   "It writes contractions out in full, and only the benchmark rule lets that pass."],
+         "limits": ["This is not a certification test. Both rules ignore punctuation, capitals and who is speaking, and a court reporter is graded on all three.",
+                    "The second rule is this project's reading of the court reporters' grading guide. It isn't the grade an examiner would give.",
+                    "Accuracy is measured against the Court's transcript, [which has errors of its own](finding-human-errors.html).",
+                    "The scored-as-written figures leave out Nemotron and are from 2 December."],
+         "how": [RULE, BASICS, CHARTS]},
         {"slug": "other-studies", "title": "Most of what other studies found shows up here too", "literature": True, "findings": [],
          "short": f"Of {len(lit)} findings from published studies, we see {seen['we see it']} in our data too, {seen['we see it weaker']} more weakly and "
                   f"{seen['we do not see it']} not at all; {seen['not comparable']} can't be compared.", "how": []},
     ]
+    # The home page's points under its headline (Noah, 6 Dec 2026: the headline says one measure
+    # is not enough, "with smaller text under it as talking points", each linking to its page).
+    import audio_page
+    heard = audio_page.page_data({"date": "", "pages": []})["headline"]
+    rated = fv_table("overnight-2/E-weighted-serious.csv")
+    rated = {r["figure"].split(":")[0]: r for r in rated if r["scope"] == "all four data sets"
+             and r["weighting"] == "product of the two sampling steps" and r["figure"].endswith(": serious share")}
+    pc = lambda v: f"{100 * v:.1f}%"
+    points = [
+        {"text": f"Parakeet and Whisper score almost the same on Supreme Court arguments, {wer['Parakeet']:.2f}% and {wer['Whisper']:.2f}% of words wrong. "
+                 f"An AI judge found {reversed_['Parakeet']} places where Parakeet reversed the meaning, and {reversed_['Whisper']} for Whisper.",
+         "link": "Same score, different errors", "file": "finding-opposite.html"},
+        {"text": f"Set the bar at 95% accurate. The best engine passes {at('benchmark', 95, 'Qwen3')} of Supreme Court arguments under one scoring rule "
+                 f"and {at('ncra', 95, 'Qwen3')} under another.",
+         "link": "The bar depends on the rule", "file": "finding-accuracy-bar.html"},
+        {"text": f"Seconds where people talk at once, or the speaker changes, hold {heard['words']:.0f}% of the words and {heard['errors']:.0f}% of the errors.",
+         "link": "Where in the audio the errors are", "file": "audio.html"},
+        {"text": f"How many errors are serious depends on who is asked. On the same {int(rated['Noah']['sentences'])} sentences, an AI judge's ratings put "
+                 f"{pc(rated['Sonnet']['value'])} of error sentences at serious, and the author's put {pc(rated['Noah']['value'])} "
+                 f"(95% range {pc(rated['Noah']['low'])} to {pc(rated['Noah']['high'])}).",
+         "link": "The author against the AI judges", "file": "charts.html#chart-22"},
+    ]
     for p in out:
         p["file"] = f"finding-{p['slug']}.html"
         p["more"] = more_cards(p["slug"], pages, p.get("cards", []), best)
-    return out, {"sentence": sentence, "other_sentence": the_sentence(cards, skip=sentence["card"]), "moments": moments, "cards": cards}
+    return out, {"sentence": sentence, "other_sentence": the_sentence(cards, skip=sentence["card"]), "moments": moments, "cards": cards,
+                 "points": points}
 
 
 #: Where an old link to one finding on findings.html now leads.

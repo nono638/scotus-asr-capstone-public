@@ -1,0 +1,54 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>/*TITLE*/</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+<style>
+/*TOKENS*/
+/*SITECSS*/
+.toc { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 22px 0 0; padding: 0; list-style: none; }
+.toc a { display: inline-block; padding: 6px 12px; border: 1px solid var(--rule); border-radius: 999px; background: var(--card); text-decoration: none; color: var(--ink); font-size: 15px; }
+.toc a:hover { border-color: var(--accent); color: var(--accent); }
+section.group > h2 { margin-top: 64px; }
+</style>
+
+<!-- Every chart made for the presentation, drawn in the page from rows of data (Noah, 11 and 12 Dec 2026):
+     web/widget/plot.js draws what tools/site_plots.py reads from the result files; the titles and
+     small print are the ones tools/final_visualizations.py writes. -->
+<div class="wrap">
+  <nav class="site-nav" id="nav" aria-label="Pages"></nav>
+  <h1>All the charts</h1>
+  <p class="lede" id="lede"></p>
+  <p class="column">Each chart's small print says what was counted, out of what, and what the chart can't show. Charts marked as judged rest on an AI model reading text, not on a person listening. <a href="findings.html">The findings these charts belong to</a></p>
+  <ul class="toc" id="toc" aria-label="Sections of this page"></ul>
+  <div id="groups"></div>
+  <footer><p id="built"></p></footer>
+</div>
+
+<script>
+/*PLOT*/
+</script>
+<script>
+/*SITEJS*/
+</script>
+<script>
+const D = /*DATA*/{};
+siteNav($("#nav"), D.pages, "charts.html");
+const total = D.sections.reduce((n, s) => n + s.charts.length, 0);
+$("#lede").textContent = `${total} charts from the study's result files. Hover over a bar or a dot, or tap it, to see what it is. Click one to open the recording or the page behind it. The buttons above a chart take an engine or a data set out, and the chart is drawn again to fit what is left.`;
+D.sections.forEach((s, i) => {
+  const id = "group-" + (i + 1);
+  $("#toc").append(el("li", {}, el("a", { href: "#" + id }, s.title)));
+  const sec = el("section", { class: "group", id }, el("h2", {}, s.title));
+  $("#groups").append(sec);
+  // Drawn when its section is near the screen: 39 drawings at once are slow on a phone.
+  let drawn = false;
+  const go = () => { if (drawn) return; drawn = true; s.charts.forEach(c => Plot.draw(sec, c)); };
+  if (i === 0 || !("IntersectionObserver" in window)) go();
+  else new IntersectionObserver((seen, io) => { if (seen.some(e => e.isIntersecting)) { go(); io.disconnect(); } }, { rootMargin: "1200px" }).observe(sec);
+  if (location.hash === "#" + id || s.charts.some(c => location.hash === "#chart-" + c.id)) go();
+});
+if (location.hash) requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
+$("#built").textContent = `Built ${D.built}.`;
+</script>

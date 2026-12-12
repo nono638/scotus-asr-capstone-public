@@ -286,6 +286,59 @@ table.sortable th[aria-sort="ascending"] button::after { content: " \2191"; }
 table.sortable th[aria-sort="descending"] button::after { content: " \2193"; }
 table.sortable tr.best td { font-weight: 600; }
 
+/* A matplotlib chart redrawn in the page (web/widget/figure.js, 11 Dec 2026). The drawing keeps
+   its own white sheet and inks in both modes, because its colours were checked on white. */
+.fig-chart { margin: 34px 0 0; padding: 18px clamp(12px, 2vw, 22px) 14px; background: var(--card); border: 1px solid var(--rule); border-radius: 12px; }
+.fig-chart .fig-title { font-size: clamp(1.15rem, 1.9vw, 1.45rem); line-height: 1.25; margin: 0; max-width: 54rem; }
+.fig-chart .fig-sub { font-size: 15px; color: var(--muted); margin: 8px 0 0; max-width: 54rem; }
+.fig-chart .facet-controls { margin-top: 12px; }
+.fig-key { gap: 4px 16px; font-size: 14px; color: var(--muted); }
+.fig-key-item { display: inline-flex; align-items: center; gap: 6px; }
+.fig-swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: var(--c); flex: none; }
+.fig-swatch.hollow { background: none; box-shadow: inset 0 0 0 2px var(--c); }
+.fig-swatch.hatch { background: repeating-linear-gradient(45deg, var(--c) 0 2px, transparent 2px 5px); box-shadow: inset 0 0 0 1px var(--c); }
+.fig-swatch.fig-dot { border-radius: 50%; }
+.fig-swatch.fig-line { width: 22px; height: 0; border-radius: 0; background: none; border-top: 2.5px solid var(--c); }
+.fig-swatch.fig-line.dash { border-top-style: dashed; }
+.fig-box { position: relative; margin-top: 12px; }
+.fig-scroll { overflow-x: auto; border-radius: 8px; background: #fff; }
+.fig-scroll svg { display: block; width: 100%; min-width: 760px; height: auto; font-family: var(--font-ui); }
+.fig-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fig-mark, .fig-text { transition: opacity .2s; }
+.fig-off { opacity: .1; pointer-events: none; }
+.fig-chart [data-tip] { cursor: default; }
+.fig-chart [data-tip]:focus { outline: none; }
+.fig-chart .fig-lit, .fig-chart [data-tip]:focus-visible { stroke: #191919; stroke-width: 2; stroke-opacity: 1; }
+.fig-chart .chart-tip { font-size: 13px; }
+.fig-note, .fig-source { font-size: 13.5px; color: var(--muted); margin: 10px 0 0; max-width: 60rem; }
+.fig-source { font-size: 12.5px; }
+.fig-source code { font-size: 12px; }
+
+/* Charts drawn from rows of data (web/widget/plot.js, 12 Dec 2026): site colours, both modes. */
+.plot .fig-scroll { background: none; }
+.plot svg { font-size: 13px; }
+.plot .plot-grid { stroke: var(--rule); stroke-width: 1; }
+.plot .plot-base { stroke: var(--control, var(--muted)); stroke-width: 1; }
+.plot .plot-ref { stroke: var(--ink); stroke-width: 1.3; }
+.plot .plot-ref.dash { stroke: var(--muted); stroke-dasharray: 6 5; }
+.plot .plot-whisker { stroke: var(--ink); stroke-width: 1.6; }
+.plot .plot-median { stroke: var(--ink); stroke-width: 2.4; }
+.plot .plot-tick, .plot .plot-axis, .plot .plot-note { fill: var(--muted); font-size: 12.5px; }
+.plot .plot-cat { fill: var(--ink); font-size: 13.5px; }
+.plot .plot-cat.small { font-size: 12.5px; fill: var(--muted); }
+.plot .plot-facet { fill: var(--ink); font-size: 15px; font-weight: 700; }
+.plot .plot-value { fill: var(--ink); font-size: 12.5px; font-variant-numeric: tabular-nums; pointer-events: none; }
+.plot .plot-value.best { font-weight: 700; }
+.plot .plot-in { fill: #14213d; font-size: 13px; font-weight: 700; pointer-events: none; }
+.plot .plot-in.dark { fill: #fff; }
+.plot .plot-mark { cursor: default; outline: none; }
+.plot .plot-mark.plot-link { cursor: pointer; }
+.plot .plot-mark:hover, .plot .plot-mark:focus-visible { stroke: var(--ink); stroke-width: 2; fill-opacity: 1; }
+.plot .chart-tip { max-width: 320px; font-size: 13px; }
+.plot .chart-tip .tip-go { color: var(--accent); font-weight: 600; }
+.plot .facet-note { font-size: 13.5px; margin-top: 8px; }
+.fig-swatch.pale { opacity: .4; }
+
 /* The website's layout, shared by the front page and every data-set page.
    Colours, type and the widgets' own styles come from web/widget/tokens.css. */
 :root {
@@ -686,7 +739,7 @@ a.quiet-link { font-size: 15px; color: var(--muted); }
 const Menu = (() => {
   const GROUPS = [
     { name: "Home", pages: [["Home", "index.html"], ["Transcription basics", "basics.html"]] },
-    { name: "Findings", pages: [["All findings", "findings.html"], ["Overall accuracy", "compare.html"], ["Language-model smoothing", "smoothing.html"], ["How serious the errors are", "severity.html"], ["Where in the audio the errors are", "audio.html"]] },
+    { name: "Findings", pages: [["All findings", "findings.html"], ["Overall accuracy", "compare.html"], ["Language-model smoothing", "smoothing.html"], ["How serious the errors are", "severity.html"], ["Where in the audio the errors are", "audio.html"], ["All the charts", "charts.html"]] },
     { name: "Listen and explore", pages: [["Overview", "explore.html"], ["Supreme Court", "scotus.html"], ["EdAcc", "edacc.html"], ["CORAAL", "coraal.html"],
       ["Earnings-22", "earnings22.html"], ["Whole recordings", "explore.html#recordings", "recordings/"], ["Search every error", "data.html"], ["Rate clips", "rate.html"]] },
     { name: "How it was done", pages: [["Overview", "how.html"], ["The engines", "models.html"], ["The scoring rule", "normalizer.html"],
@@ -1047,7 +1100,7 @@ function scored(root, s) {
 
 </script>
 <script>
-const D = {"built": "2026-12-11", "pages": [{"file": "scotus.html", "name": "Supreme Court", "corpus": "scotus"}, {"file": "edacc.html", "name": "EdAcc", "corpus": "edacc"}, {"file": "coraal.html", "name": "CORAAL", "corpus": "coraal"}, {"file": "earnings22.html", "name": "Earnings-22", "corpus": "earnings22"}], "statements": [{"title": "A sentence can have 92% of its words right and say the opposite of what the speaker said", "short": "Mistakes differ in kind, not only in number. One lost “not” turns a sentence around, and one wrong word can change the point.", "file": "finding-opposite.html"}, {"title": "No engine has the lowest word error rate on all four data sets", "short": "Qwen3 and Nemotron each make the fewest word errors on two of the four data sets.", "file": "finding-best-engine.html"}, {"title": "The best engine's word error rate is 4.1% on Supreme Court speech, 10.8% on accented speech and 12.2% on African American Language", "short": "On company earnings calls it is 10.5%. The best engine makes 2.5 to 3.0 times as many errors on the other three data sets as on the Supreme Court.", "file": "finding-speech-types.html"}, {"title": "When engines tidy up speech, they sometimes change its meaning", "short": "[[1 in 10|91 of 942 (10%): places where a language-model engine (Whisper, Qwen3, Nemotron, Canary or Granite) tidied what Parakeet and the record both kept, which change the meaning; a sample drawn across the four data sets, not weighted to their sizes; as judged by Claude Sonnet from the text, not by ear. Counted from findings/smoothing/judge-sample-v2.csv and answers-claude-sonnet-5-5-smoothing-v2.csv.|tidy-meaning-machine]] of the tidy-ups we checked changed the meaning. Nothing in the transcript shows where it happened.", "file": "finding-tidying.html"}, {"title": "Normalization choices can change which engine has the lowest word error rate", "short": "Before counting errors, a rule rewrites both transcripts so that the same words match. The usual rule reads “gonna” as “going to”, so either is right. It also reads “I'd” as “I would”, even where the speaker meant “I had”.", "file": "finding-normalization.html"}, {"title": "The human transcript can be wrong too", "short": "Reading the text, an AI judge doubts the human transcript in [[3%|157 of 5,987 (3%): cases the searches found on Supreme Court where the AI judge says the reference itself looks wrong (another 329 maybe); as judged by Claude Sonnet from the text, not by ear. Counted from findings/judge/answers-claude-sonnet-5-5-full-v1.csv.|reference-doubt-scotus]] of the cases it read on the Supreme Court, and in [[24%|2,393 of 9,985 (24%): cases the searches found on Earnings-22 where the AI judge says the reference itself looks wrong (another 1637 maybe); as judged by Claude Sonnet from the text, not by ear. Counted from findings/judge/answers-claude-sonnet-5-5-full-v1.csv.|reference-doubt-earnings22]] on Earnings-22.", "file": "finding-human-errors.html"}, {"title": "People can reasonably disagree about what was said, so no engine can be held to one person's version", "short": "Sometimes the sound supports more than one reading. Play these and decide for yourself.", "file": "finding-disagreement.html"}, {"title": "Most of what other studies found shows up here too", "short": "Of 17 findings from published studies, we see 8 in our data too, 5 more weakly and 1 not at all; 3 can't be compared.", "file": "finding-other-studies.html"}, {"title": "Most machine errors barely matter, and a few change the facts", "short": "An AI judge rated a random sample of the engines' errors from 0 (nothing a reader would care about) to 4 (the meaning reversed or lost). Charts by engine and data set.", "file": "severity.html"}, {"title": "A small part of the audio holds a large part of the errors", "short": "Seconds where people talk at once or the speaker changes are a small share of the words and a large share of the errors. Background noise matters less than it first appears.", "file": "audio.html"}], "moved": {"reversals": "finding-opposite.html", "garbled": "finding-opposite.html", "error-rates": "finding-best-engine.html", "datasets": "finding-speech-types.html", "restarts": "finding-tidying.html", "flip": "finding-normalization.html", "normalizer": "finding-normalization.html", "reference-doubt": "finding-human-errors.html", "literature": "finding-other-studies.html", "big-picture": "compare.html"}, "factChecks": ["data/fact-check-site.csv", "data/fact-check-paper.csv", "data/fact-check-new-pages.csv"]};
+const D = {"built": "2026-12-12", "pages": [{"file": "scotus.html", "name": "Supreme Court", "corpus": "scotus"}, {"file": "edacc.html", "name": "EdAcc", "corpus": "edacc"}, {"file": "coraal.html", "name": "CORAAL", "corpus": "coraal"}, {"file": "earnings22.html", "name": "Earnings-22", "corpus": "earnings22"}], "statements": [{"title": "A sentence can have 92% of its words right and say the opposite of what the speaker said", "short": "Mistakes differ in kind, not only in number. One lost “not” turns a sentence around, and one wrong word can change the point.", "file": "finding-opposite.html"}, {"title": "No engine has the lowest word error rate on all four data sets", "short": "Qwen3 and Nemotron each make the fewest word errors on two of the four data sets.", "file": "finding-best-engine.html"}, {"title": "The best engine's word error rate is 4.1% on Supreme Court speech, 10.8% on accented speech and 12.2% on African American Language", "short": "On company earnings calls it is 10.5%. The best engine makes 2.5 to 3.0 times as many errors on the other three data sets as on the Supreme Court.", "file": "finding-speech-types.html"}, {"title": "When engines tidy up speech, they sometimes change its meaning", "short": "[[1 in 10|91 of 942 (10%): places where a language-model engine (Whisper, Qwen3, Nemotron, Canary or Granite) tidied what Parakeet and the record both kept, which change the meaning; a sample drawn across the four data sets, not weighted to their sizes; as judged by Claude Sonnet from the text, not by ear. Counted from findings/smoothing/judge-sample-v2.csv and answers-claude-sonnet-5-5-smoothing-v2.csv.|tidy-meaning-machine]] of the tidy-ups we checked changed the meaning. Nothing in the transcript shows where it happened.", "file": "finding-tidying.html"}, {"title": "Normalization choices can change which engine has the lowest word error rate", "short": "Before counting errors, a rule rewrites both transcripts so that the same words match. The usual rule reads “gonna” as “going to”, so either is right. It also reads “I'd” as “I would”, even where the speaker meant “I had”.", "file": "finding-normalization.html"}, {"title": "The human transcript can be wrong too", "short": "Where every engine agreed against the human transcript, an AI judge reading the text doubts the transcript in 14% of the cases on the Supreme Court and 61% on Earnings-22. Where only some engines differed from it, the judge doubts it in 0.9% and 5.9%.", "file": "finding-human-errors.html"}, {"title": "People can reasonably disagree about what was said, so no engine can be held to one person's version", "short": "Sometimes the sound supports more than one reading. Play these and decide for yourself.", "file": "finding-disagreement.html"}, {"title": "More than half of an engine's errors are where another engine disagrees with it", "short": "On the Supreme Court, another engine wrote something else on 6.5% of Qwen3's words, and 59.5% of Qwen3's errors are on those words. On the other three data sets it is 11% to 13% of the words and 55% to 60% of the errors.", "file": "finding-cross-check.html"}, {"title": "At a 95% accuracy bar, the best engine passes 78% of Supreme Court arguments under one scoring rule and 50% under another", "short": "The same transcripts pass or fail depending on how the words are counted. Scored exactly as the Court's transcript is written, punctuation and capitals included, none of the 774 transcripts checked reaches 95%.", "file": "finding-accuracy-bar.html"}, {"title": "Most of what other studies found shows up here too", "short": "Of 17 findings from published studies, we see 8 in our data too, 5 more weakly and 1 not at all; 3 can't be compared.", "file": "finding-other-studies.html"}, {"title": "Most machine errors barely matter, and a few change the facts", "short": "An AI judge rated a random sample of the engines' errors from 0 (nothing a reader would care about) to 4 (the meaning reversed or lost). Charts by engine and data set.", "file": "severity.html"}, {"title": "A small part of the audio holds a large part of the errors", "short": "Seconds where people talk at once or the speaker changes are a small share of the words and a large share of the errors. Background noise matters less than it first appears.", "file": "audio.html"}], "moved": {"reversals": "finding-opposite.html", "garbled": "finding-opposite.html", "error-rates": "finding-best-engine.html", "datasets": "finding-speech-types.html", "restarts": "finding-tidying.html", "flip": "finding-normalization.html", "normalizer": "finding-normalization.html", "reference-doubt": "finding-human-errors.html", "literature": "finding-other-studies.html", "big-picture": "compare.html"}, "factChecks": ["data/fact-check-site.csv", "data/fact-check-paper.csv", "data/fact-check-new-pages.csv"]};
 // An address of one finding on the old page (#error-rates) opens the page it is on now.
 const old = location.hash.slice(1);
 if (D.moved[old]) location.replace(D.moved[old] + (D.moved[old].startsWith("finding-") && old !== "literature" ? "#" + old : ""));

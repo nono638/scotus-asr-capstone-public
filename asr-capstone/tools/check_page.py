@@ -308,14 +308,15 @@ def check_site(page, url: str, out: Path) -> None:
     pair = page.locator("#contrast .failure-card")
     check(pair.count() == 2 and page.locator("#contrast .failure-card .wave").count() == 2
           and page.locator("#contrast .failure-card .card-explain").count() == 2 and page.locator(".con-side").count() == 0,
-          "Front page: the slip and the tidy-up under the headline are two standard cards, each with its clip")
-    # The slip is a person's error, so its top line is its own label (4 Dec 2026), not an error type.
+          "Front page: the two examples under the headline are two standard cards, each with its clip")
+    # The scoring-rule example is not an engine's error, so its top line is its own label, not an error type
+    # (4 Dec 2026 for the slip that stood here; 12 Dec for this one).
     kinds = page.locator(".failure-card .card-kind")
     texts = kinds.all_inner_texts()
     typed = [t for t in texts if t.startswith("Error type: ")]
-    check(len(typed) == kinds.count() - 1 >= 3 and [t for t in texts if t not in typed] == ["A slip by a person"]
+    check(len(typed) == kinds.count() - 1 >= 3 and [t for t in texts if t not in typed] == ["Counted as an error"]
           and page.locator(".failure-card .card-kind button.stat").count() == len(typed),
-          "Front page: every card's top line reads 'Error type: ...' and the type can be hovered, but for the one slip by a person")
+          "Front page: every card's top line reads 'Error type: ...' and the type can be hovered, but for the one scoring-rule example")
     page.locator("#hero .card-kind button.stat").hover()
     tip = page.locator("#hero .card-kind .stat-tip")
     check(tip.is_visible() and len(tip.inner_text()) > 60, "Front page: hovering an error type opens its definition")
@@ -433,6 +434,30 @@ def check_site(page, url: str, out: Path) -> None:
         check("{" not in page.locator("#lede").text_content() and page.locator("#lede").text_content().strip() != "",
               "severity: the opening sentence is filled in")
         no_sideways_scroll(page, "severity")
+    # The charts page and the two finding pages that draw presentation charts (11 Dec 2026).
+    page.goto(url + "/charts.html")
+    page.wait_for_selector("figure.fig-chart svg")
+    for i in range(page.locator("section.group").count()):      # a section is drawn when it nears the screen
+        page.locator("section.group").nth(i).scroll_into_view_if_needed()
+        page.wait_for_timeout(150)
+    drawn = page.locator("figure.fig-chart")
+    check(drawn.count() >= 36 and page.locator("figure.fig-chart svg .plot-mark").count() > 1000,
+          f"charts: {drawn.count()} charts drawn, with marks to hover")
+    first = page.locator("#chart-02")
+    before, top = first.locator("svg .plot-mark").count(), first.locator("svg .plot-tick").last.text_content()
+    first.locator(".facet-chip", has_text="Whisper").click()
+    first.locator(".facet-chip", has_text="CORAAL").click()
+    check(first.locator("svg .plot-mark").count() < before and first.locator("svg .plot-tick").last.text_content() != top,
+          "charts: switching an engine and a data set off takes their bars out and rescales the axis")
+    check(page.locator("#chart-04 svg .plot-link").count() > 1000, "charts: each recording's dot opens the recording")
+    no_sideways_scroll(page, "charts")
+    for name in ("finding-cross-check.html", "finding-accuracy-bar.html"):
+        if name in files:
+            page.goto(f"{url}/{name}")
+            page.wait_for_selector("#figures figure.fig-chart svg")
+            check(page.locator("#figures figure.fig-chart").count() >= 3 and page.locator("#cards > *").count() >= 1,
+                  f"{name}: its charts and cards are drawn")
+            no_sideways_scroll(page, name)
     # The audio page (10 Dec 2026): listed, not a finding page, checked on its own.
     if "audio.html" in listed:
         page.goto(url + "/audio.html")

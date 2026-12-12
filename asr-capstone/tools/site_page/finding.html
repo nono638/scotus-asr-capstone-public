@@ -85,6 +85,7 @@
     <div id="scored"></div>
     <div id="filters"></div>
     <div id="findings"></div>
+    <div id="figures"></div>
     <section id="bars" hidden><h2></h2><p class="hint" id="bars-intro"></p><div id="bars-chart" class="no-tags"></div><p class="facet-note" id="bars-note"></p></section>
     <section id="literature" hidden>
       <div id="lit-chart"></div>
@@ -119,6 +120,9 @@
 </script>
 <script>
 /*CHART*/
+</script>
+<script>
+/*PLOT*/
 </script>
 <script>
 /*SITEJS*/
@@ -255,6 +259,9 @@ function finding(f) {
   return sec;
 }
 $("#findings").append(...page.findings.map(finding));
+// Charts from the presentation set, redrawn here (11 Dec 2026; tools/site_charts.py).
+(page.figures || []).forEach(c => Plot.draw($("#figures"), c, { heading: "h2" }));
+if ((page.figures || []).length) $("#figures").append(el("p", { class: "finding-links" }, el("a", { href: "charts.html" }, "All the charts")));
 // "Within chance", said where the page first uses it in plain view (3 Dec 2026; it was
 // defined only in the "How we count" fold).
 {

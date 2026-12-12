@@ -113,6 +113,7 @@ table.numbers th:nth-child(-n+2), table.numbers td:nth-child(-n+2) { text-align:
   <section>
     <h2 class="column">Read with care</h2>
     <ul class="cautions">
+      <li id="caution-author"></li>
       <li id="caution-cell"></li>
       <li>On the sentences both judges read, they agree on the level for about three sentences in four, and within one level for nearly all. Qwen calls more of them serious.</li>
       <li>The judge isn't fully consistent with itself: asked the same question a second time, Sonnet gave a different level for about one sentence in eight, never by more than one step. The ranges don't include that.</li>
@@ -163,14 +164,20 @@ $("#lede").textContent = `An AI judge read ${n(H.sentences)} sentences where a s
 const one = Math.round(H.hour.sample / H.hour.searched);
 $("#per-hour").textContent = `Counting only the serious ones the judge also calls a change or reversal of meaning, the home page's rule, ` +
   `that is about ${Math.round(H.hour.sample)} in an hour of audio for each engine ` +
-  `(95% range ${H.hour.lo.toFixed(1)} to ${H.hour.hi.toFixed(1)}). The home page's “at least once an hour” counts only the errors our searches ` +
-  `went looking for: on this random sample the searches find about one serious error in ${one}.`;
+  `(95% range ${H.hour.lo.toFixed(1)} to ${H.hour.hi.toFixed(1)}). The searches behind this site's cards find fewer, about ${H.hour.searched.toFixed(1)} an hour: ` +
+  `on this random sample they find about one serious error in ${one}.`;
 $("#how-sample").textContent = `The ${n(H.sentences)} were drawn at random with known chances, in two draws: between ${n(H.cellMin)} and ${n(H.cellMax)} ` +
   `for each engine on each data set, taking more of the rarer kinds of sentence (such as one where a number differs, or a “not” turns the meaning around). ` +
   `Each answer is weighted by how many error sentences it stands for, so the shares stand for all of them.`;
 $("#how-second").textContent = `A second judge, Qwen 3.8 (an open model run on the project's own laptop), read the first ${n(H.first)} of the sentences ` +
   `with the same instructions, and not the rest. Pick it with the Judge buttons: its rows show those ${n(H.first)}.`;
 $("#counts-note").textContent = `“${n(H.cellMax)} sentences” beside a row counts sentences the judge rated, not hearings or files. Hover over it, or over a data set's name, for more.`;
+// 12 Dec 2026: the author's own ratings, in totals. The range is given and no ratio.
+const A = H.author;
+$("#caution-author").append(el("b", {}, "“Serious” here is the AI judge's standard. "),
+  `The author, a court reporter, rated ${A.sentences} of the same sentences. Weighted back to all error sentences, the author's ratings put ${pct(A.author)} at serious ` +
+  `(95% range ${pct(A.lo)} to ${pct(A.hi)}), where the Sonnet judge's ratings of those ${A.sentences} put ${pct(A.judge)} (${pct(A.judgeLo)} to ${pct(A.judgeHi)}). ` +
+  `That is one rater, who is also the study's author, on a small set, so the range is wide. `, el("a", { href: "charts.html#chart-22" }, "The chart"));
 const P = H.pairs;
 const apart = P.apart.map(p => `on ${name[p.corpus] === "Supreme Court" ? "the Supreme Court" : name[p.corpus]}, ${p.low} (${pct(p.lowShare)}) below ${p.high} (${pct(p.highShare)})`);
 $("#caution-cell").textContent = `Each engine has between ${n(H.cellMin)} and ${n(H.cellMax)} rated sentences in each data set, and between ${H.seriousMin} and ${H.seriousMax} of them are serious. ` +

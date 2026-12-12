@@ -24,7 +24,9 @@ top of the archive.
   pipeline's, and since 4 December a measure of how serious the errors are
   (`findings/severity/`).
 - **The website** is public at https://asrproject2026.pages.dev, last published 11 December 2026 at
-  21:40 (the severity page on both draws, 15,893 sentences; `site-decisions.md`). Before that, 8 December at
+  22:56 (the audio page and the rename to "Overall accuracy"; 21:40 the same day, the severity page on both
+  draws, 15,893 sentences; `site-decisions.md`). Published again on 12 December: a new headline, two new
+  findings and a page of all the charts (first entry below). Before that, 8 December at
   about 22:20, with the repaired Nemotron runs, Sonnet's answers on the 129 new cases and the
   Supreme Court's Nemotron deletion rates held back (first entry). The severity page
   (`site/severity.html`) went up that morning. Noah has still not read the wording of the
@@ -46,6 +48,42 @@ settings taken on trust cost a run each.
 
 ## Recent entries, newest first
 
+### 12 December 2026: the headline again, new cards under it, and charts drawn from data
+
+Noah's words: "Let's change the headline to 'Judging a transcript by a single number can mislead.'", "get rid
+of the cards that support the old headline. See if you can find cards that support this new headline", and
+for the charts: click a point to reach the audio, hover text about the point, filters that rescale, and a
+way of building them that takes more engines or data sets later. `site-decisions.md` has the three entries.
+
+- **Home page:** the new headline; under it the "I'd heard" moment and a Supreme Court negation error.
+- **Charts:** every chart on the site is now rows of data (`tools/site_plots.py`) drawn by
+  `web/widget/plot.js`. Recording dots open the recording; other marks open the page they belong to.
+- **To add an engine or a data set to the charts:** the docstring of `tools/site_plots.py`.
+- Published (live 00:48 on 12 December, 0 failures from outside), pushed, and the public repository updated, as
+  Noah asked in the same message.
+
+### 11 December 2026, night: a new headline, two findings and the charts, in the preview
+
+Noah asked whether the site's findings hold up, for a headline that rests on data, for the two findings
+Claude named to be added with cards and charts, and for the presentation charts to go on the site
+"interactive", with "filtering". Built on the 11th, published on the 12th.
+`site-decisions.md` has the three entries.
+
+- **The check of the ten findings**: most hold. Three things to fix, done on 12 December:
+  the "3% against 24%" on the human-transcript page mixes two kinds of case (like for like it is 14% against
+  61%, and 0.9% against 5.9%); the severity page never says the author rated far more sentences serious
+  than Sonnet did; and the home page's "at least once an hour" is the searched figure, where the random
+  sample says about 5.
+- **The headline** in the preview is Noah's wording, "Assessing transcription accuracy from one metric is
+  misleading.", with four points from the data under the opening sentence.
+- **Two finding pages:** `finding-cross-check.html` (where engines disagree: 6.5% of Qwen3's Supreme Court
+  words, 59.5% of its errors) and `finding-accuracy-bar.html` (78% against 50% of arguments at a 95% bar).
+- **"All the charts"** (`charts.html`): the 36 presentation charts and three new ones, redrawn in the page
+  by `web/widget/figure.js` from what `tools/site_charts.py` reads out of the matplotlib figures.
+- **12 December, after midnight:** Noah said "do the three fixes, then publish and push". The three fixes are
+  made (the human-transcript sentence like for like; the author's stricter ratings on the severity page; the
+  home page's "about 5 times in an hour" from the random sample), and everything above is published (live 00:14 on 12 December, 0 failures from outside).
+
 ### 11 December 2026, evening: pushed, and the severity page on both draws
 
 - **Pushed:** all 28 commits went to the private repository (Noah: "proceed", after a check of the 412
@@ -65,6 +103,10 @@ settings taken on trust cost a run each.
   because Whisper's result there rests on Sonnet alone).
 - **The audio page is published, and "The big picture" is now "Overall accuracy"** (Noah: "publish the
   audio page"; the rename is his idea, the exact name Claude's). Live 22:56, 0 failures. `site-decisions.md`.
+- **The public repository is up to date** (Noah: "Update the public repo"), a snapshot of d95bb8d, its first
+  update since 8 Nov (1,095 files). Left out, in the skill's `exclude.txt`: five files the safety scan
+  stopped on (the site's Firebase web key in three, the private keys folder named in two) and eleven files
+  of Noah's own row-by-row ratings and listening labels (asked; Noah: "Leave my ratings out").
 - **Qwen on the second draw: not run.** Noah asked whether it is needed; Claude's answer was no, the 3,008
   shared sentences are enough to describe how far the two judges agree.
 - **Still open:** the random cards; the

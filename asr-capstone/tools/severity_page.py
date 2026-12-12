@@ -53,6 +53,18 @@ def per_hour() -> dict:
             "searched": float(searched["searched_for_serious_per_hour"])}
 
 
+def author() -> dict:
+    """The author's and the Sonnet judge's serious share on the sentences both rated, weighted back
+    to all error sentences (totals only; findings/overnight-2/E-weighted-serious.csv)."""
+    import csv
+    with open(SEVERITY.parent / "overnight-2" / "E-weighted-serious.csv", encoding="utf-8", newline="") as f:
+        rows = [r for r in csv.DictReader(f) if r["scope"] == "all four data sets" and r["weighting"] == "product of the two sampling steps"]
+    one = lambda who: next(r for r in rows if r["figure"] == f"{who}: serious share")
+    a, s = one("Noah"), one("Sonnet")
+    return {"sentences": int(a["sentences"]), "author": float(a["value"]), "lo": float(a["low"]), "hi": float(a["high"]),
+            "judge": float(s["value"]), "judgeLo": float(s["low"]), "judgeHi": float(s["high"])}
+
+
 def pairs() -> dict:
     """Each pair of engines within a data set, on both draws: how many there are, and the ones
     whose difference in serious share has a range that leaves out zero (lower share first)."""
@@ -79,7 +91,7 @@ def page_data(built: dict) -> dict:
                          "recordingsTotal": data["recordings_total"]["all"],
                          "low": every["share_0"] + every["share_1"], "serious": every["share_serious"],
                          "seriousLo": every["share_serious_lo"], "seriousHi": every["share_serious_hi"],
-                         "level4": every["share_4"], "hour": per_hour(), "first": first["sentences"],
+                         "level4": every["share_4"], "hour": per_hour(), "author": author(), "first": first["sentences"],
                          "cellMin": min(r["sentences"] for r in cells), "cellMax": max(r["sentences"] for r in cells),
                          "seriousMin": min(r["serious_sentences_judged"] for r in cells),
                          "seriousMax": max(r["serious_sentences_judged"] for r in cells),

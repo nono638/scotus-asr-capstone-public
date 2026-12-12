@@ -1476,3 +1476,90 @@ changed; `findings/audit/claims-2026-11-21-normalizer.csv`). This amends the 21 
     data sets side by side", `tools/site_page/compare.html`), the home page's link and button
     (`front.html`), and the section of that name on each data set's page (`dataset.html`). The file is still
     `compare.html`, so no link breaks. Earlier entries here keep the old name.
+- **11 Dec. The headline is "Assessing transcription accuracy from one metric is misleading."** (Noah's wording:
+  "I might say assessing transcription accuracy from one metric is misleading". He found Claude's "One number
+  can't describe a transcript" "too overly simplistic".) Published 12 Dec (Noah: "do the three fixes, then publish and push"). It replaces "People slip. Machines smooth." (19 Nov), which the 6 Dec entry found
+  weakly supported.
+  - **Four points under the opening sentence, each linking to its page** (his direction of 6 Dec). Claude chose
+    the four and wrote them: Parakeet and Whisper's near-equal scores against their reversal counts; the 95% bar
+    under two rules; the 7% of words that hold 20% of the errors; and the author's serious share against the AI
+    judge's on the same 96 sentences, with its range. The last is totals only and gives no ratio.
+  - **Not changed:** the two
+    cards under it with their line "A person makes typos...", which were made for the old headline. Whether
+    they stay is his call.
+  - **Where:** `tools/site_page/front.html` (the `h1`, `#points`); the numbers in `tools/finding_pages.py`
+    (`points`, at the end of `build`).
+- **11 Dec. Two findings added, each with its own page** (Noah: "let's add the two findings you mentioned to
+  the site with their own page. Include illustrative cards and visualizations"). Published 12 Dec with the headline. The words are Claude's.
+  - **"More than half of an engine's errors are where another engine disagrees with it"**
+    (`finding-cross-check.html`): hypothesis 10. Cards: two Qwen3 errors where most other engines wrote the
+    record's word. Charts: the share of words and of errors flagged, by data set; every recording as a dot;
+    the combining chart (36). The title says "more than half" only while that is true of all four data sets.
+  - **"At a 95% accuracy bar, the best engine passes 78% of Supreme Court arguments under one scoring rule and
+    50% under another"** (`finding-accuracy-bar.html`). Cards: the "gonna" and "I'd" moments. Charts: 27, a
+    new one with the bar moved from 90% to 99%, 05 and 25. It names no vendor.
+  - **Where:** `tools/finding_pages.py` (the two entries in `build`); the numbers in `tools/site_charts.py`
+    (`flags`, `bar`). Both pages sit before "Most of what other studies found" in the Findings list.
+- **11 Dec. The presentation charts are on the site, redrawn so they can be hovered and filtered** (Noah: "all
+  the visuals generated are great ... I think they belong on the site. I'm just wondering if they can be drawn
+  into the website to be interactive and have filtering"). Published 12 Dec with the headline.
+  - **A new page, "All the charts"** (`charts.html`, in the Findings menu): the 36 charts of
+    `final-paper/final-visualizations/` and three new ones, in seven groups. Each shows its title, what it
+    plots, the small print and its source file, all written by the chart's code.
+  - **How:** `tools/site_charts.py` runs each chart function as it stands and reads the finished matplotlib
+    figure back as shapes; `web/widget/figure.js` redraws them. So the PNGs and the site's charts come from
+    the same code and no chart is drawn twice by hand. Claude chose this over rewriting 36 charts for the web.
+  - **What "interactive" means here:** hovering or tapping a bar or a dot shows its value; chips above a chart
+    fade an engine or a data set. Fading, not removing: the axes do not rescale. A dot does not say which
+    recording it is. The charts keep a white sheet in dark mode, because their colours were checked on white.
+  - **Not used:** the hand-written notes in the folder's `README.md`, because they have typed-in numbers.
+- **12 Dec. Three fixes from Claude's check of the findings** (Noah: "do the three fixes, then publish and
+  push"). The wording of all three is Claude's.
+  - **The human-transcript finding compares like with like.** Its sentence gave the judge's doubt as 3% of
+    Supreme Court cases against 24% on Earnings-22, but Earnings-22 has far more cases of the kind where every
+    engine agrees against the transcript. It now gives both kinds: 14% against 61% where every engine agreed
+    against it, 0.9% against 5.9% elsewhere. A new limit says these are places the searches turned up, not a
+    random sample. The chart and its own headline are unchanged. `doubt()` in `tools/finding_pages.py`.
+  - **The severity page says the author's ratings are far stricter.** A new first caution: on the 96 sentences
+    the author also rated, 14.8% serious (95% range 6.6% to 24.9%) against the Sonnet judge's 1.5% (0.4% to
+    3.1%), weighted back to all error sentences. Totals only, the range given, no ratio, and it says it is one
+    rater who is the author. `author()` in `tools/severity_page.py`, from
+    `findings/overnight-2/E-weighted-serious.csv`.
+  - **The home page's opening sentence uses the random sample.** "At least once an hour" (the searches'
+    figure) is now "about 5 times in an hour of audio, on average ... (95% range 4.3 to 5.9) ... on a random
+    sample", from `severity_page.per_hour()`. The severity page's line about the home page is reworded to match.
+- **12 Dec. The headline is "Judging a transcript by a single number can mislead."** (Noah's wording; it
+  replaces his "Assessing transcription accuracy from one metric is misleading." of the day before.)
+- **12 Dec. The two cards under the headline are changed** (Noah: "get rid of the cards that support the old
+  headline. See if you can find cards that support this new headline"). The slip ("grand injuries") and the
+  tidy-up ("wasn't no albumin") are gone from the home page; both are still on their finding pages.
+  - **The new pair, Claude's pick:** the "I'd heard" moment, where all four engines are marked wrong for a
+    contraction of the words the court reporter wrote; and a Supreme Court negation error, where an engine gets
+    nearly every word right and the sentence says the opposite. One card for each way a score can mislead.
+  - The negation card is the first on the Supreme Court page that is not the card just below the pair, and that
+    Noah has not rated low. The line over them and the line under them are Claude's.
+  - **Where:** `front()` in `tools/build_site.py` (`pair`, `"contrast"`); the check in `tools/check_page.py`.
+- **12 Dec. The charts are drawn from data, not from pictures** (Noah: "I'd like it that clicking on a datapoint
+  can take you to the right audio, and it has hover text telling you about the data point, and that filtering out
+  data does rescale the visualization. And I'd like it to be implemented in a way that allows for future data to
+  be added"). This replaces the 11 Dec way, which redrew each finished matplotlib figure and could only fade.
+  - **How:** `tools/site_plots.py` has one small function per chart that reads a result file and returns rows.
+    `web/widget/plot.js` lays the rows out. It knows no engine's or data set's name: the buttons, bars and
+    colours are whatever the rows hold.
+  - **Clicking:** a dot that stands for a recording opens that recording's page (four charts, about 5,600 dots).
+    Any other bar or dot opens the page it belongs to: the data set's page, the audio page, the severity page,
+    or a finding. Claude chose these targets; a bar for a whole data set has no one piece of audio.
+  - **Hover:** the name (the case or the interview for a recording), the value, its range where it has one, and
+    what was counted (errors and words, recordings, minutes).
+  - **Filtering:** switching an engine or a data set off takes its rows out, and the panels, the places along
+    the bottom and the axis are worked out again. Charts whose title is about the Supreme Court open with only
+    the Supreme Court switched on, and now show the other data sets too when asked.
+  - **A new engine or data set:** add its name and colour to `ENGINES` or `SETS` in
+    `tools/final_visualizations.py`, make the result files again, rebuild. Charts made from a one-off analysis
+    change only when that analysis is run again.
+  - **Colours are the site's own** (each engine's colour in `web/widget/tokens.css`), so the charts follow dark
+    mode. The PNGs keep the presentation's colours.
+  - **Left off the site:** chart 03 (the histograms), which shows the same per-recording rates as chart 04.
+    The severity chart is two charts now (the levels, and the serious share).
+  - `web/widget/figure.js` (11 Dec) is deleted.
+

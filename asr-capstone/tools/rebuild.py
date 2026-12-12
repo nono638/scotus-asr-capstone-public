@@ -88,7 +88,10 @@ SNAPSHOTS = ["error-model", "audit/probe.csv", "harmonise/before-after.csv", "sm
 SITE_INPUTS = ["audio-conditions/error-shares.csv", "audio-conditions/adjusted.csv", "audio-conditions/clean-audio.csv",
                "audio-conditions/overlap-listening-totals.csv", "audio-conditions/heldout/verdicts.csv",
                "severity/judged-profile.csv", "severity/judged-per-hour.csv", "judge/sentences-v1.csv",
-               "severity/judged-profile-v2.csv", "severity/judged-per-hour-v2.csv", "severity/engine-pairs-v2.csv"]
+               "severity/judged-profile-v2.csv", "severity/judged-per-hour-v2.csv", "severity/engine-pairs-v2.csv",
+               # The charts page and the two finding pages drawn from the presentation charts (site_charts.py).
+               "combine/recordings-confirm.csv", "combine/recordings-ot2018.csv", "overnight-2", "overnight-audit",
+               "followup-11dec", "accuracy-bars/per-recording.csv"]
 
 
 @dataclass
@@ -130,7 +133,7 @@ STEPS = [
     Step("benchmark", "build the benchmark tables", ["benchmark_tables.py"], judged=True),
     Step("explorer", "build the whole-recording pages", ["build_explorer.py"], ["explorer_page"], judged=True),
     Step("site", "build the pages, with every statistic worked out (site_stats.py)", ["build_site.py"],
-         ["site_stats.py", "findings_page.py", "finding_pages.py", "examples.py", "normalizer_page.py", "severity_page.py", "audio_page.py", "build_error_profile.py", "smoothing_page.py", "models_page.py",
+         ["site_stats.py", "findings_page.py", "finding_pages.py", "examples.py", "normalizer_page.py", "severity_page.py", "audio_page.py", "site_charts.py", "site_plots.py", "final_visualizations.py", "build_error_profile.py", "smoothing_page.py", "models_page.py",
           "site_page", "../web/widget"], judged=True, inputs=SITE_INPUTS),   # the widgets every page inlines (cards.js, listen.js)
     Step("check-page", "check the pages", ["check_page.py", "--site", "site"], judged=True, check=True),
     Step("public", "put together the public site", ["build_public.py"], ["public_page"], judged=True),

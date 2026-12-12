@@ -73,7 +73,7 @@ CORPORA = catalog.CORPORA
 #: Data sets whose audio may be played (Earnings-22's has no stated licence).
 WITH_AUDIO = catalog.WITH_AUDIO
 SITE_PAGES = ["index.html", "scotus.html", "edacc.html", "coraal.html", "earnings22.html",
-              "compare.html", "smoothing.html", "normalizer.html", "severity.html", "audio.html", "findings.html", "models.html", "data.html", "ai.html",
+              "compare.html", "smoothing.html", "normalizer.html", "severity.html", "audio.html", "charts.html", "findings.html", "models.html", "data.html", "ai.html",
               "about.html", "basics.html", "explore.html", "how.html"]
 #: Pages build_site.py writes and the local preview shows (with their menu link), but that are
 #: NOT published: this build leaves the page out and takes every link to it out of the menu and
@@ -110,6 +110,7 @@ DESCRIPTIONS = {
                      "from 0 to 4, by engine and data set, with ranges, and where the human transcript itself may be wrong.",
     "audio.html": "Where in the audio speech engines make their errors: overlapping speech and speaker changes are a small share "
                   "of the words and a large share of the errors, and background noise matters less than it first appears.",
+    "charts.html": "Every chart from the study, drawn in the page: hover for a value, and filter by speech engine or data set. Word error rates, where in the audio the errors are, how serious they are, and how the scoring rule changes the number.",
     "findings.html": "The study's main results in one sentence each, worked out from the data, with the rows behind every number and the fact-checks.",
     "basics.html": "What a transcript is, what verbatim and tidied mean, how speech recognition is scored, and what the score misses.",
     "explore.html": "Listen to speech-recognition errors in four collections of real speech, read whole recordings, or search every error.",

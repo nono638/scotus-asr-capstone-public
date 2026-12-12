@@ -984,7 +984,7 @@ def check_seeking(page, url: str, spots: dict) -> None:
         page.evaluate("Listen.stop()")
 
 
-ALL_PAGES = ["index.html", "basics.html", "explore.html", "how.html", *FINDING_FILES, "scotus.html", "edacc.html", "coraal.html", "earnings22.html", "compare.html", "smoothing.html", "normalizer.html", "severity.html", "audio.html", "findings.html", "models.html", "data.html",
+ALL_PAGES = ["index.html", "basics.html", "explore.html", "how.html", *FINDING_FILES, "scotus.html", "edacc.html", "coraal.html", "earnings22.html", "compare.html", "smoothing.html", "normalizer.html", "severity.html", "audio.html", "charts.html", "findings.html", "models.html", "data.html",
              "ai.html", "about.html", "rate.html", "account.html", "admin.html", "privacy.html", "terms.html", "licences.html",
              "recordings/scotus/", "recordings/edacc/", "recordings/coraal/", "recordings/earnings22/"]
 

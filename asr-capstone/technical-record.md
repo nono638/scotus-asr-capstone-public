@@ -12,7 +12,7 @@ figures given here; the repository's `findings/` folders are the current source.
 repository's committed files under the author's direction, and updated the same way. The author is
 responsible for the content.
 
-**Last updated: 11 December 2026.**
+**Last updated: 12 December 2026.**
 
 Update log (add a row, and change the date above, whenever this record is edited):
 
@@ -30,6 +30,8 @@ Update log (add a row, and change the date above, whenever this record is edited
 | 11 Dec 2026 | Follow-up checks to the two overnight jobs: serious errors per hour of audio by engine, and the Earnings-22 gap against each of its two references (6.18). |
 | 11 Dec 2026 | Brought up to these: the one-page summary (2), hypothesis 15 and "planned or found after looking" (3), limitations (8), critiques 13 to 15 (9), conflicts (10), Appendix A (three new folders) and Appendix B. |
 | 11 Dec 2026 | The site's severity page moved to both draws (15,893 sentences) for the Sonnet judge; the Qwen judge's rows stay the first draw (6.4). |
+| 11 Dec 2026 | Site, in the preview only: the presentation charts redrawn in the page (`tools/site_charts.py`, `web/widget/figure.js`); two finding pages (hypothesis 10's disagreement flag; the 95% bar under two rules); a new headline. No result changed. |
+| 12 Dec 2026 | Site: three fixes to findings' wording (the human-transcript shares like for like; the author's ratings on the severity page; the home page's hourly figure from the random sample); the charts drawn from data (`tools/site_plots.py`, `web/widget/plot.js`); a new headline. No result changed. |
 
 ---
 

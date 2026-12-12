@@ -2004,6 +2004,8 @@ def smooth_card(pages: dict) -> dict | None:
 
 def front(pages: dict, built: dict, moments: dict | None = None) -> dict:
     """The front page: one reversal from each data set, the five kinds across data sets, the doors."""
+    import severity_page
+    sample_hour = severity_page.per_hour()
     opposite = []
     for corpus, page in pages.items():
         # The data set's headliner: a negation error about something that matters (weight 2
@@ -2023,6 +2025,13 @@ def front(pages: dict, built: dict, moments: dict | None = None) -> dict:
         pick = (weighty or rest or [None])[0]
         if pick:
             opposite.append(pick | {"weighty": bool(weighty)})
+    # The pair under the headline: the "I'd heard" moment, and a Supreme Court negation error that is
+    # not the card just below it (the first headliner).
+    first = next((h for h in opposite if h.get("clip")), None)
+    spot = lambda c: (c["corpus"], c["recording"], c["start"])
+    reversal = next((c for k in pages["scotus"]["failures"] if k["kind"] == "opposite" for c in k["cards"]
+                     if c.get("clip") and RATING_SHIFT.get(c.get("rating", ""), 0) >= 0 and (first is None or spot(c) != spot(first))), None)
+    pair = [c for c in ((moments or {}).get("id-heard"), reversal) if c]
     # The "How these were picked" stakes line, true of the cards actually shown.
     shown_sets = [c for c in opposite if c is not next((h for h in opposite if h.get("clip")), None)]
     light = [DATASETS[c["corpus"]]["name"] for c in shown_sets if not c["weighty"]]
@@ -2065,32 +2074,30 @@ def front(pages: dict, built: dict, moments: dict | None = None) -> dict:
     shown = sum(len(k["cards"]) for p in pages.values() for k in p["failures"])
     return {
         "built": built["date"], "pages": built["pages"],
-        # Under the headline (19 Nov 2026): a human slip from our own records, and the machines'
-        # kind of error. Since 3 Dec 2026 (Noah) they are two panels side by side, a picture and
-        # not a long sentence, and the line under them says both make mistakes: the page must
-        # not read as people against machines. The slip is SLIP, the tidy-up is SMOOTH.
+        # Under the headline (12 Dec 2026, Noah: "get rid of the cards that support the old headline.
+        # See if you can find cards that support this new headline"). Two cards where the score and
+        # the meaning part ways, one each way: words the score counts as an error though the engines
+        # wrote what was said, and a negation error the score counts as one wrong word. Until then
+        # (19 Nov, 3 and 6 Dec) these were a person's slip and a machine's tidy-up.
         "contrast": {
-            "intro": "A person makes typos. An algorithm doesn't, but it smooths: it tidies messy speech into "
-                     "something more usual. One real example of each:",
-            # 6 Dec 2026 (Noah: "The first one about grand injuries isn't a card ... transcriptions
-            # are being compared without the audio in a non-card way"): both examples are the
-            # standard card with its clip. The slip is the moment tools/examples.py lays out
-            # (SLIP's place); the tidy-up is its card from the CORAAL page (SMOOTH's place).
-            "cards": [c for c in ((moments or {}).get("grand-injuries"), smooth_card(pages)) if c],
-            "after": "Both make mistakes, and the kinds overlap: people tidy speech too, and algorithms mishear "
-                     "it. In a sample, {stat:tidy-meaning-machine:one} of the algorithms' tidy-ups changed what "
-                     "was said ({stat:tidy-meaning-machine:count}, as an AI model read them). These two examples "
-                     "were picked to be clear, not drawn at random.",
-            "links": [{"file": "finding-human-errors.html", "text": "The human transcript can be wrong too"},
-                      {"file": "finding-tidying.html", "text": "When engines tidy up speech"}]},
+            "intro": "A score counts wrong words. It can't say which of them matter. Two real examples:",
+            "cards": pair,
+            "after": "In the first, all four engines are marked wrong for writing “I'd heard” where the court reporter wrote “I had heard”. "
+                     "In the second, an engine gets nearly every word right and the sentence says the opposite of what was said. "
+                     "These two were picked to be clear, not drawn at random.",
+            "links": [{"file": "finding-normalization.html", "text": "How the scoring rule shapes the number"},
+                      {"file": "finding-opposite.html", "text": "Nearly all the words right, and the opposite meaning"}]},
         # What the site is and what it found, under the headline (3 Dec 2026; until then this was
         # the diagram's caption, about three screens down). A visitor decides in about ten seconds,
         # and the clip says nothing until it is played, so the sentence has to be readable
         # without sound. It names who judged the meaning (recommendation 3).
         "lede": "{stat:audio-hours} of real speech, transcribed by people and by algorithms, to read side by side and, "
                 "where the licence allows, to hear. Most of what the algorithms get wrong is {stat:serious=minor}, but "
-                "at least {stat:serious-hour-all=once an hour}, on average, each engine makes one that changes what the "
-                "transcript says, as judged from the text by an AI model.",
+                # 12 Dec 2026: the random sample's figure (severity_page.per_hour), not the searches' floor
+                # of about one an hour, which the sample shows to be about a fifth of them.
+                f"about {round(sample_hour['sample'])} times in an hour of audio, on average, an engine makes an error that changes what the "
+                f"transcript says (95% range {sample_hour['lo']:.1f} to {sample_hour['hi']:.1f}), as rated from the text by an AI model "
+                "on a random sample.",
         # The diagram's caption: the four kinds of speech shown, the rest folded under "More".
         "caption": "The speech: Supreme Court arguments, friends on video calls in many accents, interviews in "
                    "African American Language, and company earnings calls.",
@@ -2253,7 +2260,7 @@ def fill(template: str, data: dict, title: str = "") -> str:
     # {stat:...} tokens in the template's own sentences become statistics too (site_stats.fill).
     page = site_stats.fill((PAGES / template).read_text(encoding="utf-8"))
     menu = (WIDGETS / "menu.js").read_text(encoding="utf-8")
-    for name in ("listen", "compare", "chart", "table", "cards", "credits"):
+    for name in ("listen", "compare", "chart", "table", "cards", "credits", "plot"):
         page = page.replace(f"/*{name.upper()}*/", (WIDGETS / f"{name}.js").read_text(encoding="utf-8"))
     return (page.replace("/*TOKENS*/", (WIDGETS / "tokens.css").read_text(encoding="utf-8"))
                 .replace("/*SITECSS*/", (PAGES / "site.css").read_text(encoding="utf-8"))
@@ -2365,7 +2372,8 @@ def main() -> int:
         for c, s in DATASETS.items()]}, "Listen and Explore"), encoding="utf-8")
     (SITE / "how.html").write_text(fill("how.html", base, "How It Was Done"), encoding="utf-8")
     first = stated[0]
-    page = fill("front.html", front(pages, built, shared["moments"]) | {"point": {"title": first["title"], "file": first["file"], "scored": first["scored"]}})
+    page = fill("front.html", front(pages, built, shared["moments"]) | {"point": {"title": first["title"], "file": first["file"], "scored": first["scored"]},
+                                                                      "points": shared["points"]})
     (SITE / "index.html").write_text(page, encoding="utf-8")
     # Where the work stands and what is planned: off the front page since 14 Nov 2026.
     (SITE / "about.html").write_text(fill("about.html", {"built": built["date"], "pages": built["pages"],
@@ -2392,6 +2400,9 @@ def main() -> int:
     import audio_page
     (SITE / "audio.html").write_text(fill("audio.html", audio_page.page_data(built) | {"credit": " ".join(DATASETS[c]["credit"] for c in DATASETS)},
                                           "Where in the Audio the Errors Are"), encoding="utf-8")
+    # Every presentation chart, redrawn so it can be hovered and filtered (Noah, 11 Dec 2026).
+    import site_charts
+    (SITE / "charts.html").write_text(fill("charts.html", site_charts.page_data(built), "All the Charts"), encoding="utf-8")
     # The data page lists the tables tools/build_data.py wrote; run that first.
     tables = SITE / "data" / "tables.json"
     (SITE / "data.html").write_text(fill("data.html", {
