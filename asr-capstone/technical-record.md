@@ -32,6 +32,7 @@ Update log (add a row, and change the date above, whenever this record is edited
 | 11 Dec 2026 | The site's severity page moved to both draws (15,893 sentences) for the Sonnet judge; the Qwen judge's rows stay the first draw (6.4). |
 | 11 Dec 2026 | Site, in the preview only: the presentation charts redrawn in the page (`tools/site_charts.py`, `web/widget/figure.js`); two finding pages (hypothesis 10's disagreement flag; the 95% bar under two rules); a new headline. No result changed. |
 | 12 Dec 2026 | Site: three fixes to findings' wording (the human-transcript shares like for like; the author's ratings on the severity page; the home page's hourly figure from the random sample); the charts drawn from data (`tools/site_plots.py`, `web/widget/plot.js`); a new headline. No result changed. |
+| 12 Dec 2026 | Site: the headline reworded to say what the data shows ("An accuracy score depends on how errors are counted, and it does not say which errors matter."); every chart on the charts page looked at and six drawing faults and six sub-titles corrected. No result changed. |
 
 ---
 

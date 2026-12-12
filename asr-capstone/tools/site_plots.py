@@ -138,6 +138,8 @@ def p04():
                 rows.append({"f": NAME[c], "c": e, "s": e, "e": e, "d": NAME[c], "y": float(q.error_rate),
                              "r": recs.of(c, q.recording, f"{q.minutes:.0f} minutes, {int(q.reference_words):,} words")})
     return {"form": "dots", "rows": rows, "recs": recs.rows, "medians": True, "height": 470,
+            "swap": [("The black bar, and the figure under each engine's name, is the middle recording (the median). The number of recordings is in brackets.",
+                      "The dark bar, and the figure under each engine's name, is the middle recording (the median).")],
             "value": {"label": "Word error rate (WER) of each recording", "suffix": "%", "digits": 1, "cap": 40}}
 
 
@@ -152,6 +154,7 @@ def p05():
                 rows.append({"f": rule, "c": e, "s": e, "e": e, "y": float(getattr(q, col)),
                              "r": recs.of("scotus", q.recording, f"{q.minutes:.0f} minutes, {int(q.reference_words):,} words")})
     return {"form": "dots", "rows": rows, "recs": recs.rows, "medians": True, "height": 470, "refs": [{"v": 95, "label": "95% accurate"}],
+            "swap": [("Solid dots: the benchmark rule", "Left: the benchmark rule"), ("Hollow dots: every word", "Right: every word")],
             "value": {"label": "Accuracy of the transcript of one argument", "suffix": "%", "digits": 1, "zero": False}}
 
 
@@ -255,6 +258,10 @@ def p12():
                              f"{int(r.ref_tokens_with):,} words in overlap"]})
     return {"form": "bars", "rows": rows, "variants": {"one": {"label": "one speaker", "style": "pale"}, "over": {"label": "overlap", "style": "solid"}},
             "key": [{"label": "one speaker", "style": "pale"}, {"label": "two people talking at once"}],
+            "swap": [("Left: word error rate (WER) where one person speaks (pale) and where two people overlap (solid). Right: how many times higher the error rate is in overlap, "
+                      "other labelled conditions held equal, with 95% ranges.",
+                      "Word error rate (WER) where one person speaks (pale) and where two people overlap (solid). Point at a solid bar for how many times higher the error rate "
+                      "is in overlap with the other labelled conditions held equal, and its 95% range.")],
             "value": {"label": "Word error rate (WER)", "suffix": "%", "digits": 1}}
 
 
@@ -328,7 +335,8 @@ def p17():
     d = fv.rd("audio-conditions/clean-audio.csv")
     rows = _by_engine_and_set(d, [("wer_clean", "clean"), ("wer_all", "all")], lambda r, v: [f"Clean seconds hold {r.clean_share_of_words_pct:.0f}% of the words"])
     return {"form": "bars", "rows": rows, "variants": {"clean": {"label": "clean seconds only", "style": "solid"}, "all": {"label": "all audio", "style": "pale"}},
-            "key": [{"label": "clean seconds only"}, {"label": "all audio", "style": "pale"}], "value": {"label": "Word error rate (WER)", "suffix": "%", "digits": 1}}
+            "key": [{"label": "clean seconds only"}, {"label": "all audio", "style": "pale"}],
+            "swap": [("Bars, with the figure in percent: word error rate", "Solid bars: word error rate"), ("Black line: the same engine", "Pale bars: the same engine")], "value": {"label": "Word error rate (WER)", "suffix": "%", "digits": 1}}
 
 
 def p18():
@@ -455,6 +463,7 @@ def p24():
     return {"form": "lines", "rows": rows, "cats": bins, "xLabel": "Words in the sentence, in the human transcript", "refs": [{"v": 0.5, "label": "a coin toss"}],
             "colours": {"The sentence's own error rate": "var(--ink)", "The count of wrong words": "var(--muted)"},
             "key": [{"label": "The sentence's own error rate", "c": "var(--ink)", "kind": "line"}, {"label": "The count of wrong words", "c": "var(--muted)", "kind": "line"}],
+            "swap": [("error rate (black)", "error rate (dark)")],
             "value": {"label": "How well the score picks out the serious sentences", "digits": 2, "fixed": [0, 1]}}
 
 
@@ -529,7 +538,10 @@ def p28():
     rows = [{"c": lab, "s": e, "e": e, "y": float(g.error_rate.iloc[0]), "tip": [f"{int(g.calls.iloc[0])} earnings calls"], "href": "earnings22.html", "go": "Click for the Earnings-22 page"}
             for e in engines_in(t, "who") for ref, lab in (("verbatim", "Against the word-for-word human transcript"), ("clean", "Against the tidied human transcript"))
             for g in [t[(t.who == e) & (t.reference == ref)]] if len(g)]
-    return {"form": "lines", "rows": rows, "value": {"label": "Word error rate (WER)", "suffix": "%", "digits": 2, "zero": False}}
+    both = t[(t.who == "Clean transcriber") & (t.reference == "verbatim")]
+    refs = [{"v": float(both.error_rate.iloc[0]), "label": "the two human transcripts against each other"}] if len(both) else []
+    return {"form": "lines", "rows": rows, "refs": refs, "swap": [("(the black line)", "(the line across the chart)")],
+            "value": {"label": "Word error rate (WER)", "suffix": "%", "digits": 2, "zero": False}}
 
 
 def p29():
@@ -623,7 +635,7 @@ def p36():
     s = fv.rd("overnight-audit/03-combine-today-summary.csv")
     s = s[s.version == "today's line-ups"].set_index("data set")
     cols = [("Qwen3 alone", "Qwen3 alone"), ("plain vote", "Plain vote of the engines"), ("trust table", "Trust table")]
-    rows = [{"f": NAME[c], "c": lab, "s": lab, "d": NAME[c], "y": float(s.loc[NAME[c], k]), "best": k == "trust table",
+    rows = [{"f": NAME[c], "c": lab, "s": lab, "d": NAME[c], "y": float(s.loc[NAME[c], k]),
              "tip": [f"{int(s.recordings[NAME[c]])} recordings kept aside to test on", f"The trust table has {100 * s['fewer errors'][NAME[c]]:.1f}% fewer errors than Qwen3 alone"],
              "href": "finding-cross-check.html", "go": "Click for the finding this belongs to"} for c in SETS if NAME[c] in s.index for k, lab in cols]
     return {"form": "bars", "rows": rows, "colours": {"Qwen3 alone": engine_colour("Qwen3"), "Plain vote of the engines": "var(--faint, #9aa3b2)", "Trust table": "var(--ink)"},
@@ -670,6 +682,14 @@ def spec(cid: str, header: dict | None = None) -> dict:
     s = NATIVE[cid]()
     for k in ("title", "sub", "note", "source"):
         s.setdefault(k, (header or {}).get(k, ""))
+    # Words in the PNG's sub-title or small print that describe how the PNG is drawn ("the black
+    # line") are swapped for how the page draws it. A swap that finds nothing stops the build.
+    for old, new in s.pop("swap", []) if header else []:
+        where = [k for k in ("sub", "note") if old in s[k]]
+        assert where, f"chart {cid}: the words to swap are not in its header: {old!r}"
+        for k in where:
+            s[k] = s[k].replace(old, new)
+    s.pop("swap", None)
     s["id"], s["native"] = cid, True
     colours = dict(s.get("colours") or {})
     by_name = {NAME[c]: c for c in SETS}

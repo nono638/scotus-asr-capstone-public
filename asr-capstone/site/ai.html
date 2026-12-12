@@ -327,7 +327,9 @@ table.sortable tr.best td { font-weight: 600; }
 .plot .plot-cat { fill: var(--ink); font-size: 13.5px; }
 .plot .plot-cat.small { font-size: 12.5px; fill: var(--muted); }
 .plot .plot-facet { fill: var(--ink); font-size: 15px; font-weight: 700; }
-.plot .plot-value { fill: var(--ink); font-size: 12.5px; font-variant-numeric: tabular-nums; pointer-events: none; }
+.plot .plot-value { fill: var(--ink); font-size: 12.5px; font-variant-numeric: tabular-nums; pointer-events: none;
+  paint-order: stroke; stroke: var(--card); stroke-width: 3px; stroke-linejoin: round; }
+.plot .plot-value.tight { font-size: 10.5px; }
 .plot .plot-value.best { font-weight: 700; }
 .plot .plot-in { fill: #14213d; font-size: 13px; font-weight: 700; pointer-events: none; }
 .plot .plot-in.dark { fill: #fff; }
@@ -1204,7 +1206,7 @@ function scored(root, s) {
 
 </script>
 <script>
-const D = {"built": "2026-12-12", "pages": [{"file": "scotus.html", "name": "Supreme Court", "corpus": "scotus"}, {"file": "edacc.html", "name": "EdAcc", "corpus": "edacc"}, {"file": "coraal.html", "name": "CORAAL", "corpus": "coraal"}, {"file": "earnings22.html", "name": "Earnings-22", "corpus": "earnings22"}], "engines": [{"name": "Qwen3-ASR 1.7B", "maker": "Alibaba"}, {"name": "Whisper large-v3", "maker": "OpenAI"}, {"name": "Voxtral Mini 3B", "maker": "Mistral"}, {"name": "Canary 1B v2", "maker": "NVIDIA"}, {"name": "Parakeet TDT 0.6B", "maker": "NVIDIA"}, {"name": "Granite 4.1 2B", "maker": "IBM"}, {"name": "Granite 4.1 2B Plus", "maker": "IBM"}, {"name": "Nemotron 3.5 Transcribe", "maker": "NVIDIA"}], "cases": 39369, "commits": {"total": 972, "claude": 966}};
+const D = {"built": "2026-12-12", "pages": [{"file": "scotus.html", "name": "Supreme Court", "corpus": "scotus"}, {"file": "edacc.html", "name": "EdAcc", "corpus": "edacc"}, {"file": "coraal.html", "name": "CORAAL", "corpus": "coraal"}, {"file": "earnings22.html", "name": "Earnings-22", "corpus": "earnings22"}], "engines": [{"name": "Qwen3-ASR 1.7B", "maker": "Alibaba"}, {"name": "Whisper large-v3", "maker": "OpenAI"}, {"name": "Voxtral Mini 3B", "maker": "Mistral"}, {"name": "Canary 1B v2", "maker": "NVIDIA"}, {"name": "Parakeet TDT 0.6B", "maker": "NVIDIA"}, {"name": "Granite 4.1 2B", "maker": "IBM"}, {"name": "Granite 4.1 2B Plus", "maker": "IBM"}, {"name": "Nemotron 3.5 Transcribe", "maker": "NVIDIA"}], "cases": 39369, "commits": {"total": 973, "claude": 967}};
 siteNav($("#nav"), D.pages, "ai.html");
 // Counted, not typed: how many engines were tried.
 const spell = n => ["None", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"][n] || String(n);

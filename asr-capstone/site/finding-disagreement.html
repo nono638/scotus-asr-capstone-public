@@ -327,7 +327,9 @@ table.sortable tr.best td { font-weight: 600; }
 .plot .plot-cat { fill: var(--ink); font-size: 13.5px; }
 .plot .plot-cat.small { font-size: 12.5px; fill: var(--muted); }
 .plot .plot-facet { fill: var(--ink); font-size: 15px; font-weight: 700; }
-.plot .plot-value { fill: var(--ink); font-size: 12.5px; font-variant-numeric: tabular-nums; pointer-events: none; }
+.plot .plot-value { fill: var(--ink); font-size: 12.5px; font-variant-numeric: tabular-nums; pointer-events: none;
+  paint-order: stroke; stroke: var(--card); stroke-width: 3px; stroke-linejoin: round; }
+.plot .plot-value.tight { font-size: 10.5px; }
 .plot .plot-value.best { font-weight: 700; }
 .plot .plot-in { fill: #14213d; font-size: 13px; font-weight: 700; pointer-events: none; }
 .plot .plot-in.dark { fill: #fff; }
@@ -2213,12 +2215,20 @@ const Plot = (() => {
       const nf = Math.max(1, facets.length);
       const hasTitles = facets.some(Boolean);
       const longest = Math.max(...cats.map(c => Math.max(...wrap(String(c), horizontal ? 30 : 99).map(s => s.length))), 4);
-      const left = horizontal ? Math.min(330, 24 + longest * 7.4) : 62, right = horizontal ? 76 : 16;
-      const top = (hasTitles ? 34 : 14) + (horizontal && (spec.refs || []).some(r => r.label) ? 16 : 0), bottom = (horizontal || spec.form === "scatter" ? 30 : 46) + (spec.xLabel || (spec.xaxis && spec.xaxis.label) || (horizontal && value.label) ? 24 : 0);
-      const height = horizontal ? top + bottom + Math.max(1, cats.length) * Math.max(34, 26 * Math.max(1, slots.length)) : (spec.height || 430);
-      const gap = 22, pw = (W - left - right - gap * (nf - 1)) / nf, y0 = top, y1 = height - bottom;
-      const svg = S("svg", { viewBox: `0 0 ${W} ${height}`, role: "group", "aria-label": spec.title });
       const vals = rows.flatMap(r => [r.y, r.lo, r.hi]).concat((spec.refs || []).map(x => x.v));
+      // Room on the left for the longest figure on the value axis ("300 hours" needs more than "5%").
+      const widest = horizontal ? 0 : Math.max(...scale(value, vals, 0, 1).ticks.map(t => tickText(value, t).length));
+      const left = horizontal ? Math.min(330, 24 + longest * 7.4) : Math.max(62, 36 + widest * 7.4), right = horizontal ? 76 : 16;
+      const gap = 22, pw = (W - left - right - gap * (nf - 1)) / nf;
+      // Names under an upright chart are turned on their side when they would run into each other.
+      const across = pw / Math.max(1, cats.length), fit = Math.max(6, Math.floor(across / 7));
+      const turned = !horizontal && spec.form !== "scatter" && cats.some(c => wrap(String(c), fit).some(s => s.length * 5.6 > across));
+      const top = (hasTitles ? 34 : 14) + (horizontal && (spec.refs || []).some(r => r.label) ? 16 : 0);
+      const bottom = (horizontal || spec.form === "scatter" ? 30 : turned ? 22 + longest * 4.6 : 46) + (spec.xLabel || (spec.xaxis && spec.xaxis.label) || (horizontal && value.label) ? 24 : 0);
+      const tall = horizontal && cats.some(c => wrap(String(c), 30).length > 1) ? 46 : 34;      // a name on two lines needs a taller row
+      const height = horizontal ? top + bottom + Math.max(1, cats.length) * Math.max(tall, 26 * Math.max(1, slots.length)) : (spec.height || 430) + (turned ? 30 : 0);
+      const y0 = top, y1 = height - bottom;
+      const svg = S("svg", { viewBox: `0 0 ${W} ${height}`, role: "group", "aria-label": spec.title });
       const vs = horizontal ? null : scale(value, vals, y1, y0);
 
       facets.forEach((f, fi) => {
@@ -2262,7 +2272,10 @@ const Plot = (() => {
               const y = place(r);
               if (r.lo !== undefined && r.lo !== null) g.append(S("line", { x1: hs.at(r.lo), x2: hs.at(r.hi), y1: y, y2: y, stroke: col(r.s), "stroke-width": 2.4, "stroke-linecap": "round" }));
               paint(g, r, S("circle", { cx: hs.at(r.y), cy: y, r: 7 }));
-              g.append(S("text", { x: Math.max(hs.at(r.hi ?? r.y), hs.at(r.y) + 7) + 8, y, class: "plot-value", "dominant-baseline": "central" }, fmt(value, r.y)));
+              // The figure goes after the range, or before it where a marked line would run through it.
+              const label = fmt(value, r.y), after = Math.max(hs.at(r.hi ?? r.y), hs.at(r.y) + 7) + 8;
+              const crossed = (spec.refs || []).some(ref => hs.at(ref.v) > after - 4 && hs.at(ref.v) < after + label.length * 7.4);
+              g.append(S("text", { x: crossed ? Math.min(hs.at(r.lo ?? r.y), hs.at(r.y) - 7) - 8 : after, y, class: "plot-value", "text-anchor": crossed ? "end" : null, "dominant-baseline": "central" }, label));
             });
           }
           return;
@@ -2300,17 +2313,20 @@ const Plot = (() => {
 
         g.append(S("line", { x1: x0, x2: x1, y1: y1, y2: y1, class: "plot-base" }));
         const chars = Math.max(6, Math.floor(band / 7));
-        cats.forEach(c => wrap(String(c), chars).forEach((line, i) =>
+        if (turned) cats.forEach(c => g.append(S("text", { x: centre(c) + 4, y: y1 + 14, class: "plot-cat small", "text-anchor": "end", transform: `rotate(-45 ${centre(c) + 4} ${y1 + 14})` }, String(c))));
+        else cats.forEach(c => wrap(String(c), chars).forEach((line, i) =>
           g.append(S("text", { x: centre(c), y: y1 + 17 + i * 15, class: "plot-cat small", "text-anchor": "middle" }, line))));
         if (spec.xLabel) g.append(S("text", { x: (x0 + x1) / 2, y: height - 8, class: "plot-axis", "text-anchor": "middle" }, spec.xLabel));
 
         if (spec.form === "bars") {
           const w = Math.min(64, inner * 0.9), few = rows.length <= 40 && w >= 34;     // a value over each bar only where it fits
+          const close = rows.some(r => fmt(value, r.y).length * 7.3 > inner + 4);      // smaller figures where the bars are close together
           mine.forEach(r => {
             const x = place(r), a = vs.at(Math.max(0, vs.lo)), b = vs.at(r.y);
             paint(g, r, S("rect", { x: x - w / 2, y: Math.min(a, b), width: w, height: Math.abs(a - b), rx: 3 }));
             if (r.lo !== undefined && r.lo !== null) g.append(S("line", { x1: x, x2: x, y1: vs.at(r.lo), y2: vs.at(r.hi), class: "plot-whisker" }));
-            if (few) g.append(S("text", { x, y: vs.at(r.hi ?? r.y) - 6, class: "plot-value" + (r.best ? " best" : ""), "text-anchor": "middle" }, fmt(value, r.y)));
+            const label = fmt(value, r.y);
+            if (few) g.append(S("text", { x, y: vs.at(r.hi ?? r.y) - 6, class: "plot-value" + (r.best ? " best" : "") + (close ? " tight" : ""), "text-anchor": "middle" }, label));
           });
         } else if (spec.form === "dots") {
           const spread = Math.min(band * 0.62, 70), cap = value.cap;
@@ -2325,7 +2341,7 @@ const Plot = (() => {
             if (spec.medians) {
               const m = median(here.map(r => r.y));
               g.append(S("line", { x1: centre(c) - spread / 2 - 6, x2: centre(c) + spread / 2 + 6, y1: vs.at(m), y2: vs.at(m), class: "plot-median" }));
-              g.append(S("text", { x: centre(c), y: y1 + 32, class: "plot-value", "text-anchor": "middle" }, "middle " + fmt(value, m)));
+              g.append(S("text", { x: centre(c), y: y1 + 32, class: "plot-value" + (band < 110 ? " tight" : ""), "text-anchor": "middle" }, (band < 110 ? "" : "middle ") + fmt(value, m)));
             }
           });
         } else if (spec.form === "lines") {

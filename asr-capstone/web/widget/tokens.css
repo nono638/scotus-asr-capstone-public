@@ -320,7 +320,9 @@ table.sortable tr.best td { font-weight: 600; }
 .plot .plot-cat { fill: var(--ink); font-size: 13.5px; }
 .plot .plot-cat.small { font-size: 12.5px; fill: var(--muted); }
 .plot .plot-facet { fill: var(--ink); font-size: 15px; font-weight: 700; }
-.plot .plot-value { fill: var(--ink); font-size: 12.5px; font-variant-numeric: tabular-nums; pointer-events: none; }
+.plot .plot-value { fill: var(--ink); font-size: 12.5px; font-variant-numeric: tabular-nums; pointer-events: none;
+  paint-order: stroke; stroke: var(--card); stroke-width: 3px; stroke-linejoin: round; }
+.plot .plot-value.tight { font-size: 10.5px; }
 .plot .plot-value.best { font-weight: 700; }
 .plot .plot-in { fill: #14213d; font-size: 13px; font-weight: 700; pointer-events: none; }
 .plot .plot-in.dark { fill: #fff; }

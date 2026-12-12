@@ -48,6 +48,21 @@ settings taken on trust cost a run each.
 
 ## Recent entries, newest first
 
+### 12 December 2026, later: the headline once more, and every chart looked at
+
+Noah: "look at the other 25 charts and fix any problems", and of the headline, "Can mislead implies an active
+attempt to mislead almost, and sort of conveys that I have a bias."
+
+- **The headline** is now "An accuracy score depends on how errors are counted, and it does not say which errors matter." He chose it from four Claude offered.
+- **The charts.** All 39 were pictured and looked at. Faults fixed in `web/widget/plot.js`: axis figures cut
+  off (01), names colliding under bars (08), figures colliding over bars (02) and under dots (04), cramped rows
+  (23), a figure struck through by a marked line (34). Six sub-titles described the PNG and not the page
+  (04, 05, 12, 17, 24, 28); `site_plots.py` charts can now carry `"swap"` pairs to correct them. Chart 28 gained
+  its line for the two human transcripts. Chart 36 lost a bold figure that did not mean "best".
+- **Not done:** chart 12's title names Whisper's ratio, which the page shows only on hover (the PNG has a
+  second panel for it). Drawing that panel needs a second value axis in `plot.js`.
+- Details: `site-decisions.md`, the two "12 Dec, later" entries.
+
 ### 12 December 2026: the headline again, new cards under it, and charts drawn from data
 
 Noah's words: "Let's change the headline to 'Judging a transcript by a single number can mislead.'", "get rid

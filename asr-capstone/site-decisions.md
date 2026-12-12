@@ -1528,7 +1528,27 @@ changed; `findings/audit/claims-2026-11-21-normalizer.csv`). This amends the 21 
   - **The home page's opening sentence uses the random sample.** "At least once an hour" (the searches'
     figure) is now "about 5 times in an hour of audio, on average ... (95% range 4.3 to 5.9) ... on a random
     sample", from `severity_page.per_hour()`. The severity page's line about the home page is reworded to match.
-- **12 Dec. The headline is "Judging a transcript by a single number can mislead."** (Noah's wording; it
+- **12 Dec, later. The headline is "An accuracy score depends on how errors are counted, and it does not say which errors matter."** Noah on the earlier one: "Can mislead implies an active
+  attempt to mislead almost, and sort of conveys that I have a bias." Claude offered four wordings that state
+  what the data shows and he chose this one. The others: "Scored one way, the best engine reaches 95% accuracy
+  on 78% of Supreme Court arguments. Scored another way, 50%."; "A transcript's accuracy score depends on how
+  the errors are counted."; "One accuracy score is not enough to judge a transcript." The cards and the four
+  points under the headline are unchanged. It is longer, so `h1.long` in `front.html` is a little smaller and wider.
+- **12 Dec, later. Every chart looked at, and the faults fixed** (Noah: "look at the other 25 charts and fix
+  any problems"). In `web/widget/plot.js`: the left margin fits the longest figure on the axis (chart 01's
+  "300 hours" was cut off); names under the bars turn on their side when they would collide (chart 08); figures
+  over close bars are smaller (chart 02); the middle figure under a column of dots drops the word "middle"
+  where there is no room (chart 04); a row whose name takes two lines is taller (chart 23); a figure moves to
+  the other side of its range when a marked line would run through it (chart 34).
+  - **Words that described the PNG, not the page.** A chart's sub-title and small print still come from
+    `final_visualizations.py`, and six of them described a drawing the page does not make ("the black line",
+    "Left: ... Right: ...", "Solid dots ... Hollow dots"). A chart in `tools/site_plots.py` can now carry
+    `"swap": [(old, new)]`, applied in `spec()`; a swap that finds nothing stops the build. Used on charts 04, 05,
+    12, 17, 24 and 28. Chart 28 also gains the line its small print names (the two human transcripts against
+    each other, 10.1%).
+  - Chart 36 no longer puts the trust table's figure in bold: bold means "best" on chart 02, and the plain vote
+    is lower on two data sets.
+- **12 Dec. The headline was "Judging a transcript by a single number can mislead."** (Noah's wording; it
   replaces his "Assessing transcription accuracy from one metric is misleading." of the day before.)
 - **12 Dec. The two cards under the headline are changed** (Noah: "get rid of the cards that support the old
   headline. See if you can find cards that support this new headline"). The slip ("grand injuries") and the
