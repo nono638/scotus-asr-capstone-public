@@ -37,10 +37,9 @@ DATA 698 Fall 2026 Syllabus.docx
 # Notes for conversations with the professor. Private, so they stay local.
 asr-capstone/professor-meeting-2026-10-15.md
 asr-capstone/final-paper/professor-midterm-feedback.md
-# The final paper's drafts (8 Dec 2026, Noah asked): Claude's draft and Noah's working copy.
-# Not backed up to GitHub while ignored.
-asr-capstone/final-paper/paper-claude.md
-asr-capstone/final-paper/paper.md
+# The final paper's drafts, paper-claude.md and paper.md, were ignored from 8 Dec 2026 and are
+# committed since 12 Dec (Noah: a backup the day before it is due). They stay out of the public
+# repo through .claude/skills/publish-public/exclude.txt. The built PDF is still not committed.
 asr-capstone/final-paper/final-paper.pdf
 asr-capstone/final-paper/_print.html
 # Claude's research brief on ASR hallucinations for the paper (8 Dec 2026, Noah asked to keep it out of git).
@@ -197,6 +196,8 @@ asr-capstone/public/
 # Built from midterm/draft.md by midterm/make_pdf.py; rebuild instead of committing
 asr-capstone/midterm/midterm-draft.pdf
 asr-capstone/midterm/midterm-draft.html
+# The midterm write-up as handed in (8 Nov 2026); kept local (Noah, 12 Dec 2026)
+asr-capstone/midterm/midterm-wrtieup.pdf
 
 # Cloudflare wrangler's local cache (npx wrangler pages deploy)
 .wrangler/

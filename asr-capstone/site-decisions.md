@@ -217,6 +217,13 @@ its own, longer record in `hosting/EVALUATION-DESIGN.md`; this file only summari
   error spots by ear"), and Claude Code's step says it ordered the cards with models trained
   on them. Nine steps, three to a row. The page no longer says the order of the cards is AI's
   and unchecked. *Where:* `tools/site_page/ai.html`.
+- **12 Dec. The AI-use page says how far Noah's oversight of the code went** (Noah asked for the
+  AI statement to show he oversaw the coding; he had looked at the code "somewhat", and the
+  speech-recognition part was "a bit over my head"). "What I did" now says he decided what each
+  piece of code should do and read parts of it, did not review it line by line, could not check
+  the speech-recognition pipeline on his own, and so checked the work through its results, by
+  listening and by rating error sentences. It claims no review he did not do. The paper's
+  AI-use statement has the same account. *Where:* `tools/site_page/ai.html`.
 - **21 Nov. A page on how errors are counted: where OpenAI's normalizer counts the same
   words as an error** (Noah: "this normalizer stuff should have its own page and we should
   make a list of problems to address ... for OpenAI. We should even point to cases in audio";

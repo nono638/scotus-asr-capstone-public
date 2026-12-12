@@ -59,7 +59,7 @@ The main session does these, because some need the user while they are still her
    rows queued, the runner's process number. Commit it before step 7, so the
    supervisor's commits hold only its own lines.
 7. **Start the supervisor**: the Agent tool, `subagent_type: general-purpose`,
-   `run_in_background: true`, description "Supervise the ASR queue", prompt:
+   `model: sonnet`, `run_in_background: true`, description "Supervise the ASR queue", prompt:
    > You are the supervisor for the capstone's ASR queue, which is already running.
    > Read `C:\Users\noahc\code\Fall-2026\.claude\skills\asr-work\supervisor.md` and
    > follow it exactly. Started by the main session at <time>. <Anything the next

@@ -48,6 +48,21 @@ settings taken on trust cost a run each.
 
 ## Recent entries, newest first
 
+### 12 December 2026, afternoon: after a restart, and slide charts with few words
+
+The laptop restarted while the last session was idle. Nothing was lost: the 12:04 deploy was live and pushed.
+The restart stopped two local programs, the rating page for Noah's 100 sentences and the local preview of the
+site; neither was restarted, and whether the rating page held unsaved ratings was not checked.
+
+- **Slide charts.** Noah: the existing charts "will go on the site, but these ... would go in a presentation,
+  so I want people to be able to get the gist quickly." `tools/slide_visualizations.py` runs each chart of
+  `final_visualizations.py` unchanged and swaps in one short headline and one line under it, with no small
+  print: about 26 words a chart against about 117. It writes `final-paper/slide-visualizations/` (36 PNGs,
+  all looked at). The long charts and the site are untouched.
+- Making every letter a fifth larger was tried and dropped: names under the bars ran into each other.
+- The small print is left off the slides, so its cautions belong in the speaker's notes.
+- `midterm/midterm-wrtieup.pdf` is now in `.gitignore`; the asr-work skill starts its supervisor on Sonnet.
+
 ### 12 December 2026, later: the headline once more, and every chart looked at
 
 Noah: "look at the other 25 charts and fix any problems", and of the headline, "Can mislead implies an active
