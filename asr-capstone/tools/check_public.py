@@ -45,7 +45,11 @@ sign-in also opens a hidden frame).
 
 --live checks the real site from outside, with Python alone: the headers arrive,
 /no-such-page gives the 404 page with status 404, a clip answers a range with 206,
-each file type has the right Content-Type, and _headers is not served.
+each file type has the right Content-Type, and _headers is not served. It also asks
+GitHub for the per-second table the data page links to (tools/seconds_release.json):
+the release page, the two files and the column guide each answer 200, and the two
+files have the sizes the page states. A missing file is a failure; GitHub refusing
+for now (a rate limit, a server error, no connection) is a warning, not a failure.
 
 Prints one line per check and exits 1 if any failed. What it cannot check: Firebase
 itself and the Firestore rules (hosting/firestore.rules), which need a real project.
@@ -319,6 +323,11 @@ def check_hosting(root: Path) -> None:
     check(all(re.fullmatch(r"!?\s?[A-Za-z0-9-]+", n) and v for _, items in rules for n, v in items),
           "_headers: every line is 'Name: value'")
     check(all(p.count("*") <= 1 for p, _ in rules), "_headers: at most one * in each path, as Pages allows")
+    # A file taken off the site has a redirect, and no file, at its old address
+    # (build_public.GONE: Cloudflare would serve its kept copy for a week otherwise).
+    for src, dest in removed_files(root):
+        check(not (root / src.lstrip("/")).exists() and (root / (dest.strip("/") + ".html")).is_file(),
+              f"_redirects: {src} is not in the site and goes to a page that is ({dest})")
     page = headers_for(rules, "/scotus")
     for name in ("content-security-policy", "strict-transport-security", "x-content-type-options",
                  "referrer-policy", "permissions-policy", "x-frame-options"):
@@ -1161,6 +1170,52 @@ def check_firebase_mode(browser, url: str, phone: bool) -> None:
 # After uploading: the real site, from outside
 # ---------------------------------------------------------------------------
 
+def removed_files(root: Path) -> list[tuple[str, str]]:
+    """The (old address, where it goes) pairs in _redirects, apart from the icon's."""
+    r = root / "_redirects"
+    lines = [l.split() for l in r.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")] if r.exists() else []
+    return [(l[0], l[1]) for l in lines if l[0] != "/favicon.ico"]
+
+
+SECONDS_RELEASE = CAPSTONE / "tools" / "seconds_release.json"
+
+
+def check_seconds_release() -> None:
+    """The per-second table is a release on GitHub, not a file of this site (12 Dec 2026). The
+    data page's four addresses for it each answer 200 from outside, after GitHub's redirect
+    to its file store, and the two big files have the sizes the page states. Asked with HEAD,
+    so nothing is downloaded.
+
+    GitHub is not ours: a rate limit (403 with none left, 429), a server error (5xx) or a
+    failed connection says nothing about the page, so it is printed as a warning and does
+    not fail the deploy. Any other answer, 404 above all, is a failure: the link is broken."""
+    import urllib.error
+    import urllib.request
+    release = json.loads(SECONDS_RELEASE.read_text(encoding="utf-8"))
+    for what, url, size in (("the release page", release["release"], None),
+                            ("the Parquet file", release["parquet"]["url"], release["parquet"]["bytes"]),
+                            ("the gzipped CSV", release["csv_gz"]["url"], release["csv_gz"]["bytes"]),
+                            ("the column guide", release["column_guide"]["url"], None)):
+        label = f"live: the per-second table, {what}, answers 200 at {url}"
+        request = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "check_public.py"})
+        try:
+            with urllib.request.urlopen(request, timeout=60) as r:   # follows the redirect to the file store
+                status, length = r.status, r.headers.get("Content-Length")
+        except urllib.error.HTTPError as e:
+            limited = e.code == 429 or e.code >= 500 or (e.code == 403 and e.headers.get("x-ratelimit-remaining") == "0")
+            if limited:
+                print(f"warn  {label}: GitHub would not say for now ({e.code}); not counted as a failure, check again later", flush=True)
+            else:
+                check(False, f"{label} ({e.code})")
+            continue
+        except OSError as e:   # no connection, a timeout: URLError is one
+            print(f"warn  {label}: GitHub could not be reached ({str(e)[:120]}); not counted as a failure, check again later", flush=True)
+            continue
+        check(status == 200, f"{label} ({status})")
+        if size is not None:
+            check(length == str(size), f"live: the per-second table, {what}, is {size:,} bytes, as the data page says (GitHub: {length})")
+
+
 def check_live(base: str) -> int:
     """The deployed site's headers, 404, ranges and types, with Python alone."""
     import http.client
@@ -1192,6 +1247,10 @@ def check_live(base: str) -> int:
         check(status == 404 or b"That page isn" in body, f"live: {hidden} is not served ({status})")
     status, h, _ = get("/favicon.ico")
     check(status in (301, 302, 308) and h.get("location", "").endswith("/favicon.svg"), f"live: /favicon.ico goes to the icon ({status})")
+    for src, dest in removed_files(PUBLIC):
+        status, h, body = get(src)
+        check(status in (301, 302) and h.get("location", "").endswith(dest) and len(body) < 2000,
+              f"live: {src}, taken off the site, redirects to {dest} and sends no file ({status}, {len(body)} bytes)")
     rows = json.loads((PUBLIC / "data" / "row-clips.json").read_text(encoding="utf-8"))
     mp3 = next(f for f in rows["files"] if f.startswith("clips/") and f.endswith(AUDIO))
     whole = json.loads((PUBLIC / "rate" / "spots.json").read_text(encoding="utf-8"))["spots"][0]["clip"]
@@ -1210,6 +1269,17 @@ def check_live(base: str) -> int:
         check(status == 200 and kind in h.get("content-type", ""), f"live {path}: {h.get('content-type')}")
     status, _, body = get("/config.js")
     check(status == 200 and re.search(rb'apiKey:\s*"[^"]+"', body), "live /config.js: the Firebase config is filled in")
+    # The data page as served names the per-second table's four addresses, and GitHub answers at each.
+    status, _, body = get("/data")
+    served = body.decode("utf-8", "replace")
+    for src in re.findall(r'<script src="(js/inline/[0-9a-f]+\.js)"', served):
+        served += get("/" + src)[2].decode("utf-8", "replace")
+    release = json.loads(SECONDS_RELEASE.read_text(encoding="utf-8"))
+    missing = [u for u in (release["release"], release["parquet"]["url"], release["csv_gz"]["url"], release["column_guide"]["url"])
+               if u not in served]
+    check(status == 200 and not missing, f"live /data: the page names the per-second table's release and its three files ({status})"
+          + (f": not there: {missing}" if missing else ""))
+    check_seconds_release()
     print(f"\n{len(check_page.failures)} failed")
     return 1 if check_page.failures else 0
 
@@ -1273,6 +1343,15 @@ def main() -> int:
         page.screenshot(path=str(out / "public-rate-phone.png"), full_page=False)
         page.goto(f"{url}/account.html")
         check_page.no_sideways_scroll(page, "account (phone)")
+        # The per-second table's tab on a phone: its links are there and nothing runs off the side.
+        page.set_viewport_size({"width": 390, "height": 844})
+        page.goto(f"{url}/data.html")
+        page.locator("#tab-seconds").click()
+        check(page.locator("#panel-seconds").is_visible() and page.locator("#seconds-files a").count() == 3
+              and page.locator("#seconds-release").get_attribute("href").startswith("https://github.com/"),
+              "data (phone): the per-second table's tab shows its three downloads and the release link")
+        page.screenshot(path=str(out / "public-data-seconds-phone.png"), full_page=False)
+        check_page.no_sideways_scroll(page, "data, the per-second table (phone)")
         check(not errors, "no script errors" + (f": {errors[:3]}" if errors else ""))
         check(not refused, "test mode: nothing on any page refused by the Content-Security-Policy" + (f": {refused[:3]}" if refused else ""))
         context.close()

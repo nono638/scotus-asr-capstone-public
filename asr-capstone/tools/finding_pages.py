@@ -136,7 +136,7 @@ def more_cards(slug: str, pages: dict, opening: list[dict], best: dict) -> dict 
     else:
         notes = [f"{pages[c]['name']} has no cards, because its audio can't be published." for c in pages
                  if c not in shown and not any(x.get("clip") for k in pages[c]["failures"] for x in k["cards"])]
-    notes.append("Taken from the top of each data set's cards, in the order its page shows them, leaving out cards the author rated low by ear.")
+    notes.append("Taken from the top of each data set's cards, in the order its page shows them, leaving out cards the author screened by ear and marked as not interesting to show.")
     return {"label": "See one more example" if n == 1 else f"See {n} more examples", "intro": intro, "notes": notes, "groups": groups}
 
 
@@ -231,10 +231,11 @@ def build(findings: dict, pages: dict) -> tuple[list[dict], dict]:
          "how": [["Language-model smoothing, with more to hear", "smoothing.html"], BASICS]},
         {"slug": "normalization", "title": "Normalization choices can change which engine has the lowest word error rate",
          "short": "Before counting errors, a rule rewrites both transcripts so that the same words match. The usual rule reads “gonna” as “going to”, so either is right. "
-                  "It also reads “I'd” as “I would”, even where the speaker meant “I had”.",
-         "cards": [moments["gonna"], moments["id-heard"]], "findings": ["flip", "normalizer"],
-         "write": ["No rule can be neutral. “I'd” could stand for “I would” or “I had”, so a rule that spells it out has to guess. Leaving it alone means an engine that writes “I had” "
-                   "for “I'd” is marked wrong for the same words.",
+                  "It reads the Roman numeral in “Article I” as the word “I”, so an engine that writes “Article One” is marked wrong.",
+         "cards": [moments["gonna"], moments["article-one"]], "findings": ["flip", "normalizer"],
+         "write": ["No rule can be neutral, and no rule can be complete. Our scoring adds a fix for a Roman numeral after “Article”, “Title”, “Chapter” or “Part”. "
+                   "“Count II” against “Count 2” is still counted as an error, because nobody wrote a rule for it. Scoring can't catch every difference "
+                   "in how the same words are written, so some of every engine's errors are formatting, not mistakes.",
                    "The rule also decides whether capitals, punctuation and “um” count at all. In the Supreme Court, that choice changes the winner in most arguments, as the first chart shows."],
          "limits": ["The first chart compares only Qwen3 and Whisper, and only in the Supreme Court."],
          "how": [["The scoring rule, with examples to hear", "normalizer.html"], BASICS]},
@@ -284,7 +285,7 @@ def build(findings: dict, pages: dict) -> tuple[list[dict], dict]:
          "short": f"The same transcripts pass or fail depending on how the words are counted. Scored exactly as the Court's transcript is written, punctuation and capitals included, {as_written}.",
          "note": "How the words are counted decides cases like these. The benchmark rule treats “gonna” and “going to” as the same words. "
                  "A rule built from the court reporters' grading guide counts the difference as an error.",
-         "cards": [moments["gonna"], moments["id-heard"]], "findings": [], "figures": site_charts.figures(["27", "x3", "05", "25"]),
+         "cards": [moments["gonna"], moments["article-one"]], "findings": [], "figures": site_charts.figures(["27", "x3", "05", "25"]),
          "write": ["A figure such as “95% accurate” means little until it says how the words were counted, and on what recordings.",
                    f"Where the bar is set matters as much as the rule. At 90%, every engine passes at least {low90:.0f}% of the arguments under either rule. "
                    f"At 98%, no engine passes more than {top98:.1f}%.",

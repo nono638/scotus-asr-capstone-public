@@ -61,6 +61,13 @@ listening here is not passing its audio on.
     python tools/whose_error.py serve      # then open http://127.0.0.1:8767/
     python tools/whose_error.py summary    # answers so far, by stratum
     python tools/whose_error.py tally      # laid out as the FJC's 1983 study: findings/whose-error/tally.csv
+    python tools/whose_error.py by-maker   # the same counts split by who made the reference transcript:
+                                           # findings/whose-error/tally-by-reference-maker.csv
+
+A word on "record" (Noah, 12 Dec 2026): in the file names, columns and answers here "record"
+means the human reference transcript of any data set. In anything written for a reader, "the
+record" is only the Supreme Court's transcript, made by court reporters; CORAAL's, EdAcc's
+and Earnings-22's are "reference transcripts".
 """
 from __future__ import annotations
 
@@ -593,6 +600,60 @@ def tally() -> int:
     return 0
 
 
+#: Who made the reference transcript (12 Dec 2026). Only the Supreme Court's is a court
+#: reporter's record; the other three are reference transcripts made by other people.
+MAKERS = (("court reporters", ("scotus",)), ("others", TYPED))
+BY_MAKER = OUT / "tally-by-reference-maker.csv"
+
+
+def by_maker(write: bool = False) -> pd.DataFrame:
+    """tally()'s counts split by who made the reference transcript: court reporters (the Supreme
+    Court) against the others (CORAAL, EdAcc, Earnings-22). Noah, 12 Dec 2026: 'Say "the record"
+    only for the Supreme Court, "reference transcript" otherwise', and one total over all four
+    data sets hid which kind of transcript was found wrong. The same categories as tally():
+    reference wrong (the answer "engines": the other version is what was said), reference right
+    ("record"), neither, unresolved (ambiguous or can't make out); "both right" is listed but is
+    not a disagreement; "our bug" is left out. One row for each stratum a group has answers in,
+    then two totals a group: the strata where the reference stands alone (RECORD_ALONE), and
+    negation_engine, where one engine does. Counts only, no shares: the spots were picked to
+    find reference errors and the strata are added up without weights, so nothing here is a
+    rate. Reads queue.csv and answers.csv; tally.csv has no data-set column, so it cannot give
+    this split. `write` saves findings/whose-error/tally-by-reference-maker.csv."""
+    q = queue().reset_index()
+    got = q.merge(answers()[["item", "verdict"]], on="item", how="inner")
+    got = got[got.verdict != "bug"]
+
+    def row(maker: str, corpora: tuple, name: str, g: pd.DataFrame, drawn: int) -> dict:
+        v = g.verdict.value_counts()
+        wrong, right, neither = int(v.get("engines", 0)), int(v.get("record", 0)), int(v.get("neither", 0))
+        unresolved = int(v.get("ambiguous", 0) + v.get("inaudible", 0))
+        return {"reference_made_by": maker, "data_sets": ", ".join(NAMES[c] for c in corpora), "stratum": name,
+                "drawn": drawn, "answered": len(g), "both_right": int(v.get("both_right", 0)),
+                "disagreements": wrong + right + neither + unresolved, "reference_wrong": wrong,
+                "reference_right": right, "neither": neither, "unresolved": unresolved}
+
+    rows = []
+    for maker, corpora in MAKERS:
+        mine, drawn = got[got.corpus.isin(corpora)], q[q.corpus.isin(corpora)]
+        for s in list(RECORD_ALONE) + ["negation_engine"]:
+            if (drawn.stratum == s).any():
+                rows.append(row(maker, corpora, s, mine[mine.stratum == s], int((drawn.stratum == s).sum())))
+        alone = mine.stratum.isin(RECORD_ALONE)
+        rows.append(row(maker, corpora, "reference alone, strata together (unweighted)", mine[alone],
+                        int(drawn.stratum.isin(RECORD_ALONE).sum())))
+        rows.append(row(maker, corpora, "one engine alone (negation_engine)", mine[~alone],
+                        int((~drawn.stratum.isin(RECORD_ALONE)).sum())))
+        rows.append(row(maker, corpora, "all strata together (unweighted)", mine, len(drawn)))
+    t = pd.DataFrame(rows)
+    if write:
+        t.to_csv(BY_MAKER, index=False)
+        print(f"{len(got)} spots answered of {len(q)}. Counts, not rates: the spots were picked to find "
+              "reference errors, and the strata are added up without weights.")
+        print(t.drop(columns="data_sets").to_string(index=False))
+        print(f"wrote {BY_MAKER}")
+    return t
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -603,10 +664,14 @@ def main() -> int:
     s.add_argument("--no-browser", action="store_true")
     sub.add_parser("summary")
     sub.add_parser("tally")
+    sub.add_parser("by-maker")
     sub.add_parser("add-negation")
     args = ap.parse_args()
     if args.cmd == "tally":
         return tally()
+    if args.cmd == "by-maker":
+        by_maker(write=True)
+        return 0
     if args.cmd == "build":
         return build(args.rebuild)
     if args.cmd == "add-negation":

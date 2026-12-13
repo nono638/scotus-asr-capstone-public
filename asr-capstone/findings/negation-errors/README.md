@@ -139,7 +139,7 @@ above among each spot's majority. In `by-data-set.csv`.
 
 - `results.csv`: every estimate, standard error, range, z, p and bootstrap p, both runs.
 - `by-data-set.csv`: the per-data-set counts above.
-- `backers.csv`: for each of the 347 record spots, which engines were in the majority. Lets
+- `backers.csv`: for each of the 347 spots where the reference transcript stands alone, which engines were in the majority. Lets
   the test run without the line-ups; `--rebuild-backers` works it out again from them.
 - `summary.txt`: the tool's own report.
 

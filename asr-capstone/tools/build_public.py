@@ -119,7 +119,7 @@ DESCRIPTIONS = {
     "data.html": "Search every error the study found, download the tables, and see how they were made.",
     "ai.html": "How AI tools were used in this project, and how their work was checked.",
     "about.html": "About this capstone on speech recognition: how far the work has got, and the tool that is planned.",
-    "rate.html": "Listen to a few seconds of speech and judge each version of what was said: the official record's and the speech engines', shown without saying whose is whose.",
+    "rate.html": "Listen to a few seconds of speech and judge each version of what was said: the human reference transcript's and the speech engines', shown without saying whose is whose.",
     "account.html": "Make an account to save ratings, change your display name, or delete your account and ratings.",
     "admin.html": "The site admin's page: screen spots, export the answers, upload the reveals, publish the tallies.",
     "privacy.html": "What this site keeps about you, why, and how to have it deleted.",
@@ -395,6 +395,32 @@ def content_security_policy(pages: dict[str, str]) -> str:
     return "; ".join(f"{k} {' '.join(v)}" for k, v in parts)
 
 
+# Files taken off the site whose old address must stop answering at once (12 Dec 2026).
+# Cloudflare Pages keeps serving a file for up to a week after a deployment drops it
+# ("asset preservation": `Cache-Control: public, s-maxage=604800`, `CF-Cache-Status: HIT`),
+# from each of its data centres that served it before. That is Cloudflare's own behaviour,
+# not a header of ours, and no setting turns it off. A redirect is looked at before any
+# file, kept or not, so a line here displaces the kept copy. A line can go a week after
+# the file was removed. Never publish a file at one of these addresses.
+GONE = {
+    "/data/tables-experiments.json": "/data",   # held five of Noah's ratings files until 12 Dec
+    "/data/tables-judge.json": "/data",         # replaced by the tiered bundles the same night
+}
+
+
+def redirects_file(kept) -> str:
+    """`kept`: the files this build wrote (Writer.kept)."""
+    lines = ["# Made by tools/build_public.py; edit there (GONE), not here.",
+             "# Browsers ask for /favicon.ico on their own.",
+             "/favicon.ico /favicon.svg 301",
+             "# Removed files: Cloudflare would go on serving its kept copy for a week."]
+    for src, dest in GONE.items():
+        if any(p.as_posix().endswith(src) for p in kept):
+            raise SystemExit(f"build_public: {src} is listed as removed (GONE) but is in the site")
+        lines.append(f"{src} {dest} 302")
+    return "\n".join(lines) + "\n"
+
+
 def headers_file(csp: str) -> str:
     """public/_headers: security headers on everything, and how long browsers keep files.
 
@@ -624,7 +650,7 @@ def main() -> int:
     w.text("_worker.js", (PUBLIC_PAGE / "_worker.js").read_text(encoding="utf-8"))
     w.text("robots.txt", robots_file())
     w.text("favicon.svg", FAVICON)
-    w.text("_redirects", "# Made by tools/build_public.py. Browsers ask for /favicon.ico on their own.\n/favicon.ico /favicon.svg 301\n")
+    w.text("_redirects", redirects_file(w.kept))
 
     gone = w.prune()
     # Who wrote what must never reach the public site: it would undo the blind.

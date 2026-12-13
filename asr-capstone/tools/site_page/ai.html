@@ -58,7 +58,7 @@
       <li class="ai"><span class="did">Wrote the machine transcripts</span><span class="by">Speech engines</span></li>
       <li class="ai"><span class="did">Wrote the rules that flag where an engine and the human transcript differ</span><span class="by">Claude Code</span></li>
       <li class="ai"><span class="did">Read each flagged spot and said whether the meaning changed</span><span class="by">Claude Sonnet</span></li>
-      <li class="person"><span class="did">Rated {stat:card-model-rated} error spots by ear, for how interesting they are</span><span class="by">Me</span></li>
+      <li class="person"><span class="did">Screened {stat:card-model-rated} error spots by ear for how interesting each is to show, to pick and order the cards (not a rating of how serious an error is)</span><span class="by">Me</span></li>
       <li class="ai"><span class="did">Ordered the cards with models trained on those ratings, and wrote their captions from the text</span><span class="by">Claude Code</span></li>
       <li class="person"><span class="did">Checked the results and decided what is claimed</span><span class="by">Me</span></li>
       <li class="person"><span class="did">Listen to each card and judge it</span><span class="by">You</span></li>
@@ -87,7 +87,7 @@
         <li><b>Qwen 3.8 27B</b>, an open model, runs on the same laptop as a second judge, to check Sonnet. It is still reading the cases, so its answers are not shown on these pages yet.</li>
         <li>Before choosing, Claude Haiku 5.5, Gemma 4 26B and Gemma 4 31B were also tried on the same 40 test cases. Gemma 4 31B was also tried in one experiment on tidying the engines' transcripts.</li>
       </ul>
-      <p>With Claude Code's shortlists and an AI fact-check of every card, the judges' labels decide which cases become cards and which section each goes in. The order within a section comes from machine-learning models trained on my ratings by ear. No person has checked the labels case by case, though I have listened to many of the cards; each card says whether it has been checked by ear. Read “Sonnet: opposite” as one AI model's opinion, not as a finding.</p>
+      <p>With Claude Code's shortlists and an AI fact-check of every card, the judges' labels decide which cases become cards and which section each goes in. The order within a section comes from machine-learning models trained on my interest screening by ear: how interesting each spot is to show, not how serious the error is. No person has checked the labels case by case, though I have listened to many of the cards; each card says whether it has been checked by ear. Read “Sonnet: opposite” as one AI model's opinion, not as a finding.</p>
     </details>
   </section>
 
@@ -98,7 +98,7 @@
       <ul class="ai-list">
         <li>Wrote most of the code: the pipeline that runs the engines and scores them, the searches that find the errors, the judges' prompts, this website and the whole-recording pages.</li>
         <li>Ran the analyses and wrote up the tables.</li>
-        <li>Built and fitted the models that order the cards (four of them, averaged), trained on my ratings by ear, and wrote the cards' one-line explanations, from the text, not by ear (the cards marked “explained by Claude”).</li>
+        <li>Built and fitted the models that order the cards (four of them, averaged), trained on my interest screening by ear, and wrote the cards' one-line explanations, from the text, not by ear (the cards marked “explained by Claude”).</li>
         <li>Searched for published research and summarised it.</li>
         <li>Audited the work for bugs and fixed most of what it found; the rest are listed in the project's notes. The fixes moved some earlier figures.</li>
         <li>Wrote much of the wording on these pages, including this one.</li>
@@ -110,7 +110,7 @@
     <h2>What I did</h2>
     <p>I chose the questions and the design, checked the results, and decided what this site and the paper claim.</p>
     <details class="more"><summary>More</summary>
-      <p>I'm a court reporter, and have been for 15 years. I chose which data sets and which engines to use, what counts as an error worth showing, and how to score a machine transcript against a record. I directed the work throughout. I decided what each piece of code should do and read parts of it. I did not review it line by line, and parts of it, the speech-recognition pipeline in particular, are beyond what I could check on my own, so I checked the work mainly through its results: by listening to recordings against the transcripts, and by rating error sentences myself.</p>
+      <p>I'm a court reporter, and have been for 15 years. I chose which data sets and which engines to use, what counts as an error worth showing, and how to score a machine transcript against a reference transcript. I directed the work throughout. I decided what each piece of code should do and read parts of it. I did not review it line by line, and parts of it, the speech-recognition pipeline in particular, are beyond what I could check on my own, so I checked the work mainly through its results: by listening to recordings against the transcripts, and by rating error sentences myself.</p>
     </details>
   </section>
 
@@ -120,7 +120,7 @@
     <details class="more"><summary>More</summary>
       <ul class="ai-list">
         <li>The error rates are computed by code from the files named beside them, and re-run whenever a bug is fixed. Code can still be wrong: an AI bug audit on 5 November found 9 bugs that changed published numbers and about 30 smaller ones (<code>bug-audit-2026-11-05.md</code>). Most are fixed; the rest are listed in the project's notes.</li>
-        <li>The labels on the cards come from AI (Claude Sonnet) and are not checked by a person case by case. The order of the cards comes from models trained on my ratings by ear of {stat:card-model-rated} error spots. I have listened to many of the cards; each says whether it has been checked by ear.</li>
+        <li>The labels on the cards come from AI (Claude Sonnet) and are not checked by a person case by case. The order of the cards comes from models trained on my interest screening by ear of {stat:card-model-rated} error spots: each marked for how interesting it is to show, which is not a rating of how serious the error is. I have listened to many of the cards; each says whether it has been checked by ear.</li>
       </ul>
     </details>
   </section>

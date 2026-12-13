@@ -1,0 +1,16 @@
+what,count
+"valid Sonnet answers, first draw file (sentences-v1), all",3108
+"  of those, error sentences of the sample",3008
+"  of those, controls (sentence pairs with no error; not error sentences)",100
+"  of those, anything else (Noah's held-out 100 are inside the sample)",0
+"valid Sonnet answers, second draw file (sentences-v2)",12885
+drawn error sentences in sample-weights-v2.csv (source = sample),15893
+  first draw,3008
+  second draw,12885
+  with a valid Sonnet answer,15893
+"drawn but stale, never sent to the judge (not counted)",107
+judged error sentences in the factor table (what this tool trains on),15893
+  recordings they come from,724
+  Sonnet level 3 or 4 (serious),933
+  explore half of the first draw (the existing profile's training sentences),1504
+all error sentences of the four main engines (the sum of the weights),987291

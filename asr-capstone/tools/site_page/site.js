@@ -83,7 +83,7 @@ function hearLink(c) {
 // cards show each transcript as written; ticked, as the error rate compares it. The
 // reader's choice is kept in the browser where it lets us; where storage is blocked the
 // box still works, and just starts unticked on the next visit.
-const NORMALIZED_TIP = "Normalized text is what the word error rate is computed on. Before scoring, the record and " +
+const NORMALIZED_TIP = "Normalized text is what the word error rate is computed on. Before scoring, the reference transcript and " +
   "every engine's transcript go through the same text normalizer (the Whisper paper's, also used by the Open ASR " +
   "Leaderboard, plus one rule of ours: every spelling of “hm”, such as “hm” and “hmmm”, is a filler too): lower case, no punctuation, no speaker " +
   "labels, fillers such as “uh” and “um” removed, " +

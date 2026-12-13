@@ -1,6 +1,6 @@
 # Where this was left off
 
-Last worked on 9 December 2026. Written to be read cold, after a gap.
+Last worked on 13 December 2026. Written to be read cold, after a gap.
 
 **How this file is laid out (since 7 December 2026).** The state of the work now; then the
 entries of the last few weeks, newest first; then the open work; then what was deliberately
@@ -19,14 +19,14 @@ top of the archive.
   on EdAcc. Counted from `findings/recordings.csv`. The seven-engine work on the 61
   arguments of October Term 2017 is the earlier stage (`notebooks/first-look.ipynb`).
 - **What has been done with it.** Five searches for failures, AI judges on what they found,
-  hypotheses 1 to 14 with each plan committed before anything was counted
+  hypotheses 1 to 16 with each plan committed before anything was counted
   (`hypothesis-tests.md`), checks of whether an error is the engine's or our own
   pipeline's, and since 4 December a measure of how serious the errors are
   (`findings/severity/`).
 - **The website** is public at https://asrproject2026.pages.dev, last published 11 December 2026 at
   22:56 (the audio page and the rename to "Overall accuracy"; 21:40 the same day, the severity page on both
   draws, 15,893 sentences; `site-decisions.md`). Published again on 12 December: a new headline, two new
-  findings and a page of all the charts (first entry below). Before that, 8 December at
+  findings and a page of all the charts, and last at 23:41 that night (the link to the per-second table; first entry below). Before that, 8 December at
   about 22:20, with the repaired Nemotron runs, Sonnet's answers on the 129 new cases and the
   Supreme Court's Nemotron deletion rates held back (first entry). The severity page
   (`site/severity.html`) went up that morning. Noah has still not read the wording of the
@@ -48,6 +48,133 @@ settings taken on trust cost a run each.
 
 ## Recent entries, newest first
 
+### 13 December 2026, evening: the "I'd heard" card replaced by "Article I"
+
+Noah, 13 Dec: "I recall seeing a card that showed its headline error as replacing I had with I'd or perhaps vice
+versa. I don't find that error particularly interesting, and I'd like to replace that card." Of four moments
+offered he chose "Article I", "with a writeup that this shows that we can't catch all formatting / normalizing
+errors in ASR evaluation".
+
+- **The new card** (top line "Counted as an error by OpenAI's rule"): the court reporter wrote "Article I, Section 10"; the engines wrote "Article One" or
+  "Article 1" (No. 20-603, 12:17 in). OpenAI's rule marks all four wrong. Our scoring forgives it, and still
+  counts "Count II" against "Count 2"; the card and the normalization finding now say so.
+- **Where it shows:** under the home page's headline, and on the normalization and accuracy-bar finding pages
+  (the same three places). `MOMENTS["article-one"]` in `tools/examples.py`; entry in `site-decisions.md`.
+- **Not done:** nobody has listened to the clip. The other three moments offered (a statute's bracketed letters,
+  "v." against "versus", "Mt. Healthy") are in `findings/normalizer/spots.csv` if another card is wanted.
+- The old clip (`site/clips/examples/id-heard.mp3`, not in git) is still on this laptop and is no longer published.
+
+### 13 December 2026, later: both technical records read against the files and brought up to date
+
+Noah, 13 Dec: "look over the techincal documents and see if they're factual and up to date ... both the internal
+and public one", then "make sure whatever algorithms, models, or assets we used are named, and explain how
+figures were arrived at".
+
+- **How.** Five reading agents each took a part of `technical-record.md` (and the matching part of the internal
+  copy), opened the cited files and reported; they edited nothing. Claude checked Appendix A with a script and
+  recomputed every figure before changing it. No result was rerun and no result changed.
+- **What they found.** No wrong headline figure. Nearly all the faults were text that the work of 10 to 13 Dec
+  had overtaken, most of it in Section 7 (the site as it stood on 8 Dec) and 8.5.
+- **Figures corrected.** Total hours 626.5, not 626.6. OT2017 seven-engine rates in 3.2 (4.69% to 8.30%; the
+  old 4.90 and 8.38 were September's). The Qwen judge's answer counts after the 11 Dec re-ask (47,611 rows,
+  35,318 live cases, six cells of the judge-against-judge table). A note that `findings/accuracy-bars/` was
+  built on 2 Dec, before Nemotron's repair (today 586 and 1,685 transcripts reach 95% and 90%; Nemotron 59.3%
+  of Supreme Court arguments at 95%, not 56.6%).
+- **Sentences corrected.** 6.11 said no tool changed between hypothesis 15's two runs and that fast and slow
+  speech were cut within the held-out terms; 6.12 and the plan's correction say otherwise. 6.17 had a check the
+  wrong way round (1.5% is not inside 1.65% to 2.16%; the reverse holds). The audio page was still "preview
+  only" in three places.
+- **The public copy** named Noah in seven sentences and gave one cost ($38.61); it now says "the author" and
+  gives no cost.
+- **Added.** Section 4.5: every model, algorithm and outside asset by name with what it was used for (the
+  MiniCheck checkpoints, the NLI model `cross-encoder/nli-deberta-v3-base`, both negation word lists, GPT-2 for
+  hypothesis 2b, the audio models), and a table of how each kind of figure is computed. The 12 Dec retrained
+  severity profile (5.9). 23 files in Appendix A.
+- The edit script and the list of edits are not kept; `git show` on this commit is the record of the changes.
+
+### 13 December 2026: a combining model that also sees the audio (hypothesis 16), no gain
+
+Noah asked whether the ensemble with sound features had been done. It had not: on 12 Dec Claude had answered
+the idea with a table of each engine's error rate under each audio condition and advised against building it
+(the "Not built" line in the entry below). Noah: "I'd say we need a model that considers audio to actually test
+if it makes an improvement or not." Built and tested the same day.
+
+- **Result: no gain shown.** On October Terms 2016 and 2018 together (135 arguments, once): the text-only model
+  3.864 errors per 100 words, the model with 28 audio measurements 3.866; 0.05% more errors [0.32% more, 0.20%
+  fewer], p 0.70. The bar set beforehand was 2% fewer.
+- **The gain faded with distance from the training recordings:** 0.65% in cross-validation, 0.78% on the confirm
+  half, 0.33% on OT2018, 0.45% the wrong way on OT2016.
+- **How:** two models by hypothesis 14's recipe on rebuilt candidates (Nemotron's 8 Dec repair had changed 5 of
+  the 130 training arguments), differing only in their features. Plan and tool committed first (7361062c), the
+  models frozen before the test (c7a26aa7). One check was added after the result and is marked so: each kind of
+  model with and without audio, same answer.
+- **Where:** `tools/combine_audio.py`, `findings/combine-audio/`, `hypothesis-tests.md` ("Hypothesis 16"),
+  section 6.19 of both technical records. No notebook, nothing on the site, `paper.md` not touched.
+- **Limits:** Supreme Court only; the other data sets have no held-out recordings, and CORAAL showed a bigger
+  swing between engines in the 12 Dec table. 28 summary numbers a second, not the audio itself.
+- **How the 12 Dec check was done** (recovered from the session log, since it was not saved): errors and words
+  summed by engine and audio label from `findings/audio-conditions/model-cells.csv.gz`; no model fitted.
+
+### 12 December 2026, night: the data page's smaller tables in three tiers
+
+Noah: "the website exposes a lot of csvs, and I'm wondering if that's overkill." The data page's
+third tab now shows 110 tables that back something on the site, grouped by page, each with a
+one-line description; 269 more "for re-running the analysis", folded shut; and 206 internal ones
+are off the site, with a link to the public repository's `findings/` folder. A table is published
+only if `tools/data_tables.csv` names it (tier, group, path, description); a new CSV under
+`findings/` stays off and the build prints it under "not sorted yet". Bundles 68.4 MB to 43.6 MB.
+Published 22:42, 0 failures (`site-decisions.md`, "Data page and whole-recording player").
+**Closed at 22:59:** the old address `/data/tables-experiments.json` was still answering with
+the copy from before 22:13, which holds five of the private ratings files. That was not a header
+of ours: Cloudflare Pages keeps serving a removed file for up to a week. Asked whether to shorten
+it, Noah said "sure"; there was nothing to shorten, so the two old bundle addresses now redirect
+to the data page (`GONE` in `tools/build_public.py`; a redirect comes before any kept file).
+Checked from outside twice: `302`, no table contents. To take a file off the site at once, add
+it to `GONE`. Not checked: older deployments may still hold the old bundle at their own preview addresses.
+Not decided: whether the seven September run folders that the early study still reads belong in
+tier 2 (they are tier 3 now).
+**The per-second master table is out, as a GitHub release** (Noah: "The github release is fine for
+just the seconds table."). He uploaded it himself to the public repository, release
+`data-seconds-2026-12-12`: Parquet 114 MB, gzipped CSV 210 MB and `COLUMNS.md`, under CC BY-NC-SA 4.0.
+The data page has a fourth tab, "Every second (download)", that links to it; its addresses, sizes
+and counts are in `tools/seconds_release.json`, and `check_public.py --live` checks that GitHub
+answers at each. The words table was held back and is not mentioned on the site.
+Published 23:41, 0 failures from outside.
+
+### 12 December 2026, evening: the headline says which accuracy, and five fixes
+
+Noah asked for five fixes, done "only through subagents". The full record, with a short summary and the open
+questions on top, is `final-paper/fixes-12-12.md`. The paper (`paper.md`) and the existing results were not touched.
+
+- **The headline** on the home page now begins "A transcription accuracy score depends on..." (live 19:16,
+  commit ea850541).
+- **The AI-use page** says how far Noah's oversight of the code went (live 18:38).
+- **The two paper drafts** are committed privately and left out of the public repository.
+- **The public repository** was updated at d2e0ec5c. It does not yet have the later changes.
+- **Not built:** a quick check found the best engine barely changes with audio quality, so no audio-aware
+  combining model was built. The check was not saved as a finding.
+- **Fix 1, the 525 ratings.** They are interest-screening marks that pick and order the cards, not severity
+  ratings. The site now says so wherever it named them.
+- **Fix 2, H2b against smoothing.** The two numbers measure different things on different errors and do not
+  really conflict. The paper should say "more likely in context, by GPT-2's score".
+- **Fix 3, blind listening by who made the reference.** Of the 34 spots where the reference was wrong, 11 are
+  the Supreme Court's record and 23 are the other data sets' reference transcripts; counts, not rates. New file
+  `findings/whose-error/tally-by-reference-maker.csv` (`python tools/whose_error.py by-maker`).
+- **Fix 4, the timeline.** `final-paper/timeline.md`, from the 979 commits, with the places where the draft or
+  the record tells the order differently.
+- **Fix 5, the severity profile retrained** on all 15,893 judged sentences (`findings/severity-profile-all/`,
+  `tools/severity_profile_all.py`): AUC 0.918 and the right total, but it finds about one serious sentence in
+  ten. The site and the paper still use the frozen profile.
+- The site was republished at 21:01 on 12 Dec (0 failures from outside). Open items: first in the open work.
+- **Late evening: "reference transcript" across the site** (Noah: "where appropriate, the record should be
+  changed to reference transcript on the site. Don't rename the data columns."). About 38 pieces of text now say
+  "the reference transcript"; "the record" stays only where the Supreme Court is meant. One-template text picks the
+  word per data set with `name()` in `tools/reference_by.py`. Columns, answers and file names keep "record".
+- **Late evening: Noah's row-by-row ratings are off the data page.** It had been publishing the 11 files that
+  `exclude.txt` keeps out of the public repo. `tools/build_data.py` now reads that list (`private_files()`).
+  Older Cloudflare deployments still serve the old tables at their own preview addresses; none was deleted.
+- Both went live at 22:13 on 12 Dec (`rebuild.py --from data --deploy`, 0 failures from outside).
+
 ### 12 December 2026, afternoon: after a restart, and slide charts with few words
 
 The laptop restarted while the last session was idle. Nothing was lost: the 12:04 deploy was live and pushed.
@@ -68,7 +195,7 @@ site; neither was restarted, and whether the rating page held unsaved ratings wa
 Noah: "look at the other 25 charts and fix any problems", and of the headline, "Can mislead implies an active
 attempt to mislead almost, and sort of conveys that I have a bias."
 
-- **The headline** is now "An accuracy score depends on how errors are counted, and it does not say which errors matter." He chose it from four Claude offered.
+- **The headline** is now "A transcription accuracy score depends on how errors are counted, and it does not say which errors matter." He chose it from four Claude offered, and that evening asked for it to say which accuracy ("like transcription accuracy").
 - **The charts.** All 39 were pictured and looked at. Faults fixed in `web/widget/plot.js`: axis figures cut
   off (01), names colliding under bars (08), figures colliding over bars (02) and under dots (04), cramped rows
   (23), a figure struck through by a marked line (34). Six sub-titles described the PNG and not the page
@@ -85,7 +212,7 @@ of the cards that support the old headline. See if you can find cards that suppo
 for the charts: click a point to reach the audio, hover text about the point, filters that rescale, and a
 way of building them that takes more engines or data sets later. `site-decisions.md` has the three entries.
 
-- **Home page:** the new headline; under it the "I'd heard" moment and a Supreme Court negation error.
+- **Home page:** the new headline; under it the "Article I" moment (13 Dec; until then "I'd heard") and a Supreme Court negation error.
 - **Charts:** every chart on the site is now rows of data (`tools/site_plots.py`) drawn by
   `web/widget/plot.js`. Recording dots open the recording; other marks open the page they belong to.
 - **To add an engine or a data set to the charts:** the docstring of `tools/site_plots.py`.
@@ -368,57 +495,48 @@ now". Results and suggested wording are in `findings/followup-11dec/README.md`; 
 - Next: check the collects; then the per-second master table joining the labels to the engines'
   word alignments. Nothing pushed.
 
-**9 December 2026, overnight: audio-condition labels, pilot run (`findings/audio-conditions/`).**
-
-- Noah asked (via another Claude agent) for time-aligned labels of what the audio is like in all four
-  data sets, from the audio alone (no transcripts, engine output or error rates), so a later analysis
-  can relate them to where engines insert, skip, substitute or loop. Plan approved by Noah that night
-  ("just do it"); full run, push, publish and paid API still wait for him.
-- Seven tool families, each in its own environment on `D:/audio-labels-env/` (never the project
-  `.venv`): Silero speech and pauses; pyannote speakers and overlap (gated model; Noah's account
-  already had access); Brouhaha SNR and echo; DNSMOS and SQUIM quality; PANNs sound events; pitch,
-  loudness, clipping, bandwidth and syllable rate; VoxLingua107 language. Scripts in
-  `tools/audio_conditions/`; four sub-agents wrote and ran the families.
-- Pilot: 16 excerpts (146 min), 10,840 spans. Counts per label per data set, thresholds, trust,
-  speed and the full-run plan are in the folder's README. Nothing feeds the site or any count.
-- Surprises: Silero hears speech in only 90 of 600 s of Earnings-22 call 4468307 while two other
-  tools hear it nearly throughout (worth knowing for the repo's own Silero-based pause rules); no hold
-  music in the calls; SQUIM separates the data sets, DNSMOS hardly does; Brouhaha's own speech
-  detector over-calls speech; "reverberant" on tape is probably the narrow band.
-- **Waiting on Noah:** listen to the 89 clips at
-  `D:/scotus-corpus/experiments/audio-conditions/pilot/listen.html` (call 4468307 first); then decide
-  on the full run (about 42 card-hours and 11 processor-hours for ~630 h of audio, slower while the
-  Qwen judge holds the card). Committed locally, not pushed.
-
-**Newest first (8 December 2026, near midnight): the literature comparison brought up to date.**
-
-- Noah asked for a thorough answer on ASR hallucinations (when they occur, what papers find, what our
-  data shows). Claude wrote it as `final-paper/hallucination-research-brief.md` (git-ignored, Noah
-  asked), from three sub-agents: the repo's literature notes, our findings, and a web check of the
-  papers.
-- Then, at Noah's request, `findings/literature-vs-ours/` was run again on today's data (one sub-agent
-  re-ran `tools/literature_vs_ours/`, a second worked every number out independently; they agree).
-  `write_claims.py` again reproduces the whole `claims.csv` (the 13 Nov hand corrections folded in).
-  New `litcheck4.py` rescores the Earnings-22 two-reference calls on the current runs. A bug fixed in
-  `litcheck.py` (an engine with no cases on a data set lost that data set's hours). One verdict
-  changed: Koenecke's pause link "we see it" to "we see it weaker": per hour of non-speech time the
-  pooled gap is within chance; Parakeet and Qwen3 keep it, Whisper and Nemotron do not. Site rebuilt
-  and published.
-- Not done: `findings/earnings22/subset10-two-references.csv` still holds the 1 Nov runs.
-- 9 Dec, Noah: "Update the read me files." Two sub-agents brought 13 READMEs up to date from the
-  committed CSVs (`findings/failures/` and its invented, skips, breakdown, edits and meaning
-  folders; `invented-words/` and its speaker-labels note; `audit/` README and best-practice.md;
-  `integrity/`, `smoothing/`, `nemotron/`), keeping the old tables under dated headings. Conclusions
-  that changed: invented words pass one an hour for Nemotron on three data sets; Whisper now leads
-  skips on CORAAL; Canary and Granite no longer lose more at joins; Parakeet, not Whisper, rewrites
-  the bare verb and negations most; the audit's "Whisper and Parakeet skip cards are safest" was
-  wrong (our settings caused some). Still stale: `engine-architectures.md` (~464-480) and the paper
-  drafts' AAE 23.8 / 11.9 (now 24.4 / 12.0); the invented, skips and meaning shortlists need picking
-  again (most October picks are gone, none are Nemotron's); `findings/audit/join-errors.csv`,
-  `probe.csv`, `thin-pieces.csv` and `seam-repeats.csv` predate the current runs. The two oldest
-  entries here moved to the archive (the file had passed 1,200 lines).
-
 ## Open work, roughly in order of value
+
+**From the read-through of the technical records (13 Dec; Noah decides each).** Other files still carry what
+the records had wrong; none was touched.
+- `findings/audio-conditions/heldout/README.md` and `hypothesis-tests.md` (hypothesis 15's result) still say
+  "Four of the twelve" main predictions (five) and that fast and slow speech were cut within the 135 arguments.
+- `findings/accuracy-bars/` was built on 2 Dec, before Nemotron's 8 Dec repair; its README says 57% for Nemotron.
+- `findings/severity/README.md` still says serious errors an hour are "not worked out per engine" (they are,
+  `findings/followup-11dec/`), and gives the first draw's range as 4.2 to 8.0 (its own file says 8.1).
+- `findings/overnight-2/parts/E-noah-weighted.md` has the 1.5% check the wrong way round.
+- The CORAAL page of the site still says Nemotron "leads only because we count every spelling of 'hm' as a
+  filler"; with that rule off it is still first (12.76 against Qwen3's 12.85).
+- The November embedding pilot is called 860 pairs in three places; its data has 760 (Section 10, new row).
+- `findings/human-value/README.md` still calls OT2016 unused; `hosting/firestore.rules` has out-of-date comments.
+- Not checked in the records: Section 7.1's table of site figures is still the 8 Dec build's (eight rows
+  confirmed as still printed); the verbatim accuracy-bar figures; most of Section 8.2; about half of Section 10.
+
+**From hypothesis 16 (13 Dec; Noah decides each).**
+- `paper.md` and its AI-use statement do not mention hypothesis 16. Two sentences would do: a combining model
+  given the audio measurements did no better on held-out terms (`findings/combine-audio/README.md`).
+- The public repository does not have hypothesis 16 yet (`/publish-public` when wanted).
+- Not done: the same test on CORAAL, EdAcc or Earnings-22, which have no held-out recordings; a notebook.
+
+**From the five fixes of 12 Dec (Noah decides each; details in `final-paper/fixes-12-12.md`).**
+- Older Cloudflare deployments (for example the 21:01 one) still serve Noah's row-by-row ratings in their data
+  tables at their own preview addresses. Deleting them in the Cloudflare dashboard is Noah's call.
+- `paper.md` line 461 says the record "was wrong in 34 of 60 disagreements". That counts all four data sets;
+  11 of the 34 are the Supreme Court's record.
+- `paper.md` tells the order differently from the git history in six places (`final-paper/timeline.md`,
+  section 11), among them "every test ... planned before its numbers were counted" (line 311; also in "The state
+  of it now" above and in the map) and the one random sample where there are two.
+- `hypothesis-tests.md` still quotes the 11 Nov smoothing figures ("46-48% against 52%"; now 47 to 50% against
+  52.5%).
+- The retrained severity profile is not in use: the site and the paper keep the frozen one, and serious errors
+  per hour were not recomputed.
+- Column, stratum and answer names in `findings/whose-error/` keep the word `record` for every data set, and
+  older dated notes use it in the wider sense. Left as they are.
+- Dates that differ between a note and its commit (`timeline.md`, section 12), and the "not confirmed" list
+  (section 13).
+- Not verified: that 100 severity sentences were drawn (read from the technical record, not counted), and the
+  word-frequency recount in fix 2 (a stand-in for `find_smoothing.py`'s own count).
+- The public repository is at d2e0ec5c and lacks everything after it.
 
 **Nemotron's holes: what is left after the 8 Dec repair (Noah decides each).** Fixed and run again
 8 Dec (first entry; `findings/integrity/README.md`, "The splice gap fixed"). (1) Decided 8 Dec:

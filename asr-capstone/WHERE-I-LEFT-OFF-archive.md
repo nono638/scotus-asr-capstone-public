@@ -9,6 +9,58 @@ Each part was written as the state of things on its own date. Figures, file name
 plans in it may have been replaced since. The current ones are in `WHERE-I-LEFT-OFF.md`,
 in `findings/` and on the website.
 
+## Moved on 13 December 2026
+
+**9 December 2026, overnight: audio-condition labels, pilot run (`findings/audio-conditions/`).**
+
+- Noah asked (via another Claude agent) for time-aligned labels of what the audio is like in all four
+  data sets, from the audio alone (no transcripts, engine output or error rates), so a later analysis
+  can relate them to where engines insert, skip, substitute or loop. Plan approved by Noah that night
+  ("just do it"); full run, push, publish and paid API still wait for him.
+- Seven tool families, each in its own environment on `D:/audio-labels-env/` (never the project
+  `.venv`): Silero speech and pauses; pyannote speakers and overlap (gated model; Noah's account
+  already had access); Brouhaha SNR and echo; DNSMOS and SQUIM quality; PANNs sound events; pitch,
+  loudness, clipping, bandwidth and syllable rate; VoxLingua107 language. Scripts in
+  `tools/audio_conditions/`; four sub-agents wrote and ran the families.
+- Pilot: 16 excerpts (146 min), 10,840 spans. Counts per label per data set, thresholds, trust,
+  speed and the full-run plan are in the folder's README. Nothing feeds the site or any count.
+- Surprises: Silero hears speech in only 90 of 600 s of Earnings-22 call 4468307 while two other
+  tools hear it nearly throughout (worth knowing for the repo's own Silero-based pause rules); no hold
+  music in the calls; SQUIM separates the data sets, DNSMOS hardly does; Brouhaha's own speech
+  detector over-calls speech; "reverberant" on tape is probably the narrow band.
+- **Waiting on Noah:** listen to the 89 clips at
+  `D:/scotus-corpus/experiments/audio-conditions/pilot/listen.html` (call 4468307 first); then decide
+  on the full run (about 42 card-hours and 11 processor-hours for ~630 h of audio, slower while the
+  Qwen judge holds the card). Committed locally, not pushed.
+
+**Newest first (8 December 2026, near midnight): the literature comparison brought up to date.**
+
+- Noah asked for a thorough answer on ASR hallucinations (when they occur, what papers find, what our
+  data shows). Claude wrote it as `final-paper/hallucination-research-brief.md` (git-ignored, Noah
+  asked), from three sub-agents: the repo's literature notes, our findings, and a web check of the
+  papers.
+- Then, at Noah's request, `findings/literature-vs-ours/` was run again on today's data (one sub-agent
+  re-ran `tools/literature_vs_ours/`, a second worked every number out independently; they agree).
+  `write_claims.py` again reproduces the whole `claims.csv` (the 13 Nov hand corrections folded in).
+  New `litcheck4.py` rescores the Earnings-22 two-reference calls on the current runs. A bug fixed in
+  `litcheck.py` (an engine with no cases on a data set lost that data set's hours). One verdict
+  changed: Koenecke's pause link "we see it" to "we see it weaker": per hour of non-speech time the
+  pooled gap is within chance; Parakeet and Qwen3 keep it, Whisper and Nemotron do not. Site rebuilt
+  and published.
+- Not done: `findings/earnings22/subset10-two-references.csv` still holds the 1 Nov runs.
+- 9 Dec, Noah: "Update the read me files." Two sub-agents brought 13 READMEs up to date from the
+  committed CSVs (`findings/failures/` and its invented, skips, breakdown, edits and meaning
+  folders; `invented-words/` and its speaker-labels note; `audit/` README and best-practice.md;
+  `integrity/`, `smoothing/`, `nemotron/`), keeping the old tables under dated headings. Conclusions
+  that changed: invented words pass one an hour for Nemotron on three data sets; Whisper now leads
+  skips on CORAAL; Canary and Granite no longer lose more at joins; Parakeet, not Whisper, rewrites
+  the bare verb and negations most; the audit's "Whisper and Parakeet skip cards are safest" was
+  wrong (our settings caused some). Still stale: `engine-architectures.md` (~464-480) and the paper
+  drafts' AAE 23.8 / 11.9 (now 24.4 / 12.0); the invented, skips and meaning shortlists need picking
+  again (most October picks are gone, none are Nemotron's); `findings/audit/join-errors.csv`,
+  `probe.csv`, `thin-pieces.csv` and `seam-repeats.csv` predate the current runs. The two oldest
+  entries here moved to the archive (the file had passed 1,200 lines).
+
 ## Moved on 11 December 2026
 
 **8 December 2026, late: Nemotron repaired and run again; a blind spot in the skip audit.**

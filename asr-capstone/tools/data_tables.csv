@@ -1,0 +1,463 @@
+# Which tables from findings/ are on the site's data page (third tab), and where.
+# Read by tools/build_data.py. A table is published only if a line here gives it tier 1 or 2.
+#
+#   tier 1  backs a number, chart, card or claim shown on the site: listed first, by the page it backs
+#   tier 2  for re-running the analysis: in a separate, folded list below
+#   tier 3  internal or development material: not on the site (it stays in the code repository)
+#
+# One line per table: tier, group, the path under findings/, a one-line description.
+# - The first line that matches a table decides. A tier 1 or 2 line names one file. Tier 3 lines may
+#   use * to cover a folder of working files.
+# - group is one of the keys in TIER_1 or TIER_2 in build_data.py. Leave it empty for tier 3.
+# - description: say what a row is and what the table is for. Left empty, the line the folder's
+#   README gives the file is used. For tier 3 it says why the table is left out.
+# - A CSV under findings/ that no line matches stays off the site; the build prints it under
+#   "not sorted yet". To publish a new table, add a line for it here and run tools/rebuild.py.
+# - Noah's own ratings (.claude/skills/publish-public/exclude.txt) are never listed here; the build
+#   stops if a tier 1 or 2 line matches one of them.
+tier,group,table,description
+# --- tier 1: rates
+1,rates,accuracy-bars/bars.csv,"One row per data set, engine and scoring rule: the share of recordings where the engine reaches 90%, 95% and 98% accuracy, with 95% ranges."
+1,rates,accuracy-bars/per-recording.csv,One row per recording and engine: accuracy on both scoring rules. Behind the chart of how often an engine reaches the accuracy vendors advertise.
+1,rates,coraal/benchmark.csv,"One row per CORAAL part and engine: recordings, reference words, and the error rate on the benchmark rule and the verbatim rule. The table on the CORAAL page."
+1,rates,coraal/engines-by-part.csv,"One row per CORAAL part and engine: the error rate on each scoring rule, the split into substituted, dropped and added words, hours of audio and speed."
+1,rates,coraal/engines.csv,"One row per engine on all of CORAAL: the error rate on each scoring rule, the split into substituted, dropped and added words, hours and speed."
+1,rates,coraal/per-recording.csv,"One row per CORAAL recording and engine: minutes of audio, speed and the error rate on each scoring rule."
+1,rates,corpus/terms.csv,"One row per Supreme Court term: how many arguments, hours of audio, the shortest, median and longest argument, and words in the transcripts."
+1,rates,earnings22/benchmark.csv,"One row per Earnings-22 region and engine: recordings, reference words, and the error rate on the benchmark rule and the verbatim rule. The table on the Earnings-22 page."
+1,rates,earnings22/engines-by-part.csv,"One row per Earnings-22 region and engine: the error rate on each scoring rule, the split into substituted, dropped and added words, hours of audio and speed."
+1,rates,earnings22/engines.csv,"One row per engine on all of Earnings-22: the error rate on each scoring rule, the split into substituted, dropped and added words, hours and speed."
+1,rates,earnings22/per-recording.csv,"One row per Earnings-22 call and engine: minutes of audio, speed and the error rate on each scoring rule."
+1,rates,edacc/benchmark.csv,"One row per EdAcc split and engine: recordings, reference words and the error rate on the benchmark rule. The table on the EdAcc page."
+1,rates,edacc/engines-by-part.csv,"One row per EdAcc split and engine: the error rate on each scoring rule, the split into substituted, dropped and added words, hours of audio and speed."
+1,rates,edacc/engines.csv,"One row per engine on EdAcc: the error rate on each scoring rule, the split into substituted, dropped and added words, hours and speed."
+1,rates,edacc/per-recording.csv,"One row per EdAcc conversation and engine: minutes of audio, speed and the error rate on each scoring rule."
+1,rates,followup-11dec/engine-per-hour.csv,"One row per data set and engine: error sentences per hour of audio and serious errors per hour, with ranges. Behind the per-hour chart."
+1,rates,overnight-audit/04-legal-term-rates.csv,One row per engine: the error rate on legal terms beside the rate on other content words in the Supreme Court arguments.
+1,rates,overnight-audit/04-speed-ratios.csv,"One row per engine: the error rate in slow speech (under 180 words a minute) and fast speech (260 and over), and the ratio between them."
+1,rates,overnight-audit/08-aae-rates.csv,"One row per engine and cut of CORAAL: places where the speaker used a dialect feature, and the share the engine wrote in standard English instead."
+1,rates,overnight-audit/08-coraal-groups.csv,"One row per group of CORAAL speakers and engine: recordings, speakers, hours and error rate. Behind the chart of CORAAL by group."
+1,rates,scotus-transcript-firms.csv,One row per Supreme Court argument: the court reporting firm named on its transcript. Used to say who made each reference transcript.
+# --- tier 1: scoring
+1,scoring,flip/by-term.csv,"One row per Supreme Court term: the arguments where Qwen3 is better on the benchmark rule, Whisper on the verbatim rule, and both at once."
+1,scoring,flip/per-argument.csv,One row per Supreme Court argument: each engine's error rate on the benchmark rule and the verbatim rule. Shows that the lowest-error engine depends on the rule.
+1,scoring,harmonise/before-after.csv,One row per engine in the early seven-engine study: the error rate on each rule before and after the October fixes to the scoring.
+1,scoring,harmonise/run-20260916-041602/before-after.csv,One row per engine for one run: the error rate on each rule before and after the October fixes to the scoring.
+1,scoring,harmonise/run-20260917-041257/before-after.csv,One row per engine for one run: the error rate on each rule before and after the October fixes to the scoring.
+1,scoring,harmonise/run-20260918-035220/before-after.csv,One row per engine for one run: the error rate on each rule before and after the October fixes to the scoring.
+1,scoring,harmonise/run-20260924-064733-reread/before-after.csv,One row per engine for one run: the error rate on each rule before and after the October fixes to the scoring.
+1,scoring,harmonise/run-scotus-ot2016-nemotron-3300s-fallback/before-after.csv,One row per engine for one run: the error rate on each rule before and after the October fixes to the scoring.
+1,scoring,harmonise/run-scotus-ot2016-qwen3-reread/before-after.csv,One row per engine for one run: the error rate on each rule before and after the October fixes to the scoring.
+1,scoring,harmonise/run-scotus-ot2018-nemotron-3300s-fallback/before-after.csv,One row per engine for one run: the error rate on each rule before and after the October fixes to the scoring.
+1,scoring,harmonise/run-scotus-ot2018-parakeet-guarded/before-after.csv,One row per engine for one run: the error rate on each rule before and after the October fixes to the scoring.
+1,scoring,harmonise/run-scotus-ot2018-qwen3-reread/before-after.csv,One row per engine for one run: the error rate on each rule before and after the October fixes to the scoring.
+1,scoring,harmonise/run-scotus-ot2018-whisper-w1/before-after.csv,One row per engine for one run: the error rate on each rule before and after the October fixes to the scoring.
+1,scoring,harmonise/run-scotus250-parakeet-capped/before-after.csv,One row per engine for one run: the error rate on each rule before and after the October fixes to the scoring.
+1,scoring,harmonise/run-scotus250-parakeet-reread/before-after.csv,One row per engine for one run: the error rate on each rule before and after the October fixes to the scoring.
+1,scoring,harmonise/run-scotus250-qwen3-reread/before-after.csv,One row per engine for one run: the error rate on each rule before and after the October fixes to the scoring.
+1,scoring,harmonise/run-scotus250-qwen3/before-after.csv,One row per engine for one run: the error rate on each rule before and after the October fixes to the scoring.
+1,scoring,harmonise/run-scotus250-whisper-w1/before-after.csv,One row per engine for one run: the error rate on each rule before and after the October fixes to the scoring.
+1,scoring,harmonise/run-scotus250-whisper/before-after.csv,One row per engine for one run: the error rate on each rule before and after the October fixes to the scoring.
+1,scoring,normalizer/counts.csv,"One row per data set and engine: words and errors under OpenAI's normalizer and under this project's rules, and how many differences fall in each group."
+1,scoring,normalizer/spots.csv,"One row per spot where OpenAI's normalizer and this project's rules count differently, with both versions of the text. Behind the examples on the page about how errors are counted."
+1,scoring,overnight-2/C-wer-switches.csv,"One row per data set, engine and rule: the error rate with that one normalizing rule switched off."
+1,scoring,overnight-2/D-wer-by-rule.csv,"One row per data set, engine and scoring rule (benchmark, OpenAI's, the court reporters' NCRA rule and others): errors, error rate and rank."
+1,scoring,overnight-2/D-wer-per-recording.csv,One row per recording and engine: errors and words under each scoring rule.
+# --- tier 1: searches
+1,searches,audit/probe.csv,"One row per left-out stretch decoded again on its own, to see whether the engine writes the words when given only that audio."
+1,searches,audit/skips.csv,One row per run of deletions: whether the engine left the words out or this project's own handling did.
+1,searches,failures/breakdown/counts.csv,"One row per data set, part and engine: breakdowns found (repetition loops and stretches where the output falls apart) and the minutes they cover."
+1,searches,failures/edits/counts.csv,"One row per data set, part and engine: non-verbatim edits found (dialect features standardized, restarts left out) and how many per hour."
+1,searches,failures/edits/dialect-rates.csv,"One row per CORAAL part, dialect feature and engine: how often the reference transcript has the feature and the share the engine kept."
+1,searches,failures/edits/restart-rates.csv,One row per data set and engine: restarts (false starts) in the reference transcript and the share the engine wrote down.
+1,searches,failures/edits/shortlist.csv,"One row per hand-picked non-verbatim edit (dialect features and restarts), with both versions of the text. The source of example cards."
+1,searches,failures/invented/counts.csv,"One row per data set, part and engine: insertions found in pauses where the voice detector hears no speech, and how many per hour."
+1,searches,failures/invented/shortlist.csv,"One row per hand-picked insertion in a pause, with the engine's words and why it was picked. The source of example cards."
+1,searches,failures/meaning/counts.csv,"One row per data set, part and engine: semantic error candidates found (negations, numbers, other words) and how many per hour."
+1,searches,failures/meaning/shortlist.csv,"One row per hand-picked semantic error, with the reference transcript's words, the engine's words and why it was picked. The source of example cards."
+1,searches,failures/skips/counts.csv,"One row per data set, part and engine: runs of deletions found, the words in them, and how many per hour."
+1,searches,failures/skips/shortlist.csv,"One row per hand-picked run of deletions, with the words left out. The source of example cards."
+1,searches,overnight-audit/05-reversals-recount.csv,"One row per data set and engine: the cases the AI judge called opposite in meaning, counted again from the start, and how many per hour."
+# --- tier 1: cards
+1,cards,audit/card-quality.csv,"One row per example card: how loud its clip is, how much else differs in the passage, and whether the card is shown."
+1,cards,audit/cards.csv,One row per example card: the verdict of the check each card passes before it is shown.
+1,cards,screening/card-scores.csv,One row per error spot: the scores of the models that rank spots for the example cards.
+1,cards,site/card-ids.csv,"One row per example card ever published: its lasting number, the recording and engine, and the dates it was first and last shown."
+1,cards,spots/spots.csv,One row per error spot (one place in a recording where engines and the reference transcript differ): the cases there and the features used to pick spots for rating.
+# --- tier 1: factcheck
+1,factcheck,audit/claims-new-pages.csv,"One row per claim on the newer pages of the site: the number shown, the number worked out again, and the verdict."
+1,factcheck,audit/claims-paper.csv,"One row per claim in the paper: the number shown, the number worked out again, and the verdict."
+1,factcheck,audit/claims-site.csv,"One row per claim on the site: the number shown, the number worked out again, and the verdict. The fact-check on the findings page."
+1,factcheck,literature-vs-ours/claims.csv,"One row per finding from the research literature: what the paper found, this project's own number, and whether the two can be compared."
+# --- tier 1: severity
+1,severity,judge/sentences-v1.csv,One row per error sentence in the first sample the AI judges rated for severity: the reference transcript's sentence and the engine's.
+1,severity,overnight-2/E-weighted-serious.csv,"One row per rater and group: the share of errors rated serious, as counted and weighted back to all error sentences. Totals only."
+1,severity,overnight-audit/06-auc-by-length.csv,"One row per sample, score and sentence length: the same comparison split by how long the sentence is."
+1,severity,overnight-audit/06-auc.csv,"One row per sample, task and score: how well each score (such as a sentence's word error rate) separates serious errors from the rest (AUC)."
+1,severity,severity/engine-pairs-v2.csv,"One row per data set and pair of engines: each one's share of serious errors, the difference, and whether its range excludes zero."
+1,severity,severity/judged-per-hour-v2.csv,"One row per sample and data set: serious errors per hour of audio, with ranges."
+1,severity,severity/judged-per-hour.csv,"One row per data set, from the first sample: error sentences per hour and serious errors per hour, with ranges."
+1,severity,severity/judged-profile-v2.csv,"One row per sample, AI judge, data set and engine: the share of error sentences at each severity level from 0 to 4, with ranges. Behind the charts on the severity page."
+1,severity,severity/judged-profile.csv,"One row per AI judge, data set and engine, from the first sample of 3,008 sentences: the share of error sentences at each severity level."
+# --- tier 1: audio
+1,audio,audio-conditions/accent-edacc.csv,"One row per accent group in EdAcc: the error rate with and without the group, raw and adjusted, and the rate ratio."
+1,audio,audio-conditions/adjusted.csv,"One row per data set, engine and audio condition: the error rate with and without the condition, raw and with the other conditions held equal, and the rate ratio."
+1,audio,audio-conditions/clean-audio.csv,"One row per data set and engine: the error rate on ordinary seconds, on the rest, and the share of errors outside ordinary seconds."
+1,audio,audio-conditions/dose-response.csv,"One row per audio measure, data set and band of the measure: seconds, words and error rate. Shows the error rate rising as the audio gets worse."
+1,audio,audio-conditions/error-shares.csv,"One row per data set and kind of second: its share of the words, its share of the errors, and its error rate."
+1,audio,audio-conditions/heldout/adjusted.csv,"One row per held-out Supreme Court term and condition: the rate ratio and its interval, and the raw and adjusted error rates."
+1,audio,audio-conditions/heldout/clean-audio.csv,One row per engine on the two held-out Supreme Court terms: the error rate on ordinary seconds and on the rest.
+1,audio,audio-conditions/heldout/error-shares.csv,One row per kind of second on the two held-out Supreme Court terms: its share of the words and of the errors.
+1,audio,audio-conditions/heldout/verdicts.csv,"One row per prediction made before the held-out test: the original figure, the held-out figure with its interval, and the verdict."
+1,audio,audio-conditions/insertions-by-speech.csv,"One row per data set, engine and kind of second (speech or not): the share of time, inserted words and bursts of inserted words."
+1,audio,audio-conditions/overlap-listening-totals.csv,"One row per data set: what was heard in a listening check of overlapping speech (both speakers, the engine's words, the reference's, neither, unclear). Totals only."
+1,audio,audio-conditions/serious-by-audio.csv,"One row per data set and kind of second: sentences, how many have an error, and how many errors were rated serious."
+1,audio,overnight-2/A-matched.csv,"One row per audio measure, band, engine and data set: the error rate in that band and its ratio to the Supreme Court's rate in the same band."
+1,audio,overnight-2/A-regression.csv,"One row per data set and model: the gap to the Supreme Court as a ratio, raw and with audio quality and turn-taking held equal."
+1,audio,overnight-2/A-support.csv,"One row per data set, audio measure and band: how much of the data set's speech falls in that band."
+1,audio,overnight-audit/01-overlap-snr-interaction.csv,One row per data set and term of the model: the rate ratio for speaker changes and overlapping speech at ordinary and at low signal-to-noise.
+1,audio,overnight-audit/01-overlap-timing-checks.csv,"One row per check, data set and group: the error rate by distance from the nearest second of overlapping speech, and related checks."
+# --- tier 1: smoothing
+1,smoothing,earnings22/subset10-two-references.csv,"One row per engine, call, reference and rule on ten Earnings-22 calls that have two human references (the earlier table, without Nemotron)."
+1,smoothing,followup-11dec/earnings22-two-references.csv,"One row per transcriber or engine and reference: the error rate on the ten Earnings-22 calls, beside the Supreme Court rate."
+1,smoothing,nemotron/subset10-two-references-with-nemotron.csv,"One row per transcriber or engine, call, reference and rule on ten Earnings-22 calls: errors against the verbatim reference and against the clean one."
+1,smoothing,smoothing/answers-claude-sonnet-5-5-smoothing-v2.csv,One row per answer the AI judge (Claude Sonnet) gave on the smoothing sample.
+1,smoothing,smoothing/asymmetry.csv,One row per data set and engine: the tests of whether an engine's errors lean towards likelier words.
+1,smoothing,smoothing/counts.csv,"One row per data set, direction and engine: the spots the smoothing study compares, and how many per 1,000 reference words."
+1,smoothing,smoothing/judge-sample-v2.csv,One row per spot in the sample the AI judge read for the smoothing study: the reference transcript's text and two engines' text.
+# --- tier 1: engines
+1,engines,combine/recordings-confirm.csv,"One row per recording in the confirming half: errors for Qwen3 alone, for the engines combined by a trust table, for a plain vote and for the best possible choice."
+1,engines,combine/recordings-ot2018.csv,One row per argument of the 2018 Supreme Court term: the same counts of errors for one engine and for the engines combined.
+1,engines,error-model/odds-ratios-edacc.csv,"One row per condition around a word: its odds ratio for an error on EdAcc, with a 95% interval."
+1,engines,error-model/odds-ratios-scotus.csv,"One row per condition around a word (speaker change, speaking rate, kind of word, engine): its odds ratio for an error on the Supreme Court arguments, with a 95% interval."
+1,engines,error-model/three-engines-by-term/variance-explained.csv,"One row per Supreme Court term and set of inputs: how much the conditions and the engine explain, three engines."
+1,engines,error-model/variance-explained.csv,One row per data set and set of inputs: how much of the errors the conditions explain and how much the engine explains.
+1,engines,error-model/without-parakeet/odds-ratios-scotus.csv,The Supreme Court odds ratios again with Parakeet left out.
+1,engines,error-model/without-parakeet/variance-explained.csv,"How much the conditions and the engine explain, with Parakeet left out."
+1,engines,overnight-audit/03-combine-today-summary.csv,"One row per data set and version: the error rate of Qwen3 alone, of the combined engines and of a plain vote, with the test results."
+# --- tier 2: rates
+2,rates,aligner-control.csv,
+2,rates,chunk-sweep-granite-plus-16-285.csv,
+2,rates,chunk-sweep-granite-plus-halves.csv,
+2,rates,chunk-sweep-granite-plus-wide.csv,
+2,rates,chunk-sweep-granite-plus.csv,
+2,rates,chunk-sweep-voxtral-parakeet.csv,
+2,rates,chunk-sweep.csv,
+2,rates,corpus/record-fixes.csv,
+2,rates,experiment-conditioning/cases.csv,
+2,rates,experiment-conditioning/scores.csv,
+2,rates,final-seven-model-results.csv,
+2,rates,harmonise/per-case.csv,
+2,rates,harmonise/run-20260916-041602/per-case.csv,
+2,rates,harmonise/run-20260917-041257/per-case.csv,
+2,rates,harmonise/run-20260918-035220/per-case.csv,
+2,rates,harmonise/run-20260924-064733-reread/per-case.csv,
+2,rates,harmonise/run-scotus-ot2016-nemotron-3300s-fallback/per-case.csv,
+2,rates,harmonise/run-scotus-ot2016-qwen3-reread/per-case.csv,
+2,rates,harmonise/run-scotus-ot2018-nemotron-3300s-fallback/per-case.csv,
+2,rates,harmonise/run-scotus-ot2018-parakeet-guarded/per-case.csv,
+2,rates,harmonise/run-scotus-ot2018-qwen3-reread/per-case.csv,
+2,rates,harmonise/run-scotus-ot2018-whisper-w1/per-case.csv,
+2,rates,harmonise/run-scotus250-parakeet-capped/per-case.csv,
+2,rates,harmonise/run-scotus250-parakeet-reread/per-case.csv,
+2,rates,harmonise/run-scotus250-qwen3-reread/per-case.csv,
+2,rates,harmonise/run-scotus250-qwen3/per-case.csv,
+2,rates,harmonise/run-scotus250-whisper-w1/per-case.csv,
+2,rates,harmonise/run-scotus250-whisper/per-case.csv,
+2,rates,models/comparable.csv,
+2,rates,nemotron/wer-by-dataset.csv,
+2,rates,nemotron/whole-recording-test.csv,
+2,rates,numbers/by-dataset.csv,
+2,rates,numbers/per-recording.csv,
+2,rates,phase3-final-rescore.csv,
+2,rates,qwen3-official-check.csv,
+2,rates,seam-fix-before-after.csv,
+2,rates,set-aside/per-recording.csv,
+2,rates,set-aside/sweep.csv,
+# --- tier 2: searches
+2,searches,failures/breakdown/per-recording.csv,
+2,searches,failures/edits/dialect-instances.csv,
+2,searches,failures/skips/omissions-check.csv,
+2,searches,smoothing/interest-v2.csv,
+2,searches,smoothing/types.csv,
+# --- tier 2: judge
+2,judge,judge/answers-claude-sonnet-5-5-full-v1-repeat.csv,
+2,judge,judge/answers-claude-sonnet-5-5-sentences-context-v1.csv,
+2,judge,judge/answers-claude-sonnet-5-5-sentences-v1.csv,
+2,judge,judge/answers-claude-sonnet-5-5-sentences-v2.csv,
+2,judge,judge/answers-qwen3.8-27b-sentences-v1.csv,
+2,judge,judge/combo-v1.csv,
+2,judge,judge/full-v1-repeat.csv,
+2,judge,judge/sentences-context-v1.csv,
+2,judge,judge/sentences-v2.csv,
+2,judge,judge/sonnet-serious-v1.csv,
+2,judge,judge/speakers-v1.csv,
+2,judge,judge/stakes-v1.csv,
+2,judge,judge/stakes-v2.csv,
+2,judge,judge/stakes-v3.csv,
+# --- tier 2: severity
+2,severity,semantic/by-engine.csv,
+2,severity,semantic/by-recording.csv,
+2,severity,semantic/calibration.csv,
+2,severity,severity-profile-all/coefficients.csv,
+2,severity,severity-profile-all/confusion.csv,
+2,severity,severity-profile-all/counts.csv,
+2,severity,severity-profile-all/folds.csv,
+2,severity,severity-profile-all/profile.csv,
+2,severity,severity-profile-all/serious-bins.csv,
+2,severity,severity-profile-all/summary.csv,
+2,severity,severity/against-wer-correlation.csv,
+2,severity,severity/against-wer-ranks.csv,
+2,severity,severity/baselines-auc.csv,
+2,severity,severity/by-recording.csv,
+2,severity,severity/check-confirm.csv,
+2,severity,severity/check-profile.csv,
+2,severity,severity/context-changes.csv,
+2,severity,severity/context-examples.csv,
+2,severity,severity/context-extra.csv,
+2,severity,severity/context-levels.csv,
+2,severity,severity/context-moves.csv,
+2,severity,severity/context-sample.csv,
+2,severity,severity/context-serious.csv,
+2,severity,severity/controls.csv,
+2,severity,severity/cv.csv,
+2,severity,severity/examples.csv,
+2,severity,severity/factors.csv,
+2,severity,severity/hats-en-agreement.csv,
+2,severity,severity/hats-en-differences.csv,
+2,severity,severity/judge-own-family.csv,
+2,severity,severity/levels-34-against-12.csv,
+2,severity,severity/levels-examples.csv,
+2,severity,severity/levels.csv,
+2,severity,severity/measure1-by-engine.csv,
+2,severity,severity/measure1-by-recording.csv,
+2,severity,severity/minicheck-auc.csv,
+2,severity,severity/minicheck-cv.csv,
+2,severity,severity/minicheck-levels.csv,
+2,severity,severity/minicheck-models-agree.csv,
+2,severity,severity/minicheck-models-auc.csv,
+2,severity,severity/minicheck-models-controls.csv,
+2,severity,severity/minicheck-models-cv.csv,
+2,severity,severity/minicheck-models-differences.csv,
+2,severity,severity/minicheck-models-levels.csv,
+2,severity,severity/minicheck-sample-deberta.csv,
+2,severity,severity/minicheck-sample-flan-t5.csv,
+2,severity,severity/minicheck-sample-roberta.csv,
+2,severity,severity/minicheck-sample.csv,
+2,severity,severity/noah-vs-judges-tables.csv,
+2,severity,severity/noah-vs-judges.csv,
+2,severity,severity/profile-by-engine.csv,
+2,severity,severity/profile-by-recording.csv,
+2,severity,severity/same-wer-pairs.csv,
+2,severity,severity/sample-counts-v2.csv,
+2,severity,severity/sample-counts.csv,
+2,severity,severity/sample-weights-v2.csv,
+2,severity,severity/sample-weights.csv,
+2,severity,severity/small-sample-serious.csv,
+2,severity,severity/units.csv,
+2,severity,severity/weighted-error-rate.csv,
+# --- tier 2: people
+2,people,concealment/answers.csv,
+2,people,concealment/confirmed-answers.csv,
+2,people,concealment/confirmed-spots.csv,
+2,people,concealment/spots.csv,
+2,people,human-value/answers-controls.csv,
+2,people,human-value/answers-shared-confirm.csv,
+2,people,human-value/answers-sound-confirm.csv,
+2,people,human-value/halves.csv,
+2,people,human-value/overlap-confirm.csv,
+2,people,human-value/overlap-explore.csv,
+2,people,human-value/result-h4.csv,
+2,people,human-value/result-h5.csv,
+2,people,human-value/result-h6.csv,
+2,people,human-value/soundalike-confirm.csv,
+2,people,human-value/soundalike-explore.csv,
+2,people,human-value/speakers-confirm.csv,
+2,people,human-value/speakers-explore.csv,
+2,people,panel/manifest.csv,
+2,people,screening/card-features-v3.csv,
+2,people,whose-error/tally-by-reference-maker.csv,
+2,people,whose-error/tally.csv,
+# --- tier 2: hypotheses
+2,hypotheses,combine/lines.csv,
+2,hypotheses,combine/model/cv-recordings.csv,
+2,hypotheses,combine/model/cv.csv,
+2,hypotheses,combine/model/importances.csv,
+2,hypotheses,combine/model/recordings-confirm.csv,
+2,hypotheses,combine/model/recordings-ot2016.csv,
+2,hypotheses,combine/model/recordings-ot2018.csv,
+2,hypotheses,combine/pairs-confirm.csv,
+2,hypotheses,combine/pairs-explore.csv,
+2,hypotheses,combine/pairs-ot2018.csv,
+2,hypotheses,combine/patterns-explore.csv,
+2,hypotheses,combine/recordings-explore.csv,
+2,hypotheses,combine/table-coraal.csv,
+2,hypotheses,combine/table-earnings22.csv,
+2,hypotheses,combine/table-edacc.csv,
+2,hypotheses,combine/table-scotus.csv,
+2,hypotheses,combine/wordlist-confirm.csv,
+2,hypotheses,combine/wordlist-explore.csv,
+2,hypotheses,combine/wordlist-ot2018.csv,
+2,hypotheses,error-kinds-by-engine/counts.csv,
+2,hypotheses,error-kinds-by-engine/tests.csv,
+2,hypotheses,error-kinds/counts.csv,
+2,hypotheses,error-kinds/tests.csv,
+2,hypotheses,error-meaning/by-kind.csv,
+2,hypotheses,error-meaning/by-side.csv,
+2,hypotheses,error-meaning/by-source.csv,
+2,hypotheses,error-meaning/clean-by-kind.csv,
+2,hypotheses,error-meaning/clean-by-side.csv,
+2,hypotheses,error-meaning/clean-by-source.csv,
+2,hypotheses,error-meaning/clean-record-vs-engines.csv,
+2,hypotheses,error-meaning/record-vs-engines.csv,
+2,hypotheses,negation-errors/backers.csv,
+2,hypotheses,negation-errors/by-data-set.csv,
+2,hypotheses,negation-errors/results.csv,
+2,hypotheses,speed-bands/bands.csv,
+2,hypotheses,speed-bands/counts.csv,
+# --- tier 2: audio
+2,audio,audio-conditions/engine-robustness.csv,
+2,audio,audio-conditions/heldout/engine-robustness.csv,
+2,audio,audio-conditions/label-checks.csv,
+2,audio,audio-conditions/overlap-error-types.csv,
+2,audio,audio-conditions/speakers.csv,
+2,audio,overnight-audit/01-overlap-heldout-by-engine.csv,
+2,audio,overnight-audit/01-overlap-refit.csv,
+# --- tier 2: words
+2,words,error-model/error-rates-edacc.csv,
+2,words,error-model/error-rates-scotus.csv,
+2,words,error-model/four-engines-by-term/error-rates-OT2010.csv,
+2,words,error-model/four-engines-by-term/error-rates-OT2017.csv,
+2,words,error-model/four-engines-by-term/error-rates-OT2021.csv,
+2,words,error-model/four-engines-by-term/error-rates-OT2025.csv,
+2,words,error-model/four-engines-by-term/error-rates-all-four.csv,
+2,words,error-model/four-engines-by-term/odds-ratios-OT2010.csv,
+2,words,error-model/four-engines-by-term/odds-ratios-OT2017.csv,
+2,words,error-model/four-engines-by-term/odds-ratios-OT2021.csv,
+2,words,error-model/four-engines-by-term/odds-ratios-OT2025.csv,
+2,words,error-model/four-engines-by-term/odds-ratios-all-four.csv,
+2,words,error-model/four-engines-by-term/variance-explained.csv,
+2,words,error-model/three-engines-by-term/error-rates-OT2010.csv,
+2,words,error-model/three-engines-by-term/error-rates-OT2017.csv,
+2,words,error-model/three-engines-by-term/error-rates-OT2021.csv,
+2,words,error-model/three-engines-by-term/error-rates-OT2025.csv,
+2,words,error-model/three-engines-by-term/error-rates-all-four.csv,
+2,words,error-model/three-engines-by-term/odds-ratios-OT2010.csv,
+2,words,error-model/three-engines-by-term/odds-ratios-OT2017.csv,
+2,words,error-model/three-engines-by-term/odds-ratios-OT2021.csv,
+2,words,error-model/three-engines-by-term/odds-ratios-OT2025.csv,
+2,words,error-model/three-engines-by-term/odds-ratios-all-four.csv,
+2,words,error-model/without-parakeet/error-rates-scotus.csv,
+# --- tier 2: crowd
+2,crowd,crowd/against-the-record.csv,
+2,crowd,crowd/hard-passages.csv,
+2,crowd,crowd/heard-by.csv,
+2,crowd,crowd/interruptions.csv,
+2,crowd,crowd/judge.csv,
+2,crowd,crowd/models-and-vote.csv,
+2,crowd,crowd/runs-used.csv,
+2,crowd,crowd/shared-misses.csv,
+2,crowd,edacc/crowd/against-the-record.csv,
+2,crowd,edacc/crowd/hard-passages.csv,
+2,crowd,edacc/crowd/heard-by.csv,
+2,crowd,edacc/crowd/models-and-vote.csv,
+2,crowd,edacc/crowd/runs-used.csv,
+2,crowd,edacc/crowd/shared-misses.csv,
+# --- tier 2: pipeline
+2,pipeline,integrity/broken-stretches.csv,
+2,pipeline,integrity/sample.csv,
+2,pipeline,integrity/selftest.csv,
+2,pipeline,integrity/verdicts.csv,
+2,pipeline,parakeet-stall/four-recordings.csv,
+2,pipeline,parakeet-stall/full-pass.csv,
+2,pipeline,parakeet-stall/gaps-by-data-set.csv,
+2,pipeline,parakeet-stall/random-sample.csv,
+2,pipeline,parakeet-stall/stacked-phrases.csv,
+2,pipeline,word-times/aligner-repair.csv,
+2,pipeline,word-times/per-recording.csv,
+# --- tier 2: overnight
+2,overnight,overnight-2/A-standardised.csv,
+2,overnight,overnight-2/C-contraction-pairs.csv,
+2,overnight,overnight-2/C-contractions.csv,
+2,overnight,overnight-2/C-other-pairs.csv,
+2,overnight,overnight-2/C-other-rules.csv,
+2,overnight,overnight-2/C-probe-pairs.csv,
+2,overnight,overnight-2/C-probes.csv,
+2,overnight,overnight-2/C-word-forms.csv,
+2,overnight,overnight-2/D-disagreements.csv,
+2,overnight,overnight-2/D-probe-pairs.csv,
+2,overnight,overnight-2/D-probes.csv,
+2,overnight,overnight-2/D-real-pairs.csv,
+2,overnight,overnight-2/E-crosstab-serious.csv,
+2,overnight,overnight-2/E-strata.csv,
+2,overnight,overnight-audit/02-soundalike-controls.csv,
+2,overnight,overnight-audit/02-soundalike-detection.csv,
+2,overnight,overnight-audit/02-soundalike-judge-answers.csv,
+2,overnight,overnight-audit/02-soundalike-sensitivity.csv,
+2,overnight,overnight-audit/02-soundalike-top-pairs.csv,
+2,overnight,overnight-audit/04-legal-term-by-frequency.csv,
+2,overnight,overnight-audit/04-legal-term-by-word.csv,
+2,overnight,overnight-audit/06-per-recording.csv,
+2,overnight,overnight-audit/07-calibration.csv,
+2,overnight,overnight-audit/07-reliability.csv,
+2,overnight,overnight-audit/08-coraal-clean.csv,
+2,overnight,overnight-audit/08-coraal-contrasts.csv,
+2,overnight,overnight-audit/08-earnings-regions.csv,
+2,overnight,overnight-audit/08-hm-tokens.csv,
+2,overnight,overnight-audit/08-restarts-cost.csv,
+2,overnight,overnight-audit/08-wer-by-rule.csv,
+2,overnight,overnight-audit/09-card-summary.csv,
+2,overnight,overnight-audit/09-h14-summary.csv,
+2,overnight,overnight-audit/09-severity-cv-summary.csv,
+2,overnight,overnight-audit/10-calibration-bins.csv,
+2,overnight,overnight-audit/10-coefficients.csv,
+2,overnight,overnight-audit/10-importance.csv,
+2,overnight,overnight-audit/10-per-hour-pairs.csv,
+2,overnight,overnight-audit/10-per-hour.csv,
+2,overnight,overnight-audit/10-retrain-metrics.csv,
+# --- tier 3: not on the site
+3,,overnight-audit/0[23]-*-recomputed.csv,a figure worked out again for the audit
+3,,overnight-audit/0[23]-*-today*.csv,a figure worked out again for the audit
+3,,run-2026*,"the September seven-engine runs on the 2017 term, which later runs replaced"
+3,,audio-conditions/pilot/*,"the pilot of the audio labels, on 16 recordings"
+3,,semantic/pilot/*,a pilot
+3,,only-one-right/*,"a first look, not a result"
+3,,*/superseded-*,superseded
+3,,*-before-tag-split.csv,superseded
+3,,audit/cards-*.csv,one round of the card checks
+3,,audit/claims-2026-*.csv,one dated round of the fact-check
+3,,audit/*,a check of our own handling
+3,,integrity/splice-log*,a log of repairs
+3,,integrity/broken-redo-*,re-decodes of broken stretches
+3,,integrity/decodes.csv,re-decodes
+3,,integrity/context-nemotron.csv,re-decodes
+3,,judge/sample-v?.csv,a sample for trying the judge's prompt
+3,,judge/answers-*-sample-v?.csv,a trial of the judge's prompt
+3,,judge/answers-claude-haiku-5-5.csv,a trial judge
+3,,judge/answers-claude-sonnet-5-5.csv,the first trial
+3,,judge/answers-qwen3.8-27b.csv,the first trial
+3,,judge/answers-gemma4-*.csv,a trial judge
+3,,judge/qwen-targets-v?.csv,a queue
+3,,judge/qwen-reask-11dec.csv,a queue
+3,,smoothing/judge-sample-v1.csv,superseded by v2
+3,,smoothing/answers-claude-sonnet-5-5-smoothing-v1.csv,superseded by v2
+3,,flip/listen-windows.csv,where to listen: a working list
+3,,failures/skips/guarded-piles-dropped.csv,a working list
+3,,whose-error/queue.csv,the queue for the blind listening
+3,,human-value/shared-sample.csv,a sample drawn for rating
+3,,human-value/controls.csv,controls drawn for the judge
+3,,audio-conditions/label-sample.csv,a sample drawn for checking
+3,,audio-conditions/overlap-sample.csv,a sample drawn for listening
+3,,audio-conditions/first-look.csv,a first look
+3,,overnight-2/B-random-cards-*,a random set of cards for a local page
+3,,overnight-2/F-*,a part that was not done
+3,,overnight-audit/10-judged-factors.csv,an intermediate table
+3,,overnight-audit/10-draw-*,checks of a draw
+3,,overnight-audit/09-*-folds.csv,fold-by-fold working numbers
+3,,overnight-audit/09-*-cv.csv,fold-by-fold working numbers
+3,,screening/queue*.csv,a rating queue
+3,,screening/card-features-v2.csv,superseded by v3
+3,,screening/spot-*.csv,an intermediate table
+3,,spots/ordinary.csv,a sample drawn for rating
+3,,recordings.csv,the same table as the page's second tab
+3,,typos/candidates.csv,an unreviewed list

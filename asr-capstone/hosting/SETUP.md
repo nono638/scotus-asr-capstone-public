@@ -349,6 +349,9 @@ hundred clips each. A ratings document is under 1 KB, so 1 GiB is about a millio
 - `tools/public_page/_worker.js`: answers part-of-a-file requests for the audio on Pages.
 - `public/_headers`, `_routes.json`, `_redirects`, `robots.txt`: written by
   `build_public.py` (`headers_file()` and its neighbours); change them there.
+- Taking a file off the site (12 Dec 2026): Pages goes on serving a removed file at its old
+  address for up to a week (`cloudflare-readiness.md`, section 5). If it must stop at once,
+  add the address to `GONE` in `build_public.py`, which writes a redirect for it.
 - `tools/check_public.py`: the checks, in Edge, in test mode, served like Pages.
   `--serve PORT` just serves; `--live URL` checks the uploaded site.
 - `tools/read_ratings.py`: reads the admin page's CSV; `--split` writes one file per

@@ -63,9 +63,18 @@ MOMENTS = {
     "gonna": dict(mark=["going", "to"], corpus="coraal", recording="DCB_se2_ag4_m_01_1", start=454.66, end=456.0, record="gonna", engine="Whisper",
                   label="Counted as the same", title="The research assistant wrote “gonna”; Whisper wrote “going to”",
                   explanation="The rule reads “gonna” as “going to”, so neither is an error.", said=" "),
-    "id-heard": dict(corpus="scotus", recording="09-11556", start=622.08, end=622.5, record="had", engine="Whisper",
-                     label="Counted as an error", title="The court reporter wrote “I had heard”; all four engines wrote “I'd heard”",
-                     explanation="The rule reads “I'd” as “I would”. So “I'd heard” becomes “I would heard”, and all four engines are marked wrong for it.", said=" "),
+    # 13 Dec 2026: "Article I" replaces the "I'd heard" moment (Noah: "I don't find that error particularly
+    # interesting, and I'd like to replace that card", and of this one: "with a writeup that this shows that
+    # we can't catch all formatting / normalizing errors in ASR evaluation"). From findings/normalizer/spots.csv
+    # (group "roman"): OpenAI's normalizer counts it for all four engines; harmonise.py forgives a Roman numeral
+    # after "Article", "Title", "Chapter" or "Part", and still charges "Count II" against "Count 2" (scored with
+    # normalize_tokens on 13 Dec). Not checked by ear.
+    "article-one": dict(mark=["one"], corpus="scotus", recording="20-603", start=737.68, end=737.92, record="I", engine="Qwen3",
+                        label="Counted as an error by OpenAI's rule", title="The court reporter wrote “Article I”; the engines wrote “Article One” or “Article 1”",
+                        explanation="OpenAI's scoring rule, the usual one, reads the court reporter's Roman numeral as the word “I”. So all four engines "
+                                    "are marked wrong for writing the number the speaker said. Our scoring adds a rule for a Roman numeral after "
+                                    "“Article” and counts no error here. It still counts “Count II” against “Count 2” as one. Each fix covers "
+                                    "the cases someone thought of, and no list of rules catches every way of writing the same words.", said=" "),
     # A human slip (the home page's hook).
     "grand-injuries": dict(corpus="scotus", recording="16-1495", start=2246.72, end=2247.6, record="injuries", engine="Whisper",
                            label="A slip by a person", title="The court reporter wrote “grand injuries”; the speaker said “grand juries”",

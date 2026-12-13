@@ -124,7 +124,9 @@ its own, longer record in `hosting/EVALUATION-DESIGN.md`; this file only summari
   `tools/check_public.py` warns before a deploy about unchecked sentences. House wording
   from the check: "in a pause, where the voice detector hears no speech" (not "where
   nobody spoke"); "the record" (not "what the speaker said"); Supreme Court "audio public
-  domain; transcripts posted free, no licence stated".
+  domain; transcripts posted free, no licence stated". *(12 Dec: "the record" as house wording
+  is replaced for the site's text; it now names only the Supreme Court's transcript. See "12 Dec,
+  late evening" at the end of this section.)*
 - **20 Nov. No wording that depends on where things sit on the page** (Noah: "phrasing ...
   without relative positioning baked into the text would make the site more maintainable if
   things shift around"). Name the thing instead: "More negation errors", not "More like the
@@ -140,6 +142,64 @@ its own, longer record in `hosting/EVALUATION-DESIGN.md`; this file only summari
   want the dumbed down version too much"). The steps are "Transcripts compared", "Deterministic
   evaluation", "LLM as a judge" and "Interesting errors found algorithmically*", not "Lined up",
   "Rules flag", "AI judge" and "The cards".
+- **12 Dec, evening. The 525 spots are interest screening, and the site says so** (Noah: "Those
+  were interest-screening ratings used only to pick and order cards, not severity ratings"). The
+  home page said the cards were ordered by models "trained on my ratings by ear of 525 error
+  spots", which a reader could take for ratings of how serious the errors are. Every place that
+  describes them now says the author screened the spots by ear, marking each 1 to 5 for how
+  interesting it would be to show, that this only picks and orders the cards, and that it is
+  not a rating of how serious an error is. Checked first against the code: `tools/screen_spots.py`
+  saves an `interest` of 1 to 5, and `tools/card_scores.py` fits the four models to it. The hover
+  box on the number also says they are separate from three other things the author did: the
+  severity ratings (96 of 100 sentences rated, severity page), the listening to errors in
+  overlapping speech (17 heard, 5 could not be told, audio page) and the blind listening on who
+  was right (77 of 195 answered, `findings/whose-error/`). The count still comes from
+  `findings/screening/card-model-ensemble.json`. *Where:* `tools/site_page/front.html`
+  ("How these were picked"), `tools/site_page/ai.html` (four places),
+  `tools/site_page/dataset.html` (the card diagram's footnote), `JUDGE_NOTE` in
+  `tools/build_site.py`, `card_model_rated()` in `tools/site_stats.py`, and the note under a
+  finding's extra cards in `tools/finding_pages.py`.
+- **12 Dec, evening. "The record" is only the Supreme Court's transcript** (Noah: 'Say "the
+  record" only for the Supreme Court, "reference transcript" otherwise'). Applied to the blind
+  listening result (`findings/whose-error/`), which had said "the record was wrong in 34" of
+  spots from all four data sets. Only the Supreme Court's transcript is made by court reporters;
+  CORAAL's, EdAcc's and Earnings-22's are reference transcripts. The site shows no blind-listening
+  totals; what it shows of this result is the data page's one-line descriptions of the folder's
+  files, which come from `findings/whose-error/README.md` and are reworded there. The result
+  itself is now split by who made the reference, in `findings/whose-error/tally-by-reference-maker.csv`
+  (`python tools/whose_error.py by-maker`): of the 34, 11 are the Supreme Court's record and 23
+  the other data sets' reference transcripts. Counts, not a rate, because the spots were picked
+  to find reference errors. The same wording is fixed in `technical-record.md` (4.4, 6.7, 8.1)
+  and `hypothesis-tests.md`. The file, column and stratum names keep "record"; the README says
+  how to read them. **Not done, for Noah to decide:** other sentences on the site still say
+  "the record" for all four data sets (the 14 Nov house wording above chose "the record" over
+  "what the speaker said"); they are not about this result and were left alone. *(Decided and
+  done the same night: the next entry.)*
+- **12 Dec, late evening. "Reference transcript" across the site; "the record" only for the
+  Supreme Court** (Noah: "yes, I'd say where appropriate, the record should be changed to
+  reference transcript on the site. Don't rename the data columns."). This replaces the 14 Nov
+  house wording ("the record", not "what the speaker said") for the site's text. Text shown for
+  all four data sets together, or for CORAAL, EdAcc or Earnings-22, says "the reference
+  transcript" (once "the human reference transcript"; "the reference" in the admin page's short
+  labels). Text shown only for the Supreme Court keeps "the record". Text one template makes for
+  each data set in turn says "the record" on the Supreme Court's and "the reference transcript"
+  on the others. **The helper:** `name(corpus)` in `tools/reference_by.py`; a sentence in
+  `build_site.py` asks for it with the mark `{the_reference}` (filled by `for_corpus`), and each
+  data-set page gets it as `refName`. The same rule is written once more in JavaScript for the
+  whole-recording pages (`refName` in `tools/explorer_page/explorer.js`) and for the rater's
+  dashboard (`sourceName` in `tools/public_page/account.js`). **Kept as they are:** every data
+  column, CSV header, stratum name, saved answer, file name, folder name, id and key that says
+  "record" (`record`, `record_wrong`, `negation_record`, `against-the-record.csv`); the charts'
+  words, which say "the record" only on Supreme Court charts, so `final_visualizations.py` and
+  the `swap` lists were not touched; the law's sense of the word on the basics page ("the law
+  treats the transcript as the record"); and the judges' own sentences in the result files, which
+  some cards and tables quote. Changed: the home page's diagram ("The reference transcript") and
+  its two tidying statistics, the normalized-text hover note on every page, CORAAL's grammar
+  table, the restarts sentence on each data-set page, the "beside ..." fact on each data-set
+  page, a column note on the data page, the AI-use page, the whole-recording pages' key, legend
+  and labels, the rating pages' descriptions and dashboard, and five one-line file descriptions
+  the data page reads from `findings/README.md`, `findings/failures/edits/README.md`,
+  `findings/combine/README.md` and `findings/negation-errors/README.md`. Published 22:13 on 12 Dec, 0 failures from outside.
 
 ## Pages and layout
 
@@ -696,6 +756,120 @@ picking note now says the order comes from a machine-learning model trained on N
   The catch-all "Experiments and checks" bundle had grown from 86 tables (21.3 MB, 24 Nov) to
   213 (28.7 MB), past Cloudflare Pages' 25 MiB a file, and the public build stopped. *Where:*
   `GROUPS` in `tools/build_data.py`.
+- **12 Dec, late evening. Noah's own row-by-row ratings come off the data page** (Noah, 11 Dec,
+  about the public repository: "Leave my ratings out"). An audit of the data page found it was
+  still publishing them: `bundles()` in `tools/build_data.py` puts every CSV under `findings/`
+  into the downloadable tables unless `LEAVE_OUT` names it, and the 11 files that
+  `.claude/skills/publish-public/exclude.txt` keeps out of the public repository were not named.
+  They had been on the data page since each was added (between 15 Nov and 8 Dec): the severity
+  ratings (`severity/noah-100.csv`, `noah-100-phone.csv`), `context-judge/answers.csv`,
+  `human-value/answers-shared-noah.csv`, `whose-error/answers.csv`, the two
+  `error-kinds/.../listened.csv`, `audit/record-disputed-cards.csv`, `screening/labels.csv`,
+  `screening/rerate.csv` and `spots/listening.csv`. Fixed: `build_data.py` now reads the
+  `asr-capstone/findings/` lines of `exclude.txt` (`private_files()`) and leaves those files out,
+  so there is one list and the two cannot drift apart; the build stops if the list cannot be
+  read. The files themselves are unchanged, and the totals and agreement tables made from them
+  are still published. Published 22:13 on 12 Dec, 0 failures from outside. Older Cloudflare deployments were not deleted and
+  may still serve the old tables at their own preview addresses.
+- **12 Dec, night. The smaller tables in three tiers, and a keep-list** (Noah: "the website
+  exposes a lot of csvs, and I'm wondering if that's overkill. A lot of them seem to be internal
+  and for development and the end user would probably just be confused seeing them." Then, on
+  the audit's three counts: "you can have the 117 more prominent, the 201 for re-running analysis
+  somewhere else but still accessible, and then the rest don't need to be there."). The third tab
+  ("The smaller tables", was "The other tables") had 584 tables in 9 groups named after folders,
+  most with only a file name. Now:
+  - **Tier 1, 110 tables, shown first:** those that back a number, chart, card or claim on the
+    site, in 9 groups named for the page they back (error rates 21, how errors are counted 24,
+    the error searches 14, the example cards 5, the fact-checks 4, severity 9, audio 17, the
+    smoothing study 7, which words go wrong and engines combined 9), each with one line saying
+    what a row is.
+  - **Tier 2, 269 tables, "For re-running the analysis":** under tier 1, folded shut, in 11
+    groups. Results by recording, the judges' cases and answers, the hypothesis tests' tables.
+  - **Tier 3, 206 tables, not on the site:** pilots, the September seven-engine run folders,
+    superseded runs, samples and queues drawn for rating, dated rounds of the card and claim
+    checks, re-decode logs. One sentence on the page links to the public repository's
+    `findings/` folder, where they stay.
+  The audit's counts (117, 201, 277) came from a rule about file names; these come from each
+  folder's README. Most of the difference is `severity/`, `human-value/` and the two overnight
+  folders, which the rule called internal and which hold results (tier 2).
+  **A table is on the site only if the keep-list names it.** The list is
+  `tools/data_tables.csv`, one line per table: tier, group, path under `findings/`, description.
+  A new CSV under `findings/` that no line names stays off the site, and the build prints it
+  under "not sorted yet". To add a table: add a line with tier 1 or 2 and a group key from
+  `TIER_1` or `TIER_2` in `tools/build_data.py`, then `rebuild.py --from data`. The private
+  ratings stay guarded twice: a tier 1 or 2 line that matches a file in `exclude.txt` stops the
+  build. The 5,000-row cap is unchanged (two tier 1 tables are cut, `normalizer/spots.csv` and
+  `spots/spots.csv`, and the page says so). The two big tables and the files other pages link
+  to are untouched. The bundles went from 68.4 MB to 43.6 MB. The counts in the page's
+  sentences come from the build (`tables.json`). *Where:* `tools/data_tables.csv`;
+  `keep_list()`, `sort_tables()`, `write_tables()` in `tools/build_data.py`; `#panel-other` in
+  `tools/site_page/data.html`. Published 22:42 on 12 Dec, 0 failures from outside.
+  **Still open:** the old bundles `tables-experiments.json` and `tables-judge.json` are gone from
+  the deployment (a request with `?x=1` added answers 404), but at 22:44 Cloudflare's cache was
+  still answering the plain addresses with the old files (`CF-Cache-Status: HIT`,
+  `s-maxage=604800`, a week). The cached `tables-experiments.json` is the copy from before 22:13
+  and still holds five of Noah's ratings files. It should lapse by itself within a week of when
+  it was cached (about 19 Dec); clearing it sooner is done in the Cloudflare dashboard, by Noah.
+  (Closed at 22:59 the same night: next entry.)
+- **12 Dec, night. The two removed bundles' addresses now redirect; there was no week-long
+  header of ours to shorten** (asked "Want me to shorten that storage time for the site's data
+  files and republish?", Noah: "sure"). *What was set:* nothing in this project. `_headers`
+  never named `data/`, and the site's data files were and are served with Pages' default,
+  `Cache-Control: public, max-age=0, must-revalidate` (checked on `tables-rates.json`,
+  `errors.csv` and `stat-audio-hours.csv`): a changed file shows at once. *Why it was a week:*
+  the `public, s-maxage=604800` came from Cloudflare Pages itself. Pages keeps every file it
+  has served, in each data centre that served it, and goes on answering at the same address
+  for up to a week after a deployment drops the file, so that a page loaded before an update
+  can still fetch what it names. It marks those answers `CF-Cache-Status: HIT` and
+  `X-Robots-Tag: noindex`. No setting turns it off, so there was nothing to shorten.
+  *What it is now:* the two old addresses, `/data/tables-experiments.json` and
+  `/data/tables-judge.json`, answer `302` to the data page (`/data`) with a 20-byte body. Pages
+  looks at `_redirects` before any file, kept or not, so the redirect displaces the kept copy.
+  Before, at 22:53: `200`, `CF-Cache-Status: HIT`, `Age: 3399`, 19,954,940 bytes, naming all
+  five of Noah's ratings files. After, at 23:07 and again later: `302`, `Location: /data`, no
+  table contents. Caching of everything else is unchanged. **For any file taken off the site
+  that must stop answering at once, add its address to `GONE` in `tools/build_public.py`;** the
+  build stops if a file is published at a listed address, and `check_public.py` checks each
+  redirect locally and from outside. The two lines can go after 20 Dec. Not covered: older
+  deployments at their own preview addresses (not deleted), and anyone who downloaded the
+  bundle before 22:59. Checked from one place only (Cloudflare's Newark data centre); the
+  redirect is part of the deployment, so it should hold everywhere. *Where:* `GONE`,
+  `redirects_file()` in `tools/build_public.py`; `removed_files()` in `tools/check_public.py`;
+  `hosting/cloudflare-readiness.md`, section 5. Published 22:59 on 12 Dec, 0 failures from
+  outside.
+- **12 Dec, night. The per-second table is a release on GitHub, and the data page links to it**
+  (Noah: "Could we host the master files somewhere else, and just have links to them?" Then:
+  "The github release is fine for just the seconds table."). *Why not on the site:* Cloudflare
+  Pages takes 25 MiB a file, and the table is 114 MB as Parquet and 210 MB as gzipped CSV.
+  *What it is:* one row per second of the 730 recordings in the four data sets, 2,255,319 rows
+  and 217 columns: each engine's counts of correct, substituted, deleted and inserted words,
+  and the measurements of the audio in that second. Measurements only: no audio and no
+  transcript text. *Where it is:* release `data-seconds-2026-12-12` of the public repository
+  (`nono638/scotus-asr-capstone-public`), three files: `scotus-asr-seconds-2026-12.parquet`,
+  `scotus-asr-seconds-2026-12.csv.gz` and `COLUMNS.md`, which explains every column. **Noah
+  uploaded it himself through GitHub's web page,** because the GitHub command-line tool is not
+  installed on this laptop. *Licence:* CC BY-NC-SA 4.0 for the table as a whole, the strictest
+  of its sources' terms (CORAAL's), with the credits in the release notes. The release notes
+  follow the project's notes on two points: the Supreme Court's transcripts are "posted free, no
+  licence stated", and no source states a licence for the Earnings-22 audio. **The words table
+  was held back:** only the seconds table is published, and the site does not mention the other.
+  *On the page:* a fourth tab on the data page, "Every second (download)", after "The smaller
+  tables", so the first two tabs are as they were. It says what the table is and that it is too
+  large to show, links the Parquet file, the gzipped CSV and the column guide, and names the
+  licence with a link to the release page for the credits. **The facts are in one file,
+  `tools/seconds_release.json`:** the tag, the four addresses, the two sizes in bytes, the rows,
+  columns and recordings, and the licence, as read from the release on 12 Dec 2026; its note
+  says how to update it after a new release. The page prints the rows, columns and sizes from
+  it. The 730 recordings are counted from `findings/recordings.csv`, and the build stops if
+  that count and the file's differ. *Checks:* `check_page.py` and `check_public.py` open the
+  tab (on a phone too) and compare its links and numbers with the file; `check_public.py
+  --live` asks GitHub for each of the four addresses and expects 200, and the two sizes to
+  match. A missing file fails the check. GitHub refusing for a while (a rate limit, a server
+  error, no connection) only warns, because that says nothing about the page. *Where:*
+  `tools/seconds_release.json`; `seconds_release()` in `tools/build_data.py`; `#panel-seconds`
+  in `tools/site_page/data.html`; `check_seconds_release()` in `tools/check_public.py`. The
+  release notes are saved at `D:/scotus-corpus/experiments/audio-conditions/full/master/release/`.
+  Published 23:41 on 12 Dec, 0 failures from outside, the four GitHub addresses among the checks.
 
 ## Rating page and accounts
 
@@ -1541,6 +1715,10 @@ changed; `findings/audit/claims-2026-11-21-normalizer.csv`). This amends the 21 
   on 78% of Supreme Court arguments. Scored another way, 50%."; "A transcript's accuracy score depends on how
   the errors are counted."; "One accuracy score is not enough to judge a transcript." The cards and the four
   points under the headline are unchanged. It is longer, so `h1.long` in `front.html` is a little smaller and wider.
+- **12 Dec, evening. The headline says which accuracy: "A transcription accuracy score depends on how errors
+  are counted, and it does not say which errors matter."** Noah: "I think the main headline needs a bit more
+  clarifying, like transcription accuracy". Claude added the one word and changed nothing else, so the wording
+  he chose earlier in the day stands. *Where:* `tools/site_page/front.html`.
 - **12 Dec, later. Every chart looked at, and the faults fixed** (Noah: "look at the other 25 charts and fix
   any problems"). In `web/widget/plot.js`: the left margin fits the longest figure on the axis (chart 01's
   "300 hours" was cut off); names under the bars turn on their side when they would collide (chart 08); figures
@@ -1566,6 +1744,28 @@ changed; `findings/audit/claims-2026-11-21-normalizer.csv`). This amends the 21 
   - The negation card is the first on the Supreme Court page that is not the card just below the pair, and that
     Noah has not rated low. The line over them and the line under them are Claude's.
   - **Where:** `front()` in `tools/build_site.py` (`pair`, `"contrast"`); the check in `tools/check_page.py`.
+- **13 Dec. "Article I" replaces the "I'd heard" card** (Noah: "I recall seeing a card that showed its headline
+  error as replacing I had with I'd or perhaps vice versa. I don't find that error particularly interesting, and
+  I'd like to replace that card"). Offered four moments where all four engines are marked wrong for words that
+  were said (a Roman numeral, a statute's bracketed letters, "v." against "versus", "Mt." against "Mount"), he
+  chose the first, "with a writeup that this shows that we can't catch all formatting / normalizing errors in
+  ASR evaluation".
+  - **The card:** the court reporter wrote "Article I, Section 10"; Qwen3 and Nemotron wrote "Article One",
+    Whisper and Parakeet "Article 1" (Torres v. Texas Dept. of Public Safety, No. 20-603, 12:17 in). It is in
+    three places, as the old one was: under the home page's headline, and on the normalization and accuracy-bar
+    finding pages. The "I'd heard" card is on no page now.
+  - **What the write-up says, and why it is worded so** (Claude's words): OpenAI's rule counts this as an error
+    for all four engines; the site's own scoring does not, because `harmonise.py` reads a Roman numeral after
+    "Article", "Title", "Chapter" or "Part" as a number. So the card says the usual rule counts it, that ours
+    has a fix, and that ours still counts "Count II" against "Count 2" (scored with `normalize_tokens` on
+    13 Dec; "World War II" and "Section II" are charged too). The normalization finding's summary and its
+    "no rule can be neutral" paragraph are rewritten around that, and the line under the home page's pair says
+    our scoring "can't have a fix for every case like it".
+  - Picked from `findings/normalizer/spots.csv` (group "roman"), not in the blind listening sample, not checked
+    by ear. The card's top line reads "Counted as an error by OpenAI's rule" (Noah, 13 Dec: "make the label concise but correct"; it first read "Counted as an error", true of that rule and not of ours);
+    the first sentence under it says which rule.
+  - **Where:** `MOMENTS["article-one"]` in `tools/examples.py`; `front()` in `tools/build_site.py`; the
+    `normalization` and `accuracy-bar` entries in `tools/finding_pages.py`.
 - **12 Dec. The charts are drawn from data, not from pictures** (Noah: "I'd like it that clicking on a datapoint
   can take you to the right audio, and it has hover text telling you about the data point, and that filtering out
   data does rescale the visualization. And I'd like it to be implemented in a way that allows for future data to

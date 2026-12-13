@@ -224,13 +224,13 @@ PART_LABELS = {"test": "Test", "dev": "Dev", "ROC": "Rochester", "PRV": "Princev
 #: also folder names under findings/failures/, keep their old names.
 KINDS = [
     ("meaning", "Semantic errors",
-     "Substitutions that change the meaning. The engine writes something fluent that says something different from the record: a dropped “not”, a different number, another real word."),
+     "Substitutions that change the meaning. The engine writes something fluent that says something different from the reference transcript: a dropped “not”, a different number, another real word."),
     ("invented", "Insertions and hallucinations",
-     "Insertions: words written in a pause, where the voice detector hears no speech and the record has nothing. One is a hallucination only once a listen confirms nothing was said there."),
+     "Insertions: words written in a pause, where the voice detector hears no speech and the reference transcript has nothing. One is a hallucination only once a listen confirms nothing was said there."),
     ("edits", "Non-verbatim transcription",
      "The engine standardizes the speech instead of writing it word for word: restarts deleted, and on CORAAL the grammar of African American Language written as standard English."),
     ("skips", "Deletions",
-     "A run of deletions: a stretch of the record from one speaker left out. At least one other engine wrote it, and the voice detector hears speech there."),
+     "A run of deletions: a stretch of the reference transcript from one speaker left out. At least one other engine wrote it, and the voice detector hears speech there."),
 ]
 KIND_TITLE = {k: t for k, t, _ in KINDS}
 
@@ -542,8 +542,8 @@ def dialect_rates(corpus: str) -> dict | None:
             continue
         rows.append({"feature": label, "n": int(got.in_record.max()),
                      **{e: float(got.loc[e, "standardised_pct"]) for e in engines if e in got.index}})
-    return {"intro": "Where the record keeps a feature of African American Language grammar, how often each engine standardized it (wrote it as standard English), in percent. The rest of the time it kept it, or misheard the words altogether.",
-            "columns": [{"key": "feature", "label": "In the record"},
+    return {"intro": "Where the reference transcript keeps a feature of African American Language grammar, how often each engine standardized it (wrote it as standard English), in percent. The rest of the time it kept it, or misheard the words altogether.",
+            "columns": [{"key": "feature", "label": "In the reference transcript"},
                         {"key": "n", "label": "Times", "num": True}]
                        + [{"key": e, "label": f"{e} standardized", "num": True, "digits": 0} for e in engines],
             "rows": rows, "sort": None}
@@ -933,7 +933,7 @@ SECTIONS = [
      "recording in one pass or in joined pieces, and each card says what the engine wrote when given its minute alone."),
     ("edits", "Non-verbatim transcription",
      "Where the human transcript keeps the speech word for word, the engine tidies it: {restart_engine} writes "
-     "{stat:restarts-once-{c}:ten} of the record's restarts only once.",
+     "{stat:restarts-once-{c}:ten} of {the_reference}'s restarts only once.",
      "Restarts and fillers get deleted. On CORAAL, the grammar of African American Language gets rewritten as standard "
      "English (Heuser et al. 2024).",
      ""),
@@ -953,6 +953,8 @@ def for_corpus(text: str, corpus: str) -> str:
     """A section's sentence with this data set's statistics named in it."""
     if "{restart_engine}" in text:
         text = text.replace("{restart_engine}", site_stats.get(f"restarts-once-{corpus}").engine)
+    # "the record" on the Supreme Court's page, "the reference transcript" on the others (12 Dec 2026).
+    text = text.replace("{the_reference}", reference_by.name(corpus))
     return text.replace("-{c}", f"-{corpus}")
 
 
@@ -1048,8 +1050,10 @@ JUDGE_NOTE = [
     "speaker was saying: money, a legal point or what happened to someone, before small talk. It judged the "
     "subject, never how casually something was said.",
     "A spot where nothing is at stake never becomes a card. Within a section, the order comes from a "
-    "machine-learning model trained on the author's ratings, by ear, of {stat:card-model-rated} error spots: four "
-    "fitted models whose rankings are averaged. A card the author has rated moves up or down with that rating. "
+    "machine-learning model trained on the author's interest screening, by ear, of {stat:card-model-rated} error "
+    "spots: four fitted models whose rankings are averaged. The author marked each spot from 1 to 5 for how "
+    "interesting it would be to show. That screening only picks and orders the cards; it is not a rating of how "
+    "serious an error is. A card the author has screened moves up or down with that mark. "
     "The author has listened to many of these cards; each says whether it has been checked by ear.",
     "A card is shown only when more than half of the other engines wrote what the human transcript has. Where most "
     "engines agree against it, the human may be the one who slipped, and we have not analysed those cases yet.",
@@ -1306,8 +1310,8 @@ def card_notes(r) -> list[str]:
 NOT_CARDS = [
     ("EDACC-C18", "Qwen3", 112.5, "the last words of the read-aloud passage, said a few seconds earlier; its word times "
                                   "are spread evenly (findings/failures/invented/README.md)"),
-    ("ATL_se0_ag1_f_01_1", "Parakeet", 1522.72, "shown as added in a pause, but it replaces the record's \"I don't be\""),
-    ("DTA_se1_ag1_f_01_1", "Parakeet", 1481.84, "shown as added in a pause, but it replaces the record's \"There are lots of ways\""),
+    ("ATL_se0_ag1_f_01_1", "Parakeet", 1522.72, "shown as added in a pause, but it replaces the reference transcript's \"I don't be\""),
+    ("DTA_se1_ag1_f_01_1", "Parakeet", 1481.84, "shown as added in a pause, but it replaces the reference transcript's \"There are lots of ways\""),
 ]
 
 
@@ -2025,13 +2029,13 @@ def front(pages: dict, built: dict, moments: dict | None = None) -> dict:
         pick = (weighty or rest or [None])[0]
         if pick:
             opposite.append(pick | {"weighty": bool(weighty)})
-    # The pair under the headline: the "I'd heard" moment, and a Supreme Court negation error that is
+    # The pair under the headline: the "Article I" moment (until 13 Dec 2026 "I'd heard"), and a Supreme Court negation error that is
     # not the card just below it (the first headliner).
     first = next((h for h in opposite if h.get("clip")), None)
     spot = lambda c: (c["corpus"], c["recording"], c["start"])
     reversal = next((c for k in pages["scotus"]["failures"] if k["kind"] == "opposite" for c in k["cards"]
                      if c.get("clip") and RATING_SHIFT.get(c.get("rating", ""), 0) >= 0 and (first is None or spot(c) != spot(first))), None)
-    pair = [c for c in ((moments or {}).get("id-heard"), reversal) if c]
+    pair = [c for c in ((moments or {}).get("article-one"), reversal) if c]
     # The "How these were picked" stakes line, true of the cards actually shown.
     shown_sets = [c for c in opposite if c is not next((h for h in opposite if h.get("clip")), None)]
     light = [DATASETS[c["corpus"]]["name"] for c in shown_sets if not c["weighty"]]
@@ -2082,7 +2086,8 @@ def front(pages: dict, built: dict, moments: dict | None = None) -> dict:
         "contrast": {
             "intro": "A score counts wrong words. It can't say which of them matter. Two real examples:",
             "cards": pair,
-            "after": "In the first, all four engines are marked wrong for writing “I'd heard” where the court reporter wrote “I had heard”. "
+            "after": "In the first, the usual scoring rule marks all four engines wrong for writing “Article One” or “Article 1” where the court reporter wrote “Article I”. "
+                     "Our scoring has a fix for that one, and it can't have a fix for every case like it. "
                      "In the second, an engine gets nearly every word right and the sentence says the opposite of what was said. "
                      "These two were picked to be clear, not drawn at random.",
             "links": [{"file": "finding-normalization.html", "text": "How the scoring rule shapes the number"},
@@ -2300,6 +2305,7 @@ def main() -> int:
         serious = serious_cards(corpus, wrong) if has_audio else None
         data = {
             "built": built["date"], "pages": built["pages"], "file": spec["file"], "corpus": corpus,
+            "refName": reference_by.name(corpus),   # "the record" or "the reference transcript"
             "name": spec["name"], "title": spec["title"], "lede": spec["lede"], "ledeMore": spec.get("ledeMore", []),
             "facts": facts, "source": SOURCES[corpus],
             "big": {"rates": chart_rates(corpus), "classes": class_rates(corpus),
@@ -2413,7 +2419,7 @@ def main() -> int:
         # The numbers in the page's sentences (rows not counted, Play buttons, clip length),
         # worked out from errors.csv and row-clips.json (claims fact-check, 14 Nov 2026).
         **build_data.page_data(),
-        "tables": json.loads(tables.read_text(encoding="utf-8")) if tables.exists() else []}), encoding="utf-8")
+        "tables": json.loads(tables.read_text(encoding="utf-8")) if tables.exists() else {}}), encoding="utf-8")
     clips = sorted((SITE / "clips" / "failures").rglob("*.mp3"))
     print(f"site/index.html: {len(page) / 1e6:.2f} MB; {len(clips)} card clips, "
           f"{sum(p.stat().st_size for p in clips) / 1e6:.1f} MB")

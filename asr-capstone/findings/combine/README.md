@@ -35,6 +35,13 @@ beforehand as worth the complexity. A 4-level decision tree ties with the table.
 itself makes 5.0% fewer errors than Qwen3 alone on that term. Tool:
 `tools/combine_model.py`; notebook: `combine-14-learned-model.ipynb`, with the tree drawn.
 
+**The same model with the audio measurements added (hypothesis 16, 13 Dec 2026;
+`findings/combine-audio/`).** Noah asked whether a model that also sees the audio quality
+would choose better. Two models were rebuilt by hypothesis 14's recipe, one with 28 audio
+values added, and tested once on October Terms 2016 and 2018 together (135 arguments): 3.864
+errors per 100 words without the audio, 3.866 with it; 0.05% more errors [0.32% more, 0.20%
+fewer], p 0.70. No gain shown. Tool: `tools/combine_audio.py`.
+
 ## Notebooks (`notebooks/`, each reads only this folder)
 
 - `combine-8-trust-rule.ipynb` (with 8a, the ceiling)
@@ -54,7 +61,7 @@ itself makes 5.0% fewer errors than Qwen3 alone on that term. Tool:
 
 | File | What |
 |---|---|
-| `patterns-explore.csv` | explore half only: per recording and pattern, how often each group matched the record |
+| `patterns-explore.csv` | explore half only: per recording and pattern, how often each group matched the reference transcript |
 | `table-<data set>.csv` | the trust table: per pattern, which group to take, and why |
 | `lines.csv` | hypothesis 9's line per data set (flag "any"), and 9b's (flag "two"), from the explore half |
 | `recordings-<half>.csv` | per recording: errors of Qwen3, the combination, the plain vote and the ceiling; the flags' words, gaps and errors |

@@ -166,11 +166,11 @@ const SC = { items: [], at: 0 };
 const SC_NAMES = { coraal: "CORAAL", edacc: "EdAcc", scotus: "Supreme Court" };
 const SC_SIGNAL = {
   dialect_edit: "dialect edit found", feature_lost: "Sonnet: an AAE feature was lost",
-  smoothed: "Sonnet: smoothed into fluent text", llm_smooth: "Parakeet matches the record, a speech-LLM engine doesn't",
+  smoothed: "Sonnet: smoothed into fluent text", llm_smooth: "Parakeet matches the reference, a speech-LLM engine doesn't",
   words_added: "words added", negation: "negation flip or contradiction", far_meaning: "large meaning distance",
   embed_vs_judge: "embedding and Sonnet disagree", engines_split: "all four engines differ",
-  meaning_changed: "Sonnet: meaning changed", all_against: "all engines agree against the record",
-  doubt: "Sonnet doubts the record", repair: "Sonnet's repair pass: record looks wrong",
+  meaning_changed: "Sonnet: meaning changed", all_against: "all engines agree against the reference",
+  doubt: "Sonnet doubts the reference", repair: "Sonnet's repair pass: reference looks wrong",
   record_wrong_cause: "Sonnet's cause: reference wrong", judges_disagree: "Sonnet and Qwen disagree",
   number_or_name: "a number or a name", short_word: "a short common word" };
 const scClock = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;

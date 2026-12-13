@@ -1,16 +1,16 @@
 id,corpus,recording,engine,kind,start,title,first_shown,last_shown
-scotus-001,scotus,09-1233,Whisper,meaning,4339.30,The court reporter wrote “wouldn't”; Whisper wrote “would”,2026-11-18,2026-12-12
-scotus-002,scotus,16-1495,Qwen3,meaning,221.60,The court reporter wrote “can't”; Qwen3 wrote “can”,2026-11-18,2026-12-12
-scotus-003,scotus,09-1272,Parakeet,meaning,820.24,The court reporter wrote “can't just”; Parakeet wrote “can”,2026-11-18,2026-12-12
+scotus-001,scotus,09-1233,Whisper,meaning,4339.30,The court reporter wrote “wouldn't”; Whisper wrote “would”,2026-11-18,2026-12-13
+scotus-002,scotus,16-1495,Qwen3,meaning,221.60,The court reporter wrote “can't”; Qwen3 wrote “can”,2026-11-18,2026-12-13
+scotus-003,scotus,09-1272,Parakeet,meaning,820.24,The court reporter wrote “can't just”; Parakeet wrote “can”,2026-11-18,2026-12-13
 scotus-004,scotus,21-588,Qwen3,meaning,907.36,Qwen3 substituted “can” for “can't”,2026-11-18,2026-11-20
-scotus-005,scotus,24-1063,Parakeet,meaning,1958.64,The court reporter wrote “can't”; Parakeet wrote “can”,2026-11-18,2026-12-12
+scotus-005,scotus,24-1063,Parakeet,meaning,1958.64,The court reporter wrote “can't”; Parakeet wrote “can”,2026-11-18,2026-12-13
 scotus-006,scotus,09-525,Qwen3,meaning,3475.84,Qwen3 substituted “can” for “can't”,2026-11-18,2026-11-19
 scotus-007,scotus,25-466,Qwen3,meaning,237.20,Qwen3 substituted “isn't” for “is an”,2026-11-18,2026-11-19
 scotus-008,scotus,16-1140,Parakeet,meaning,1020.08,Parakeet substituted “they're not” for “they give”,2026-11-18,2026-11-19
 scotus-009,scotus,17-530,Whisper,meaning,2113.44,Whisper substituted “can't” for “can it”,2026-11-18,2026-11-19
 scotus-010,scotus,16-1220,Parakeet,meaning,1423.60,"Parakeet substituted “irrelevant,” for “relevant”",2026-11-18,2026-11-19
 scotus-011,scotus,10-277,Whisper,meaning,2354.26,Whisper substituted “inappropriate” for “appropriate”,2026-11-18,2026-11-19
-scotus-012,scotus,08-1314,Whisper,meaning,2059.12,The court reporter wrote “always”; Whisper wrote “only”,2026-11-18,2026-12-12
+scotus-012,scotus,08-1314,Whisper,meaning,2059.12,The court reporter wrote “always”; Whisper wrote “only”,2026-11-18,2026-12-13
 scotus-013,scotus,20-843,Parakeet,meaning,1993.84,Parakeet substituted “95” for “955”,2026-11-18,2026-11-19
 scotus-014,scotus,24-1238,Qwen3,meaning,1607.49,Qwen3 substituted “interstate” for “intrastate”,2026-11-18,2026-11-19
 scotus-015,scotus,24-935,Qwen3,meaning,2278.16,Qwen3 substituted “interstate” for “intrastate”,2026-11-18,2026-11-20
@@ -18,9 +18,9 @@ scotus-016,scotus,20-1530,Parakeet,meaning,329.04,Parakeet substituted “11” 
 scotus-017,scotus,25-95,Whisper,meaning,3386.80,"Whisper substituted “you know,” for “don't”",2026-11-18,2026-11-20
 scotus-018,scotus,10-6,Nemotron,meaning,3229.76,Nemotron substituted “didn't occur.” for “is affirmed.”,2026-11-18,2026-11-19
 scotus-019,scotus,10-10,Whisper,meaning,2408.44,Whisper substituted “obey” for “evade”,2026-11-18,2026-11-19
-scotus-020,scotus,24-758,Parakeet,invented,3164.40,"Parakeet wrote “of the question?” in a pause, where the court reporter wrote nothing",2026-11-18,2026-12-12
-scotus-021,scotus,16-1435,Parakeet,invented,3277.28,"Parakeet wrote “to be a question?” in a pause, where the court reporter wrote nothing",2026-11-18,2026-12-12
-scotus-022,scotus,20-1114,Parakeet,invented,2321.60,"Parakeet wrote “the United States.” in a pause, where the court reporter wrote nothing",2026-11-18,2026-12-12
+scotus-020,scotus,24-758,Parakeet,invented,3164.40,"Parakeet wrote “of the question?” in a pause, where the court reporter wrote nothing",2026-11-18,2026-12-13
+scotus-021,scotus,16-1435,Parakeet,invented,3277.28,"Parakeet wrote “to be a question?” in a pause, where the court reporter wrote nothing",2026-11-18,2026-12-13
+scotus-022,scotus,20-1114,Parakeet,invented,2321.60,"Parakeet wrote “the United States.” in a pause, where the court reporter wrote nothing",2026-11-18,2026-12-13
 scotus-023,scotus,21-511,Parakeet,invented,1214.16,"Parakeet wrote “Trevor Burrus” in a pause, where the court reporter wrote nothing",2026-11-18,2026-12-06
 edacc-001,edacc,EDACC-C04,Canary,meaning,559.04,Canary deleted “DON'T”,2026-11-18,2026-11-19
 edacc-002,edacc,EDACC-C11,Parakeet,meaning,397.60,Parakeet substituted “hadn't” for “HAD”,2026-11-18,2026-11-19
@@ -29,20 +29,20 @@ edacc-004,edacc,EDACC-C55,Whisper,meaning,1263.98,Whisper substituted “can't�
 edacc-005,edacc,EDACC-C41,Nemotron,meaning,1099.12,Nemotron inserted “not”,2026-11-18,2026-11-19
 edacc-006,edacc,EDACC-C60,Granite,meaning,1292.80,Granite substituted “he didn't do” for “HE'S INTO”,2026-11-18,2026-11-18
 edacc-007,edacc,EDACC-C45,Qwen3,meaning,1638.80,The transcriber wrote “CAN”; Qwen3 wrote “can't”,2026-11-18,2026-11-22
-edacc-008,edacc,EDACC-C63,Whisper,meaning,111.38,The transcriber wrote “SHOULD”; Whisper wrote “shouldn't”,2026-11-18,2026-12-12
-edacc-009,edacc,EDACC-C35_P1,Canary,meaning,512.08,The transcriber wrote “CAN'T”; Canary wrote “can”,2026-11-18,2026-12-12
-edacc-010,edacc,EDACC-C13,Canary,meaning,990.64,The transcriber wrote “NOW”; Canary wrote “not”,2026-11-18,2026-12-12
-edacc-011,edacc,EDACC-C50,Qwen3,meaning,1278.88,The transcriber wrote “DON'T”; Qwen3 wrote nothing there,2026-11-18,2026-12-12
-edacc-012,edacc,EDACC-C09,Granite,meaning,737.04,The transcriber wrote “DIDN'T”; Granite wrote nothing there,2026-11-18,2026-12-12
-edacc-013,edacc,EDACC-C53,Qwen3,meaning,410.72,The transcriber wrote “SAW”; Qwen3 wrote “thought”,2026-11-18,2026-12-12
+edacc-008,edacc,EDACC-C63,Whisper,meaning,111.38,The transcriber wrote “SHOULD”; Whisper wrote “shouldn't”,2026-11-18,2026-12-13
+edacc-009,edacc,EDACC-C35_P1,Canary,meaning,512.08,The transcriber wrote “CAN'T”; Canary wrote “can”,2026-11-18,2026-12-13
+edacc-010,edacc,EDACC-C13,Canary,meaning,990.64,The transcriber wrote “NOW”; Canary wrote “not”,2026-11-18,2026-12-13
+edacc-011,edacc,EDACC-C50,Qwen3,meaning,1278.88,The transcriber wrote “DON'T”; Qwen3 wrote nothing there,2026-11-18,2026-12-13
+edacc-012,edacc,EDACC-C09,Granite,meaning,737.04,The transcriber wrote “DIDN'T”; Granite wrote nothing there,2026-11-18,2026-12-13
+edacc-013,edacc,EDACC-C53,Qwen3,meaning,410.72,The transcriber wrote “SAW”; Qwen3 wrote “thought”,2026-11-18,2026-12-13
 edacc-014,edacc,EDACC-C35_P3,Granite,meaning,1658.48,Granite substituted “wasn't.” for “WORSENED”,2026-11-18,2026-11-19
 edacc-015,edacc,EDACC-C38_P2,Nemotron,meaning,1976.36,Nemotron substituted “not sure. We” for “MY PARENTS THEY”,2026-11-18,2026-11-18
-edacc-016,edacc,EDACC-C61,Canary,meaning,1535.68,The transcriber wrote “QUARTER TO ELEVEN”; Canary wrote “11:45”,2026-11-18,2026-12-12
+edacc-016,edacc,EDACC-C61,Canary,meaning,1535.68,The transcriber wrote “QUARTER TO ELEVEN”; Canary wrote “11:45”,2026-11-18,2026-12-13
 edacc-017,edacc,EDACC-C28,Granite,meaning,216.00,Granite substituted “3D.” for “TWO D”,2026-11-18,2026-11-19
-edacc-018,edacc,EDACC-C30,Parakeet,meaning,972.40,"The transcriber wrote “AN OTTER”; Parakeet wrote “another,”",2026-11-18,2026-12-12
+edacc-018,edacc,EDACC-C30,Parakeet,meaning,972.40,"The transcriber wrote “AN OTTER”; Parakeet wrote “another,”",2026-11-18,2026-12-13
 edacc-019,edacc,EDACC-C31_P2,Qwen3,meaning,1578.24,The transcriber wrote “KILL”; Qwen3 wrote “cure”,2026-11-18,2026-12-11
 edacc-020,edacc,EDACC-C38_P1,Parakeet,meaning,592.96,The transcriber wrote “LOST”; Parakeet wrote “laughed.”,2026-11-18,2026-11-23
-coraal-001,coraal,PRV_se0_ag3_f_03_1,Qwen3,meaning,386.64,The research assistant wrote “can't”; Qwen3 wrote “can”,2026-11-18,2026-12-12
+coraal-001,coraal,PRV_se0_ag3_f_03_1,Qwen3,meaning,386.64,The research assistant wrote “can't”; Qwen3 wrote “can”,2026-11-18,2026-12-13
 coraal-002,coraal,DCB_se1_ag4_m_02_1,Parakeet,meaning,818.24,Parakeet substituted “didn't” for “just”,2026-11-18,2026-11-19
 coraal-003,coraal,DCB_se1_ag4_m_01_1,Whisper,meaning,1205.68,Whisper substituted “didn't” for “then they”,2026-11-18,2026-11-19
 coraal-004,coraal,DTA_se2_ag4_f_02_1,Qwen3,meaning,2837.04,Qwen3 substituted “hasn't” for “had him”,2026-11-18,2026-11-19
@@ -51,80 +51,80 @@ coraal-006,coraal,DCA_se1_ag3_m_01_1,Whisper,meaning,1460.54,Whisper substituted
 coraal-007,coraal,LES_se0_ag2_f_01_1,Whisper,meaning,1216.62,Whisper substituted “didn't come” for “came”,2026-11-18,2026-11-19
 coraal-008,coraal,VLD_se0_ag3_m_01_2,Qwen3,meaning,1536.24,Qwen3 substituted “don't” for “done”,2026-11-18,2026-11-19
 coraal-009,coraal,DCA_se1_ag1_m_04_1,Qwen3,meaning,1821.84,Qwen3 substituted “didn't” for “then it”,2026-11-18,2026-11-19
-coraal-010,coraal,ROC_se0_ag1_f_02_1,Qwen3,meaning,2168.93,The research assistant wrote “don't”; Qwen3 wrote nothing there,2026-11-18,2026-12-12
-coraal-011,coraal,DCB_se1_ag1_f_02_1,Whisper,meaning,1834.24,The research assistant wrote “haven't”; Whisper wrote “have”,2026-11-18,2026-12-12
+coraal-010,coraal,ROC_se0_ag1_f_02_1,Qwen3,meaning,2168.93,The research assistant wrote “don't”; Qwen3 wrote nothing there,2026-11-18,2026-12-13
+coraal-011,coraal,DCB_se1_ag1_f_02_1,Whisper,meaning,1834.24,The research assistant wrote “haven't”; Whisper wrote “have”,2026-11-18,2026-12-13
 coraal-012,coraal,PRV_se0_ag2_f_01_1,Parakeet,meaning,349.44,Parakeet substituted “had” for “didn't have”,2026-11-18,2026-11-20
 coraal-013,coraal,DCA_se2_ag3_m_01_1,Qwen3,meaning,1279.52,Qwen3 substituted “person” for “pistol”,2026-11-18,2026-11-19
 coraal-014,coraal,LES_se0_ag4_f_01_2,Nemotron,meaning,2169.90,"Nemotron substituted “2090,” for “twenty-nine thousand,”",2026-11-18,2026-11-19
-coraal-015,coraal,LES_se0_ag2_f_01_2,Parakeet,meaning,1068.88,The research assistant wrote “forty-five”; Parakeet wrote “five”,2026-11-18,2026-12-12
-coraal-016,coraal,DCA_se1_ag1_m_08_1,Qwen3,meaning,327.76,The research assistant wrote “care.”; Qwen3 wrote “kill.”,2026-11-18,2026-12-12
+coraal-015,coraal,LES_se0_ag2_f_01_2,Parakeet,meaning,1068.88,The research assistant wrote “forty-five”; Parakeet wrote “five”,2026-11-18,2026-12-13
+coraal-016,coraal,DCA_se1_ag1_m_08_1,Qwen3,meaning,327.76,The research assistant wrote “care.”; Qwen3 wrote “kill.”,2026-11-18,2026-12-13
 coraal-017,coraal,DTA_se3_ag4_f_01_1,Whisper,meaning,2138.08,Whisper substituted “was shouting.” for “had shot him.”,2026-11-18,2026-11-19
 coraal-018,coraal,DCA_se3_ag3_f_01_1,Whisper,meaning,1163.04,Whisper substituted “cheat” for “treat”,2026-11-18,2026-11-19
 coraal-019,coraal,DCB_se2_ag4_m_01_1,Qwen3,meaning,454.80,The research assistant wrote “kill you”; Qwen3 wrote “keep”,2026-11-18,2026-12-08
-coraal-020,coraal,PRV_se0_ag2_f_02_2,Parakeet,meaning,58.08,The research assistant wrote “lived”; Parakeet wrote “left”,2026-11-18,2026-12-12
-coraal-021,coraal,PRV_se0_ag1_f_01_1,Qwen3,meaning,680.96,The research assistant wrote “feet.”; Qwen3 wrote “face.”,2026-11-18,2026-12-12
+coraal-020,coraal,PRV_se0_ag2_f_02_2,Parakeet,meaning,58.08,The research assistant wrote “lived”; Parakeet wrote “left”,2026-11-18,2026-12-13
+coraal-021,coraal,PRV_se0_ag1_f_01_1,Qwen3,meaning,680.96,The research assistant wrote “feet.”; Qwen3 wrote “face.”,2026-11-18,2026-12-13
 coraal-022,coraal,DTA_se2_ag4_m_01_1,Parakeet,meaning,1955.60,Parakeet substituted “alcohol.” for “agriculture.”,2026-11-18,2026-11-19
-coraal-023,coraal,ATL_se0_ag1_m_01_1,Parakeet,invented,962.72,"Parakeet wrote “my girl been through summer.” in a pause, where the research assistant wrote nothing",2026-11-18,2026-12-12
+coraal-023,coraal,ATL_se0_ag1_m_01_1,Parakeet,invented,962.72,"Parakeet wrote “my girl been through summer.” in a pause, where the research assistant wrote nothing",2026-11-18,2026-12-13
 coraal-024,coraal,PRV_se0_ag3_f_02_2,Parakeet,invented,49.28,Parakeet inserted “that's the case.” in a pause,2026-11-18,2026-11-20
-coraal-025,coraal,DTA_se3_ag1_m_02_1,Parakeet,invented,1826.40,"Parakeet wrote “to New York?” in a pause, where the research assistant wrote nothing",2026-11-18,2026-12-12
-coraal-026,coraal,DTA_se1_ag3_m_01_1,Nemotron,edits,486.64,The research assistant wrote “wasn't no”; Nemotron wrote “no infection”,2026-11-18,2026-12-12
+coraal-025,coraal,DTA_se3_ag1_m_02_1,Parakeet,invented,1826.40,"Parakeet wrote “to New York?” in a pause, where the research assistant wrote nothing",2026-11-18,2026-12-13
+coraal-026,coraal,DTA_se1_ag3_m_01_1,Nemotron,edits,486.64,The research assistant wrote “wasn't no”; Nemotron wrote “no infection”,2026-11-18,2026-12-13
 coraal-027,coraal,PRV_se0_ag2_m_01_1,Parakeet,edits,2635.44,Parakeet standardized “she help” to “she helped”,2026-11-18,2026-11-20
-coraal-028,coraal,PRV_se0_ag2_m_02_1,Parakeet,edits,1199.04,The research assistant wrote “we was”; Parakeet wrote “we were”,2026-11-18,2026-12-12
+coraal-028,coraal,PRV_se0_ag2_m_02_1,Parakeet,edits,1199.04,The research assistant wrote “we was”; Parakeet wrote “we were”,2026-11-18,2026-12-13
 coraal-029,coraal,PRV_se0_ag1_m_01_1,Whisper,edits,103.14,Whisper standardized “It's” to “there's”,2026-11-18,2026-11-20
 coraal-030,coraal,DCB_se2_ag4_f_05_1,Nemotron,edits,3411.84,Nemotron standardized “We gonna” to “We're gonna”,2026-11-18,2026-11-19
 coraal-031,coraal,DCB_se3_ag3_f_02_1,Parakeet,edits,297.84,Parakeet deleted “ain't”,2026-11-18,2026-11-20
 coraal-032,coraal,DCB_se1_ag3_m_02_1,Qwen3,edits,1050.88,Qwen3 deleted “ain't”,2026-11-18,2026-11-19
-coraal-033,coraal,ROC_se0_ag1_m_02_1,Whisper,edits,45.50,The research assistant wrote “we be”; Whisper wrote “we'd be”,2026-11-18,2026-12-12
+coraal-033,coraal,ROC_se0_ag1_m_02_1,Whisper,edits,45.50,The research assistant wrote “we be”; Whisper wrote “we'd be”,2026-11-18,2026-12-13
 coraal-034,coraal,DCB_se1_ag1_f_01_1,Whisper,edits,218.36,Whisper standardized “I be” to “I've been”,2026-11-18,2026-11-20
-edacc-021,edacc,EDACC-C29_P2,Parakeet,meaning,96.64,The transcriber wrote “DIDN'T”; Parakeet wrote “did”,2026-11-19,2026-12-12
-scotus-024,scotus,09-400,Qwen3,meaning,862.32,The court reporter wrote “not”; Qwen3 wrote nothing there,2026-11-20,2026-12-12
-scotus-025,scotus,16-1067,Nemotron,meaning,3058.76,The court reporter wrote “aren't”; Nemotron wrote “are”,2026-11-20,2026-12-12
-scotus-026,scotus,20-603,Nemotron,meaning,878.56,The court reporter wrote “can't”; Nemotron wrote “can”,2026-11-20,2026-12-12
+edacc-021,edacc,EDACC-C29_P2,Parakeet,meaning,96.64,The transcriber wrote “DIDN'T”; Parakeet wrote “did”,2026-11-19,2026-12-13
+scotus-024,scotus,09-400,Qwen3,meaning,862.32,The court reporter wrote “not”; Qwen3 wrote nothing there,2026-11-20,2026-12-13
+scotus-025,scotus,16-1067,Nemotron,meaning,3058.76,The court reporter wrote “aren't”; Nemotron wrote “are”,2026-11-20,2026-12-13
+scotus-026,scotus,20-603,Nemotron,meaning,878.56,The court reporter wrote “can't”; Nemotron wrote “can”,2026-11-20,2026-12-13
 scotus-027,scotus,21A244,Whisper,meaning,2027.40,Whisper substituted “isn't” for “is”,2026-11-20,2026-11-20
 scotus-028,scotus,24-872,Parakeet,meaning,548.56,Parakeet substituted “was an” for “wasn't”,2026-11-20,2026-11-20
 scotus-029,scotus,25-365,Qwen3,meaning,1511.28,Qwen3 substituted “can't” for “can”,2026-11-20,2026-11-20
-scotus-030,scotus,09-1403,Whisper,meaning,525.56,"The court reporter wrote “can't”; Whisper wrote “can,”",2026-11-20,2026-12-12
+scotus-030,scotus,09-1403,Whisper,meaning,525.56,"The court reporter wrote “can't”; Whisper wrote “can,”",2026-11-20,2026-12-13
 scotus-031,scotus,20-807,Qwen3,meaning,4870.88,The court reporter wrote “intrastate”; Qwen3 wrote “interstate”,2026-11-20,2026-11-22
 scotus-032,scotus,16-1454,Nemotron,meaning,309.66,The court reporter wrote “interbrand”; Nemotron wrote “intra”,2026-11-20,2026-11-21
-scotus-033,scotus,16-285,Parakeet,meaning,1211.52,The court reporter wrote “concerted”; Parakeet wrote “conservative”,2026-11-20,2026-12-12
-scotus-034,scotus,10-277,Nemotron,meaning,3578.40,"The court reporter wrote “thrived.”; Nemotron wrote “were fired,”",2026-11-20,2026-12-12
-scotus-035,scotus,20-1088,Whisper,meaning,5819.48,The court reporter wrote “a tax”; Whisper wrote “attacks”,2026-11-20,2026-12-12
+scotus-033,scotus,16-285,Parakeet,meaning,1211.52,The court reporter wrote “concerted”; Parakeet wrote “conservative”,2026-11-20,2026-12-13
+scotus-034,scotus,10-277,Nemotron,meaning,3578.40,"The court reporter wrote “thrived.”; Nemotron wrote “were fired,”",2026-11-20,2026-12-13
+scotus-035,scotus,20-1088,Whisper,meaning,5819.48,The court reporter wrote “a tax”; Whisper wrote “attacks”,2026-11-20,2026-12-13
 scotus-036,scotus,25-466,Nemotron,meaning,3156.76,"The court reporter wrote “""disgorgement""”; Nemotron wrote “discouragement”",2026-11-20,2026-11-23
-scotus-037,scotus,10-179,Parakeet,meaning,794.80,The court reporter wrote “core”; Parakeet wrote “court”,2026-11-20,2026-12-12
+scotus-037,scotus,10-179,Parakeet,meaning,794.80,The court reporter wrote “core”; Parakeet wrote “court”,2026-11-20,2026-12-13
 edacc-022,edacc,EDACC-C20,Granite,meaning,1485.60,Granite substituted “can” for “CAN'T”,2026-11-20,2026-11-20
 edacc-023,edacc,EDACC-C59,Granite,meaning,1909.76,Granite substituted “will not” for “WANNA”,2026-11-20,2026-11-20
 edacc-024,edacc,EDACC-C05_P0,Parakeet,meaning,1111.84,Parakeet substituted “can” for “CAN'T”,2026-11-20,2026-11-20
-edacc-025,edacc,EDACC-C55,Whisper,meaning,273.12,The transcriber wrote “MUSLIM”; Whisper wrote “missing”,2026-11-20,2026-12-12
-edacc-026,edacc,EDACC-C18,Nemotron,meaning,801.92,The transcriber wrote “FIFTEEN”; Nemotron wrote “fifty”,2026-11-20,2026-12-12
-edacc-027,edacc,EDACC-C06,Granite,meaning,740.00,The transcriber wrote “ARE NOT”; Granite wrote “adult”,2026-11-20,2026-12-12
-edacc-028,edacc,EDACC-C48,Granite,meaning,409.92,The transcriber wrote “NINE BUT”; Granite wrote “10.”,2026-11-20,2026-12-12
+edacc-025,edacc,EDACC-C55,Whisper,meaning,273.12,The transcriber wrote “MUSLIM”; Whisper wrote “missing”,2026-11-20,2026-12-13
+edacc-026,edacc,EDACC-C18,Nemotron,meaning,801.92,The transcriber wrote “FIFTEEN”; Nemotron wrote “fifty”,2026-11-20,2026-12-13
+edacc-027,edacc,EDACC-C06,Granite,meaning,740.00,The transcriber wrote “ARE NOT”; Granite wrote “adult”,2026-11-20,2026-12-13
+edacc-028,edacc,EDACC-C48,Granite,meaning,409.92,The transcriber wrote “NINE BUT”; Granite wrote “10.”,2026-11-20,2026-12-13
 coraal-035,coraal,DTA_se2_ag4_f_02_1,Nemotron,meaning,2580.88,Nemotron substituted “haven't” for “had him”,2026-11-20,2026-11-20
-coraal-036,coraal,PRV_se0_ag3_m_02_1,Qwen3,meaning,630.89,The research assistant wrote “won't”; Qwen3 wrote “want to”,2026-11-20,2026-12-12
+coraal-036,coraal,PRV_se0_ag3_m_02_1,Qwen3,meaning,630.89,The research assistant wrote “won't”; Qwen3 wrote “want to”,2026-11-20,2026-12-13
 coraal-037,coraal,DCA_se2_ag1_m_05_1,Qwen3,meaning,1822.64,The research assistant wrote “wouldn't”; Qwen3 wrote “would”,2026-11-20,2026-11-21
 coraal-038,coraal,VLD_se0_ag2_f_01_1,Parakeet,meaning,2572.96,Parakeet substituted “can't” for “can”,2026-11-20,2026-11-20
 coraal-039,coraal,VLD_se0_ag3_f_01_1,Parakeet,meaning,1225.04,Parakeet substituted “can” for “can't”,2026-11-20,2026-11-20
 coraal-040,coraal,VLD_se0_ag4_m_01_1,Parakeet,meaning,628.96,Parakeet substituted “can” for “couldn't”,2026-11-20,2026-11-20
-coraal-041,coraal,ROC_se0_ag2_f_04_1,Whisper,meaning,865.68,The research assistant wrote “did”; Whisper wrote “didn't”,2026-11-20,2026-12-12
+coraal-041,coraal,ROC_se0_ag2_f_04_1,Whisper,meaning,865.68,The research assistant wrote “did”; Whisper wrote “didn't”,2026-11-20,2026-12-13
 coraal-042,coraal,DCA_se1_ag1_m_02_1,Whisper,meaning,827.24,The research assistant wrote “ain't see him.”; Whisper wrote “said”,2026-11-20,2026-12-08
-coraal-043,coraal,DCB_se3_ag3_m_02_1,Whisper,meaning,2985.22,The research assistant wrote “not your”; Whisper wrote “a natural”,2026-11-20,2026-12-12
+coraal-043,coraal,DCB_se3_ag3_m_02_1,Whisper,meaning,2985.22,The research assistant wrote “not your”; Whisper wrote “a natural”,2026-11-20,2026-12-13
 coraal-044,coraal,DCB_se2_ag3_m_01_1,Parakeet,meaning,2957.04,The research assistant wrote “nothing inappropriate.”; Parakeet wrote “Nothing's appropriate.”,2026-11-20,2026-12-08
-coraal-045,coraal,DTA_se2_ag4_f_01_1,Nemotron,meaning,2114.00,The research assistant wrote “kill”; Nemotron wrote “care”,2026-11-20,2026-12-12
-coraal-046,coraal,DCB_se1_ag1_f_03_1,Nemotron,meaning,2303.78,The research assistant wrote “I'm on”; Nemotron wrote “I don't want”,2026-11-20,2026-12-12
-coraal-047,coraal,DCB_se1_ag2_m_01_1,Nemotron,meaning,2333.63,"The research assistant wrote “hands down.”; Nemotron wrote “can't stand,”",2026-11-20,2026-12-12
+coraal-045,coraal,DTA_se2_ag4_f_01_1,Nemotron,meaning,2114.00,The research assistant wrote “kill”; Nemotron wrote “care”,2026-11-20,2026-12-13
+coraal-046,coraal,DCB_se1_ag1_f_03_1,Nemotron,meaning,2303.78,The research assistant wrote “I'm on”; Nemotron wrote “I don't want”,2026-11-20,2026-12-13
+coraal-047,coraal,DCB_se1_ag2_m_01_1,Nemotron,meaning,2333.63,"The research assistant wrote “hands down.”; Nemotron wrote “can't stand,”",2026-11-20,2026-12-13
 coraal-048,coraal,DCA_se1_ag1_f_04_1,Whisper,edits,740.82,The research assistant wrote “ain't want no”; Whisper wrote “weren't any”,2026-11-20,2026-11-23
 coraal-049,coraal,DCA_se1_ag1_f_01_1,Qwen3,edits,963.12,Qwen3 standardized “ain't had none” to “had none”,2026-11-20,2026-11-20
 coraal-050,coraal,DCB_se2_ag4_f_05_1,Qwen3,edits,3350.08,Qwen3 deleted “ain't”,2026-11-20,2026-11-20
-edacc-029,edacc,EDACC-C23_P2,Canary,meaning,1165.92,The transcriber wrote “ANOTHER”; Canary wrote “not a”,2026-11-20,2026-12-12
-edacc-030,edacc,EDACC-C31_P2,Nemotron,meaning,1835.42,The transcriber wrote “CAN'T”; Nemotron wrote “can”,2026-11-20,2026-12-12
+edacc-029,edacc,EDACC-C23_P2,Canary,meaning,1165.92,The transcriber wrote “ANOTHER”; Canary wrote “not a”,2026-11-20,2026-12-13
+edacc-030,edacc,EDACC-C31_P2,Nemotron,meaning,1835.42,The transcriber wrote “CAN'T”; Nemotron wrote “can”,2026-11-20,2026-12-13
 coraal-051,coraal,DTA_se1_ag3_m_02_1,Nemotron,meaning,370.16,The research assistant wrote “not”; Nemotron wrote nothing there,2026-11-20,2026-12-08
 coraal-052,coraal,DCA_se2_ag2_m_01_1,Nemotron,meaning,1308.16,The research assistant wrote “They didn't”; Nemotron wrote “You”,2026-11-20,2026-12-08
-scotus-038,scotus,16-1454,Whisper,meaning,310.02,The court reporter wrote “interbrand”; Whisper wrote “intra-brand”,2026-11-22,2026-12-12
-scotus-039,scotus,24-1238,Qwen3,meaning,1279.12,The court reporter wrote “intrastate”; Qwen3 wrote “interstate”,2026-11-22,2026-12-12
+scotus-038,scotus,16-1454,Whisper,meaning,310.02,The court reporter wrote “interbrand”; Whisper wrote “intra-brand”,2026-11-22,2026-12-13
+scotus-039,scotus,24-1238,Qwen3,meaning,1279.12,The court reporter wrote “intrastate”; Qwen3 wrote “interstate”,2026-11-22,2026-12-13
 edacc-031,edacc,EDACC-C23_P2,Nemotron,meaning,1165.92,The transcriber wrote “ANOTHER”; Nemotron wrote “not a”,2026-11-22,2026-11-22
-edacc-032,edacc,EDACC-C45,Whisper,meaning,496.90,The transcriber wrote “NOT THERE”; Whisper wrote “more”,2026-11-22,2026-12-12
-edacc-033,edacc,EDACC-C08,Canary,meaning,941.12,"The transcriber wrote “INSANE”; Canary wrote “be the same,”",2026-11-22,2026-12-12
-coraal-053,coraal,DCA_se1_ag1_m_02_1,Qwen3,meaning,411.84,The research assistant wrote “rob”; Qwen3 wrote “ride”,2026-11-22,2026-12-12
-coraal-054,coraal,DCA_se2_ag1_m_05_1,Nemotron,meaning,1822.64,The research assistant wrote “wouldn't”; Nemotron wrote “would”,2026-11-22,2026-12-12
+edacc-032,edacc,EDACC-C45,Whisper,meaning,496.90,The transcriber wrote “NOT THERE”; Whisper wrote “more”,2026-11-22,2026-12-13
+edacc-033,edacc,EDACC-C08,Canary,meaning,941.12,"The transcriber wrote “INSANE”; Canary wrote “be the same,”",2026-11-22,2026-12-13
+coraal-053,coraal,DCA_se1_ag1_m_02_1,Qwen3,meaning,411.84,The research assistant wrote “rob”; Qwen3 wrote “ride”,2026-11-22,2026-12-13
+coraal-054,coraal,DCA_se2_ag1_m_05_1,Nemotron,meaning,1822.64,The research assistant wrote “wouldn't”; Nemotron wrote “would”,2026-11-22,2026-12-13
 coraal-055,coraal,DCA_se1_ag1_m_02_1,Parakeet,meaning,826.88,The research assistant wrote “ain't”; Parakeet wrote nothing there,2026-11-22,2026-11-22
-edacc-034,edacc,EDACC-C57_P2,Parakeet,meaning,1820.96,The transcriber wrote “NOT ANSWERING”; Parakeet wrote “requesting”,2026-11-23,2026-12-12
-edacc-035,edacc,EDACC-C32_P2,Canary,meaning,1088.48,The transcriber wrote “FIFTY”; Canary wrote “15”,2026-11-23,2026-12-12
+edacc-034,edacc,EDACC-C57_P2,Parakeet,meaning,1820.96,The transcriber wrote “NOT ANSWERING”; Parakeet wrote “requesting”,2026-11-23,2026-12-13
+edacc-035,edacc,EDACC-C32_P2,Canary,meaning,1088.48,The transcriber wrote “FIFTY”; Canary wrote “15”,2026-11-23,2026-12-13

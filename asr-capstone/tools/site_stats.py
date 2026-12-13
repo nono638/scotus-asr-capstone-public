@@ -573,14 +573,14 @@ TIDY_COLS = ["case", "corpus", "recording", "start", "record", "text_1", "text_2
 @stat
 def tidy_meaning_machine() -> Stat:
     """Front page: of the places a language-model engine tidied speech that Parakeet and the
-    record both kept, how many change the meaning."""
+    reference transcript both kept, how many change the meaning."""
     t = _tidy_cases()
     t = t[t.direction == "lm_overrode"].copy()
     t["lm_label"] = t.label_2.where(t.parakeet_is == 1, t.label_1)
     t = t[t.lm_label == "smoothed"]
     hit = t[t.meaning_changed == "yes"]
     return Stat("", "places where a language-model engine (Whisper, Qwen3, Nemotron, Canary or Granite) tidied what "
-                    "Parakeet and the record both kept, which change the meaning; a sample drawn across the four data "
+                    "Parakeet and the reference transcript both kept, which change the meaning; a sample drawn across the four data "
                     f"sets, not weighted to their sizes; {JUDGE}",
                 "smoothing/judge-sample-v2.csv and answers-claude-sonnet-5-5-smoothing-v2.csv",
                 n=len(hit), of=len(t), rows=t[TIDY_COLS])
@@ -588,12 +588,12 @@ def tidy_meaning_machine() -> Stat:
 
 @stat
 def tidy_meaning_human() -> Stat:
-    """Front page: of the places the record tidied (or looks wrong) where Parakeet wrote the
+    """Front page: of the places the reference transcript tidied (or looks wrong) where Parakeet wrote the
     words as spoken, how many change the meaning."""
     t = _tidy_cases()
     t = t[(t.direction == "parakeet_alone_vs_reference") & (t.reference_looks_tidied_or_wrong == "yes")]
     hit = t[t.meaning_changed == "yes"]
-    return Stat("", "places where the human record looks tidied (mostly a repeated word left out) and Parakeet wrote "
+    return Stat("", "places where the human reference transcript looks tidied (mostly a repeated word left out) and Parakeet wrote "
                     "the words as spoken, which change the meaning; this sees only tidying the other engines also did, "
                     f"so it is not an audit of the human transcripts; {JUDGE}",
                 "smoothing/judge-sample-v2.csv and answers-claude-sonnet-5-5-smoothing-v2.csv",
@@ -624,9 +624,15 @@ def card_model_rated() -> Stat:
     if not path.exists():
         return None
     counts = json.loads(path.read_text(encoding="utf-8"))
-    return Stat("", "error spots the author rated 1 to 5 by ear, for how interesting they are; the four card-picking "
-                    f"models (logistic regression, a random forest and two gradient-boosted models, averaged) were "
-                    f"fitted to them, with “rated 4 or 5” as the target ({counts['rated_4_5']} were)",
+    # 12 Dec 2026 (Noah: "Those were interest-screening ratings used only to pick and order cards,
+    # not severity ratings"): the hover says what they are, and what they are not.
+    return Stat("", "error spots the author screened by ear, marking each from 1 to 5 for how interesting it would "
+                    "be to show. These are interest-screening marks, used only to pick and order the cards. They are "
+                    "not severity ratings, and they are separate from the author's severity ratings (severity page), "
+                    "the listening to errors in overlapping speech (audio page) and the blind listening on who was "
+                    "right. The four card-picking models (logistic regression, a random forest and two "
+                    "gradient-boosted models, averaged) were fitted to them, with “marked 4 or 5” as the target "
+                    f"({counts['rated_4_5']} were)",
                 "screening/card-model-ensemble.md", n=int(counts["rated"]))
 
 

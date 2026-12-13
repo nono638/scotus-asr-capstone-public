@@ -188,8 +188,10 @@ const HEARING = { clear: "Clearly", difficult: "With some difficulty", cant: "I 
 const FITS = { no: "No", possibly: "Possibly", yes: "Yes, I can't tell which was said" };
 // The AI judge reads the transcripts and never hears the audio, so it can't say "matches the audio".
 const JUDGE = { right: "Right", harmless: "Wrong, but the meaning is the same", wrong: "Wrong, and the meaning changes",
-                doubt: "Doubts the record here", unsure: "Not sure the record is right" };
-const SOURCE = { record: "the official record" };
+                doubt: "Doubts the reference transcript here", unsure: "Not sure the reference transcript is right" };
+// Who wrote a version. The saved value "record" means the human transcript of any data set; only the
+// Supreme Court's is "the official record" (Noah, 12 Dec 2026; the rule of tools/reference_by.py, name()).
+const sourceName = (s, corpus) => s !== "record" ? s : corpus === "scotus" ? "the official record" : "the reference transcript";
 const LETTERS = "ABCDE";
 const PAGE = 20;
 let spots = null, ready = [], shown = 0;
@@ -251,7 +253,7 @@ async function revealed(e) {
   const table = el("table", {}, el("tr", {}, ...head.map(h => el("th", {}, h))));
   (e.order || []).forEach((v, i) => {
     const row = spot && spot.rows.find(r => r.v === v);
-    const sources = (reveal.sources[v] || []).map(s => SOURCE[s] || s).join(", ");
+    const sources = (reveal.sources[v] || []).map(s => sourceName(s, (spot && spot.c) || e.corpus)).join(", ");
     const sonnet = el("td", {}, JUDGE[(reveal.sonnet || {})[v]] || "No answer");
     if (reveal.why && reveal.why[v]) sonnet.append(el("div", { class: "why" }, reveal.why[v]));
     const cells = [el("td", {}, LETTERS[i]), el("td", {}, row ? row.w.join(" ") : ""),

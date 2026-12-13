@@ -1572,7 +1572,7 @@ function hearLink(c) {
 // cards show each transcript as written; ticked, as the error rate compares it. The
 // reader's choice is kept in the browser where it lets us; where storage is blocked the
 // box still works, and just starts unticked on the next visit.
-const NORMALIZED_TIP = "Normalized text is what the word error rate is computed on. Before scoring, the record and " +
+const NORMALIZED_TIP = "Normalized text is what the word error rate is computed on. Before scoring, the reference transcript and " +
   "every engine's transcript go through the same text normalizer (the Whisper paper's, also used by the Open ASR " +
   "Leaderboard, plus one rule of ours: every spelling of “hm”, such as “hm” and “hmmm”, is a filler too): lower case, no punctuation, no speaker " +
   "labels, fillers such as “uh” and “um” removed, " +
@@ -1786,7 +1786,7 @@ function scored(root, s) {
 
 </script>
 <script>
-const D = {"built": "2026-12-12", "pages": [{"file": "scotus.html", "name": "Supreme Court", "corpus": "scotus"}, {"file": "edacc.html", "name": "EdAcc", "corpus": "edacc"}, {"file": "coraal.html", "name": "CORAAL", "corpus": "coraal"}, {"file": "earnings22.html", "name": "Earnings-22", "corpus": "earnings22"}], "dataset": {"name": "Supreme Court", "file": "scotus.html"}, "credit": "Supreme Court audio is public domain; the Court posts its transcripts free, with no licence stated.", "retired": {"title": "Whisper substituted “obey” for “evade”", "first": "2026-11-18", "last": "2026-11-19"}};
+const D = {"built": "2026-12-13", "pages": [{"file": "scotus.html", "name": "Supreme Court", "corpus": "scotus"}, {"file": "edacc.html", "name": "EdAcc", "corpus": "edacc"}, {"file": "coraal.html", "name": "CORAAL", "corpus": "coraal"}, {"file": "earnings22.html", "name": "Earnings-22", "corpus": "earnings22"}], "dataset": {"name": "Supreme Court", "file": "scotus.html"}, "credit": "Supreme Court audio is public domain; the Court posts its transcripts free, with no licence stated.", "retired": {"title": "Whisper substituted “obey” for “evade”", "first": "2026-11-18", "last": "2026-11-19"}};
 siteNav($("#nav"), D.pages, "");
 // A fresh link each time it is used: one element can sit in only one place.
 const page = () => el("a", { href: D.dataset.file }, `the ${D.dataset.name} page`);

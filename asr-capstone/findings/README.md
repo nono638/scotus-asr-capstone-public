@@ -41,6 +41,7 @@ fails when a folder is missing from this file).
 | `crowd/` | Every engine lined up word by word: what all hear, what all miss, whether a vote helps (described below). |
 | `error-model/` | Which words go wrong: the conditions around a word explain more than the engine does. |
 | `combine/` | Hypotheses 8 to 12: several engines combined, and what their disagreement shows. |
+| `combine-audio/` | Hypothesis 16: the learned combining model with and without the audio measurements. |
 | `panel/` | One fixed set of short clips that every engine transcribes. |
 
 **Failures, and what AI judges say about them**
@@ -81,12 +82,13 @@ fails when a folder is missing from this file).
 | `overnight-audit/` | The audit of the paper's figures (10 to 11 Dec 2026): seven reports, the tables they recomputed, and the corrections to the technical record. The summary is `final-paper/overnight-audit.md`. |
 | `overnight-2/` | The second overnight job (11 Dec 2026), six parts: the gap between data sets with measured audio quality held equal, a random set of 300 cards (local page), the normalizer's quirks, the NCRA rule beside the benchmark rule, Noah's severity ratings weighted back, and other raters (not done: needs Noah's download). The summary is `final-paper/overnight-2.md`. |
 | `followup-11dec/` | Follow-up to the two overnight jobs (11 Dec 2026): Whisper is still lowest on the Supreme Court per hour of audio; the Earnings-22 gap stays against the clean reference but the engine order turns over; suggested paper wording on the judge's standard and the 95% bar. |
+| `severity-profile-all/` | The severity profile retrained on all 15,893 judged sentences (12 Dec 2026), cross-validated by recording: it ranks serious sentences well (AUC 0.918) and its mean chance matches Sonnet's 1.9%, but its most likely level is serious for only 0.4% of error sentences. Nothing on the site uses it. |
 
 **People listening and rating**
 
 | Folder | What it holds |
 |---|---|
-| `whose-error/` | The blind listening sample: where engines and record disagree, who is right? |
+| `whose-error/` | The blind listening sample: where engines and the human reference transcript disagree, who is right? Split by who made the reference: court reporters (the Supreme Court's record) against the others. |
 | `only-one-right/` | Spots where only one version can be right: a first look. |
 | `screening/` | Noah's screening of spots before others rate them, and the card models fitted to it. |
 | `spots/` | The spots the site's rating page shows (`tools/build_spots.py`). |
@@ -334,7 +336,7 @@ written for any number ("all but one", "a majority").
 | `shared-misses.csv` | when the row model misses a word, how often the column model misses it too |
 | `interruptions.csv` | how often each kind of word sits within two words of a dash, the reporter's mark for one speaker cutting in on another |
 | `hard-passages.csv` | stretches of 3+ words that at most three models got: where a person has to listen |
-| `against-the-record.csv` | stretches where six or more models agree with each other and not with the record, both ways round, with a rough first sort |
+| `against-the-record.csv` | stretches where six or more models agree with each other and not with the reference transcript, both ways round, with a rough first sort |
 | `judge.csv` | a language model's labels for each of the 819 spots in `hard-passages.csv` and `against-the-record.csv` that the rules left as "other": the kinds of difference, primary and secondary (several are separated by "; "), and one sentence why |
 | `judge-bench.csv` | the judge's answers to the eight questions of `labelling-guidelines.md` for the listening bench's 200 spots, from the text alone: the official and model sentences (made by `judge_spots.py --bench`; not yet run) |
 | `label-agreement.csv` | one row per spot labelled on the bench: each side's ticks, the clips played, who was right (made by `compare_labels.py`) |

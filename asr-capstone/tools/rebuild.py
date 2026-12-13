@@ -129,12 +129,15 @@ STEPS = [
          ["card_model.py", "card_model_v3.py"], judged=True),
     Step("queue", "list the spots again, with the cards' scores, for the raters' queue", ["build_spots.py"],
          ["piece_map.py"], judged=True),
-    Step("data", "build the data page's tables and findings/recordings.csv", ["build_data.py"], judged=True),
+    # data_tables.csv: which tables go on the data page (12 Dec 2026); a change to it is a change to the page.
+    # seconds_release.json: the per-second table's addresses and counts, which the data page prints (site step too).
+    Step("data", "build the data page's tables and findings/recordings.csv", ["build_data.py"], ["data_tables.csv", "seconds_release.json"],
+         judged=True),
     Step("benchmark", "build the benchmark tables", ["benchmark_tables.py"], judged=True),
     Step("explorer", "build the whole-recording pages", ["build_explorer.py"], ["explorer_page"], judged=True),
     Step("site", "build the pages, with every statistic worked out (site_stats.py)", ["build_site.py"],
          ["site_stats.py", "findings_page.py", "finding_pages.py", "examples.py", "normalizer_page.py", "severity_page.py", "audio_page.py", "site_charts.py", "site_plots.py", "final_visualizations.py", "build_error_profile.py", "smoothing_page.py", "models_page.py",
-          "site_page", "../web/widget"], judged=True, inputs=SITE_INPUTS),   # the widgets every page inlines (cards.js, listen.js)
+          "site_page", "seconds_release.json", "../web/widget"], judged=True, inputs=SITE_INPUTS),   # the widgets every page inlines (cards.js, listen.js)
     Step("check-page", "check the pages", ["check_page.py", "--site", "site"], judged=True, check=True),
     Step("public", "put together the public site", ["build_public.py"], ["public_page"], judged=True),
     Step("check-public", "check the public site", ["check_public.py"], judged=True, check=True),

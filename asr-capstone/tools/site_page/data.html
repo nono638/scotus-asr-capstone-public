@@ -67,12 +67,17 @@ details.more { max-width: var(--measure); }
 .rp-who .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--who); margin-right: 6px; }
 .rp-text { font-size: 18px; }
 .rp-text mark { background: var(--mark); color: var(--mark-ink); padding: 0 3px; border-radius: 3px; }
+/* The per-second table: a download from GitHub, not shown here (12 Dec 2026). */
+.downloads { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 8px; max-width: var(--measure); }
+.downloads a { font-weight: 600; overflow-wrap: anywhere; }
+.downloads span { color: var(--muted); }
 .rp-tags { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 10px 16px; border-top: 1px solid var(--rule); padding-top: 10px; }
 </style>
 
 <!-- The data: one big table of every case the failure searches found, one of every
      recording and engine, and the smaller tables behind the findings. Search,
-     filter, sort and download. The files are built by tools/build_data.py. -->
+     filter, sort and download. The files are built by tools/build_data.py. A fourth
+     tab links to the per-second table, a release on GitHub (tools/seconds_release.json). -->
 <div class="wrap">
   <nav class="site-nav" id="nav" aria-label="Pages"></nav>
   <h1>The data</h1>
@@ -108,7 +113,8 @@ details.more { max-width: var(--measure); }
   <div class="tabs" role="tablist">
     <button type="button" role="tab" id="tab-errors" aria-selected="true" aria-controls="panel-errors">Every error case</button>
     <button type="button" role="tab" id="tab-recordings" aria-selected="false" aria-controls="panel-recordings">Every recording and engine</button>
-    <button type="button" role="tab" id="tab-other" aria-selected="false" aria-controls="panel-other">The other tables</button>
+    <button type="button" role="tab" id="tab-other" aria-selected="false" aria-controls="panel-other">The smaller tables</button>
+    <button type="button" role="tab" id="tab-seconds" aria-selected="false" aria-controls="panel-seconds">Every second (download)</button>
   </div>
   <div class="tab-panel" role="tabpanel" id="panel-errors" aria-labelledby="tab-errors">
     <p class="column" style="margin-top: 0">One row for each case the error searches list, with the AI judge's reading of it. <span id="errors-download"><a href="data/errors.csv" download>Download the whole file (CSV)</a></span>.</p>
@@ -127,12 +133,25 @@ details.more { max-width: var(--measure); }
     <div class="viewer" id="viewer-recordings"></div>
   </div>
   <div class="tab-panel" role="tabpanel" id="panel-other" aria-labelledby="tab-other" hidden>
-    <p class="column" style="margin-top: 0">The smaller tables behind each finding, grouped by topic. Pick one to open it.</p>
-    <details class="more"><summary>More</summary><p>Each table comes with the line its folder's notes give it. Very long tables show their first 5,000 rows.</p></details>
+    <p class="column" style="margin-top: 0">The <span id="n-tier1"></span> smaller tables behind the numbers, charts and example cards on this site, grouped by the page they back. Pick one to open it.</p>
+    <details class="more"><summary>More</summary><p>Each table has a line saying what one row is. A very long table shows and downloads only its first <span id="most-rows"></span> rows; the whole file is in the code repository linked below.</p></details>
     <div class="groups" id="groups"></div>
+    <div id="rerun" hidden>
+      <h3 style="margin-top: 28px">For re-running the analysis</h3>
+      <p class="column">Another <span id="n-tier2"></span> tables that someone repeating this work would need and a reader would not: results recording by recording, the cases the AI judges read and what they answered, and the tables behind tests that are not on a page of their own. Most have only a file name.</p>
+      <details class="more" id="rerun-list"><summary>Show these tables</summary><div class="groups" id="groups-rerun"></div></details>
+    </div>
+    <p class="column" id="elsewhere" hidden>The project's other <span id="n-elsewhere"></span> working tables are not on this site: pilots, earlier runs that later ones replaced, samples drawn for rating, and rounds of checks. They are in the <a id="repo-link">findings folder of the public code repository</a>.</p>
     <h3 id="other-title" style="margin-top: 24px"></h3>
     <p id="other-desc" class="hint"></p>
     <div class="viewer" id="viewer-other"></div>
+  </div>
+
+  <div class="tab-panel" role="tabpanel" id="panel-seconds" aria-labelledby="tab-seconds" hidden>
+    <p class="column" style="margin-top: 0">One row for each second of each recording: <span id="seconds-rows"></span> rows and <span id="seconds-columns"></span> columns, from the <span id="seconds-recordings"></span> recordings in the four data sets. A row has each engine's counts of correct, substituted, deleted and inserted words in that second, and measurements of the audio there: speech, overlap, noise, quality, sound events, voice and language. It holds measurements only, with no audio and no transcript text.</p>
+    <p class="column">The table is too large to show on this page, so it is a download from the project's public code repository.</p>
+    <ul class="downloads" id="seconds-files"></ul>
+    <p class="column">It is offered under <a id="seconds-licence"></a>: use it with credit, for non-commercial purposes only, and share anything made from it on the same terms. The credits and the licence are on <a id="seconds-release">the release page</a>.</p>
   </div>
 
   <section id="credits">
@@ -194,7 +213,7 @@ const HELP = {
     sonnet_reason: "The first sentence of Sonnet's reason (the whole answer is in the project's judge files).",
     qwen_meaning: "Qwen 3.8 27B's reading (a local AI model), same choices as Sonnet's. Only in the table once Qwen has read every case.", qwen_severity: "Qwen's severity, 0 to 4.",
     sonnet_story_score: "On 300 test cases only: how good an example Sonnet thinks it is, 0 to 3.",
-    not_counted: "Why a case is shown here but left out of the rates: the same spot as a meaning case, a skip at a chunk seam, gone after a repaired transcript, or gone when Nemotron joined (a word change counts only when at least half the other engines heard the record's word, and with a fourth engine some no longer qualify). Empty for most.",
+    not_counted: "Why a case is shown here but left out of the rates: the same spot as a meaning case, a skip at a chunk seam, gone after a repaired transcript, or gone when Nemotron joined (a word change counts only when at least half the other engines heard the reference transcript's word, and with a fourth engine some no longer qualify). Empty for most.",
   },
   recordings: {
     corpus: "The data set.", part: "Term, split, place or region.", recording: "The recording's id.",
@@ -468,7 +487,9 @@ function open(which) {
   })).catch(e => { root.textContent = `The table didn't load (${e.message}).`; });
 }
 
-// The other tables, a bundle at a time.
+// The other tables, a bundle at a time. tools/data_tables.csv says which tables are here:
+// tier 1 backs something the site shows, tier 2 is for re-running the analysis, and the
+// rest is not on the site (Noah, 12 Dec 2026). The counts come from the build.
 const bundles = {};
 function openTable(group, path) {
   const got = bundles[group.file] || (bundles[group.file] = fetch("data/" + group.file).then(r => r.json()));
@@ -476,31 +497,68 @@ function openTable(group, path) {
   $("#viewer-other").textContent = "Loading…";
   got.then(b => {
     const t = b.tables.find(x => x.path === path);
-    $("#other-desc").textContent = (t.desc || "") + (t.shown < t.rows ? ` Showing the first ${t.shown.toLocaleString()} of ${t.rows.toLocaleString()} rows.` : "");
+    $("#other-desc").textContent = (t.desc || "") + (t.shown < t.rows ? ` Showing the first ${t.shown.toLocaleString()} of ${t.rows.toLocaleString()} rows; the whole table is in the code repository.` : "");
     const p = Papa.parse(t.csv, { header: true, skipEmptyLines: true });
     viewer($("#viewer-other"), p.data, p.meta.fields || [], { name: path.replace(/\//g, "-") });
     $("#other-title").scrollIntoView({ block: "start" });
   }).catch(e => { $("#viewer-other").textContent = `The table didn't load (${e.message}).`; });
 }
-D.tables.forEach(g => {
+const T = D.tables || {};
+(T.groups || []).forEach(g => {
   const ul = el("ul");
   g.tables.forEach(t => {
     const b = el("button", { type: "button" }, t.path);
     b.addEventListener("click", () => openTable(g, t.path));
     ul.append(el("li", {}, b, el("span", {}, ` ${t.rows.toLocaleString()} rows. ${t.desc || ""}`)));
   });
-  $("#groups").append(el("details", {}, el("summary", {}, `${g.title} (${g.tables.length} tables)`), ul));
+  const box = el("details", {}, el("summary", {}, `${g.title} (${g.tables.length} tables)`));
+  if ((g.backs || []).length) {
+    const backs = el("p", { class: "hint", style: "margin: 6px 0 0" }, "Behind ");
+    g.backs.forEach(([words, href], i) => backs.append(i ? (i === g.backs.length - 1 ? " and " : ", ") : "", el("a", { href }, words)));
+    backs.append(".");
+    box.append(backs);
+  }
+  box.append(ul);
+  $(g.tier === 1 ? "#groups" : "#groups-rerun").append(box);
 });
+if (T.counts) {
+  $("#n-tier1").textContent = T.counts.tier1.toLocaleString("en-US");
+  $("#most-rows").textContent = T.most_rows.toLocaleString("en-US");
+  $("#n-tier2").textContent = T.counts.tier2.toLocaleString("en-US");
+  $("#rerun-list").querySelector("summary").textContent = `Show these ${T.counts.tier2.toLocaleString("en-US")} tables`;
+  $("#rerun").hidden = !T.counts.tier2;
+  $("#n-elsewhere").textContent = T.counts.elsewhere.toLocaleString("en-US");
+  $("#repo-link").href = T.repo;
+  $("#elsewhere").hidden = false;
+}
+
+// The per-second table: too big for this site, so its files are a release on GitHub. Where
+// they are and what they hold comes from tools/seconds_release.json (build_data.seconds_release).
+const SEC = D.seconds;
+if (SEC) {
+  const mb = f => `${Math.round(f.bytes / 1e6).toLocaleString("en-US")} MB`;
+  $("#seconds-rows").textContent = SEC.rows.toLocaleString("en-US");
+  $("#seconds-columns").textContent = SEC.columns.toLocaleString("en-US");
+  $("#seconds-files").append(
+    el("li", {}, el("a", { href: SEC.parquet.url }, "Download the table as Parquet"), el("span", {}, ` (${mb(SEC.parquet)})`)),
+    el("li", {}, el("a", { href: SEC.csv_gz.url }, "Download the table as gzipped CSV"), el("span", {}, ` (${mb(SEC.csv_gz)}, the same table)`)),
+    el("li", {}, el("a", { href: SEC.column_guide.url }, "Download the column guide"), el("span", {}, ` (${SEC.column_guide.name}: what every column means)`)));
+  $("#seconds-licence").textContent = SEC.licence;
+  $("#seconds-licence").href = SEC.licence_url;
+  $("#seconds-release").href = SEC.release;
+} else {
+  $("#tab-seconds").hidden = true;
+}
 
 // The tabs.
-const TABS = ["errors", "recordings", "other"];
+const TABS = ["errors", "recordings", "other", "seconds"];
 function pick(which) {
   stopClip();
   TABS.forEach(t => {
     $("#tab-" + t).setAttribute("aria-selected", String(t === which));
     $("#panel-" + t).hidden = t !== which;
   });
-  if (which !== "other") open(which);
+  if (which === "errors" || which === "recordings") open(which);
 }
 TABS.forEach(t => $("#tab-" + t).addEventListener("click", () => pick(t)));
 pick("errors");

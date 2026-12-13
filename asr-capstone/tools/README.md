@@ -31,6 +31,8 @@ date. Run those through `rebuild.py`, not one by one.
 | `site_stats.py` † | Every statistic the website quotes in its sentences, worked out from `findings/` at build time. |
 | `site_text.py` | Every sentence a visitor can read on the public site, for the claims fact-check. |
 | `build_data.py` † | The website's data: two big tables of all the ASR work, and the smaller ones. |
+| `data_tables.csv` | The keep-list for the data page's smaller tables: one line per table under `findings/` with its tier (1 backs something the site shows, 2 for re-running the analysis, 3 not on the site), group and description. Read by `build_data.py`; a table no line names stays off the site. |
+| `seconds_release.json` | The per-second table the data page links to, a release on the public GitHub repository: its tag, addresses, sizes, counts and licence, as read from the release on 12 Dec 2026. Read by `build_data.py` (the page's fourth tab) and `check_public.py --live`; its note says how to update it. |
 | `build_site.py` † | The site itself: front page, one page per data set, the comparison, the data page, the cards. Templates in `site_page/`. |
 | `build_public.py` † | The public version, into `../public/`, ready to upload to Cloudflare Pages. Templates in `public_page/`. |
 | `build_explorer.py` † | The whole-recording pages: every recording of a data set, start to finish. Templates in `explorer_page/`. |
@@ -153,6 +155,7 @@ counted; the formulas are in `../hypothesis-math.md`.
 | `conceal_judge.py` | Hypothesis 3 (pilot): do machines hide their errors better than people do? |
 | `human_value.py`, `human_value_tests.py`, `human_value_judge.py` | Hypotheses 4 to 7: what a person adds that an engine does not. The data, the tests, and the local judge. |
 | `combine.py`, `combine_tests.py`, `combine_model.py` | Hypotheses 8 to 12 and 14: several engines combined, and a learned model in place of the trust table. |
+| `combine_audio.py` | Hypothesis 16: the same learned model with and without the audio measurements, to see whether hearing the audio helps it choose between engines. |
 | `speed_bands.py` | Hypothesis 13: each engine's error rate at the speeds court reporters certify at. |
 | `accuracy_bars.py` | How often an engine reaches the accuracy vendors advertise. A description, with no test. |
 | `error_meaning.py` | Do the human record's errors change the meaning less than the engines' errors do? |
@@ -161,6 +164,7 @@ counted; the formulas are in `../hypothesis-math.md`.
 | `audit_overnight_overlap.py`, `audit_overnight_record_vs_engines.py`, `audit_overnight_combine_today.py`, `audit_overnight_terms_negation.py`, `audit_overnight_wer_seriousness.py`, `audit_overnight_verbatim_accents.py`, `audit_overnight_models.py` | The overnight audit of the paper's figures (10 to 11 Dec 2026): each recomputes one group of figures from `findings/` and writes its tables to `findings/overnight-audit/`. They change no existing result. |
 | `overnight2_dataset_gap.py`, `overnight2_random_cards.py`, `overnight2_normalizer_quirks.py`, `overnight2_raters.py` | The second overnight job (11 Dec 2026): does the gap between data sets hold with measured audio quality held equal; 300 cards drawn at random, on a local page; where the normalizer changes what is scored, and the NCRA rule beside it; Noah's 96 severity ratings weighted back, and (not yet run) other raters on the site. Each writes to `findings/overnight-2/` and changes no existing result. |
 | `followup_11dec.py` | Two checks after the overnight jobs (11 Dec 2026): serious errors per hour by engine from the larger judged sample, and the Earnings-22 gap against each of its two references on the ten calls that have both (runs `literature_vs_ours/litcheck4.py`, needs D:). Writes `findings/followup-11dec/`. |
+| `severity_profile_all.py` | If the severity profile (the logistic regression of `severity.py`) is retrained on all 15,893 judged sentences, how well does it fit, can it find the serious ones, and does its serious share match the judge's? Cross-validated with whole recordings held out; processor only. Writes `findings/severity-profile-all/`. |
 | `final_visualizations.py` | Presentation charts (11 Dec 2026): 36 PNGs of the main and the most interesting findings, each drawn from the current files under `findings/` (run it again after any result changes; `final_visualizations.py 07 12` remakes only those). Writes `final-paper/final-visualizations/`, with a README that says what each chart shows and how it could be misread. |
 | `slide_visualizations.py` | The same 36 charts with few words, for slides (12 Dec 2026): it runs each chart of `final_visualizations.py` as it stands and swaps in one short headline and one line under it, with no small print. A short headline takes its numbers from the long one, so none is typed in. Writes `final-paper/slide-visualizations/`; changes nothing else. |
 | `small_sample_stats.py` | Is the severity sample big enough to rank the engines, and do they differ on reversals? Statistics for small counts, from Noah's research note of 6 Dec (`findings/severity/small-sample-stats.txt`, `small-sample-serious.csv`). |
@@ -173,7 +177,7 @@ counted; the formulas are in `../hypothesis-math.md`.
 
 | Tool | What it does |
 |---|---|
-| `whose_error.py`, `whose_error_page.html`, `spot_context.py`, `listening_spots.py` | The blind listening sample of places where engines and record disagree: the sample, its page on this laptop, the text around each spot, and the same spots on the public rating page. `whose_error.py tally` lays the answers out as the Federal Judicial Center's 1983 study did (`findings/whose-error/tally.csv`). |
+| `whose_error.py`, `whose_error_page.html`, `spot_context.py`, `listening_spots.py` | The blind listening sample of places where engines and the human reference transcript disagree: the sample, its page on this laptop, the text around each spot, and the same spots on the public rating page. `whose_error.py tally` lays the answers out as the Federal Judicial Center's 1983 study did (`findings/whose-error/tally.csv`); `whose_error.py by-maker` splits them by who made the reference, court reporters (the Supreme Court's record) against the others (`tally-by-reference-maker.csv`). |
 | `rate_100.py`, `rate_100_page.html` | A page on this laptop for Noah to rate his 100 held-out sentences, saving into `findings/severity/noah-100.csv`. |
 | `rate_100_online.py`, `rate_100_online_page.html` | The same page as a private claude.ai page, to rate on a phone: `build` writes it (texts only, no ratings), `merge` brings its answers back into the sheet. |
 | `build_spots.py` † | The evaluation page's "spots", and which are worth asking people about. |

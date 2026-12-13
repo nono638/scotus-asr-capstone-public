@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import functools
 import http.server
+import json
 import socketserver
 import sys
 import threading
@@ -314,7 +315,7 @@ def check_site(page, url: str, out: Path) -> None:
     kinds = page.locator(".failure-card .card-kind")
     texts = kinds.all_inner_texts()
     typed = [t for t in texts if t.startswith("Error type: ")]
-    check(len(typed) == kinds.count() - 1 >= 3 and [t for t in texts if t not in typed] == ["Counted as an error"]
+    check(len(typed) == kinds.count() - 1 >= 3 and [t for t in texts if t not in typed] == ["Counted as an error by OpenAI's rule"]
           and page.locator(".failure-card .card-kind button.stat").count() == len(typed),
           "Front page: every card's top line reads 'Error type: ...' and the type can be hovered, but for the one scoring-rule example")
     page.locator("#hero .card-kind button.stat").hover()
@@ -658,6 +659,18 @@ def check_site(page, url: str, out: Path) -> None:
     check(all(p in credits for p in parts), "Data: the credits name all eight CORAAL parts")
     check(page.locator("#credits a[href*='licenses/by-nc-sa/4.0']").count() == 1 and page.locator("#credits a[href*='licenses/by-sa/4.0']").count() == 2,
           "Data: the credits link to the licences")
+    # The per-second table: a download from GitHub, with the addresses and counts in tools/seconds_release.json.
+    release = json.loads((Path(__file__).resolve().parent / "seconds_release.json").read_text(encoding="utf-8"))
+    page.locator("#tab-seconds").click()
+    said = page.locator("#panel-seconds").inner_text()
+    hrefs = page.eval_on_selector_all("#panel-seconds a[href]", "as => as.map(a => a.getAttribute('href'))")
+    wanted = [release["parquet"]["url"], release["csv_gz"]["url"], release["column_guide"]["url"], release["release"], release["licence_url"]]
+    check(page.locator("#panel-seconds").is_visible() and all(u in hrefs for u in wanted),
+          f"Data: the per-second table's tab links to its two files, the column guide, the release and the licence ({len(hrefs)} links)")
+    check(all(f"{release[k]:,}" in said for k in ("rows", "columns", "recordings")) and release["licence"] in said
+          and all(f"{round(release[k]['bytes'] / 1e6)} MB" in said for k in ("parquet", "csv_gz")),
+          "Data: the per-second table's rows, columns, recordings, sizes and licence are as in seconds_release.json")
+    no_sideways_scroll(page, "data, the per-second table")
     page.locator("#tab-recordings").click()
     page.wait_for_selector("#viewer-recordings table.data", timeout=30000)
     check(page.locator("#viewer-recordings tbody tr").count() == 50, "Data: the recordings table loads")

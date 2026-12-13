@@ -1,8 +1,17 @@
 # Whose error is it? A blind listening sample (21 Nov 2026)
 
-Where the engines and the human record disagree, who is right? Text alone cannot say, so
-Noah listens. Tool: `tools/whose_error.py` (page: `tools/whose_error_page.html`, on this
-laptop only at http://127.0.0.1:8767/).
+Where the engines and the human reference transcript disagree, who is right? Text alone
+cannot say, so Noah listens. Tool: `tools/whose_error.py` (page: `tools/whose_error_page.html`,
+on this laptop only at http://127.0.0.1:8767/).
+
+**A word on "record" (12 Dec 2026).** Noah: 'Say "the record" only for the Supreme Court,
+"reference transcript" otherwise.' Only the Supreme Court's transcript is a court reporter's
+record. CORAAL's, EdAcc's and Earnings-22's are reference transcripts made by other people.
+The file names, column names, stratum names and saved answers here were fixed before that and
+still say `record` for all four (`record_wrong`, `negation_record`, the answer `record`): read
+them as "the reference transcript". The notes below dated before 12 Dec use "the record" in
+that older, wider sense. The results split by who made the transcript are in "Split by who made
+the reference transcript" below.
 
 **Blind.** Each spot shows two versions of the line, A and B, in a random order. They share
 every word but the disputed ones. Which is the human record shows only after an answer, so a
@@ -85,7 +94,12 @@ out) to the record. A description: the answers were seen before this layout was 
 
 Still 77 of 195 answered on 8 Dec (none since 23 Nov; no second answers yet).
 
-| Stratum | Heard | Both right | Record wrong | Record right | Neither | Unresolved | Record wrong (95% range) | Conservative: record right or unresolved |
+In this table and the notes under it, "reference" is the human reference transcript: the
+Supreme Court's record in `steno_scotus`, a typed data set's reference transcript in
+`steno_typed` and `misspelt_typed`, and a mix of the four data sets in the other strata
+(reworded 12 Dec 2026; the counts are unchanged).
+
+| Stratum | Heard | Both right | Reference wrong | Reference right | Neither | Unresolved | Reference wrong (95% range) | Conservative: reference right or unresolved |
 |---|---|---|---|---|---|---|---|---|
 | steno_scotus | 15 | 1 | 10 | 1 | 0 | 3 | 71% (45 to 88) | 29% |
 | steno_typed | 7 | 0 | 5 | 0 | 0 | 2 | 71% (36 to 92) | 29% |
@@ -93,34 +107,87 @@ Still 77 of 195 answered on 8 Dec (none since 23 Nov; no second answers yet).
 | baseline | 5 | 1 | 2 | 0 | 1 | 1 | 50% (15 to 85) | 25% |
 | disputed_cards | 9 | 0 | 1 | 4 | 0 | 4 | 11% (2 to 43) | 89% |
 | negation_record | 18 | 1 | 10 | 2 | 0 | 5 | 59% (36 to 78) | 41% |
-| **record alone, six together (unweighted)** | 66 | 6 | 34 | 7 | 1 | 18 | 57% (44 to 68) | 42% |
+| **reference alone, six together (unweighted)** | 66 | 6 | 34 | 7 | 1 | 18 | 57% (44 to 68) | 42% |
 | negation_engine (one engine alone) | 11 | 0 | 1 | 7 | 0 | 3 | 9% (2 to 38) | 91% |
 
-Ranges are Wilson 95% intervals on the share of disagreements where the record was wrong.
+Ranges are Wilson 95% intervals on the share of disagreements where the reference was wrong.
 
-- **Where the record stands alone, it was wrong in 34 of 60 disagreements and right in 7**; 18
-  could not be settled. Even crediting all 18 to the record, it was wrong in 57%. The FJC found
+- **Where the reference transcript stands alone, it was wrong in 34 of 60 disagreements and right
+  in 7**; 18 could not be settled. Even crediting all 18 to the reference, it was wrong in 57%.
+  These 34 are all four data sets together: 11 are the Supreme Court's record and 23 are the
+  other data sets' reference transcripts (the split is in the next section). The FJC found
   the steno transcript wrong in 58% of disagreements on its conservative count. The two are not
   the same measure: there it was steno against an audio typist, both checked against the tape;
-  here it is the record against several engines that agree, checked by one listener.
-- **Not a rate for all disagreements.** Four of the six strata were drawn to find likely record
-  errors (one key apart, not a word, a lone negation), and the six are counted together without
-  weights. The baseline, the only plain random draw, has 5 answers.
-- **The 20 cards taken off the site on 20 Nov** (9 heard): the record was right in 4, wrong in 1.
-  On these, the engines that agreed were mostly wrong together, which supports keeping them off
-  or captioning them as shared engine errors.
-- **Where one engine alone has or lacks a "not"** (11 heard): the engine was wrong in 7, the record
-  in 1.
-- Of the 34 record errors, the follow-up kind (slip of the fingers, mishearing, other) is in
+  here it is a reference transcript against several engines that agree, checked by one listener,
+  and most of the spots are not from court reporters' transcripts.
+- **Not a rate for all disagreements.** Four of the six strata were drawn to find likely
+  reference errors (one key apart, not a word, a lone negation), and the six are counted together
+  without weights. The baseline, the only plain random draw, has 5 answers.
+- **The 20 cards taken off the site on 20 Nov** (9 heard): the reference was right in 4, wrong
+  in 1. On these, the engines that agreed were mostly wrong together, which supports keeping them
+  off or captioning them as shared engine errors.
+- **Where one engine alone has or lacks a "not"** (11 heard): the engine was wrong in 7, the
+  reference in 1.
+- Of the 34 reference errors, the follow-up kind (slip of the fingers, mishearing, other) is in
   `tally.csv`.
 - Earlier notes said "34 of 64, 5 both right". The 34 and the 7 are unchanged. The difference is
   one "both right" and one "neither", which the earlier count seems to have handled differently.
 
+## Split by who made the reference transcript (12 Dec 2026): `tally-by-reference-maker.csv`
+
+`python tools/whose_error.py by-maker`. The tally above adds the four data sets together. Only
+the Supreme Court's transcript is made by court reporters, so the same answers are split here
+into the Supreme Court's record and the other three data sets' reference transcripts (CORAAL,
+EdAcc, Earnings-22). `tally.csv` has no data-set column, so the split is counted from `queue.csv`
+and `answers.csv`, by the same rules.
+
+The categories are `tally.csv`'s own. **Reference wrong**: the other version is what was said
+(saved as the answer `engines`). **Reference right**: the reference's version is what was said
+(saved as `record`). **Neither**: neither version was said. **Unresolved**: legitimately
+ambiguous, or the audio can't be made out. **Both right** is a spelling or style difference, not
+a disagreement.
+
+**These are counts, not rates.** The spots were picked to find reference errors, the strata are
+added up without weights, and the two groups were drawn from different strata. Nothing here says
+how often either kind of transcript is wrong, and the two groups cannot be compared as shares.
+
+| Who made the reference | Strata | Drawn | Heard | Both right | Reference wrong | Reference right | Neither | Unresolved |
+|---|---|---|---|---|---|---|---|---|
+| Court reporters (Supreme Court: the record) | reference alone, four strata | 54 | 25 | 2 | 11 | 3 | 1 | 8 |
+| | one engine alone (`negation_engine`) | 14 | 3 | 0 | 0 | 3 | 0 | 0 |
+| | **all together** | 68 | 28 | 2 | 11 | 6 | 1 | 8 |
+| Others (CORAAL, EdAcc, Earnings-22: reference transcripts) | reference alone, five strata | 101 | 41 | 4 | 23 | 4 | 0 | 10 |
+| | one engine alone (`negation_engine`) | 26 | 8 | 0 | 1 | 4 | 0 | 3 |
+| | **all together** | 127 | 49 | 4 | 24 | 8 | 0 | 13 |
+
+The strata each group's heard spots were drawn from:
+
+| Stratum | Court reporters: heard (of drawn) | Reference wrong / right / neither / unresolved | Others: heard (of drawn) | Reference wrong / right / neither / unresolved |
+|---|---|---|---|---|
+| steno_scotus | 15 (of 30) | 10 / 1 / 0 / 3 | none drawn | |
+| steno_typed | none drawn | | 7 (of 15) | 5 / 0 / 0 / 2 |
+| misspelt_typed | none drawn | | 12 (of 30) | 6 / 0 / 0 / 3 |
+| baseline | 1 (of 4) | 0 / 0 / 1 / 0 | 4 (of 16) | 2 / 0 / 0 / 1 |
+| disputed_cards | 4 (of 5) | 0 / 1 / 0 / 3 | 5 (of 15) | 1 / 3 / 0 / 1 |
+| negation_record | 5 (of 15) | 1 / 1 / 0 / 2 | 13 (of 25) | 9 / 1 / 0 / 3 |
+| negation_engine | 3 (of 14) | 0 / 3 / 0 / 0 | 8 (of 26) | 1 / 4 / 0 / 3 |
+
+- **Of the 11 spots where the Supreme Court's record was heard to be wrong, 10 are from
+  `steno_scotus`**, the stratum drawn to find steno slips (a real word one steno key or less
+  from what every engine wrote). The other one is a lone negation. In the random baseline only
+  1 Supreme Court spot has been heard.
+- **The other data sets' reference transcripts were heard to be wrong in 24 spots**, 11 of them
+  from the two strata drawn to find typing errors (`steno_typed`, `misspelt_typed`) and 9 from
+  lone negations.
+- The two groups add up to the tally above: 11 + 23 = 34 wrong and 3 + 4 = 7 right where the
+  reference stands alone, 25 + 41 = 66 heard; 3 + 8 = 11 heard where one engine stands alone.
+
 ## Files
 
-- `queue.csv`: the sample, with which side the record is shown on (`record_is_a`).
+- `queue.csv`: the blind listening sample, with which side the human reference transcript is shown on (`record_is_a`; "record" in the column names means the reference transcript of any data set).
 - `answers.csv`: one line per answer; the last one for a spot counts.
-- `tally.csv`: the tally above, with the kind of each record error (`tools/whose_error.py tally`).
+- `tally.csv`: the blind listening answers by stratum, all four data sets together, with the kind of each reference error (`tools/whose_error.py tally`); the columns named `record_` count the reference transcript of any data set, not only the Supreme Court's record.
+- `tally-by-reference-maker.csv`: the same answers split by who made the reference transcript, court reporters (the Supreme Court's record) against the others (CORAAL, EdAcc, Earnings-22); counts, not rates, because the spots were picked to find reference errors (`tools/whose_error.py by-maker`).
 - Clips are cut on first use into `D:/scotus-corpus/experiments/whose-error-clips/` (not in git).
 
     python tools/whose_error.py serve      # open the page

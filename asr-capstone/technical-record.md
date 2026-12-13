@@ -3,16 +3,16 @@
 **Is machine transcription ready to replace a certified verbatim record?**
 A master's capstone in data science (CUNY SPS, DATA 698, Fall 2026).
 
-**This is a public snapshot, dated 11 December 2026.** It was compiled on 9 December 2026 from the
-committed files in the project's repository, and updated on 10 December 2026 with the finished
-audio-condition run and what it shows about errors (Sections 5.12, 6.9 and 6.10). Later work may have replaced
+**This is a public snapshot, dated 13 December 2026.** It was compiled on 9 December 2026 from the
+committed files in the project's repository and has been updated since; the update log below lists
+each change. It was read against the repository's files again on 13 December 2026. Later work may have replaced
 figures given here; the repository's `findings/` folders are the current source.
 
 **AI use.** This record was compiled by Claude (Anthropic's AI model, through Claude Code) from the
 repository's committed files under the author's direction, and updated the same way. The author is
 responsible for the content.
 
-**Last updated: 12 December 2026.**
+**Last updated: 13 December 2026.**
 
 Update log (add a row, and change the date above, whenever this record is edited):
 
@@ -33,6 +33,9 @@ Update log (add a row, and change the date above, whenever this record is edited
 | 11 Dec 2026 | Site, in the preview only: the presentation charts redrawn in the page (`tools/site_charts.py`, `web/widget/figure.js`); two finding pages (hypothesis 10's disagreement flag; the 95% bar under two rules); a new headline. No result changed. |
 | 12 Dec 2026 | Site: three fixes to findings' wording (the human-transcript shares like for like; the author's ratings on the severity page; the home page's hourly figure from the random sample); the charts drawn from data (`tools/site_plots.py`, `web/widget/plot.js`); a new headline. No result changed. |
 | 12 Dec 2026 | Site: the headline reworded to say what the data shows ("An accuracy score depends on how errors are counted, and it does not say which errors matter."); every chart on the charts page looked at and six drawing faults and six sub-titles corrected. No result changed. |
+| 12 Dec 2026 | Blind listening sample split by who made the reference transcript: court reporters (the Supreme Court's record) against the others (CORAAL, EdAcc, Earnings-22) (4.4, 6.7, 8.1; `findings/whose-error/tally-by-reference-maker.csv`). "The record" now means only the Supreme Court's transcript where this finding is described; the earlier wording gave all four data sets' 34 as the record's. The answers are unchanged. |
+| 13 Dec 2026 | Hypothesis 16: the combining model with and without 28 audio measurements, tested once on OT2016 and OT2018 together; no gain shown (3.864 against 3.866 errors per 100 words, p = 0.70) (2, 3.3, 5, 6.5, 6.19, Appendix A; `findings/combine-audio/`). |
+| 13 Dec 2026 | A read-through of both copies against the repository's files (five reading agents; every figure they wanted changed was recomputed before it was changed). **Brought up to date:** the site's present state (7 and 8.5: the headline, whose final wording gained the word "transcription" at 19:16 on 12 Dec; the home page; ten finding pages; the audio and charts pages; the data page and the per-second table as a download); hypothesis 16 in Sections 2, 3.1, 4.1, 8.5 and 9; the Qwen judge's answer counts after the 11 Dec re-ask (5.6, 6.6); the severity profile retrained on 12 Dec (5.9; `findings/severity-profile-all/`). **Corrected:** total hours 626.5, not 626.6 (2, 4.1); the OT2017 seven-engine figures in 3.2; the accuracy-bar counts after Nemotron's repair (6.1); which tools changed between hypothesis 15's two runs, and how fast and slow speech are defined (6.11); a check in 6.17 stated the wrong way round; smaller points in 3.1, 4.2, 4.3, 5.5, 5.11, 5.12, 6.2, 6.4, 6.9, 6.16 and 10. **Added:** Section 4.5, every model, algorithm and outside asset by name with what it was used for, and how each kind of figure is computed; 23 files to Appendix A; places to Appendix B. Changes in the text are marked "13 Dec 2026". No result was rerun and no result changed. |
 
 ---
 
@@ -122,7 +125,7 @@ transcript, and the differences were counted, sorted by kind and weighed by how 
 (`README.md`, `project-overview.md`). The author is a court reporter of fifteen years, which is both the
 project's expertise and its main conflict of interest (`heilmeier-summary.md`).
 
-**The data.** 730 recordings, about **626.6 hours**, **6.2 million reference words**: 258 Supreme Court
+**The data.** 730 recordings, about **626.5 hours**, **6.2 million reference words**: 258 Supreme Court
 oral arguments (OT2010, OT2017, OT2021, OT2025; 310.1 h), 271 CORAAL sociolinguistic interviews (160.9 h),
 125 Earnings-22 earnings calls (119.9 h) and 76 EdAcc video calls (35.6 h), plus two held-out Supreme Court
 terms (OT2016, OT2018) used once each as fresh test sets (computed here from `findings/recordings.csv`).
@@ -136,7 +139,7 @@ documented two-pass normalisation; line every engine up word by word (`tools/lin
 kinds of failure with Python rules; have two AI judges (Claude Sonnet 5.5 and a local Qwen 3.8 27B) label
 the 39,369 live cases from text; draw a random sample of 3,008 error sentences (+100 controls) for a
 severity profile on a 0-4 scale; check the judges against one human expert's 96 ratings; run fourteen
-pre-registered hypotheses (and a fifteenth, on the audio conditions, on 10 Dec); audit our own pipeline; publish a website with audio cards; and (from 9 Dec)
+pre-registered hypotheses (and a fifteenth, on the audio conditions, on 10 Dec, and a sixteenth, on combining engines with audio measurements, on 13 Dec); audit our own pipeline; publish a website with audio cards; and (from 9 Dec)
 label the audio's conditions second by second and relate them to the errors in one model (10 Dec).
 
 **Headline results** (details and sources in Sections 3 and 6):
@@ -153,6 +156,7 @@ label the audio's conditions second by second and relate them to the errors in o
 | Supreme Court reversals ("opposite") | Parakeet 126 vs 81-92 for the others; 1.37-1.56x, Holm p 0.004-0.03 (recounted from the 8 Dec answers; `small-sample-stats.txt` predates them and has 125 / 91) [Corrected 11 Dec 2026, overnight audit, part 04-05; was "125-126 ... 1.37-1.54x, Holm p 0.006-0.032"] | [Post hoc test] |
 | Human vs engine hypotheses (H1-H6) | 1 of 6 supported (H4, Supreme Court only; reverses on two replications) | [Tested] |
 | Combining engines (H8) | 6.7% fewer errors than the best engine; 7.1% on a fresh term | [Tested] |
+| Does seeing the audio help a model combine engines? (H16, 6.19) | No: 3.864 errors per 100 words without the audio measurements, 3.866 with them, on 135 held-out arguments (0.32% more to 0.20% fewer; bar 2%) | [Tested] |
 | Judge agreement | Sonnet vs Qwen kappa about 0.78-0.81; human vs Sonnet 0.50, vs Qwen 0.56 | [Tested measurement] |
 | Overlapping speech, other audio conditions held fixed (6.9) | Supreme Court 39% errors in overlap against 3.9% with one speaker (10x raw; 8.1x with the other labelled conditions held fixed; 6.5x to 9.3x by engine; 7.2x on two held-out terms) [Corrected 11 Dec 2026, overnight audit, part 01; figures are the corrected run's; was "32% errors vs 3.9% with one speaker (8x)", where 32% is the model's adjusted rate, not a measured one]; CORAAL 2.6x, EdAcc 3.0x; a speaker change alone 1.5-4x | [Post hoc] |
 | Noise, other conditions held fixed (6.9) | 1.2-2.0x at low SNR (an average: on the Supreme Court 4.5x with one speaker and 1.1x inside overlap) [Corrected 11 Dec 2026, overnight audit, part 01; corrected run's figures]; fast speech no effect | [Post hoc] |
@@ -182,7 +186,7 @@ The project's later work (from 26 November 2026) was run as pre-registered tests
   line-up. October Term 2018 was transcribed after the trust table was committed and was the fresh test for
   H8, H9 and H9b. October Term 2016 was the one test for H14; it had been transcribed on 24-27 Nov and used
   once before (26 Nov, the firm-or-date question), so it was fresh for that question, not untouched. Both
-  were used again for hypothesis 15 (10 Dec) (`hypothesis-tests.md`). [Corrected 11 Dec 2026, overnight audit, part 02-03; was "used once each as untouched test sets"]
+  were used again for hypothesis 15 (10 Dec) and, together, for hypothesis 16 (13 Dec) (`hypothesis-tests.md`). [Corrected 11 Dec 2026, overnight audit, part 02-03; was "used once each as untouched test sets"]
 - **The Supreme Court is the main test**; CORAAL, EdAcc and Earnings-22 are replications with Holm's
   correction across them. Tests are one-sided because each hypothesis predicts a direction.
 - **Who proposed what** is recorded: e.g. hypotheses 4-7 were proposed by Claude and chosen by the author
@@ -195,13 +199,13 @@ between engines (6.3), the level-by-level severity breakdown (6.4), the legal-te
 withdrawn as a prediction), the reporting-firm difference (4.4), the "winner flips" count (6.1), the 4 of
 24 engine pairs that separate in the larger severity sample (6.4), everything in 6.9 and 6.10, and
 everything in 6.13 to 6.18. Hypothesis 15 (6.11) was planned and committed first; it was run a second
-time on 11 December because its inputs had been repaired (6.12).
+time on 11 December because its inputs had been repaired (6.12). Hypothesis 16 (6.19) was also planned and committed first; its same-kind check, added after the result, is marked post hoc. [Added 13 Dec 2026]
 
 A caution that applies to most of the "human versus engine" tests: **the record's errors are not
 observed directly.** A "record error" is a spot where most engines agree against the record (hypotheses 2, 5, 6 and 7); some of
 those are the engines' shared mistakes. Hypothesis 4 is different: any one engine disagreeing makes a spot,
-and a language model decides who was wrong. [Corrected 11 Dec 2026, overnight audit, part 02-03] Listening found the record right in 7 and wrong in 34 of the 64
-record-strata spots it settled (`hypothesis-tests.md`, hypothesis 2). This bias works against finding
+and a language model decides who was wrong. [Corrected 11 Dec 2026, overnight audit, part 02-03] Listening found the reference transcript right in 7 and wrong in 34 of the 66
+record-strata spots heard, over all four data sets (11 of the 34 are the Supreme Court's record; `findings/whose-error/README.md`, `tally-by-reference-maker.csv`). [Corrected 13 Dec 2026; was "34 of the 64 ... it settled", an earlier count that `hypothesis-tests.md` still prints] This bias works against finding
 that people do better, and the plans say so.
 
 ### 3.2 The six research questions of the proposal
@@ -210,8 +214,8 @@ From `project-overview.md`, "The research questions". Answers are summarised fro
 
 | # | Question | Answer in brief | Status | Where |
 |---|---|---|---|---|
-| RQ1 | How accurate are current ASR systems on Supreme Court argument, against the official transcript? | Benchmark-rule pooled WER over 258 arguments (310 h): Qwen3 4.12%, Nemotron 4.87%, Parakeet 5.47%, Whisper 5.52% (computed here from `findings/recordings.csv`). On OT2017 with seven engines, Qwen3 4.90% (mean of per-case rates) to Granite 8.38% (`findings/final-seven-model-results.csv`, `findings/README.md`). | **Answered** [Tested measurement] | 6.1 |
-| RQ2 | How much of that accuracy survives when the output is scored as a record (punctuation, capitals, disfluencies)? | Little. Scored as written, no engine reaches 95% accuracy on any Supreme Court argument and only four transcripts of 2,616 reach 90%; the typical argument is 82-86% accurate (`hypothesis-tests.md`, "The two descriptions"; `findings/accuracy-bars/`). Qwen3 is 4.9% on the benchmark rule and 15.9% on the verbatim rule on OT2017 (`vendor-claims.md`). Under a words-only rule built from the NCRA's grading guide, Qwen3 is at 5% error or less on 50.4% of the 258 arguments, against 77.5% under the benchmark rule (6.16; added 11 Dec). | **Answered** [Estimate] | 6.1 |
+| RQ1 | How accurate are current ASR systems on Supreme Court argument, against the official transcript? | Benchmark-rule pooled WER over 258 arguments (310 h): Qwen3 4.12%, Nemotron 4.87%, Parakeet 5.47%, Whisper 5.52% (computed here from `findings/recordings.csv`). On OT2017 with seven engines, Qwen3 4.69% to Granite 8.30% (mean of per-case rates; `findings/final-seven-model-results.csv`, column `wer_standard`; the table is in 6.1). [Corrected 13 Dec 2026; was "4.90% ... 8.38%", the September figures in `findings/README.md`, which the cited file no longer holds] | **Answered** [Tested measurement] | 6.1 |
+| RQ2 | How much of that accuracy survives when the output is scored as a record (punctuation, capitals, disfluencies)? | Little. Scored as written, no engine reaches 95% accuracy on any Supreme Court argument and only four transcripts of 2,616 reach 90%; the typical argument is 82-86% accurate (`hypothesis-tests.md`, "The two descriptions"; `findings/accuracy-bars/`). Qwen3 is 4.9% on the benchmark rule and 15.9% on the verbatim rule on OT2017 (`vendor-claims.md`, which quotes the September figures; `findings/final-seven-model-results.csv` now gives 4.7% and 15.0%) [note added 13 Dec 2026]. Under a words-only rule built from the NCRA's grading guide, Qwen3 is at 5% error or less on 50.4% of the 258 arguments, against 77.5% under the benchmark rule (6.16; added 11 Dec). | **Answered** [Estimate] | 6.1 |
 | RQ3 | What kinds of error? Do engines omit speech silently, and substitute plausible wrong names? | Yes to both, with large caveats about our own pipeline's share of the omissions. Five rule-based searches found meaning changes, invented words, dialect edits, skips and breakdowns; a judge labels about 2,549 live cases "opposite" (computed here). Repeated wrong names: 52% of Qwen3's wrong names repeat 3+ times in an argument (H12). Many skips were our own pipeline's doing (Section 5.5). | **Answered, with caveats** | 6.2-6.4 |
 | RQ4 | Do several models together hear better than one? | Yes, a little, measured as agreement with the record: a frozen trust table, learned from the record on the explore half, was 6.7% closer to the record than the best engine on the confirm half and 7.1% on OT2018 (H8). Not checked by ear; the record is itself wrong at many of the places where engines agree against it (H7). [Corrected 11 Dec 2026, overnight audit, part 02-03; was "a frozen trust table beat the best engine by 6.7% fewer errors"] About four in ten of the best engine's errors sit where no other engine disagrees (H10). | **Supported** [Tested], against the record only [Corrected 11 Dec 2026, overnight audit, part 02-03; was "**Confirmed** [Tested]"] | 3.3, 6.5 |
 | RQ5 | Where is the human floor (two independent professional transcripts of the same audio)? | Not measured on court audio. A proxy exists for Earnings-22 (two human references of the same calls; Section 6.1). No second court transcript was obtained. | **Unanswered** | 8 |
@@ -241,6 +245,7 @@ Plans and results are in `hypothesis-tests.md` (results also in each `findings/<
 | **H13** | Engines at NCRA certification speeds (estimate). | 61% of the Court's words are at 180+ words a minute, 24% at 225+. Qwen3's WER 2.17% under 180 wpm to 8.23% at 260+. On calm words only (no dash nearby, >10 words from a speaker change) the rise nearly vanishes (Qwen3's error rate 1.13% in the slowest band, 1.46% in the fastest, 1.29 times; the four engines 1.09 to 1.50 times) [Corrected 11 Dec 2026, overnight audit, part 04-05; was "(Qwen3 1.13 to 1.46)"]: it is crosstalk, not speed [Post hoc] (`findings/speed-bands/`). | [Estimate] |
 | **H14** | A learned model (random forest) beats the trust table by at least 2%. | OT2016, once: forest 4.06 errors per 100 words vs table 4.12; 1.4% fewer [1.1%, 1.7%], p = 0.0001, better in 52 of 64. H0 rejected, but below the 2% set beforehand. Gain shrank from 3.0% (cross-validation) to 2.6/2.5% (seen sets) to 1.4% (test). The forest was chosen over a logistic regression in cross-validation (3.68 against 3.74 errors per 100 words; 1.7% fewer, 1.2% to 2.4%; better in 102 of 130 arguments); only the forest was scored on OT2016. [Corrected 11 Dec 2026, overnight audit, part 09-10] | **Works, not worth it** [Tested] |
 | **H15** | The audio-condition findings of 6.9 and 6.10 (overlap, speaker change, low SNR and the rest) hold on two terms they were not found on (OT2016 and OT2018, 135 arguments). | Twelve predictions, plan and script committed before any held-out figure existed. All twelve confirmed: overlap only 7.22x (6.88 to 7.59) against 8.09x on the original four terms; overlap and a speaker change 7.14x; speaker change only 3.76x; low SNR adjusted 1.64x (1.57 to 1.72). The test was run a second time on 11 December, after its results were first seen, because a timing fault in its inputs was repaired; the first run also gave twelve of twelve (6.11, 6.12). Added to this table 11 Dec. | **Confirmed**, twelve of twelve [Tested]; second run after the results were seen |
+| **H16** | The H14 kind of model makes fewer errors when it also sees 28 audio measurements (overlap, speaker changes, noise, echo, loudness, rate and the rest) at each disputed word. | OT2016 and OT2018 together, once (135 arguments): text only 3.864 errors per 100 words, text and audio 3.866; 0.05% more errors [0.32% more, 0.20% fewer], p = 0.70, better in 68 and worse in 58. Bar set beforehand: 2% fewer. Cross-validated gain 0.65%; confirm half (seen) 0.78%; OT2018 alone 0.33%; OT2016 alone 0.45% the wrong way. With the kind of model held the same [Post hoc]: forest 0.03% more errors, boosted trees 0.11% fewer (6.19). Added to this table 13 Dec. | **No gain shown** [Tested] |
 
 **Severity predictions** (`hypothesis-tests.md`, "How serious are the errors?", and "Five more checks"):
 
@@ -256,9 +261,10 @@ Plans and results are in `hypothesis-tests.md` (results also in each `findings/<
 | Plan 4: no plain rate separates serious from level 2 above 0.65; count of wrong words reaches 0.75 for serious vs rest; CER no better than WER. | Best 0.62; 0.79; within 0.03. | Holds |
 | Plan 5: 15-30% of WER survives caption-style weights. | 21% (19-23). | Holds |
 
-**The site's headline, "People slip. Machines smooth."** The results support it only weakly: on the
-Supreme Court, hypothesis 2 came out the other way. The author put the wording under review on 6 Dec
-(`WHERE-I-LEFT-OFF.md`), and it had not been settled at the date of this record (Section 7).
+**The headline the site carried until 12 December, "People slip. Machines smooth."** The results support it only
+weakly: on the Supreme Court, hypothesis 2 came out the other way. The author put the wording under review on
+6 Dec (`WHERE-I-LEFT-OFF.md`) and replaced it on 11 and 12 December. The headline is now "A transcription accuracy score depends on how errors are counted, and it does not say which errors matter."
+(`site-decisions.md`; Section 7.2). [Updated 13 Dec 2026; was "it had not been settled at the date of this record"]
 
 ## 4. Data
 
@@ -271,12 +277,12 @@ Supreme Court, hypothesis 2 came out the other way. The author put the wording u
 | **Earnings-22** | 125 company earnings calls from 27 countries in 7 regions (accent assumed from company country); MP3 at mixed rates (8-48 kHz) | 125 | 119.9 (stated 119) | 981,945 | Rev's paid transcribers, verbatim (fillers, stutters, punctuation kept) | Transcripts CC BY-SA 4.0; **audio has no stated licence** (never played on the site) | `revdotcom/speech-datasets`; `datasets/earnings22.md` |
 | **EdAcc** (v1.0) | Video calls between friends, many second-language speakers (77 of 122 speakers, 63%) | 76 (dev 36, test 40), from 61 conversations [Corrected 11 Dec 2026, overnight audit, part 08] | 35.6 | 305,000 | "Professional transcribers at an external transcription company" (firm not named); STM, upper case, no punctuation | CC BY-SA | University of Edinburgh DataShare, DOI 10.7488/ds/7914 |
 | **HATS-en** (not transcribed) | 1,000 LibriSpeech sentences, each with two faulty transcripts and 3 human votes on the better one (481 unanimous; Fleiss kappa 0.31) | - | - | - | - | Unclear (kept off git) | `datasets/hats-en.md` |
-| **Held-out Supreme Court terms** | OT2016 (64 arguments, Alderson) and OT2018 (71, Heritage), used once each as fresh test sets for H8/H9b/H14 | 135 | - | - | as above | as above | `hypothesis-tests.md` |
+| **Held-out Supreme Court terms** | OT2016 (64 arguments, Alderson) and OT2018 (71, Heritage), used as fresh test sets: OT2018 for H8, H9 and H9b; OT2016 for H14 (and once before, on 26 Nov, for the firm-or-date question); both for H15 and, together, for H16 (3.1) | 135 | - | - | as above | as above | `hypothesis-tests.md` |
 | **Other Supreme Court terms** | Qwen3, Parakeet, old Whisper also ran OT2013, OT2015, OT2019, OT2020, OT2022, OT2023 (371 arguments); not in the line-up or searches | - | - | - | - | - | `findings/harmonise/run-scotus250-*` |
 
 Hours and words are *computed here* from `findings/recordings.csv` (sum of `minutes` and
 `reference_words` over unique recordings; 3,072 rows = 730 recordings x 4 main engines + 76 x 2 for
-Canary and Granite on EdAcc). Total **626.6 hours, 6,195,386 reference words**. The audio-condition work
+Canary and Granite on EdAcc). Total **626.5 hours, 6,195,386 reference words** [Corrected 13 Dec 2026; was 626.6: the minutes sum to 626.53 hours]. The audio-condition work
 measured 626.7 hours from the audio files (`findings/audio-conditions/README.md`).
 
 ### 4.2 The engines
@@ -308,7 +314,7 @@ NVIDIA cards warn against word-for-word use and OpenAI warns against high-risk u
 reference words are the data set's): 258 / 310.1 h / 3.27 M words (Supreme Court); 271 / 160.9 h / 1.64 M
 (CORAAL); 125 / 119.9 h / 0.98 M (Earnings-22); 76 / 35.6 h / 0.31 M (EdAcc, also Canary and Granite).
 Engine-hours over the main four: about 2,506. OT2017's seven-engine stage: 61 arguments, 61.1 h, 656,527
-reference words (`findings/crowd/`).
+reference words as counted at the time (`findings/crowd/`; 657,725 under today's rules, `findings/recordings.csv`).
 
 ### 4.3 How audio and reference transcripts were aligned
 
@@ -335,7 +341,7 @@ reference words (`findings/crowd/`).
   258 Supreme Court recordings had median word offset > 1 s, worst 528 s) and were re-timed from other
   engines (`tools/retime_words.py`); the aligner failed late in 280 s pieces (Qwen3 words > 2 s off: SC
   2.13% -> 0.01%) and was repaired (`tools/retime_aligned.py`) (`findings/word-times/README.md`). Aligner
-  times roughly double reported silence compared with native times (`findings/aligner-control.csv`: 20
+  times raise reported silence compared with native times, nearly three times in total and about double in the median argument (`findings/aligner-control.csv`: 20
   arguments, silent seconds 2,075 -> 5,975), so time-based measures are not comparable across timing
   sources.
 - **Sentences** for the severity work end at . ? ! or a speaker change and are matched to the engine's
@@ -352,7 +358,7 @@ reference words (`findings/crowd/`).
 | | Four records repaired: 20-1530 cut at a recess (10,208 -> 22,793 words; every engine had scored about 124%); 24-699, 24-781, 24-993 parsed empty; OT2013/14 margin numbers misread | `findings/corpus/record-fixes.csv` |
 | | 12-9012 (Robers) still scores about 24% for every engine against a 9,434-word record (the record looks short) | `WHERE-I-LEFT-OFF.md` |
 | | Reporter's editing: false starts left out, house style ("Article III") | `hypothesis-tests.md` |
-| | Real errors exist (steno slips such as "grand injuries"); the record was wrong in 34 and right in 7 of the 66 record-alone spots the author heard | `findings/whose-error/tally.csv` |
+| | Real errors exist (steno slips such as "grand injuries"). In the blind listening sample the author heard 25 Supreme Court spots where the record stands alone against the engines: the record was wrong in 11 and right in 3. Ten of the 11 come from the stratum drawn to find steno slips, so these are counts, not a rate. [Reworded 12 Dec 2026: was "wrong in 34 and right in 7 of the 66 record-alone spots", which counted all four data sets; the other 23 and 4 are the other data sets' reference transcripts, Section 6.7] | `findings/whose-error/tally-by-reference-maker.csv` |
 | CORAAL | "A proxy to the original recording", not verbatim; human transcripts of such speech disagree 10-20% (Mojarad 2024, as cited) | `datasets/coraal.md` |
 | | Set-aside overlap bug (fixed 11 Nov): every engine 0.6-0.9 points too high before | `implementation-lessons.md` |
 | | Best guesses cannot be told from mispronunciations | `datasets/coraal.md` |
@@ -362,6 +368,91 @@ reference words (`findings/crowd/`).
 | | At least 10 MP3s have damaged frames | `findings/audio-conditions/README.md` |
 | EdAcc | Upper case, no punctuation, numbers spelled out: only the benchmark rule is fair (verbatim reads 96-98% for every engine) | `findings/edacc/README.md` |
 | | `conv.list` (dev) disagrees with the STM; `stm.filt` damaged (neither used); L1/L2 labels "may not be entirely reliable"; transcribing firm unknown | `pipeline/scotus_asr/corpora/edacc.py`; `findings/edacc/README.md` |
+
+### 4.5 Every model, algorithm and outside asset, by name [Added 13 Dec 2026]
+
+The sections that follow describe each of these where it is used. This is the one list, so that nothing the
+project relied on goes unnamed. Identifiers are as they appear in the code (`pipeline/config/*.yaml`,
+`pipeline/scotus_asr/`, `tools/`). "Where" is the section of this record that gives the detail.
+
+**Models trained by others**
+
+| Name (identifier in the code) | Maker | What it was used for here | Where |
+|---|---|---|---|
+| Qwen3-ASR 1.7B (`Qwen/Qwen3-ASR-1.7B-hf`) | Alibaba | Speech engine under test; the pivot the other engines are laid against | 4.2, 5.3 |
+| Whisper large-v3, run through faster-whisper | OpenAI | Speech engine under test | 4.2 |
+| Parakeet TDT 0.6B v3 (`parakeet-tdt-0.6b-v3`) | NVIDIA | Speech engine under test | 4.2 |
+| Nemotron 3.5 Transcribe (`nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B`), served with vLLM | NVIDIA | Speech engine under test, on rented GPUs | 4.2 |
+| Canary-1b-v2; Granite Speech 4.1 2B and 2B Plus; Voxtral Mini 3B (`Voxtral-Mini-3B-2507`) | NVIDIA; IBM; Mistral | Speech engines in the first stage (OT2017), Canary and Granite also on EdAcc | 4.2 |
+| Qwen3-ForcedAligner-0.6B (`Qwen/Qwen3-ForcedAligner-0.6B-hf`) | Alibaba | Forced aligner: gives each word a time for the engines that have no usable times of their own | 4.2, 4.3 |
+| Claude Sonnet 5.5 (`claude-sonnet-5-5`) | Anthropic | The main AI judge: meaning label, severity 0-4, weight and reference doubt, from text; also the context, concealment and smoothing judging | 5.6 |
+| Qwen 3.8 27B (`qwen3.8:27b`, run locally in Ollama) | Alibaba | The second AI judge, on the same prompt | 5.6 |
+| Claude Haiku 5.5; Gemma 4 (26B and 31B, in Ollama) | Anthropic; Google | Judges tried in the comparison of judges and not kept | 5.6 |
+| EmbeddingGemma 300M (`google/embeddinggemma-300m`, sentence-similarity prompt) | Google | Sentence and passage embeddings; "embedding distance" is 1 minus the cosine of the two texts' embeddings. Used in measure 1, as a factor of the severity profile, and to form group C of the severity sample | 5.7, 5.9 |
+| `cross-encoder/nli-deberta-v3-base` | Sentence-Transformers project (a DeBERTa-v3 model) | Natural-language inference: the chance that the engine's sentence contradicts the reference's. Used in measure 1 and as a factor of the severity profile | 5.9 |
+| MiniCheck: `lytang/MiniCheck-RoBERTa-large`, `lytang/MiniCheck-DeBERTa-v3-Large`, `lytang/MiniCheck-Flan-T5-Large` | Tang, Laban and Durrett (2024) | Fact-checking models: is one text supported by the other? Tried as extra severity factors and against HATS-en; not part of the frozen profile | 5.9, 6.4 |
+| GPT-2 (`openai-community/gpt2`) | OpenAI | A small language model that scores which of two words is the more likely in its context, for hypothesis 2b (`tools/error_kinds.py`) | 3.3 |
+| Silero VAD v6.0 (inside faster-whisper 1.2.1) | Silero | Marks where speech is. Used by the invented-words and silent-skips searches and for the pause and speech labels | 5.4, 5.12 |
+| pyannote.audio 4.2, `pyannote/speaker-diarization-community-1` | pyannote | Who speaks when: turns, overlapping speech, speaker changes, speaker count | 5.12 |
+| Brouhaha | Lavechin and others | Signal-to-noise ratio and C50 (how echoing the room is), second by second | 5.12 |
+| DNSMOS P.835 (through torchmetrics) | Microsoft | An estimate of how a listener would rate the sound quality, 1 to 5 | 5.12 |
+| TorchAudio SQUIM (objective) | TorchAudio | Estimates of intelligibility (STOI), quality (PESQ) and distortion (SI-SDR) without a clean reference | 5.12 |
+| PANNs `Cnn14_DecisionLevelMax` (Kong and others 2020; AudioSet's 527 classes) | Kong and others | Sound events: music, laughter, telephone, tones, static and so on | 5.12 |
+| penn, FCNF0++ (`maxrmorrison/fcnf0-plus-plus`) | Morrison and others | Voice pitch | 5.12 |
+| SpeechBrain `speechbrain/lang-id-voxlingua107-ecapa` | SpeechBrain | Language identification: the "not English" label | 5.12 |
+| GLM-OCR (`zai-org/GLM-OCR`) | Z.ai | Configured in the pipeline for scanned transcripts. **No result uses it**: every reference was read from born-digital text | 4.3 |
+
+**Algorithms, rules and fitted models of the project's own, and standard methods**
+
+| Name | What it does | Where |
+|---|---|---|
+| OpenAI's Whisper `EnglishTextNormalizer`, plus the project's two-pass rules | Makes two texts comparable before counting errors (the benchmark rule) | 5.2 |
+| The NCRA-style rule (`scoring/ncra.py`) | A second scoring rule built from the NCRA's grading guide "What is an Error?" | 5.2, 6.16 |
+| jiwer, on RapidFuzz's edit distance | Aligns the engine's words to the reference's words; every error count starts here | 4.3 |
+| The line-up and "slots" (`tools/lineup.py`, `crowd.py`, `combine.py`) | Lays every engine against the reference and against Qwen3, word by word | 5.3 |
+| The loop detector; longest-common-subsequence joining of pieces (`asr/base.py`, `asr/stitch.py`) | Catches an engine repeating itself; joins overlapping pieces of a long recording | 5.1, 5.2 |
+| The five rule-based searches (`find_meaning_changes.py`, `find_invented_words.py`, `find_edits.py`, `find_skips.py`, `find_breakdowns.py`) | Find candidate failures of five kinds from the line-up | 5.4 |
+| **The negation rule** of the meaning search | A negator (not, never, no, nothing, nobody, none, neither, nor, cannot, ain't) on one side only, in an edit of at most three words a side, with at least one other engine backing the reference; names, restarts, "no/know" and double negatives are excluded | 5.4 |
+| **The negation check** of the severity work (`tools/semantic_distance.py`) | The same idea at sentence level, with "nowhere" added to the list: a negation word on one side only, and then the NLI model must give a contradiction chance over 0.5 | 5.9 |
+| The trust table (H8) | A lookup table: for each pattern of agreement among the four engines, which engine's word to take, learned on the explore half | 6.5 |
+| The combining model (H14): a random forest (scikit-learn, 300 trees, at least 50 candidates per leaf) on 24 text features | Gives each candidate word at a disputed slot a chance of matching the reference | 6.5 |
+| The combining models of H16: the same forest, and gradient-boosted trees (scikit-learn `HistGradientBoostingClassifier`, at most 31 leaves) given 28 audio measurements as well | Tests whether seeing the audio helps the combining model | 6.19 |
+| The severity profile: multinomial logistic regression (scikit-learn, C = 1.0) on 24 factors | Gives each error sentence a chance of each severity level; a depth-4 tree and a random forest were the alternatives | 5.9 |
+| The word-level error model: logistic regression (`tools/error_model.py`) | Relates whether a word is wrong to its context | 5.3, 6.1 |
+| The card-order models: two logistic regressions, a random forest and gradient boosting, averaged (`tools/card_model.py` and its later versions) | Orders the site's cards, fitted to the author's 525 screening ratings | 7.3 |
+| The audio-condition model: Poisson regression with a log link (statsmodels), cluster-robust by recording | Error rate against all audio conditions at once | 5.12, 6.9 |
+| The project's own audio measures: a syllable-rate counter after de Jong and Wempe (unvalidated), EBU R128 short-term loudness, a clipping test, a bandwidth test | The voice and signal labels | 5.12 |
+| Statistical methods (cluster bootstrap, sign-flip test, permutation tests, Holm, Jeffreys and Wilson intervals, Fisher's exact test, cross-validation by whole recordings) | Ranges and p-values | 5.11 |
+
+**Outside data and services**
+
+| Asset | Use | Where |
+|---|---|---|
+| Supreme Court audio and official transcripts; CORAAL; EdAcc; Earnings-22 | The four data sets | 4.1 |
+| HATS-en | 1,000 human preferences between two faulty transcripts; a check of the severity measures | 4.1, 6.4 |
+| The NCRA's "What is an Error?" grading guide | The source of the NCRA-style rule | 5.2 |
+| Plover's open steno dictionary | A description only in hypothesis 2 ("keys apart"); not treated as a reference, because every reporter's dictionary differs | 3.3 |
+| AudioSet's class list | The 527 sound classes PANNs tags | 5.12 |
+| PyMuPDF | Reads the Supreme Court's PDF transcripts | 4.3 |
+| RunPod (rented GPUs); Ollama (local language models); the Anthropic API | Where Nemotron, the Qwen judge and the Sonnet judge ran | 4.2, 5.6 |
+| Cloudflare Pages; Firebase; a GitHub release | Hosting for the site, for sign-in and ratings, and for the per-second table | 7 |
+
+**How each kind of figure is computed**
+
+| Figure | How it is arrived at |
+|---|---|
+| Word error rate (WER) | After normalising both texts, the engine's words are aligned to the reference's. WER = (substituted + deleted + inserted) / reference words. Inside one stretch that differs, with r reference words and h engine words, substituted = min(r, h), deleted = max(0, r - h), inserted = max(0, h - r). **Pooled** WER sums errors and words over recordings first; **mean** WER averages the recordings' own rates. Headline rates are pooled |
+| Accuracy | 100 minus WER, per recording |
+| "Errors per 100 words" (H8, H14, H16) | Pooled WER without the percent sign, counted over the recordings of the test set |
+| "x% fewer errors" | (errors of the baseline - errors of the method) / errors of the baseline, pooled over the test recordings. Its range comes from resampling recordings; its p-value from the paired sign-flip test on per-recording differences |
+| A count "per hour" | The count divided by hours of audio. Summed over engines the divisor is engine-hours: one engine over one hour of audio is one engine-hour (about 2,506 for the four main engines) |
+| A share "weighted back" (severity) | Each judged sentence counts for all the error sentences it was drawn to stand for: its weight is the number of error sentences in its cell and group divided by the number judged there. Share = weighted serious sentences / weighted sentences |
+| "Serious" | Severity level 3 or 4. The site's rule also requires the judge's meaning label to be "changed" or "opposite" |
+| Rate ratio (audio conditions) | exp of the condition's coefficient in the Poisson model: the error rate with the condition over the rate without, other conditions held fixed. A "raw" ratio is the plain error rate with the condition over the plain rate without |
+| Agreement between raters | Share on the same level; share within one level; Cohen's kappa with quadratic weights; for "serious", positive specific agreement 2a / (2a + b + c), where a is both serious and b, c are one only |
+| AUC | The chance that a score ranks a randomly chosen serious sentence above a randomly chosen other one |
+| A 95% range | Unless said otherwise, 2,000 resamples of whole recordings (300 for the audio model's adjusted rates); Jeffreys or Wilson intervals for small counts |
+| A judge's count | The latest valid answer per case, live cases only, counted from the answer files |
 
 ## 5. Methodology
 
@@ -387,7 +478,7 @@ coherent transcript before it is scored. Every engine checks the GPU and its fre
 
 | Rule | What it does | Used for |
 |---|---|---|
-| **Benchmark / `standard`** | OpenAI Whisper `EnglishTextNormalizer` (lower case, no punctuation, fillers dropped, contractions expanded, numbers to digits, British to American spelling), **plus** the project's two-pass fixes (below), plus: any "hm/mm/mhm" spelling is a filler (13 Nov; a stated choice that hides Nemotron's habit of writing "hm" where nobody spoke, 18,364 times on CORAAL); a run of number words read as one number ("six oh two" = 602; 17 Nov). "mm-hmm", "mhm" and "uh-huh" are turned into one counted word by the alternates list (OpenAI's alone drops "mm-hmm" and "mhm"); this adds 10,411 reference words on CORAAL. Restarts and cut-off words are counted. [Corrected 11 Dec 2026, overnight audit, part 08] With the "hm" rule switched off and every recording scored again, Nemotron's CORAAL rate is 12.76 against 12.16 and it is still first (6.15). | The headline WER |
+| **Benchmark / `standard`** | OpenAI Whisper `EnglishTextNormalizer` (lower case, no punctuation, fillers dropped, contractions expanded, numbers to digits, British to American spelling), **plus** the project's two-pass fixes (below), plus: any "hm/mm/mhm" spelling is a filler (13 Nov; a stated choice that hides Nemotron's habit of writing "hm" where nobody spoke, 18,373 times on CORAAL (the 11 Dec count; Section 10, row 23)); a run of number words read as one number ("six oh two" = 602; 17 Nov). "mm-hmm", "mhm" and "uh-huh" are turned into one counted word by the alternates list (OpenAI's alone drops "mm-hmm" and "mhm"); this adds 10,411 reference words on CORAAL. Restarts and cut-off words are counted. [Corrected 11 Dec 2026, overnight audit, part 08] With the "hm" rule switched off and every recording scored again, Nemotron's CORAAL rate is 12.76 against 12.16 and it is still first (6.15). | The headline WER |
 | `wer_leaderboard` | OpenAI's normaliser alone, no project fixes ("OpenAI's alone" in `normalizer/counts.csv` still has the "hm" rule and whole number phrases; CORAAL's rates in that column are 0.30 to 0.40 points lower than under the project's rules, which the audit puts down to the "mm-hmm" words the project counts. With none of the project's rules at all, part D of the second overnight job finds the opposite on CORAAL: 12.53 against 12.16 for Nemotron; 6.16 and Section 10) [Corrected 11 Dec 2026, overnight audit, part 08; the second sentence is from part D] | Comparison with published figures |
 | `lowercase_nopunct` | Lower case, punctuation to spaces; fillers and contractions kept | Older tables |
 | **Verbatim** | Whitespace only: punctuation, capitals, fillers all count; forgives only compound spacing and digit splitting | "Scored as a record" |
@@ -458,9 +549,9 @@ candidates).
 | Fake joins (`check_join_errors.py`) | Count errors at real joins and at placebo joins | After the 13 Nov fix no loss at Canary's/Granite's joins (deletions per 100 words, real vs placebo, 15.64/15.80 and 20.76/21.16) |
 | Skip audit (`audit_skips.py`, step of `rebuild.py`) | Classify each skip by sign of our handling | 814 rows: no sign 571, depends on piece length (Nemotron) 132, near a join 63, lost joining pieces 15, written elsewhere 13, went quiet 12, piece stopped early 8 |
 | Integrity re-decode (`integrity_check.py`) | 50 cases per engine per data set, decoded fresh on two clips | Engine's own error / gone / mixed: Whisper 123/37/40, Qwen3 114/54/32, Parakeet 84/71/45, Nemotron 59/90/51 (Nemotron's "gone" mostly reflects input length; `findings/integrity/`) |
-| Broken stretches (`broken_stretches.py`) | Minutes with > 50% error while another engine < 25% | 411 minutes (8 Dec): Nemotron 150, Qwen3 130, Parakeet 66, Whisper 58; Nemotron's re-run on RunPod took them from 88% to 5.7% error |
+| Broken stretches (`broken_stretches.py`) | Minutes with > 50% error while another engine < 25% | 411 minutes (8 Dec): Nemotron 150, Qwen3 130, Parakeet 66, Whisper 58, Granite 6, Canary 1; Nemotron's re-run on RunPod took its Supreme Court minutes from 88% to 5.7% error and its CORAAL minutes from 72% to 28% (`findings/integrity/README.md`) |
 | Card checks (`card_pipeline_check.py`, `card_evidence.py`) | Does each card show the engine's error or ours? | 9 cards removed 16 Nov; of 323 AI card fact-checks, cause "our implementation" 51 (`findings/audit/cards.csv`) |
-| Published figures | Compare with papers | Whisper Earnings-22 12.2-12.4% vs OpenAI's 12.6% (large-v2); EdAcc Whisper 12.6/13.9 vs 16.4/19.7 in the EdAcc paper (`findings/literature-vs-ours/claims.csv`) |
+| Published figures | Compare with papers | Whisper Earnings-22 12.2% (pooled) vs OpenAI's 12.6% (large-v2); EdAcc Whisper 12.6/13.9 vs 16.4/19.7 in the EdAcc paper (`findings/literature-vs-ours/claims.csv`) |
 | Stale-number guard (`rebuild.py`, `check_public.py`) | Fingerprints of transcripts, scoring code and judge answers; the deploy check fails if any changed | `implementation-lessons.md` |
 
 ### 5.6 The AI judges
@@ -554,7 +645,7 @@ said?" request leans on order and is read only when both orders agree.
 alone), `rule`, `blind`, `rank`, `misses` (300 cases each); `story` (how good an example, 0.5; 300);
 `aae`, `cause`, `repair`, `qa_question`/`qa_answer` (0.6; 1,304-2,829 cases); `weight` (0.7: "set the error
 aside, and score 0-3 how much rides on what the speaker is saying"; 3,661 answers) (counts computed here
-from `findings/judge/answers-claude-sonnet-5-5-full-v1.csv`). Weight on 3,282 card candidates: Supreme
+from `findings/judge/answers-claude-sonnet-5-5-full-v1.csv`). Weight on 3,282 card candidates (3,238 of them answered): Supreme
 Court 598 of 669 at the top score (3), Earnings-22 350 of 464, CORAAL 62 of 1,756, EdAcc 3 of 349
 (`findings/judge/README.md`, "Weight").
 
@@ -572,9 +663,11 @@ estimate but never sends a Sonnet batch itself (`findings/judge/README.md`).
 |---|---|---|
 | `judge/answers-claude-sonnet-5-5-full-v1.csv` | 77,422 | Sonnet on full-v1: 55,958 meaning answers (one per case ever listed, all valid) plus the other requests |
 | `judge/answers-claude-sonnet-5-5-full-v1-superseded.csv` | 40,846 | answers whose prompt later changed |
-| `judge/answers-qwen3.8-27b-full-v1.csv` | 47,608 | Qwen on full-v1 (meaning only); 35,315 of the 39,369 live cases have one (computed here) |
-| `judge/answers-qwen3.8-27b-full-v1-superseded.csv` | 30,484 | superseded Qwen answers |
+| `judge/answers-qwen3.8-27b-full-v1.csv` | 47,611 | Qwen on full-v1 (meaning only); 35,318 of the 39,369 live cases have one (computed here; 47,608 and 35,315 before 11 Dec, when the 41 set-aside cases were asked again and three more were answered) |
+| `judge/answers-qwen3.8-27b-full-v1-superseded.csv` | 30,525 | superseded Qwen answers |
 | `judge/answers-claude-sonnet-5-5-sentences-v1.csv`, `answers-qwen3.8-27b-sentences-v1.csv` | 3,108 each | the random severity sample (5.7) |
+| `judge/answers-claude-sonnet-5-5-sentences-v2.csv` | 12,885 | the second severity draw (10 Dec; 6.4), Sonnet only [row added 13 Dec 2026] |
+| `judge/answers-claude-sonnet-5-5-full-v1-repeat.csv` | 700 | full-v1 requests sent a second time [row added 13 Dec 2026] |
 | `judge/answers-claude-sonnet-5-5-sentences-context-v1.csv` | 912 | 304 sentences x 3 context sizes |
 | `judge/qwen-targets-v1.csv`, `qwen-targets-v2.csv` | 19,111; 3,702 | Qwen's narrowed reading lists (every Sonnet "changed"/"opposite" plus a random 10% of the rest) |
 
@@ -649,12 +742,13 @@ level 3 or 4. The scale rates the change in what was said, **not what rides on i
 
 From `hypothesis-tests.md` ("How serious are the errors?", plan of 4 Dec) and `tools/severity.py`
 (subcommands `build`, `passages`, `measure1`, `sample`, `fit`, `score`, `summary`, `levels`, `context`,
-`minicheck`, `minicheck-models`, `own-family`). Estimates, not tests.
+`minicheck`, `minicheck-models`, `own-family`; also `sample-more`, `larger` and `context-sample`). Estimates, not tests.
 
 - **Measure 1, "changed sentences"** (no judge, no fitting): a sentence pair is changed if the engine
-  wrote nothing, or the embedding distance (EmbeddingGemma 300M, 1 - cosine) exceeds **0.0917** (set on
-  an 860-pair November pilot, `findings/semantic/pilot/`, not refitted), or a negation word differs and
-  an NLI model gives contradiction probability > **0.5**. Reported per 100 sentences and per hour, main
+  wrote nothing, or the embedding distance (Google's EmbeddingGemma 300M, `google/embeddinggemma-300m`, with its sentence-similarity prompt; 1 - cosine) exceeds **0.0917** (set on
+  an 860-pair November pilot, `findings/semantic/pilot/`, not refitted), or a negation word differs (the **negation check**: one of not, no, never, nor, nothing, nobody, none, neither, nowhere,
+  ain't, cannot is on one side and not the other, the two sides compared as sets, so "no no" equals "no") and the natural-language-inference
+  model `cross-encoder/nli-deberta-v3-base` gives contradiction probability > **0.5** (`tools/semantic_distance.py`). [Names added 13 Dec 2026] Reported per 100 sentences and per hour, main
   figure on sentences of 4+ words.
 - **Measure 2, "severity profile":** a small model gives each error sentence a probability for each
   level, from factors that need no judge: sentence and passage embedding distance; negation on one side;
@@ -669,12 +763,20 @@ From `hypothesis-tests.md` ("How serious are the errors?", plan of 4 Dec) and `t
   No other model was tried at the time. In the overnight audit (11 Dec) a random forest under the same
   grouped cross-validation did slightly better (both draws: area under the curve 0.925 against 0.918,
   weighted log loss 0.65 against 0.71; `findings/overnight-audit/09-severity-cv-summary.csv`) and was not
-  adopted. [Corrected 11 Dec 2026, overnight audit, part 09-10]
+  adopted. [Corrected 11 Dec 2026, overnight audit, part 09-10] On 12 December the same logistic recipe was retrained on all
+  15,893 judged sentences (`tools/severity_profile_all.py`, `findings/severity-profile-all/`): cross-validated AUC for serious
+  against the rest 0.918 (0.898-0.938), weighted log loss 0.709, mean chance of serious 1.91% beside Sonnet's 1.90%. As a
+  yes-or-no classifier it is weak: its most likely level is 3 or 4 for 0.38% of error sentences, which catches about 9% of
+  the sentences Sonnet called serious. The frozen 5 Dec profile, scored on the 14,389 judged sentences it never saw, had AUC
+  0.892 and a mean chance of 2.35% against Sonnet's 1.86%, so it over-counted serious errors by about a quarter. Nothing uses
+  the retrained profile yet; the site and `findings/severity/` keep the frozen one. [Added 13 Dec 2026]
 - A **passage** (speaker turn cut into pieces of at most 150 words) is embedded too, as a factor and a
   check that the unit does not change the picture (`units.csv`).
 
-Later checks (all in `tools/severity_checks.py` or `severity.py`, plans committed first): MiniCheck
-fact-checking models as extra factors; how much context the judge needs; plain WER/CER against the
+Later checks (all in `tools/severity_checks.py` or `severity.py`, plans committed first): **MiniCheck**
+fact-checking models (Tang, Laban and Durrett 2024; `lytang/MiniCheck-RoBERTa-large`, `lytang/MiniCheck-DeBERTa-v3-Large` and
+`lytang/MiniCheck-Flan-T5-Large`), each asked whether the engine's text is supported by the reference, the reverse, and the lower
+of the two scores kept as well, as extra factors (not part of the frozen profile); how much context the judge needs; plain WER/CER against the
 judge's levels; a weighted WER; HATS-en (a public set of 1,000 human preferences between two faulty
 transcripts, `datasets/hats-en.md`). Results in 6.4.
 
@@ -706,17 +808,18 @@ reported here; no individual rating was read for this record.
 | Method | Used for | Detail and source |
 |---|---|---|
 | Cluster bootstrap (resampling whole recordings) | Almost every 95% range | 2,000 resamples, fixed seed (often 1201 or 2026). Spots within a recording are not independent (`hypothesis-tests.md`). |
-| Paired sign-flip test | H4, H5, H8, H9, H9b, H14 | Per-recording differences, 10,000 random sign flips, one-sided. Smallest attainable p = 0.0001 (`hypothesis-math.md`). |
+| Paired sign-flip test | H4, H5, H8, H9, H9b, H14, H16 | Per-recording differences, 10,000 random sign flips, one-sided. Smallest attainable p = 0.0001 (`hypothesis-math.md`). |
 | Permutation within recordings | H2, H2b | 10,000 shuffles of side/engine labels within each recording; chi-square statistic; Cramér's V for size. |
 | Delta method + finite-population correction | H1 | Log ratio of real negation errors; 40 drawn from pools of 347 and 1,023; checked by bootstrap. |
 | Fisher's exact test | H3 (confirmed spots) | One-sided, small counts. |
 | Resampling test of spread, Poisson-corrected | H6 | Spread of per-speaker rates beyond what Poisson counts give. |
 | **Holm correction** | Across data sets (Supreme Court + 3 replications, or across the 3 replications); across H4-H6 (3 tests); across H8-H9 (2); across both families (H4, H5, H6, H8, H9: 5 tests); across engine pairs (e.g. 6 pairs for reversals) | `hypothesis-tests.md`; `hypothesis-math.md`. Not applied to descriptions or post hoc looks; "many comparisons, no correction: read the ranges as description" (level-by-level tables). |
-| Jeffreys intervals per stratum, combined with sample weights | Serious share per engine and data set | `tools/small_sample_stats.py`; also power: smallest detectable gap now 2.7-4.4 points per data set (one test), 1.7-2.5 with +6,000 ratings (`small-sample-stats.txt`). |
+| Jeffreys intervals per stratum, combined with sample weights | Serious share per engine and data set | `tools/small_sample_stats.py`; also power: smallest detectable gap now 2.7-4.4 points per data set (one test), 1.5-2.5 with +6,000 ratings, both ranges over both sampling mixes (`small-sample-stats.txt`). |
 | Exact binomial, paired bootstrap, Poisson GEE by argument | Supreme Court reversals by engine | `small-sample-stats.txt`; within-argument correlation 0.26. |
 | Wilson intervals, sign tests | Judge vs key comparisons | `tools/judge_sample_v2.py`. |
-| 5-fold cross-validation over whole recordings | Severity model; H14 model | Weighted log loss; errors per 100 words. For H14 the forest was chosen over a logistic regression this way (3.68 against 3.74 errors per 100 words); only the forest was scored on OT2016. [Corrected 11 Dec 2026, overnight audit, part 09-10] |
-| Pre-set minimum effect sizes | H8 (5% fewer errors), H14 (2% fewer than the table) | A p-value can "support" a claim that still falls short of the minimum; both are reported. |
+| 5-fold cross-validation over whole recordings | Severity model; H14 model; H16's two models | Weighted log loss; errors per 100 words. For H14 the forest was chosen this way over boosted trees, a logistic regression and a shallow tree (3.68 against 3.69, 3.74 and 3.76 errors per 100 words); only the forest was scored on OT2016. [Corrected 11 Dec 2026, overnight audit, part 09-10] |
+| Pre-set minimum effect sizes | H8 (5% fewer errors), H14 (2% fewer than the table), H16 (2% fewer than the same model without audio) | A p-value can "support" a claim that still falls short of the minimum; both are reported. |
+| Poisson regression with a log link, standard errors cluster-robust by recording | The audio-condition model (6.9, 6.10, 6.13) and H15 | Rate ratios with the other conditions held fixed (statsmodels). The adjusted rates' ranges come from 300 resamples of whole recordings, the exception to the 2,000 in the first row. H15's rule for calling a prediction confirmed is in its plan (6.11; `hypothesis-tests.md`). [Row added 13 Dec 2026] |
 
 ### 5.12 Audio-condition labelling (9-10 December 2026; full run finished)
 
@@ -725,8 +828,9 @@ are made **from the audio alone** (no transcript, engine output or error rate), 
 errors later is not circular. Whisper's own language and voice detection are excluded because Whisper is
 under test (`findings/audio-conditions/README.md`). Scripts: `tools/audio_conditions/` (`prepare.py`,
 `speakers.py`, `noise.py`, `quality.py`, `events.py`, `voice.py`, `language.py`, `merge.py`,
-`supervise.py`, `install.ps1`). Each tool family runs in its own Python 3.12 environment, separate from
-the project's `.venv`.
+`supervise.py`, `install.ps1`). The speaker, noise and tagging tools run in three Python 3.12 environments of their own (`diarize`, `brouhaha`, and `tagging`, which the
+quality, sound-event, voice and language families share), separate from the project's `.venv`; the speech-and-pauses family needs
+nothing installed and runs in the project's `.venv`. [Corrected 13 Dec 2026; was "Each tool family runs in its own Python 3.12 environment"]
 
 | Family | Tool | Labels | Thresholds (pilot -> full run) |
 |---|---|---|---|
@@ -770,7 +874,7 @@ labels, the continuous scores are kept: Silero's speech probability every 32 ms,
 probability, overlap probability and expected speaker count every ~17 ms (taken before the pipeline turns
 them into yes/no; checked to reproduce the pipeline's own count on 100% of 205,631 frames of one argument).
 Selected counts: overlap spans on the Supreme Court 20,062; low-SNR spans on CORAAL 21,854; "not English"
-spans in Earnings-22 1,007; 41,153 "uncertain language" spans **not yet reviewed**. Median SNR in speech:
+spans in Earnings-22 1,007; 41,153 "uncertain language" spans, counted and described on 10 Dec (6.10) and **not heard**. Median SNR in speech:
 CORAAL 21.8 dB, the others 28.8-30 dB (30 is the cap). Brouhaha's and Silero's speech detectors agree
 poorly (kappa 0.03-0.15). *After the per-second values were re-timed on 11 Dec: kappa 0.27-0.49, CORAAL's
 low-SNR spans 20,790, and the Supreme Court's median SNR 28.9 dB; see 6.12.* Suspect labels: 837 s of "vehicle" and 1,287 s of "music" in Supreme Court audio;
@@ -778,7 +882,7 @@ low-SNR spans 20,790, and the Supreme Court's median SNR 28.9 dB; see 6.12.* Sus
 clean split; at least 10 Earnings-22 MP3s have damaged frames. **No label has been checked by ear.**
 
 **Master tables (10 Dec; `tools/audio_conditions/master_tables.py`).** Two tables, kept outside the
-repository, join the labels to the errors. `words.parquet` (25,764,314 rows): one row per engine per aligned token (correct, substituted,
+repository, join the labels to the errors. Since 12 December the seconds table is a public download from a GitHub release linked on the site's data page (Parquet and gzipped CSV, CC BY-NC-SA 4.0; `tools/seconds_release.json`); the words table is held back. [Added 13 Dec 2026] `words.parquet` (25,764,314 rows): one row per engine per aligned token (correct, substituted,
 deleted, inserted) from the same line-up as every other finding (`tools/lineup.py`), with a time and the
 reference's speaker. A deleted token has no engine time: it takes the time of the same token in an engine
 that got it right, or is spread over the gap between the deleting engine's neighbouring words (60% of
@@ -788,7 +892,7 @@ give 7.6x (`findings/overnight-audit/01-overlap-timing-checks.csv`). [Corrected 
 value and how much of the second each label covers. Checks: for all 730 recordings and every engine the
 rows add up to the alignment's own totals; error rates match the line-up (Nemotron Supreme Court 4.87%);
 0.005% of tokens fall after the last whole second. These tables feed Section 6.9. The work
-feeds `site/audio.html`, in the preview only (10 Dec); the page is kept out of the published site by code (6.12). [Corrected 11 Dec 2026, overnight audit, part 01; was "Nothing from this work feeds the site."]
+feeds the site's audio page (`site/audio.html`), published on 11 December. [Updated 13 Dec 2026; was "in the preview only (10 Dec); the page is kept out of the published site by code"]
 
 **The model (10 Dec; `tools/audio_conditions/condition_model.py`).** Poisson regression with a log link:
 errors (substituted + deleted + inserted) as the outcome, log of reference tokens as the offset, so the
@@ -874,6 +978,7 @@ leaderboard):
 
 **Accuracy against vendor bars** (accuracy = 100 - WER; `findings/accuracy-bars/bars.csv`, 30 rows): on the
 benchmark rule, 98% reached by 1 of 2,920 transcripts (Nemotron, one argument), 95% by 579, 90% by 1,678.
+[13 Dec 2026 check: `accuracy-bars/` was built on 2 Dec, before Nemotron's 8 Dec repair. From today's `findings/recordings.csv` the two counts are 586 and 1,685, and Nemotron's Supreme Court share in the next sentence is 59.3% (153 of 258), not 56.6%. The other benchmark-rule figures here are unchanged; the verbatim figures were not recomputed.]
 Supreme Court arguments at >= 95%: Qwen3 77.5%, Nemotron 56.6%, Parakeet 34.1%, Whisper 29.5%. CORAAL
 >= 95%: at most 5.9% of interviews. Scored as written (2,616 transcripts, EdAcc left out): 98% and 95% by
 none, 90% by four; the typical Supreme Court argument is 82-86% accurate (median verbatim accuracy Qwen3
@@ -908,7 +1013,7 @@ on EdAcc it is 13.29 (0.56 higher) and last of the four by 0.04 (`findings/overn
 
 ### 6.2 What the five searches found, by engine and data set
 
-From the five `findings/failures/*/counts.csv` files and `findings/recordings.csv` (they agree; 8 Dec
+From the five `findings/failures/*/counts.csv` files and `findings/recordings.csv` (they agree, except CORAAL's "dialect standardised" column, which is from `failures/edits/counts.csv`; `recordings.csv`'s `found_edits` gives slightly lower counts there, 1,357 / 885 / 1,472 / 1,797 for Qwen3 / Nemotron / Parakeet / Whisper; 8 Dec
 runs). Count (per hour of audio). **[Rule-based; nothing heard]**
 
 | Data set | Engine | Meaning candidates | of which negation | Invented (real) | Skips (not at seam) | Dialect standardised | Restarts written once | Breakdowns (blackout/loop/artifact) |
@@ -1041,7 +1146,7 @@ reversals were tested.
 Supreme Court Parakeet 183, Nemotron 167, Qwen3 119, Whisper 106 (0.34-0.59 an hour); CORAAL Parakeet 454,
 Whisper 381, Qwen3 363, Nemotron 280; Earnings-22 Parakeet 150, Nemotron 140, Whisper 94, Qwen3 90; EdAcc
 Canary 71, Granite 70, Parakeet 69, Whisper 55, Nemotron 53, Qwen3 43. Including all-agree spots the
-four main engines have 3,010 such cases over about 2,506 engine-hours (626.6 h x 4), about 1.2 per
+four main engines have 3,010 such cases over about 2,506 engine-hours (626.5 h x 4), about 1.2 per
 engine-hour (computed here). The site's own figure, 1.10 an hour at the 8 Dec build, comes from
 `tools/site_stats.py` (`WHERE-I-LEFT-OFF.md`, 8 Dec); the gap is probably the site's own filters
 (held-back deletions, record-backed cards and the like) **[Untested: not reconciled for this record]**.
@@ -1212,15 +1317,14 @@ DeBERTa 78.6%, Flan-T5 83.4%. The paper's two figures were reproduced exactly. W
 agrees 88.8% of the time (CER 89.1%): most of WER's deficit is ties.
 
 **The larger sample (10 Dec 2026): `judged-profile-v2.csv`, `judged-per-hour-v2.csv`, `engine-pairs-v2.csv`.**
-Noah asked whether 3,008 judged sentences were enough and had the sample raised to about 1,000 per
+The author asked whether 3,008 judged sentences were enough and had the sample raised to about 1,000 per
 engine in each data set. A second draw of 12,885 error sentences (`../judge/sentences-v2.csv`; same
 tables, cells and groups; never a sentence already drawn; 107 left out as stale, 94 of them Nemotron's
-repaired stretches) was judged by Sonnet 5.5 with the first run's settings (one batch, none invalid,
-$38.61 by token count, estimate $36.85). Both draws together are 15,893 sentences from 724 of the 730
+repaired stretches) was judged by Sonnet 5.5 with the first run's settings (one batch, none invalid). Both draws together are 15,893 sentences from 724 of the 730
 recordings; weights in `sample-weights-v2.csv` (pool over the number judged in both draws). The plan was
 committed before any new answer existed (hypothesis-tests.md, "A larger judged sample"). Script:
 `python tools/severity.py larger`. The first draw's files are unchanged. Since 11 Dec 2026 the site's severity page
-shows both draws for the Sonnet judge (Noah: "The website should have the latest verified correct
+shows both draws for the Sonnet judge (the author: "The website should have the latest verified correct
 figures"); the Qwen judge's rows there are still the first draw, the only one it read.
 
 | Serious share (level 3 or 4), Sonnet | First draw (3,008) | Both draws (15,893) |
@@ -1235,7 +1339,7 @@ figures"); the Qwen judge's rows there are still the first draw, the only one it
   draw's range (1.4% to 2.6%). Every data set's combined figure is inside its first-draw range too. The
   ranges are a little under half as wide. 933 serious sentences were judged in all (175 in the first draw).
 - **Per hour of audio:** level 3 or 4, 7.5 an hour for each engine (6.5 to 8.5; first draw 7.9, 5.7 to
-  10.3); by the site's rule (also called changed or opposite), 5.0 (4.3 to 5.9; first draw 6.0, 4.2 to 8.0).
+  10.3); by the site's rule (also called changed or opposite), 5.0 (4.3 to 5.9; first draw 6.0, 4.2 to 8.1).
 - **Engines, described as found, not predicted** (`engine-pairs-v2.csv`: the difference in serious share
   for each pair within a data set, range from the same resamples). Of 24 pairs, 4 have a range that
   excludes zero, where about 1 would by chance alone. On the Supreme Court, Whisper's share (0.56%, 0.36
@@ -1246,9 +1350,9 @@ figures"); the Qwen judge's rows there are still the first draw, the only one it
   sentences and is 1.39% (0.67 to 2.24) on 1,000, outside its first range. The first draw had 5 serious
   sentences in that cell; a range from resampling so few is too narrow.
 - **Read with care.** These are shares of each engine's own error sentences, not rates: Whisper makes
-  more error sentences on the Supreme Court than Qwen3 does, so a lower share is not yet fewer serious
-  errors an hour (not worked out per engine). The ranges leave out the judge's own inconsistency (about
-  one sentence in eight changes level when asked again) and its moderate agreement with Noah (kappa
+  more error sentences on the Supreme Court than Qwen3 does, so a lower share is not by itself fewer serious
+  errors an hour (worked out per engine on 11 Dec: on the Supreme Court 1.5 an hour for Whisper to 4.8 for Parakeet; 6.18) [Updated 13 Dec 2026; was "not worked out per engine"]. The ranges leave out the judge's own inconsistency (about
+  one sentence in eight changes level when asked again) and its moderate agreement with the author (kappa
   0.50). Only Sonnet judged the second draw. Nemotron's pools and its 752 first-draw
   sentences are of its 5 Dec transcripts, before the 8 Dec repair; 94 of its second-draw sentences were left
   out as stale and the rest of their groups stand in for them. Leaving Nemotron out moves the serious share
@@ -1301,7 +1405,7 @@ EdAcc none. "One steno key apart in Plover" flags 176 on the Supreme Court but a
 data sets, so it narrows a search and decides nothing (the project's rule since 30 Nov: Plover is not a
 reference, every reporter's dictionary differs).
 
-**Combining engines** (`findings/combine/`; H8-H12, H14 in Section 3.3). Confirm-half pooled errors per 100
+**Combining engines** (`findings/combine/`; H8-H12, H14 in Section 3.3; the H14 model with audio measurements added, H16, is in 6.19: no gain). Confirm-half pooled errors per 100
 words, Qwen3 alone / trust table / plain vote / ceiling: Supreme Court 4.18 / 3.90 / 3.99 / 2.67; CORAAL
 12.50 / 11.46 / 11.72 / 9.13; Earnings-22 11.19 / 10.10 / 9.72 / 7.72; EdAcc 11.05 / 10.75 / 10.51 / 8.21;
 OT2018 4.07 / 3.78 / 3.96 / 2.66. The table changes about 5.4 of every 1,000 of Qwen3's words; on the
@@ -1323,7 +1427,7 @@ for Qwen3 and Parakeet.
 9.32 vs 6.62 without; loops appeared. The hypothesis that conditioning would help was wrong.
 
 **Parakeet's stall** (`findings/parakeet-stall/`): 97-99% of its blank stretches follow a sentence end;
-re-reading them restored 111,036 words; Supreme Court 7.24 -> 6.18%, Earnings-22 14.47 -> 12.56%.
+re-reading them restored 111,036 words; Supreme Court (terms other than OT2017) 7.24 -> 6.18%, Earnings-22 14.47 -> 12.56%.
 
 **Literature against ours** (`findings/literature-vs-ours/claims.csv`, 17 claims): we see it 8, weaker 5,
 not comparable 3, do not see 1. E.g. Whisper large-v3 12.2% Earnings-22 and 16.3% CORAAL against the Whisper
@@ -1368,7 +1472,7 @@ first only 8, second only 5, positive specific agreement 0.92 (`noah-vs-judges.c
 | The author's 96 | 96 | 68.8% | 97.9% | 0.806 (0.72-0.87) | - | - | 7 / 9 / 6 (PSA 0.75) | `noah-vs-judges.csv` |
 | Severity sample, check (confirm) half | - | 74% | 98% | - | - | - | 1.7% / 2.9% (shares) | `findings/severity/README.md` |
 | Severity sample, all 3,008, unweighted | 3,008 | 66.6% | 97.4% | 0.782 | 71.5% | - | 175 / 291 / 147 | *computed here* |
-| Searched-for cases (full-v1), live, both answered | 35,315 | 61.5% | 97.6% | 0.790 | 70.7% | 89.7% | - | *computed here* |
+| Searched-for cases (full-v1), live, both answered | 35,318 | 61.5% | 97.6% | 0.790 | 70.7% | 89.7% | - | *computed here* |
 | Searched-for cases, all 37,351 answered by 9 Nov | 37,351 | - | - | - | 69.9% | 89.6% | Qwen opposite on 74.7% of Sonnet's 1,903 opposites | `findings/judge/README.md` |
 
 - **Qwen rates higher** than Sonnet: mean severity 1.50 vs 1.24 on the live searched-for cases (computed
@@ -1383,12 +1487,14 @@ first only 8, second only 5, positive specific agreement 0.92 (`noah-vs-judges.c
 
 | Sonnet \ Qwen | changed | garbled | opposite | reworded | same | total |
 |---|---|---|---|---|---|---|
-| changed | 13,031 | 224 | 136 | 999 | 629 | 15,019 |
-| garbled | 3,990 | 1,887 | 26 | 131 | 149 | 6,183 |
+| changed | 13,030 | 225 | 136 | 999 | 629 | 15,019 |
+| garbled | 3,991 | 1,887 | 26 | 131 | 149 | 6,184 |
 | opposite | 521 | 68 | 1,880 | 45 | 35 | 2,549 |
 | reworded | 1,028 | 31 | 4 | 2,485 | 1,189 | 4,737 |
-| same | 549 | 43 | 9 | 556 | 5,670 | 6,827 |
-| total | 19,119 | 2,253 | 2,055 | 4,216 | 7,672 | 35,315 |
+| same | 549 | 43 | 9 | 556 | 5,672 | 6,829 |
+| total | 19,119 | 2,254 | 2,055 | 4,216 | 7,674 | 35,318 |
+
+[Recounted 13 Dec 2026 after the Qwen judge's 11 Dec re-ask: three more cases, six cells moved by one or two; no percentage above changes at the digits given.]
 
 **(d) Judges against Claude-written keys** (5.6): Sonnet 70-71% same label and 86-89% same "matters"
 call; Qwen 62% and 87% (350 random rows). These are model-against-model.
@@ -1404,20 +1510,58 @@ about 73% of 49 spots the author was sure of (36-38 of 49 by context size), 86-8
 Center's 1983 study; the author's answers are not reproduced here). 195 spots in seven strata; **77 answered**,
 none since 23 Nov.
 
-| Stratum | Pool | Heard | Record wrong / right / unresolved |
+"Reference" in this table is the human reference transcript: the Supreme Court's record in the first
+stratum, a typed data set's reference transcript in the next two, and a mix of the four data sets in the rest.
+The stratum names in the files still say "record" for all of them. [Reworded 12 Dec 2026; the counts are
+unchanged.]
+
+| Stratum | Pool | Heard | Reference wrong / right / unresolved |
 |---|---|---|---|
 | Suspected steno slip (Supreme Court) | 176 | 15 | 10 / 1 / 3 |
 | Typed data, steno-like | 417 | 7 | 5 / 0 / 2 |
 | Typed misspellings | 174 | 12 | 6 / 0 / 3 |
 | Random baseline | 6,414 | 5 | 2 / 0 / 1 |
 | The 20 disputed cards | 20 | 9 | 1 / 4 / 4 |
-| Negation, record alone | 347 | 18 | 10 / 2 / 5 |
-| **Record alone, six strata** | | 66 | **34 / 7 / 18** (wrong in 57%, 44-68%) |
+| Negation, reference alone | 347 | 18 | 10 / 2 / 5 |
+| **Reference alone, six strata** | | 66 | **34 / 7 / 18** (wrong in 57%, 44-68%) |
 | Negation, engine alone | 1,023 | 11 | engine wrong 7 / right 1 / unresolved 3 |
 
-Of the 34 record errors, the follow-up called 13 slips, 12 mishearings, 9 other. Of the 20 cards taken off
-the site because most engines agree against the record, the record was right in 4 of the 9 heard. Sample
-sizes are small; the strata lean toward likely record errors. **[Estimate]**
+Of the 34 reference errors, the follow-up called 13 slips, 12 mishearings, 9 other. Of the 20 cards taken off
+the site because most engines agree against the reference transcript, the reference was right in 4 of the 9
+heard. Sample sizes are small; the strata lean toward likely reference errors. **[Estimate]**
+
+**Split by who made the reference transcript** (added 12 Dec 2026; `findings/whose-error/tally-by-reference-maker.csv`,
+`python tools/whose_error.py by-maker`, counted from `queue.csv` and `answers.csv` because `tally.csv` has no
+data-set column). Only the Supreme Court's transcript is a court reporter's record; CORAAL's, EdAcc's and
+Earnings-22's are reference transcripts made by other people. The categories are the tally's own: reference
+wrong (the other version is what was said), reference right, neither version said, and unresolved
+(legitimately ambiguous, or the audio can't be made out); "both right" is spelling or style only.
+
+| Who made the reference | Strata | Drawn | Heard | Both right | Reference wrong | Reference right | Neither | Unresolved |
+|---|---|---|---|---|---|---|---|---|
+| Court reporters (Supreme Court: the record) | reference alone, four strata | 54 | 25 | 2 | 11 | 3 | 1 | 8 |
+| | one engine alone (negation) | 14 | 3 | 0 | 0 | 3 | 0 | 0 |
+| | **all together** | 68 | 28 | 2 | 11 | 6 | 1 | 8 |
+| Others (CORAAL, EdAcc, Earnings-22: reference transcripts) | reference alone, five strata | 101 | 41 | 4 | 23 | 4 | 0 | 10 |
+| | one engine alone (negation) | 26 | 8 | 0 | 1 | 4 | 0 | 3 |
+| | **all together** | 127 | 49 | 4 | 24 | 8 | 0 | 13 |
+
+The strata each group's heard spots came from (heard of drawn; reference wrong / right / neither / unresolved):
+
+| Stratum | Court reporters (Supreme Court) | Others |
+|---|---|---|
+| Suspected steno slip (Supreme Court) | 15 of 30; 10 / 1 / 0 / 3 | none drawn |
+| Typed data, steno-like | none drawn | 7 of 15; 5 / 0 / 0 / 2 |
+| Typed misspellings | none drawn | 12 of 30; 6 / 0 / 0 / 3 |
+| Random baseline | 1 of 4; 0 / 0 / 1 / 0 | 4 of 16; 2 / 0 / 0 / 1 |
+| The 20 disputed cards | 4 of 5; 0 / 1 / 0 / 3 | 5 of 15; 1 / 3 / 0 / 1 |
+| Negation, reference alone | 5 of 15; 1 / 1 / 0 / 2 | 13 of 25; 9 / 1 / 0 / 3 |
+| Negation, engine alone | 3 of 14; 0 / 3 / 0 / 0 | 8 of 26; 1 / 4 / 0 / 3 |
+
+**These are counts, not rates.** The spots were picked to find reference errors, the strata are added up without
+weights, and the two groups were drawn from different strata, so the two cannot be compared as shares. Ten of
+the 11 spots where the Supreme Court's record was heard to be wrong are from the stratum drawn to find steno
+slips; only one Supreme Court spot from the random baseline has been heard. **[Estimate]**
 
 **Screening and card ordering** (`findings/screening/`): the author screened 525 rating-page spots (179 rated 4-5);
 an ensemble of four models fitted to those ratings orders the site's cards (cross-validated AUC 0.696 ±
@@ -1487,7 +1631,7 @@ Figures here are the corrected run's (11 Dec 2026); see 6.12 for what moved.
   4.8% (6.2x); adjusted 1.62x in a model with one noise term. More than half of low-SNR tokens
   are in overlap or at a speaker change (57%, computed here from
   `findings/overnight-audit/01-overlap-snr-interaction.csv`). The one term hides a difference: with one
-  speaker low SNR goes with 4.5x the error rate (18.7% against 3.9%), inside overlap 1.1x.
+  speaker low SNR goes with 4.5x the error rate in the model (the raw rates are 18.7% against 3.9%, 4.8x), inside overlap 1.1x.
   [Corrected 11 Dec 2026, overnight audit, part 01; corrected run's figures; was "adjusted 1.62x, because noisy seconds there are mostly overlap and turn changes."]
 - **Overlap and speaker change do not multiply.** Supreme Court: overlap alone 39% raw, overlap with a
   change 38%. A first model with two yes/no terms put overlap at 3.1x; that version was wrong and replaced.
@@ -1739,13 +1883,14 @@ Figures here are the corrected run's (11 Dec 2026); see 6.12 for what moved.
 (134.2 hours of audio) from 14:39 to 18:41 on 10 December, every family reaching 135 of 135 with no
 failures. `master_tables.py` built the word and second tables (483,017 seconds; no recording failed the
 count check), and `heldout_test.py`, committed in fd9bfa6 before any held-out result existed, wrote the
-verdicts. No tool was changed after the results of that first run were seen, and none of the analysis
-code was changed to run on these terms. The figures in the table are the second run's, made on
+verdicts. No analysis code was changed to run on these terms. Between the two runs the code review's repairs were made to the
+labelling tools (the timing of the speech labels and the poor-quality label; 6.12), and `heldout_test.py` now reads a missing label
+column as zero, which cannot touch these terms. [Corrected 13 Dec 2026; was "No tool was changed after the results of that first run were seen"] The figures in the table are the second run's, made on
 11 December after a timing fault in the speech labels was repaired (below). Three things to know: the speaker-score worker gave up at 19 of 135 because it had
 caught up with the step that prepares the audio, and was restarted by hand (same code, same settings);
 "reverberant speaker" and "narrowband" were found nowhere in these terms, so those two columns are
-absent (the original run found no reverberant speaker on the Supreme Court either); and fast and slow speech are cut
-within the 135 arguments, as the plan said.
+absent (the original run found no reverberant speaker on the Supreme Court either); and fast and slow speech are defined against
+each recording's own rate, so no cut was taken over the 135 arguments (6.12). [Corrected 13 Dec 2026; was "are cut within the 135 arguments, as the plan said"]
 
 **Read with care.**
 
@@ -1768,7 +1913,7 @@ within the 135 arguments, as the plan said.
 
 ### 6.12 Corrections to 6.9 to 6.11 after a code review (11 December 2026)
 
-**Corrections after a code review (11 December 2026).** Noah ran a review of the unpushed work and
+**Corrections after a code review (11 December 2026).** The author ran a review of the unpushed work and
 said "Do all" to its fifteen findings. Three reach these results.
 
 - **Silero's per-second values were out of time.** `prepare.py` cut Silero's probabilities into
@@ -1814,7 +1959,7 @@ said "Do all" to its fifteen findings. Three reach these results.
   corrected ones noted beside them. The CSV files are the corrected ones. The old collected files are in `before-fix-11dec/` in each
   run's folder on `D:`.
 
-The audio page is preview-only by code (`build_public.PREVIEW_ONLY`); `check_public.py` fails if it reaches `public/`. "Fast" and "slow" speech are relative to the recording's own rate (more than 1.28 standard deviations), in both runs; the hypothesis 15 plan's "tenth of the data set" described the pilot. `rebuild.py` now fingerprints the audio and severity pages' result files; `judge_failures.py` retries dropped connections on batch status and results; `supervise.py` holds, and does not collect, a family that gave up.
+The audio page was preview-only by code (`build_public.PREVIEW_ONLY`) until it was published at 22:56 on 11 December; that list is now empty. [Updated 13 Dec 2026] "Fast" and "slow" speech are relative to the recording's own rate (more than 1.28 standard deviations), in both runs; the hypothesis 15 plan's "tenth of the data set" described the pilot. `rebuild.py` now fingerprints the audio and severity pages' result files; `judge_failures.py` retries dropped connections on batch status and results; `supervise.py` holds, and does not collect, a family that gave up.
 
 ### 6.13 The gap between data sets with measured audio quality held equal (11 December 2026)
 
@@ -2047,7 +2192,7 @@ notebook `notebooks/overnight2-normalizers.ipynb` (reads only `findings/overnigh
 
 **Limits.** Nobody has graded these transcripts by the guide, so how close the rule comes to a human grader
 is unknown. The figures should not be called what an NCRA grader would give. A hyphen difference counts as
-two errors where the guide counts one (the largest single part of the gap, 0.2 to 0.9 points). The rule does
+two errors where the guide counts one (with joined or split words, the largest single part of the gap, 0.2 to 0.9 points; hyphens alone 0.02 to 0.75). The rule does
 not know some spoken numbers, which charges the engines that write numbers in words. Dropping fillers is the
 author's choice; the guide is silent. There are no ranges: Whisper's 6.14 and Nemotron's 6.21 on the Supreme
 Court are 0.07 points apart, which is not beyond chance. `D-real-pairs.csv` and the notebook hold twelve
@@ -2083,8 +2228,8 @@ hold counts, shares and ranges only. No sentence's rating was opened for this re
   only and 2 to Sonnet only (McNemar's exact test, a paired test, p = 0.0002). Against Qwen it is 18 and 3
   (p = 0.0015).
 - Ranges are from 5,000 resamples of whole recordings.
-- A check that came out well: Sonnet's weighted share on these 96 (1.5%) sits inside its range on the whole
-  judged sample (1.9%, 1.65% to 2.16%).
+- A check that came out well: Sonnet's weighted share on the whole judged sample (1.9%, 1.65% to 2.16%) sits inside
+  its range on these 96 (1.5%, 0.4% to 3.2%). [Corrected 13 Dec 2026: the sentence had the two the other way round, and 1.5% is not inside 1.65% to 2.16%]
 
 **Planned or found after looking.** The weighting was asked for on 11 December, after the ratings were
 seen. The plan for the ratings (5.10) did not include it. It is an added estimate, not a test.
@@ -2173,6 +2318,72 @@ Cautions. Ten calls and no ranges. They are easier than the whole set: the four 
 held equal, so they are not the 2.0 of 6.13. The stored table
 `findings/earnings22/subset10-two-references.csv` is from 1 November and was not used.
 
+### 6.19 Hypothesis 16: a combining model that also sees the audio (13 December 2026)
+
+Source: `findings/combine-audio/README.md`, `result.csv`, `cv.csv`, `same-family.csv`; plan and result in
+`hypothesis-tests.md`, "Hypothesis 16"; tool `tools/combine_audio.py`. Plan and tool committed before anything
+was fitted (7361062c); the two models frozen before any test recording was scored (c7a26aa7).
+
+**The question.** The combining models of H8 and H14 read only the engines' words. The author asked (12 Dec) whether
+a model that also sees the audio quality would choose better between engines, since some engines might do
+better under some conditions. On 12 Dec Claude answered with a table of each engine's error rate under each
+audio condition, from `findings/audio-conditions/model-cells.csv.gz`, and advised against building the model:
+Qwen3 led in every condition on the Supreme Court except overlapping speech, 1.4% of the words. That table
+fitted no model and was not saved. The author, 13 Dec: "I'd say we need a model that considers audio to actually test
+if it makes an improvement or not."
+
+**What was built.** Two models by H14's recipe (a chance for each candidate at every slot where the four engines
+disagree; four kinds of model, eight settings, four margins; five folds of whole recordings), on the same 130
+explore-half arguments (122,587 disputed slots, 260,396 candidates). *Text only* sees H14's 24 features. *Text
+and audio* sees those and 28 values from the audio-condition tools (5.12), read from the per-second table at
+the start of Qwen3's word: pyannote's chance of overlap, speaker count and chance of speech, overlapping turns,
+speakers active, speaker changes, Silero's chance of speech, two loudness measures, Brouhaha's signal-to-noise
+ratio, C50 and "other speech", syllable rate, pitch, energy above 4 kHz, DNSMOS overall, SQUIM's STOI and
+SI-SDR, PANNs' laughter, cough and music, and the chance of English; five of them also as a five-second mean.
+Neither model reads the record. The candidates were rebuilt for both, because Nemotron's repair of 8 Dec
+changed the candidates of 5 of the 130 training arguments since H14's were cached.
+
+**Cross-validation on the explore half** (errors per 100 words; Qwen3 alone 4.057).
+
+| | Text only | Text and audio |
+|---|---|---|
+| Shallow tree (4 levels) | 3.764 | 3.764 |
+| Logistic regression | 3.743 | 3.742 |
+| Random forest | **3.679** | 3.667 |
+| Boosted trees | 3.683 | **3.655** |
+
+The text-only model is the forest (its 3.679 matches H14's 3.680) and the audio model is the boosted trees:
+0.65% fewer errors in cross-validation. The shallow tree never picks an audio feature. A forest given both
+lists puts 9% of its importance on the 28 audio features.
+
+**The test** (October Terms 2016 and 2018 together, once; paired sign-flip, one-sided; bar set beforehand: 2%
+fewer errors than the text-only model).
+
+| Set | Arguments | Qwen3 alone | Trust table | Text only | Text and audio | Audio against text only |
+|---|---|---|---|---|---|---|
+| **OT2016 and OT2018 (the test)** | 135 | 4.195 | 3.941 | 3.864 | 3.866 | **0.05% more errors [0.32% more, 0.20% fewer], p = 0.70; better in 68, worse in 58** |
+| OT2016 alone (description) | 64 | 4.339 | 4.120 | 4.063 | 4.081 | 0.45% more [0.85% more, 0.08% more] |
+| OT2018 alone (description) | 71 | 4.067 | 3.780 | 3.686 | 3.674 | 0.33% fewer [0.00%, 0.69%] |
+| Confirm half (already seen) | 128 | 4.176 | 3.895 | 3.792 | 3.762 | 0.78% fewer [0.50%, 1.06%] |
+
+**Verdict: no gain shown.** H0 is not rejected, and the top of the range is a tenth of the bar. The gain shrank
+as the recordings moved away from the training ones: 0.65% in cross-validation, 0.78% on the confirm half (the
+same four terms as the training half), 0.33% on OT2018, and the wrong way on OT2016. Both learned models still
+beat the trust table on the test by about the same amount (text only 1.94% fewer errors, audio 1.89%) and Qwen3
+alone (7.89% and 7.84%).
+
+**A check added after the result was seen** [Post hoc] (`same-family.csv`). The two chosen models are different
+kinds, so each kind was fitted with and without the audio. On the two test terms: forest, 0.03% more errors
+with audio [0.23% more, 0.18% fewer]; boosted trees, 0.11% fewer [0.13% more, 0.36% fewer]. Same pattern by term.
+
+**Cautions.** Supreme Court only: the other data sets have no held-out recordings, and the 12 Dec table showed
+a bigger swing between engines on CORAAL, so noisier audio could answer differently. The model saw 28 summary
+numbers a second, not the audio. Qwen3's word times are from a forced aligner, which works against the audio
+model. OT2016 and OT2018 had been used for H8, H9b, H14 and H15, so they were fresh for this question, not
+untouched. Why the audio model does worse on OT2016 was not looked into; that the model learned something
+particular to the training terms' recordings is Claude's reading, not a tested claim. The author had not seen the
+frozen models before the test ran. No notebook; not on the site.
+
 ## 7. The public website
 
 https://asrproject2026.pages.dev, titled **"Writing Down Speech Is Harder Than It Sounds"** (renamed 16
@@ -2184,9 +2395,9 @@ Nov from "Where speech recognition goes wrong", which the author judged too opin
 | Folder / file | Role |
 |---|---|
 | `tools/site_page/`, `tools/public_page/`, `tools/explorer_page/` | Templates, styles, scripts (the site is edited here) |
-| `web/widget/` | Shared parts: `cards.js`, `chart.js`, `compare.js`, `listen.js` (player with word highlighting), `table.js`, `menu.js`, `credits.js`, `tokens.css` |
+| `web/widget/` | Shared parts: `cards.js`, `chart.js`, `compare.js`, `listen.js` (player with word highlighting), `plot.js` (charts drawn from rows of data, 12 Dec), `table.js`, `menu.js`, `credits.js`, `tokens.css` |
 | `site/` | Built pages, in git, never edited by hand (`tools/build_site.py`) |
-| `public/` | The uploaded copy with sign-in and ratings (`tools/build_public.py`); not in the repository; 3,067 files, about 3.6 GB at the 8 Dec build |
+| `public/` | The uploaded copy with sign-in and ratings (`tools/build_public.py`); not in the repository; 3,067 files (3,088 on 13 Dec), about 3.6 GB at the 8 Dec build |
 | `explorer/` | Whole-recording pages (`tools/build_explorer.py`); only shells in git |
 | `hosting/` | Hosting set-up notes and configuration, and the design of the rating task |
 | `findings/site/card-ids.csv` | Lasting card numbers (129 rows) |
@@ -2199,14 +2410,14 @@ spots -> card-topics -> card-scores -> queue -> data (`build_data.py`) -> benchm
 Edge, desktop/phone, light/dark) -> public -> check-public (links, that the blind rating data does not
 reveal who wrote each version, the host's file-size limit, accessibility basics, the rating flow, and a
 refusal if numbers are older than the data). `--deploy` publishes and then runs the same check against
-the live site. It never spends money, uses the GPU, or proceeds if the case list would lose over 10% of
-live cases. Its state is kept outside the repository, so a rebuild needs the machine that holds the corpus.
+the live site. It never spends money, uses the GPU, or proceeds if the case list would lose
+over 10% of live cases. Since 12 December the public check also confirms that the two removed table bundles' old addresses redirect to the data page and, against the live site, that the four GitHub release files of the per-second table answer. Its state is kept outside the repository, so a rebuild needs the machine that holds the corpus.
 
 **Numbers in sentences come from `tools/site_stats.py`**, never typed in. Each figure has an id and a
 "word guard": a word such as "often" (0.25-0.75), "most" (0.5-1.0), "minor" (0-0.2) or "once an hour"
 (0.7-1.4) must stay in range or the build stops. `site_stats.py` was **not run** for this record because
 it writes `site/data/stat-<id>.csv` files inside the repository; the values below are those embedded in
-the built `site/*.html` at the 8 Dec build. Selected values:
+the built `site/*.html` at the 8 Dec build. [13 Dec 2026 check: the site has been rebuilt and published about twelve times since, last at 23:41 on 12 Dec, and this table was not rebuilt. Still printed in the built pages: 2,747 of 2,133,715; 544 of 760; 91 of 942; 1 of 237; 84,183 of 2,284,099; 2,048 of 2,199; 315 of 535; and the Burrus counts. The "Serious per engine-hour 1.10" row is no longer shown anywhere on the site: the home page now gives the random sample's figure, about 5 an hour (4.3 to 5.9). The other rows were not re-read.] Selected values:
 
 | Statistic | Value at the 8 Dec build |
 |---|---|
@@ -2226,31 +2437,37 @@ the built `site/*.html` at the 8 Dec build. Selected values:
 
 ### 7.2 What the pages show
 
-- **Home**: headline "People slip. Machines smooth." (under review since 6 Dec; see the end of Section
-  3.3). Opening
-  sentence: "627 hours of real speech, transcribed by people and by algorithms ... Most of what the
-  algorithms get wrong is minor, but at least once an hour, on average, each engine makes one that changes
-  what the transcript says, as judged from the text by an AI model." Two cards side by side: a person's
-  slip ("grand juries" written "grand injuries", Supreme Court 16-1495) and an algorithm's smoothing
-  (CORAAL "It wasn't no albumin", Nemotron "there was no infection showing").
+- **Home**: headline "A transcription accuracy score depends on how errors are counted, and it does not say which errors matter." (since 19:16 on 12 Dec; it replaced "People slip. Machines smooth.", 19 Nov,
+  by way of two other wordings on 11 and 12 Dec; `site-decisions.md`). The opening sentence now says, in part, "about 5 times in an hour of
+  audio, on average, an engine makes an error that changes what the transcript says (95% range 4.3 to 5.9), as rated from the text by
+  an AI model on a random sample" (`tools/build_site.py`); it no longer says "at least once an hour". Four linked points sit under it
+  (11 Dec). The two cards side by side are now a contraction an engine expanded and a Supreme Court negation error; the earlier pair
+  ("grand injuries" and "It wasn't no albumin") remain on their finding pages. [Updated 13 Dec 2026]
 - **Four data-set pages** (one template): a rate line (e.g. Supreme Court "4.1% (Qwen3) to 5.5%
   (Whisper)"; CORAAL notes Nemotron "leads only because we count every spelling of 'hm' as a filler";
   Earnings-22 says Nemotron's lead over Qwen3 "is within chance"); cards in sections Negation errors,
   Semantic errors, Insertions and hallucinations, Deletions (rates only, no cards), Non-verbatim
   transcription; how the cards were found; who wrote the reference; scores in detail. **Earnings-22 has no
   cards**: Rev states no licence for its audio.
-- **Finding pages** (8 statements), e.g. "A sentence can have 92% of its words right and say the opposite
+- **Finding pages** (10 statements; two were added on 11-12 Dec: "More than half of an engine's errors are where another engine disagrees
+  with it" and the 95% accuracy bar under two scoring rules), e.g. "A sentence can have 92% of its words right and say the opposite
   of what the speaker said"; "No engine has the lowest word error rate on all four data sets";
   "Normalization choices can change which engine has the lowest word error rate"; "The human transcript can
   be wrong too"; "People can reasonably disagree about what was said".
 - **Severity page** (added 8 Dec): three charts of the judged random sample (share at each level; serious
   share with 95% ranges; the judge's doubt about the record, flagged as a side question where Sonnet saw
-  one engine's text).
+  one engine's text). Since 11 Dec Sonnet's rows are both draws (15,893 sentences; serious share 1.9%) and Qwen's the first draw
+  (3,008). A caution added on 12 Dec gives the one human rater's 14.8% against Sonnet's 1.5% on the same 96 sentences, and another
+  names the 4 of 24 engine pairs.
 - **Models page** (makers' descriptions, three designs, and "A flaw we found only on court audio": the
-  Trevor Burrus note); **Compare** (filterable charts); **Smoothing**;
+  Trevor Burrus note); **Overall accuracy** (`compare.html`, called "Compare" until 11 Dec; filterable charts);
+  **Audio** (`audio.html`, published 11 Dec: "A small part of the audio holds a large part of the errors"; 6.9, 6.10); **All the charts**
+  (`charts.html`, 12 Dec: 39 charts drawn in the page from rows of data, `tools/site_plots.py` and `web/widget/plot.js`); **Smoothing**;
   **How errors are counted** (normaliser problems, "Two of the faults we found were ours"); **Transcription
   basics** (legal role of transcripts, e.g. 28 U.S.C. § 753(b)); **Data** (a searchable table of every case
-  with clips, plus all findings tables as bundles); **How AI was used**.
+  with clips, plus findings tables chosen by a keep-list, `tools/data_tables.csv`: 110 that back something on the site, shown first, and 269 more
+  "for re-running the analysis"; the one human rater's row-by-row rating files are left out; and, since 12 Dec, a fourth tab, "Every
+  second (download)", linking the per-second audio table on a GitHub release); **How AI was used**.
 - **Whole-recording explorer**: any recording, reference and every engine side by side 30 s at a time,
   every found case highlighted, words lit as Opus audio (14 kbps) plays; Supreme Court, CORAAL and EdAcc
   audio, Earnings-22 text only; Granite hidden by default.
@@ -2287,8 +2504,7 @@ Granite on EdAcc (24 of 38 near a join).
 **Numbering**: `findings/site/card-ids.csv` gives every card ever published a lasting id; a card keeps its
 number while it matches the same recording and engine within 1 s; retired cards keep their page. 129 ids:
 **57 current cards** (Supreme Court 18, EdAcc 19, CORAAL 20) and 72 retired pages. Current cards by kind:
-meaning 55, invented 5, edits 3 (as counted from card-ids by the website agent; the two counts do not
-reconcile exactly, see Section 10).
+meaning 49, invented 5, edits 3 (the 57 rows of `card-ids.csv` with `last_shown` = 12 Dec; the two counts now agree). [Updated 13 Dec 2026; was "meaning 55, invented 5, edits 3", which did not reconcile]
 
 ### 7.4 Ratings, sign-in and consent
 
@@ -2325,14 +2541,20 @@ On 14 Nov `tools/site_text.py` captured 2,206 sentences on 17 pages; four Claude
 before deploy still warned of about 565 sentences no fact-check had seen (1-3 Dec). The 8 Dec severity
 page was checked by a separate agent (ten corrections), but no claims file for it was found.
 
-### 7.6 State at the date of this record (9 Dec 2026)
+### 7.6 State on 13 December 2026
 
-- Last published on 8 Dec. The figures in Section 7.1 are those of that build.
-- Not in the site's numbers: Qwen's 2,325 new answers.
-- Known weaknesses of the site's wording, not yet resolved: the headline "People slip. Machines smooth."
-  is only weakly supported (Section 3.3); the phrase "at least once an hour" is guarded by a range
-  (0.7-1.4) that would let a value under 1.0 pass after "at least" (the value at the 8 Dec build is 1.10);
-  and a review note of 20 Nov says the site reads as favouring human transcribers and should be balanced.
+- Last published at 23:41 on 12 Dec, with no failure in the check from outside. The table in Section 7.1 is still the 8 Dec
+  build's, with the exceptions noted under it.
+- Published since 8 Dec: the severity page on both draws (11 Dec); the audio page (11 Dec); a new headline and home page
+  (11-12 Dec); two more finding pages; the charts page; "reference transcript" for CORAAL, EdAcc and Earnings-22 and "the
+  record" only for the Supreme Court (12 Dec, `tools/reference_by.py`); the 525 screening ratings reworded; the data page in
+  tiers, with the per-second table as a download.
+- Not in the site's numbers: Qwen's 2,325 new answers. Nothing from hypothesis 16 (6.19) is on the site.
+- Settled since 9 Dec: the headline "People slip. Machines smooth." was replaced, and no sentence now says "at least once an
+  hour".
+- Still open: a review note of 20 Nov says the site reads as favouring human transcribers and should be balanced; and the
+  CORAAL page still says Nemotron "leads only because we count every spelling of 'hm' as a filler", which 6.15 contradicts
+  (with that rule off Nemotron is at 12.76 and still first).
 
 
 ## 8. Limitations, threats to validity, false positives, and work not done
@@ -2344,9 +2566,11 @@ page was checked by a separate agent (ten corrections), but no claims file for i
    by 23 Nov; Section 6.7) and the screening of rating-page spots. `implementation-lessons.md`: "Nobody
    has listened yet. Every check reads text."
 2. **The reference is the yardstick and is sometimes wrong.** Where most engines agree against the
-   record, the record is at fault roughly half the time (H7: 53% [20%, 72%] by the judge; listening found
-   the record wrong in 34 of 60 disagreements and right in 7, per the FJC-style tally in
-   `findings/whose-error/`). Sonnet doubts the Earnings-22 reference on 24% of its live cases (6.3), and on
+   reference transcript, the reference is at fault roughly half the time (H7: 53% [20%, 72%] by the judge;
+   listening found the reference wrong in 34 of 60 disagreements and right in 7, per the FJC-style tally in
+   `findings/whose-error/`: 11 and 3 on the Supreme Court's record, 23 and 4 on the other data sets'
+   reference transcripts; counts from spots picked to find reference errors, not a rate, Section 6.7).
+   [Reworded 12 Dec 2026: "the record" was used here for all four data sets.] Sonnet doubts the Earnings-22 reference on 24% of its live cases (6.3), and on
    18 of 22 Earnings-22 "all engines agree" spots the Claude key said the reference was wrong
    (`findings/judge/README.md`). Each such spot counts against the engines as an error.
 3. **Engines and references are different products.** The Supreme Court record is a stenographer's edited
@@ -2452,7 +2676,7 @@ Possible false positives that remain:
 - Earnings-22 audio has no stated licence, so it is never played on the site; EdAcc's transcription firm
   is unknown.
 
-### 8.5 What was not done, and future work (as of 9 Dec 2026)
+### 8.5 What was not done, and future work (compiled 9 Dec 2026; checked 13 Dec 2026)
 
 From `WHERE-I-LEFT-OFF.md` ("Open work") and the findings READMEs:
 
@@ -2463,10 +2687,8 @@ From `WHERE-I-LEFT-OFF.md` ("Open work") and the findings READMEs:
 - **"Whose error is it?"** where most engines agree against the record is unsettled, and the author treats
   it as a question of academic integrity: cards where most engines agree against the record are kept off
   the site until it is settled.
-- **Audio conditions** (run, master tables and model done 10 Dec, Section 6.9): the 60-clip overlap listening
-  sample has not been heard; 41,153 "uncertain language" spans are not reviewed; no label has been checked
-  by ear; the syllable counter is unvalidated and Silero v6.3 has not been compared; it feeds `site/audio.html`,
-  in the preview only (10 Dec), and nothing from it is on the published site. [Corrected 11 Dec 2026, overnight audit, part 01]
+- **Audio conditions** (run, master tables and model done 10 Dec, Section 6.9): 17 of the 60 overlap listening clips have been heard (6.9) and the 50-clip label page has not [corrected 13 Dec 2026; was "has not been heard"]; 41,153 "uncertain language" spans have been described (6.10) and not heard; no label has been checked
+  by ear; the syllable counter is unvalidated and Silero v6.3 has not been compared; it feeds the site's audio page, published 11 Dec. [Updated 13 Dec 2026]
 - **Qwen's 2,325 new answers** on `qwen-targets-v2` (finished 9 Dec) are not yet scored against Sonnet's.
 - **Nemotron:** two 16 Nov Supreme Court re-decoded stretches made things worse (17-43, 24-1234);
   Earnings-22 and EdAcc Nemotron runs were never spliced.
@@ -2475,8 +2697,8 @@ From `WHERE-I-LEFT-OFF.md` ("Open work") and the findings READMEs:
   skips and meaning shortlists; `engine-architectures.md` (~lines 464-480).
 - **Not done on purpose:** fine-tuning on court audio; checking names against briefs; a commercial API
   comparison; Canary-Qwen-2.5B (NeMo will not install on Python 3.14); the other twelve Supreme Court
-  terms in the failure searches; outside raters.
-- **Ideas recorded:** a larger severity sample drawn by the model's serious chance; Sonnet and Qwen as
+  terms in the failure searches; outside raters as a source for any result (part F found two rating accounts on the site with too few clips in common to use; 6.17).
+- **Ideas recorded:** a larger severity sample drawn by the model's serious chance (a larger sample was judged on 10 Dec, drawn by the original design; 6.4); Sonnet and Qwen as
   judges on HATS-en; a name and number error rate; the record-plus-four-engines "fair, tidied or wrong"
   design; LLM proofreading of human transcripts.
 - **Added 11 Dec, from the second overnight job** (6.13 to 6.17): part F (other raters' answers on the site)
@@ -2486,6 +2708,9 @@ From `WHERE-I-LEFT-OFF.md` ("Open work") and the findings READMEs:
   scoring rules were found and none was fixed, because each fix changes published figures; the NCRA-style
   rule was not run with punctuation and capitals, and was not compared with a human grader; nobody has traced
   which sampling groups make Whisper's low serious-error figure on the Supreme Court (6.18).
+- **Added 13 Dec, from hypothesis 16** (6.19): the combining model that sees audio measurements was tested on the Supreme Court only,
+  because the other three data sets have no held-out recordings; it was given 28 summary measurements a second, not the audio
+  itself; and the four engines are of similar design. Nothing from it is in the paper or on the site.
 
 ## 9. The toughest critiques, with honest answers
 
@@ -2514,14 +2739,14 @@ complicates the judges' figures. Outside raters were not used. *Real weakness.*
 **4. "Nothing was heard. Text-only judgements cannot tell a mishearing from a reporter's edit."**
 True for severity, reversals and meaning labels. The judges themselves cannot detect slips of the tongue
 from text (the key found none in 50 "all agree" spots; judges disagreed with it). Listening covers only
-77-195 spots. *Real weakness*; the audio-condition labels and the listening tools are the planned remedy. The labels now
+77 of 195 spots. *Real weakness*; the audio-condition labels and the listening tools are the planned remedy. The labels now
 show where errors concentrate (Section 6.9), but they too are unheard.
 
 **5. "Many of your 'engine errors' are your pipeline's errors."**
 This was true and much of it has been found and fixed (8.2), with a dated record. What remains: the
 Canary/Granite Supreme Court joins, Qwen3 join repeats (0.26 points), Nemotron's length-dependent skips
 (rates held back), and 13 sentences in transcript holes. The project checks itself from outside its own
-code (decode-alone probes, fake joins, published-figure comparisons: Whisper 12.4% on Earnings-22 vs
+code (decode-alone probes, fake joins, published-figure comparisons: Whisper 12.2% on Earnings-22 vs
 OpenAI's 12.6%). Residual risk is moderate and mostly affects skip counts, not substitutions.
 
 **6. "You ran dozens of analyses; something was bound to be significant."**
@@ -2551,7 +2776,7 @@ not that the severity scale is correct.
 **10. "You can't rank engines, so what's the takeaway for a court?"**
 Correct that serious-error rankings are not supported (0 of 24 pairs in the first draw; 4 of 24 in both draws, found after looking and with no correction for 24 comparisons). What is supported: every engine
 makes serious errors at roughly several per hour of audio by a model's lenient standard; about four in ten
-of the best engine's errors are invisible to cross-checking; combining engines helps a little (5-10%);
+of the best engine's errors are invisible to cross-checking; combining engines helps a little (5-10%), and giving the combining model audio measurements added nothing measurable (H16, 6.19);
 Parakeet reverses meaning more often than the others on the Supreme Court (1.37-1.56x, Holm p <= 0.03 on today's counts,
 post hoc); and scored as a record, no engine reaches 95% on any argument. How many arguments reach 95% with
 punctuation ignored depends on the scoring rule (critique 14).
@@ -2598,7 +2823,7 @@ each other by 10.1%, and which engine looks best turns over between them (6.18).
 |---|---|---|---|
 | 1 | **"3,008" vs "3,108" sentences** | `judge/sentences-v1.csv` and both judges' answer files have **3,108 rows = 3,008 sampled error sentences + 100 error-free controls** (`source` column). The severity README's "3,008 sentences" is the judged error sample; "3,108 requests" is the Sonnet batch; WHERE-I-LEFT-OFF says Qwen "finished the 3,108 sentences". | Both correct; they count different things. Use 3,008 for error sentences, 3,108 for everything judged. The author's 100 are drawn from the 3,008 (confirm half), and 96 were rated. |
 | 2 | Supreme Court reversals | `severity/small-sample-stats.txt` (8 Dec 18:46): Parakeet **125**, Qwen3 **91**, Nemotron 87, Whisper 81. `severity/README.md` (8 Dec 12:56) and a plain recount of today's `judge/full-v1.csv` (8 Dec 22:05) and `recordings.csv` `judged_opposite`: **126 / 92** / 87 / 81. Midterm: 124 / 93 / 89 / 81. | The CSVs are newest (126/92); the significance test was run on 125/91. The difference (one case each) does not change any conclusion. Recomputed on 126/92 on 11 Dec (`tools/audit_overnight_terms_negation.py`): same conclusions, Holm p 0.004 to 0.03. [Corrected 11 Dec 2026, overnight audit, part 04-05] |
-| 3 | Serious per hour on the site vs here | Site: 1.10 (2,747 in 2,507 engine-hours). Plain count of Sonnet's live cases by the site's rule, four main engines, all-agree included: 3,010 (about 1.2 an hour) (computed here). | The site's figure applies its own filters; not reconciled here. |
+| 3 | Serious per hour on the site vs here | Site: 1.10 (2,747 in 2,507 engine-hours). Plain count of Sonnet's live cases by the site's rule, four main engines, all-agree included: 3,010 (about 1.2 an hour) (computed here). | The site's figure applies its own filters; not reconciled here. Since 12 Dec the site no longer prints 1.10: the home page gives the random sample's figure, about 5 an hour. [13 Dec 2026] |
 | 4 | Nemotron repair, before/after | `nemotron/README.md`: Supreme Court 5.14 -> 4.87, Earnings-22 10.77 -> 10.48 (pooled benchmark). `integrity/README.md`: 5.59 -> 5.32 and 11.22 -> 10.93. | Both 8 Dec. Probably different rules or averaging **[guess]**; the pooled `recordings.csv` figures are the ones to quote. |
 | 5 | Severity: Sonnet vs Qwen agreement | README: same level 74%, within one 98% (confirm half). Computed here on all 3,008, unweighted: 66.6% and 97.4%, quadratic kappa 0.78. | Different subsets; both reported in 6.6. |
 | 6 | Supreme Court verbatim WER | No current pooled table. `accuracy-bars/per-recording.csv` (2 Dec, Nemotron before repair): mean Whisper 14.26, Qwen3 15.27, Parakeet 16.89, Nemotron 18.25. `nemotron/wer-by-dataset.csv` (10 Nov): Qwen3 15.27, Whisper 14.50, Parakeet 16.97. `vendor-claims.md`: Qwen3 15.9% (OT2017, September). | Pooled verbatim from the line-up runs' stored `results/scores.csv` (Nemotron's written 8 December, after the repair): Whisper 14.29, Qwen3 15.22, Parakeet 16.84, Nemotron 17.94 (means 14.26, 15.27, 16.89, 17.92). `findings/overnight-audit/08-wer-by-rule.csv`. [Corrected 11 Dec 2026, overnight audit, part 08; was "Use the 2 Dec figures with the caveat; none is post-repair for Nemotron."] |
@@ -2608,17 +2833,17 @@ each other by 10.1%, and which engine looks best turns over between them (6.18).
 | 10 | `findings/models/README.md` | Supreme Court Nemotron 5.14% (pre-repair); Canary/Granite/Voxtral given as "standard fixed" values. | `recordings.csv` (4.87) is newer. |
 | 11 | Midterm chart | Qwen3 146 reversals (wrong, all-agree spots counted as its own). | Corrected 12 Nov (`implementation-lessons.md`). |
 | 12 | Flip figure note | Said 234/24; the files give 199/58 and one tie (scored 6-7 Nov, before two-pass scoring). | `flip/by-term.csv` (199/58/1) for the 6-7 Nov scoring. On today's scores: Qwen3 better on the benchmark rule in 248, Whisper better verbatim in 218, both in 208 of 258 (overnight audit, part 08; 6.1). |
-| 13 | AAE shares (smoothing) | Older 23.8% / 11.9% in `findings/smoothing/README.md` vs 24.4% / 12.0% recomputed. | 24.4 / 12.0 (`WHERE-I-LEFT-OFF.md`, 8 Dec). The overnight audit found the older 23.8 / 11.9 still printed in both drafts of the paper. [Corrected 11 Dec 2026, overnight audit, part 08] |
+| 13 | AAE shares (smoothing) | Older 23.8% / 11.9% (once in `findings/smoothing/README.md`, which now gives 24.4% / 12.0% and keeps the older pair as dated history) vs 24.4% / 12.0% recomputed. | 24.4 / 12.0 (`WHERE-I-LEFT-OFF.md`, 8 Dec). The overnight audit found the older 23.8 / 11.9 still printed in both drafts of the paper. [Corrected 11 Dec 2026, overnight audit, part 08] |
 | 14 | Korean-interpretation calls | `parakeet-stall/README.md` names three; `integrity/README.md` four (adds 4481967). | Four. |
 | 15 | Parameter counts | `final-seven-model-results.csv`: Qwen3 1.7B, Granite 2.3B; `engine-architectures.md`: Qwen3 about 2.0B; Nemotron card 34B / 4.3B active vs report 31.6B / 3.5B LLM. | Sources disagree; noted in `models/README.md`. |
 | 16 | Hours and words | CORAAL measured 160.93 h vs guide 159.49 h; Earnings-22 119.93 h vs 119 stated; Supreme Court record words 3,269,192 (`corpus/terms.csv`) vs 3,272,196 benchmark tokens (`recordings.csv`); total 626.6 h (recordings.csv) vs 626.7 h (audio-conditions). | Different tokenisation / rounding **[guess]**. |
-| 17 | Current cards | Built pages: 57 current cards (SC 18, EdAcc 19, CORAAL 20) and 72 retired; `card-ids.csv`: 63 rows with `last_shown` = 8 Dec (two builds that day). | The built `site/` pages (57). |
+| 17 | Current cards | Built pages: 57 current cards (SC 18, EdAcc 19, CORAAL 20) and 72 retired; `card-ids.csv`: 63 rows with `last_shown` = 8 Dec (two builds that day). | The built `site/` pages (57). Resolved by 12 Dec: `card-ids.csv` now has 57 rows with `last_shown` = 12 Dec. [13 Dec 2026] |
 | 18 | Audit probe | README: 768 stretches probed; `probe.csv`: 926 rows (some stretches have more than one row **[reading]**). Only 37 of today's 814 skips have a probe row. | Probe predates the 16 Nov runs. |
 | 19 | Listening tallies | `error-kinds` (30 Nov): 34 wrong of 64, 7 right; `whose-error/tally.csv` (8 Dec): 66 heard, 34 / 7. | Tally is newer; core numbers agree. |
 | 20 | Stale code text | `judge_failures.py` docstring: "15,500 of 18,500 meaning candidates"; today 19,153 of 25,990. | The CSV. |
 | 21 | Analyses on older line-ups | error-meaning (22 Nov), negation-errors, error-kinds (26-30 Nov), typos (21 Nov), human-value (1 Dec), combine (2-4 Dec), semantic (4 Dec), smoothing (18 Nov) predate the 8 Dec Nemotron re-splice of 46 recordings. | Tested on 11 Dec for human-value (H4: no change) and combine (H8: no change; H9 on the Supreme Court confirm half changes from p 0.58 to p 0.0001). Still untested: error-meaning, negation-errors, error-kinds, typos, semantic, smoothing. [Corrected 11 Dec 2026, overnight audit, part 02-03; was "Nemotron figures there may differ slightly **[untested]**."] |
 | 22 | Power of H1 | `hypothesis-tests.md`: engines would need about 1.4-1.5x the record's negation errors to reach p < 0.05; `findings/negation-errors/README.md`: about 1.6-1.7x. | Same order of magnitude; the folder README is the later write-up of the run. |
-| 23 | "hm" words Nemotron wrote on CORAAL | Section 5.2 of this record: 18,364. `overnight-audit/08-hm-tokens.csv` (11 Dec): 18,373 dropped only by the project's rule. | 18,373, the 11 Dec count. The audit traced 18,364 to a code docstring. |
+| 23 | "hm" words Nemotron wrote on CORAAL | Section 5.2 of this record said 18,364 until 13 Dec. `overnight-audit/08-hm-tokens.csv` (11 Dec): 18,373 dropped only by the project's rule. | 18,373, the 11 Dec count. The audit traced 18,364 to a code docstring. |
 | 24 | What the "hm" rule is worth to Nemotron on CORAAL | Overnight audit, part 08: up to 1.12 points, "about 13.3, third" (each "hm" taken as an added word). Second overnight job, part C, scored again with the rule off: 0.60 points, 12.76, still first (Qwen3 12.85). | Part C (`overnight-2/C-wer-switches.csv`). The audit's figure was an upper bound. |
 | 25 | What dropping fillers spares Parakeet and Nemotron on the Supreme Court | Overnight audit, part 08: about 2 points (read off the lower-case rule, which also leaves contractions and numbers as written). Part C, with only the filler rule off: 0.91 and 0.87. | Part C. |
 | 26 | "OpenAI's normaliser alone" | `normalizer/counts.csv` (keeps the "hm" rule and whole number phrases): Nemotron on CORAAL 11.76, Qwen3 on the Supreme Court 4.56, Whisper 5.91, Parakeet 5.92. `overnight-2/D-wer-by-rule.csv` (none of the project's rules, whole texts): 12.53, 4.54, 5.90, 5.91. Against the benchmark's 12.16 on CORAAL the two point opposite ways. | Two definitions, both real; name which one is meant. The second is what a leaderboard would run. |
@@ -2626,8 +2851,9 @@ each other by 10.1%, and which engine looks best turns over between them (6.18).
 | 28 | Overlap on the Supreme Court, "about 8 times" | The model's adjusted rate in overlap, 32%, against a measured 39.2%. Ratios: 10.0x raw; 8.09x with the other conditions held equal; 9.34x in a model with a noise term per turn-taking state; 7.22x on the held-out terms; 6.47x to 9.34x by engine (`overnight-audit/01-*.csv`). | All are right; say which. 32% is a model's prediction, not a measured rate. |
 | 29 | Serious errors per engine-hour, random sample | By the site's rule 6.0 (5.0 on the larger sample); by level 3 or 4 alone 7.9 (7.5 on the larger sample). | Two definitions. The paper defines serious as level 3 or 4, so 7.9 and 7.5 go with that definition. |
 | 30 | "About a million errors" | The overnight audit: 987,291 is the count of sentences with at least one error, once per engine; word errors are about 2.1 million. | Use the one the sentence means. |
-| 31 | Part A of the second overnight job, first and second run | First run (commit ed96445): 1.66 / 2.00 / 1.73. Second run, after the label repair: 1.67 / 1.97 / 1.69. The "Part A run again" paragraph of `findings/overnight-2/README.md` ends by saying that the part A report and `final-paper/overnight-2.md` quote the first run; both files now say at their top that they quote the second. | The second run (the `A-*.csv` files). That sentence of the README is out of date. |
+| 31 | Part A of the second overnight job, first and second run | First run (commit ed96445): 1.66 / 2.00 / 1.73. Second run, after the label repair: 1.67 / 1.97 / 1.69. The "Part A run again" paragraph of `findings/overnight-2/README.md` ends by saying that the part A report and `final-paper/overnight-2.md` quote the first run; both files now say at their top that they quote the second. | The second run (the `A-*.csv` files). The README was brought up to date the same day and now says so. [13 Dec 2026] |
 | 32 | The author's agreement with Sonnet on levels 0 to 4 | Unweighted quadratic kappa 0.495 (6.6); with the sampling weights 0.456 (0.35-0.56) (`overnight-2/E-weighted-serious.csv`). | Both; the plan's test used the unweighted one. |
+| 33 | The size of the November embedding pilot | Section 5.9, `findings/semantic/pilot/README.md` (first lines) and `hypothesis-tests.md`: 860 pairs (640 judged plus 220 made by hand). The same README's breakdown (120 x 4 + 60 judged, plus 220) and `scores.csv`: 760. | Probably 760, the count in the data; not settled. [Row added 13 Dec 2026] |
 
 **Not pinned down:** the human floor on
 court audio (never measured); the share of Earnings-22 reference errors (judge doubt only, no listening);
@@ -2643,7 +2869,7 @@ Generated for this record by reading each file's header and counting data rows (
 quoted line breaks count once). Cache folders (`findings/*/cache/`, one small file per recording) and the
 per-case review folders are summarised, not listed. Files marked "NOT OPENED (rule)" hold a person's own
 ratings or an answer file set aside by rule and were not read; their meaning is described in the sections above.
-"Columns" lists the header, shortened where long. 541 CSV files in all when first compiled; the three folders added on 11 December (`followup-11dec`, `overnight-2`, `overnight-audit`) hold 79 more. What each folder's files mean is in
+"Columns" lists the header, shortened where long. 541 CSV files in all when first compiled; the three folders added on 11 December (`followup-11dec`, `overnight-2`, `overnight-audit`) hold 79 more; `combine-audio` (13 December) holds 8, and 23 files the lists had left out are in a block at the end of this appendix. What each folder's files mean is in
 that folder's `README.md`; the main ones are described in Sections 4-7.
 
 **`(top level)`** (13 CSV files)
@@ -2791,6 +3017,19 @@ Added later on 10 December (rows; columns in brief):
 | `wordlist-confirm.csv` | 2,888 | 146 kB | corpus, part, recording, engine, name, names_possible, swaps, repeated |
 | `wordlist-explore.csv` | 2,952 | 149 kB | corpus, part, recording, engine, name, names_possible, swaps, repeated |
 | `wordlist-ot2018.csv` | 568 | 26 kB | corpus, part, recording, engine, name, names_possible, swaps, repeated |
+
+**`combine-audio`** (8 CSV files; added 13 December)
+
+| File | Data rows | Size | Columns |
+|---|---|---|---|
+| `cv-recordings.csv` | 8,450 | 558 kB | recording, part, words, wrong, left_out, added, changed, arm, model, margin |
+| `cv.csv` | 65 | 5 kB | arm, family, model, margin, error_rate, changed, log_loss |
+| `importances.csv` | 52 | 2 kB | feature, kind, forest_importance |
+| `recordings-confirm.csv` | 128 | 10 kB | recording, part, words, qwen3_wrong, qwen3_left_out, qwen3_added, qwen3_changed, table_wrong, table_left_out, table_added, table_changed, text_wrong, text_left_out, text_added, text_changed, audio_wrong, ... (19 columns) |
+| `recordings-ot2016.csv` | 64 | 5 kB | recording, part, words, qwen3_wrong, qwen3_left_out, qwen3_added, qwen3_changed, table_wrong, table_left_out, table_added, table_changed, text_wrong, text_left_out, text_added, text_changed, audio_wrong, ... (19 columns) |
+| `recordings-ot2018.csv` | 71 | 6 kB | recording, part, words, qwen3_wrong, qwen3_left_out, qwen3_added, qwen3_changed, table_wrong, table_left_out, table_added, table_changed, text_wrong, text_left_out, text_added, text_changed, audio_wrong, ... (19 columns) |
+| `result.csv` | 24 | 6 kB | role, sets, way, against, recordings, against_rate, way_rate, difference, low, high, p, fewer_errors, fewer_low, fewer_high, better_in, worse_in, ... (17 columns) |
+| `same-family.csv` | 8 | 1 kB | sets, family, recordings, text_rate, audio_rate, fewer_errors, fewer_low, fewer_high, p, better_in, worse_in |
 
 **`concealment`** (4 CSV files)
 
@@ -3083,8 +3322,8 @@ Added later on 10 December (rows; columns in brief):
 | `answers-claude-sonnet-5-5.csv` | 396 | 180 kB | case, ask, variant, model, prompt, think, num_ctx, answer, valid, tokens_in, tokens_out, seconds, memory_mib, spill_mib, temperature_c |
 | `answers-gemma4-26b.csv` | 1,253 | 460 kB | case, ask, variant, model, prompt, think, num_ctx, answer, valid, tokens_in, tokens_out, seconds, memory_mib, spill_mib, temperature_c |
 | `answers-gemma4-31b.csv` | 397 | 127 kB | case, ask, variant, model, prompt, think, num_ctx, answer, valid, tokens_in, tokens_out, seconds, memory_mib, spill_mib, temperature_c |
-| `answers-qwen3.8-27b-full-v1-superseded.csv` | 30,484 | 13.9 MB | case, ask, variant, model, prompt, think, num_ctx, answer, valid, tokens_in, tokens_out, seconds, memory_mib, spill_mib, temperature_c |
-| `answers-qwen3.8-27b-full-v1.csv` | 47,608 | 21.9 MB | case, ask, variant, model, prompt, think, num_ctx, answer, valid, tokens_in, tokens_out, seconds, memory_mib, spill_mib, temperature_c |
+| `answers-qwen3.8-27b-full-v1-superseded.csv` | 30,525 | 13.9 MB | case, ask, variant, model, prompt, think, num_ctx, answer, valid, tokens_in, tokens_out, seconds, memory_mib, spill_mib, temperature_c |
+| `answers-qwen3.8-27b-full-v1.csv` | 47,611 | 21.9 MB | case, ask, variant, model, prompt, think, num_ctx, answer, valid, tokens_in, tokens_out, seconds, memory_mib, spill_mib, temperature_c |
 | `answers-qwen3.8-27b-sample-v3.csv` | 400 | 185 kB | case, ask, variant, model, prompt, think, num_ctx, answer, valid, tokens_in, tokens_out, seconds, memory_mib, spill_mib, temperature_c |
 | `answers-qwen3.8-27b-sentences-v1.csv` | 3,108 | 1.4 MB | case, ask, variant, model, prompt, think, num_ctx, answer, valid, tokens_in, tokens_out, seconds, memory_mib, spill_mib, temperature_c |
 | `answers-qwen3.8-27b.csv` | 396 | 175 kB | case, ask, variant, model, prompt, think, num_ctx, answer, valid, tokens_in, tokens_out, seconds, memory_mib, spill_mib, temperature_c |
@@ -3602,6 +3841,33 @@ Added later on 10 December (rows; columns in brief):
 
 **Per-case review folders (one file per case, not CSV tables):** `judge/ab-review/` 1 files; `judge/ab-review/answers/` 40 files; `judge/ab-review/verdicts/` 40 files; `judge/claude-review/` 40 files; `judge/claude-review-v2/` 400 files.
 
+**Added 13 December 2026: files the lists above had left out** (23 CSV files; most are from 10 to 12 December)
+
+| File | Data rows | Columns |
+|---|---|---|
+| `human-value/answers-shared-noah.csv` | NOT OPENED (rule) | a person's own answers |
+| `human-value/runs-confirm.csv.gz` | 234,286 | corpus, part, recording, side, pos, ref_len, hyp_len, length, kind, record_words, ... (19 columns) |
+| `human-value/runs-explore.csv.gz` | 229,317 | as `runs-confirm.csv.gz` |
+| `judge/answers-claude-sonnet-5-5-sentences-v2.csv` | 12,885 | as the other answer files (15 columns); the second severity draw |
+| `judge/qwen-reask-11dec.csv` | 41 | case |
+| `judge/sentences-v2.csv` | 12,885 | case, corpus, part, recording, engine, kind, subkind, start, end, ... (21 columns) |
+| `severity/engine-pairs-v2.csv` | 24 | corpus, engine_a, engine_b, serious_a, serious_b, difference, lo, hi, range_excludes_zero |
+| `severity/judged-per-hour-v2.csv` | 10 | sample, corpus, sentences, and per-hour figures with ranges for severity 3 or 4 and for the site's rule (9 columns) |
+| `severity/judged-profile-v2.csv` | 42 | sample, judge, corpus, engine, sentences, recordings, serious_sentences_judged, share_0, share_0_lo, ... (34 columns) |
+| `severity/noah-100.csv`, `severity/noah-100-phone.csv` | NOT OPENED (rule) | a person's own ratings |
+| `severity/sample-counts-v2.csv` | 128 | corpus, engine, half, group, pool, drawn_first, drawn_now, stale, drawn, ... (10 columns) |
+| `severity/sample-weights-v2.csv` | 16,100 | case, corpus, part, recording, engine, sentence, half, source, group, ... (14 columns) |
+| `severity-profile-all/coefficients.csv` | 24 | factor, plain, level_0, level_1, level_2, level_3, level_4, serious_minus_rest |
+| `severity-profile-all/confusion.csv` | 25 | sonnet_level, model_most_likely_level, sentences, share_of_error_sentences_weighted |
+| `severity-profile-all/counts.csv` | 15 | what, count |
+| `severity-profile-all/folds.csv` | 5 | fold, recordings, sentences, sonnet_serious_count, log_loss, accuracy_same_level, auc_serious, ... (13 columns) |
+| `severity-profile-all/profile.csv` | 25 | corpus, level, sentences, sonnet, model_mean_chance, model_most_likely_level |
+| `severity-profile-all/serious-bins.csv` | 8 | model_chance_from, model_chance_to, sentences, sonnet_serious_count, ... (7 columns) |
+| `severity-profile-all/summary.csv` | 105 | which, scored, figure, value, low, high |
+| `whose-error/tally-by-reference-maker.csv` | 17 | reference_made_by, data_sets, stratum, drawn, answered, both_right, disagreements, reference_wrong, reference_right, ... (11 columns) |
+
+Two row counts in the `judge` list above were also brought up to date on 13 December (the Qwen judge's two full-v1 answer files).
+
 ## Appendix B. Where to look next
 
 - Every script, by purpose: `tools/README.md`. Every results folder: `findings/README.md`. Every notebook:
@@ -3615,3 +3881,8 @@ Added later on 10 December (rows; columns in brief):
   `final-paper/overnight-2.md` (parts A to F). Tables: `findings/overnight-audit/` and `findings/overnight-2/`.
   The follow-up checks: `findings/followup-11dec/README.md`. The two scoring rules side by side:
   `notebooks/overnight2-normalizers.ipynb`.
+- Added 13 December: the audio conditions, `findings/audio-conditions/` (with `heldout/` for hypothesis 15) and
+  `notebooks/audio-conditions.ipynb`; hypothesis 16, `findings/combine-audio/` and `tools/combine_audio.py`; the retrained severity
+  profile, `findings/severity-profile-all/`; the listening sample split by who made the reference,
+  `findings/whose-error/tally-by-reference-maker.csv`; the 12 December fixes and the timeline, `final-paper/fixes-12-12.md` and
+  `final-paper/timeline.md`; what the data page offers, `tools/data_tables.csv` and `tools/seconds_release.json`.

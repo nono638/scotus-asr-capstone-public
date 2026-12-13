@@ -1,0 +1,39 @@
+{
+  "_note": [
+    "The per-second table that the data page links to: where it is and what it holds.",
+    "The table is too big for the site (Cloudflare Pages takes 25 MiB a file), so Noah published it",
+    "as a release on the public GitHub repository (site-decisions.md, 12 Dec 2026, night).",
+    "These facts were read from that release on 12 December 2026: the sizes in bytes as GitHub",
+    "serves the two files, the rows, columns and recordings from the release notes, saved at",
+    "D:/scotus-corpus/experiments/audio-conditions/full/master/release/RELEASE.md and COLUMNS.md.",
+    "To update after a new release: change the tag, the addresses, the sizes and the counts here,",
+    "then run `python tools/rebuild.py --from data` and `python tools/check_public.py --live <site>`.",
+    "Read by build_data.seconds_release() (the data page's sentences and links) and by",
+    "check_public.py --live (each address answers, and the two files have these sizes).",
+    "The data page does not print `recordings` from here: it counts the recordings in",
+    "findings/recordings.csv, and the build stops if that count and this one differ."
+  ],
+  "read_on": "2026-12-12",
+  "tag": "data-seconds-2026-12-12",
+  "release": "https://github.com/nono638/scotus-asr-capstone-public/releases/tag/data-seconds-2026-12-12",
+  "licence": "CC BY-NC-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "rows": 2255319,
+  "columns": 217,
+  "recordings": 730,
+  "data_sets": 4,
+  "parquet": {
+    "name": "scotus-asr-seconds-2026-12.parquet",
+    "url": "https://github.com/nono638/scotus-asr-capstone-public/releases/download/data-seconds-2026-12-12/scotus-asr-seconds-2026-12.parquet",
+    "bytes": 114424828
+  },
+  "csv_gz": {
+    "name": "scotus-asr-seconds-2026-12.csv.gz",
+    "url": "https://github.com/nono638/scotus-asr-capstone-public/releases/download/data-seconds-2026-12-12/scotus-asr-seconds-2026-12.csv.gz",
+    "bytes": 210237991
+  },
+  "column_guide": {
+    "name": "COLUMNS.md",
+    "url": "https://github.com/nono638/scotus-asr-capstone-public/releases/download/data-seconds-2026-12-12/COLUMNS.md"
+  }
+}

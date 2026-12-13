@@ -58,7 +58,7 @@ const css = name => getComputedStyle(document.documentElement).getPropertyValue(
 // "Show normalized text": what the box's hover text says, and the part of normalizing
 // the page does itself (lower case, punctuation dropped). Each recording lists the
 // words that need more than that (tools/build_explorer.py, usual_forms).
-const NORMALIZED_TIP = "Normalized text is what the word error rate is computed on. Before scoring, the record and " +
+const NORMALIZED_TIP = "Normalized text is what the word error rate is computed on. Before scoring, the reference transcript and " +
   "every engine's transcript go through the same text normalizer (the one from the Whisper paper, also used by the " +
   "Open ASR Leaderboard): lower case, no punctuation, no speaker labels, fillers such as “uh” and “um” removed, " +
   "contractions spelled out (“don't” becomes “do not”), numbers written as digits, American spellings. A difference " +
@@ -230,6 +230,11 @@ function showPicker() {
 
 // --- one recording ----------------------------------------------------------------------
 
+// What a sentence calls the human transcript (Noah, 12 Dec 2026): only the Supreme Court's,
+// made by court reporters, is "the record"; the others are reference transcripts. The same
+// rule as tools/reference_by.py, name().
+const refName = c => c === "scotus" ? "the record" : "the reference transcript";
+
 async function showRecording(c, id, at, ticket) {
   nav("rec");
   const row = catalog.find(r => r.c === c && r.id === id);
@@ -307,6 +312,7 @@ function speakersOf(ref, recording) {
 }
 
 function drawRecording(row, rec, at) {
+  const REF = refName(row.c);
   const duration = row.min * 60;
   const engines = ENGINE_ORDER.filter(e => rec.engines[e]);
   const lines = [{ who: "Record", ...decodeLine(rec.ref, duration, rec.nw) },
@@ -418,7 +424,7 @@ function drawRecording(row, rec, at) {
 
   // ---- the strip: where the engines differ, and where the failure cases are
   const strip = el("canvas", { class: "strip", role: "img",
-    "aria-label": "How much of each 30 seconds the engines got differently from the record, with the failure cases marked below" });
+    "aria-label": `How much of each 30 seconds the engines got differently from ${REF}, with the failure cases marked below` });
   const share = Array.from({ length: nBlocks }, (_, k) => {
     let off = 0, all = 0;
     for (const l of lines.slice(1)) for (const i of l.buckets[k]) { all++; if (l.off[i] === "1") off++; }
@@ -446,7 +452,7 @@ function drawRecording(row, rec, at) {
     jump(((ev.clientX - r.left) / r.width) * duration, !audio.paused);
   });
   const stripKey = el("div", { class: "strip-key" },
-    el("span", { style: "--c: var(--diff)" }, "Bars: share of the engines' words that differ from the record, per 30 seconds"),
+    el("span", { style: "--c: var(--diff)" }, `Bars: share of the engines' words that differ from ${REF}, per 30 seconds`),
     el("span", { style: "--c: var(--faint)" }, "Ticks below: the errors, coloured as in the transcript"));
 
   // ---- which words each error covers, so they can be highlighted before they are heard
@@ -454,7 +460,7 @@ function drawRecording(row, rec, at) {
   const casesSorted = [...rec.cases].sort((a, b) => a.s - b.s);
   const marks = lines.map(() => new Map());
   const lineOf = Object.fromEntries(lines.map((l, i) => [l.who, i]));
-  const labelOf = c => `${SECTION[c.sec].label}: the record has “${c.record || "(nothing)"}”, ${c.engine} wrote “${c.wrote || "(nothing)"}”.` +
+  const labelOf = c => `${SECTION[c.sec].label}: ${REF} has “${c.record || "(nothing)"}”, ${c.engine} wrote “${c.wrote || "(nothing)"}”.` +
     (c.judge ? ` ${c.judge}.` : "") + (c.note ? ` ${c.note}` : "");
   const better = (old, c) => !old || (old.sec === "minor" && c.sec !== "minor");
   // The words of an engine's line that a case is about: the ones it quotes, found
@@ -487,7 +493,7 @@ function drawRecording(row, rec, at) {
       const n = rec.cases.filter(c => c.sec === k).length;
       return n ? el("span", { class: `case case-${k}` }, `${v.label} (${n})`) : null;
     }).filter(Boolean),
-    el("span", { class: "case case-minor" }, "Differs from the record (substitution or insertion)"),
+    el("span", { class: "case case-minor" }, `Differs from ${REF} (substitution or insertion)`),
     el("span", { class: "case case-all" }, "Every engine differs"));
 
   // ---- the failure cases, in time order
@@ -501,7 +507,7 @@ function drawRecording(row, rec, at) {
         { key: "s", label: "At", num: true, fmt: v => jumpButton(v) },
         { key: "sec", label: "What it does", fmt: v => el("span", { class: `kind case case-${v}` }, SECTION[v].label) },
         { key: "engine", label: "Engine" },
-        { key: "record", label: "Record, then what the engine wrote", sort: false, fmt: (v, r) => el("span", {},
+        { key: "record", label: `${row.c === "scotus" ? "Record" : "Reference"}, then what the engine wrote`, sort: false, fmt: (v, r) => el("span", {},
             el("span", { class: "quote" }, `“${r.record || "(nothing)"}” → “${r.wrote || "(nothing)"}”`),
             el("span", { class: "note" }, [r.note || r.why || "", r.judge || ""].filter(Boolean).join(" "))) },
       ],
@@ -770,9 +776,9 @@ function drawRecording(row, rec, at) {
     casesPanel, filesPanel,
     el("h2", {}, "The transcripts"),
     legend,
-    el("p", { class: "legend" }, "The record first, then each engine, 30 seconds at a time. The bold solid colours are the errors the searches found, on the engine's words and on the record's; hover over one to see what it is. " +
-      "Yellow on an engine's line is any other word that differs from the record once both are normalized. Yellow on the record's line is a word at least one engine got wrong, and bright yellow is one that every engine did. " +
-      "A deletion (a word an engine left out) has nothing to highlight on that engine's line, so it shows on the record's line only. " +
+    el("p", { class: "legend" }, `${REF[0].toUpperCase() + REF.slice(1)} first, then each engine, 30 seconds at a time. The bold solid colours are the errors the searches found, on the engine's words and on ${REF}'s; hover over one to see what it is. ` +
+      `Yellow on an engine's line is any other word that differs from ${REF} once both are normalized. Yellow on ${REF}'s line is a word at least one engine got wrong, and bright yellow is one that every engine did. ` +
+      "A deletion (a word an engine left out) has nothing to highlight on that engine's line, so it shows on " + REF + "'s line only. " +
       "“Show normalized text”, in the bar above, switches every line between the text as scored and the text as written; in the text as scored, a faint shade marks the characters normalization wrote in (“iste” in “mister” for “Mr.”). " +
       (src ? "Click any word to play from it; the word being spoken lights up." : "") +
       (row.c === "scotus" ? " The record has no times of its own: each of its words takes the time of the engine word it lines up with." : "")),

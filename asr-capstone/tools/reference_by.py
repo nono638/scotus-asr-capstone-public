@@ -50,6 +50,20 @@ def who(corpus: str) -> str:
     return WHO.get(corpus, "the human transcript")
 
 
+def name(corpus: str | None = None) -> str:
+    """What the site's sentences call a data set's human transcript (Noah, 12 Dec 2026).
+
+    Only the Supreme Court's transcript is made by court reporters, so only it is "the
+    record". The others', and all four data sets together (no corpus given), are "the
+    reference transcript". A sentence made once per data set takes its words from here
+    (the mark {the_reference} in build_site.for_corpus). The explorer's and the rating
+    pages' scripts have the same rule in JavaScript (refName in explorer_page/explorer.js,
+    sourceName in public_page/account.js). Data columns, answers and file names that say
+    "record" keep their names.
+    """
+    return "the record" if corpus == "scotus" else "the reference transcript"
+
+
 @functools.cache
 def _firms() -> tuple[dict, dict]:
     by_term, by_docket = {}, {}

@@ -166,16 +166,21 @@ conclusions above stand. This is a correction made after seeing the results, not
 ### A bias to keep in mind, and which way it points
 
 A record spot is where most engines disagree with the record, and some of those are the
-engines' shared errors (the listening found the record right in 7 of the 64 record-strata
-spots it has settled, and wrong in 34; the strata lean toward likely record errors). So the "record" side holds some shared engine
+engines' shared errors (the listening found the reference transcript right in 7 of the 64
+spots it has settled in the strata where the reference stands alone, and wrong in 34; the strata
+lean toward likely reference errors. Reworded 12 Dec 2026: these counts are all four data sets
+together. The Supreme Court's record was wrong in 11 and right in 3; the other data sets'
+reference transcripts were wrong in 23 and right in 4. Counts from spots picked to find reference
+errors, not a rate: `findings/whose-error/tally-by-reference-maker.csv`). So the "record" side holds some shared engine
 errors. That makes the record's mix look more like the engines' and works **against** finding a
 difference. If one shows up, it is likely understated. The 195 listened spots give a check:
 the same labels on only the spots where the listening confirmed who was wrong.
 
 ### From the listening sample
 
-When the record was wrong, Noah's follow-up says what kind: a slip, a mishearing, or other.
-That was asked for the record only, so it describes the human side but can't be compared with
+When the human reference transcript was wrong (the Supreme Court's record, or another data
+set's reference transcript), Noah's follow-up says what kind: a slip, a mishearing, or other.
+That was asked for the human transcript only, so it describes the human side but can't be compared with
 the engines. It will be reported beside the labels above, as a check that "not a word" and
 "one key off" really are slips.
 
@@ -2100,6 +2105,171 @@ speaker change 7.14x against 7.89x; speaker change only 3.76x against 3.98x; low
 results were seen and was made only because the inputs were wrong; the first run is in git at commit
 0727b22. Details: `findings/audio-conditions/heldout/README.md` and "Corrections after a code review"
 in `findings/audio-conditions/README.md`.
+
+## Hypothesis 16: does a combining model do better when it can also hear the audio? (plan, 13 Dec 2026, before anything is fitted)
+
+Noah's idea (12 Dec): "Those models didn't consider the audio quality. I'm wondering if we
+should try new models that consider that data as well. It's possible some ASR models do better
+under some circumstances, and a model might be able to figure that out." On 12 Dec Claude
+answered with a quick table and advised against building it. Noah, 13 Dec: "I'd say we need a
+model that considers audio to actually test if it makes an improvement or not." The design
+below is Claude's.
+
+**The claim.** A combining model that sees the audio measurements as well as the engines'
+words makes a combined transcript with fewer errors than the same model without them.
+
+- **H0:** the model with audio has no fewer errors than the model without.
+- **H1:** it has fewer.
+
+**Why a new pair of models, not the frozen forest of hypothesis 14.** A check today (rebuilding
+the candidates and comparing them with the ones cached on 4 Dec; nothing was scored) found
+that 5 of the 130 explore-half arguments give different candidates now, because Nemotron's
+transcripts were repaired on 8 Dec. So both models are built afresh from today's transcripts
+by one recipe. The only difference between them is the list of features.
+
+**The sets.**
+
+| Set | Role | Recordings |
+|---|---|---|
+| Supreme Court explore half | training, with cross-validation inside it | 130 |
+| October Terms 2016 and 2018, together | the test, once | 64 + 71 = 135 |
+| Confirm half | reported as "already seen", not a test | 128 |
+
+Supreme Court only, as in hypothesis 14. The two test terms are the only Supreme Court terms
+that have audio measurements and are outside both halves.
+
+**The recipe** (hypothesis 14's, unchanged; `tools/combine_model.py`). At every slot where
+the four engines do not all agree, each different thing written is a candidate; the model
+gives each the chance that it is what the record has; the combined transcript takes the
+likeliest, keeping Qwen3's unless another beats it by a margin. Four kinds of model (shallow
+tree, logistic regression, random forest, boosted trees), the same eight settings and four
+margins, the same five folds of whole recordings, the same seed.
+
+**What each model sees** (fixed now):
+
+- *Text only:* the 24 features of hypothesis 14.
+- *Text and audio:* those, and 28 values the audio-condition tools measured from the audio
+  alone (`findings/audio-conditions/README.md`), read from the per-second table at the time
+  of the slot. A slot's time is the start of Qwen3's word there (at a gap, of its next word).
+  - In the slot's own second (23): pyannote's chance of overlapping speech (mean and
+    highest), expected number of speakers and chance of speech; seconds of overlapping turns;
+    speakers active; speaker changes starting; Silero's chance of speech; loudness against
+    the recording's own level (two measures); Brouhaha's signal-to-noise ratio, echo (C50)
+    and "other speech"; syllable rate; pitch; energy above 4 kHz; DNSMOS overall quality and
+    SQUIM's intelligibility and distortion estimates (each 10-second window's value spread
+    over the window); PANNs' laughter, cough and music; the chance the language is English.
+  - Over the five seconds centred there (5): mean chance of overlap, expected speakers,
+    speaker changes, chance of speech, signal-to-noise ratio.
+  - A missing value takes the explore half's median of that feature (`fill.json`).
+- Not read: anything from the record. The per-second table's error counts and its count of
+  reference tokens are never loaded. The labels built on top of the measurements ("low SNR",
+  "fast speech") are left out because the measurements they come from are in.
+
+**Choosing.** For each feature list, the setting and margin with the lowest cross-validated
+error rate on the explore half is that list's model. Each is refitted on the whole explore
+half, saved, and committed with its hash before any other set is scored.
+
+**The test.** On the 135 arguments of October Terms 2016 and 2018, per recording, the
+text-only model's error rate minus the audio model's; the paired sign-flip test of hypothesis
+8, one-sided, 10,000 flips. One test, one p-value. Beside it, as descriptions: each term on
+its own, the confirm half, and each model against the trust table and Qwen3 alone.
+**The smallest gain worth the added complexity, set now: 2% fewer errors than the text-only
+model**, the figure hypothesis 14 used. The audio measurements cost about four hours of
+graphics-card time for the 134 hours of these two terms, from several separate labelling tools,
+so a small gain would not pay for them. Below 2% with p under 0.05 the verdict is "works, not
+worth it"; with p of 0.05 or more, "no gain shown". Reported whatever it shows.
+
+**Claude's guess, written before the run:** a gain under 1%.
+
+**Declared as already seen.**
+
+- The 12 Dec table (`findings/audio-conditions/model-cells.csv.gz`, all 258 arguments of the
+  two halves, so the explore and confirm halves both): Qwen3 has the lowest error rate in
+  every audio condition except overlapping speech, where Whisper is about one point lower;
+  overlap is 1.4% of the words. The guess above comes from it.
+- Hypothesis 15 on the two test terms: every audio-condition ratio, and that Whisper's error
+  rate rises least in overlap there (`findings/audio-conditions/heldout/README.md`).
+- Hypothesis 14's results on every set here: the forest against the table on the explore half
+  (cross-validated), the confirm half, October Term 2018 and October Term 2016.
+- So **the two terms are fresh for this question, not untouched.** No combining model that
+  reads the audio has been fitted or scored on any set.
+- The word-frequency list and the medians for missing audio values are taken once on the
+  whole explore half, so the folds share them. Neither reads a label.
+- Qwen3's word times come from a forced aligner (`findings/word-times/`), so a slot can be
+  matched to the second beside the right one. That works against the audio model.
+- October Term 2016's record is Alderson's (see hypothesis 14). It falls on both models alike.
+
+**What this cannot test.** The other three data sets, where the 12 Dec table showed a bigger
+swing (on CORAAL, Nemotron leads in ordinary speech and Qwen3 in overlap): they have no held-out
+recordings. Models that hear the audio directly instead of 28 summary numbers. A different set
+of engines.
+
+**Where it goes.** `tools/combine_audio.py`; `findings/combine-audio/`; both technical
+records. No notebook unless Noah wants one. Not the site.
+
+**Order.** This plan and the tool, committed. The candidates and the cross-validation on the
+explore half. The two chosen models committed with their hashes. Then the two test terms and
+the confirm half, once.
+
+### Hypothesis 16, before the test (13 Dec 2026): what the training half showed
+
+Plan and tool 7361062; the two models frozen in `findings/combine-audio/chosen.json`.
+
+- **Training data.** The 130 explore-half arguments, rebuilt from today's transcripts, have
+  122,587 disputed slots and 260,396 candidates; 43% of the candidates are what the record has.
+  Under 1% of most audio values are missing; the chance that the language is English is
+  missing for 5%.
+- **Cross-validation** (errors per 100 words of the combined transcript): Qwen3 alone 4.057.
+  Text only: shallow tree 3.764, logistic regression 3.743, boosted trees 3.683, **random
+  forest 3.679**. Text and audio: shallow tree 3.764, logistic regression 3.742, random forest
+  3.667, **boosted trees 3.655**. So the text-only model is the forest and the audio model is
+  the boosted trees, each at margin 0. **The audio model makes 0.65% fewer errors in
+  cross-validation.**
+- The text-only forest's 3.679 matches hypothesis 14's 3.680: the rebuilt candidates
+  reproduce the earlier work.
+- The shallow tree is the same tree with and without the audio. A forest given both lists puts
+  9% of its importance on the 28 audio features (`importances.csv`).
+- Noah was not shown these before the test was run: he asked on 13 Dec for the model to be
+  built and tested, and the plan fixed every choice beforehand.
+
+### Hypothesis 16, the result (13 Dec 2026): October Terms 2016 and 2018
+
+The two models were frozen at c7a26aa. The candidates of the two test terms and the confirm
+half were then built and each set scored once (`findings/combine-audio/result.csv`).
+
+| Set | Arguments | Qwen3 alone | Trust table | Text only | Text and audio | Audio against text only |
+|---|---|---|---|---|---|---|
+| **October Terms 2016 and 2018 (the test)** | 135 | 4.195 | 3.941 | 3.864 | 3.866 | **0.05% more errors [0.32% more, 0.20% fewer], p 0.70; better in 68, worse in 58** |
+| October Term 2016 alone | 64 | 4.339 | 4.120 | 4.063 | 4.081 | 0.45% more [0.85% more, 0.08% more]; better in 27, worse in 32 |
+| October Term 2018 alone | 71 | 4.067 | 3.780 | 3.686 | 3.674 | 0.33% fewer [0.00%, 0.69%]; better in 41, worse in 26 |
+| Confirm half (already seen) | 128 | 4.176 | 3.895 | 3.792 | 3.762 | 0.78% fewer [0.50%, 1.06%]; better in 83, worse in 38 |
+
+- **The test: H0 is not rejected.** The model with audio has no fewer errors than the model
+  without (p 0.70), and the top of the range, 0.20% fewer, is a tenth of the 2% set
+  beforehand. **Verdict: no gain shown.** Claude's guess of "under 1%" held.
+- **The gain shrank and then vanished as the recordings moved away from the training ones:**
+  0.65% in cross-validation, 0.78% on the confirm half (the same four terms as the training
+  half), 0.33% on October Term 2018, and 0.45% the wrong way on October Term 2016. The rows
+  for single terms and the confirm half are descriptions, not tests.
+- **Both learned models still beat the trust table and Qwen3 alone on the two terms**, by
+  about the same amount: against the table, text only 1.94% fewer errors and audio 1.89%;
+  against Qwen3 alone, 7.89% and 7.84%. The table makes 6.07% fewer errors than Qwen3 alone.
+- **Added after the result was seen, so a description** (`same-family.csv`): the two chosen
+  models are different kinds, so each kind was fitted with and without the audio. On the two
+  test terms the forest with audio makes 0.03% more errors than the forest without [0.23%
+  more, 0.18% fewer]; the boosted trees with audio make 0.11% fewer than without [0.13% more,
+  0.36% fewer]. The same pattern by term: worse on October Term 2016 (0.27% and 0.25% more),
+  better on October Term 2018 (0.20% and 0.47% fewer) and on the confirm half (0.23% and 0.99%).
+- Claude's reading, not tested: the audio model learned something about the recordings of the
+  training terms that does not carry to other terms.
+- Limits: the Supreme Court only, where overlap is 1.4% of the words; 28 summary numbers a
+  second, not the audio itself; Qwen3's forced-aligned word times; two test terms that earlier
+  hypotheses had used. Written out in `findings/combine-audio/README.md`.
+- Nothing was changed after the result was seen except the added check above.
+- For the AI-use statement: Noah proposed a combining model that considers the audio (12 Dec)
+  and asked for it to be built and tested after Claude advised against it (13 Dec); Claude
+  designed the features, the comparison and the test, wrote the code, set the 2% threshold and
+  wrote this up. Noah had not seen the frozen models before the test was run.
 
 ## The math, and the site
 

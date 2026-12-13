@@ -21,11 +21,11 @@ written (19 October) CORAAL was 51 recordings: Rochester (ROC, 19, 13.2 h) and P
 
 | file | what |
 |---|---|
-| `dialect-rates.csv` | **the headline**: per component (each of the eight, `ROC+PRV`, and `all`), feature and engine, how many times the record has the feature and the share kept, standardised and other. `clear_` columns repeat it for the places where the engine wrote the words just before and after correctly |
+| `dialect-rates.csv` | **the headline**: per component (each of the eight, `ROC+PRV`, and `all`), feature and engine, how many times the reference transcript has the feature and the share kept, standardised and other. `clear_` columns repeat it for the places where the engine wrote the words just before and after correctly |
 | `candidates.csv` | every dialect feature an engine standardised or left out (5,572 rows on 8 December; 650 in October), shared columns plus `outcome`, `how`, `sides_right`, `speaker`, `interviewer` |
 | `restarts-dropped.csv.gz` | every restart an engine wrote once, same columns. 96,064 rows on 8 December (58,000 in October), compressed and not in git: `python tools/find_edits.py` rebuilds it in under a minute |
 | `dialect-instances.csv` | every dialect feature found, with every engine's outcome, kept or not, to check the rates by hand |
-| `restart-rates.csv` | per data set and engine: restarts in the record and the share kept |
+| `restart-rates.csv` | per data set and engine: restarts in the reference transcript and the share kept |
 | `counts.csv` | per data set, part and engine: hours, candidates (dialect changes plus dropped restarts), candidates per hour |
 | `shortlist.csv` | 24 hand-picked cases: 19 dialect, 5 restarts. None heard yet |
 

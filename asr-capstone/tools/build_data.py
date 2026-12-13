@@ -1,6 +1,7 @@
 """Build the website's data: two big tables of all the ASR work, and the smaller ones.
 
     python tools/build_data.py
+    python tools/build_data.py --tables     # only the smaller tables (seconds; needs no runs)
 
 Writes into site/data/ (not in git; rebuilt from findings/ and the saved line-ups):
 
@@ -13,9 +14,17 @@ Writes into site/data/ (not in git; rebuilt from findings/ and the saved line-up
   disagrees with the reference), with what the AI judge said about it. The
   restarts an engine tidied away (about 80,000) are counted, not listed. Qwen's
   answers are left out while its run is unfinished (build_site.SHOW_QWEN).
-- tables-<group>.json: the other CSVs in findings/, a few bundles of them (the
-  host allows 511 files a page), each with the line its folder's README gives it.
-  Older tables a later run replaced are left out.
+- tables-<group>.json and tables-rerun-<group>.json: the tables from findings/ that
+  tools/data_tables.csv names, a few bundles of them (the host allows 511 files a
+  page). Tier 1 backs something the site shows and is grouped by the page it backs;
+  tier 2 ("rerun") is for re-running the analysis. Nothing else under findings/ is
+  published: a CSV that data_tables.csv does not name stays off the site and is
+  printed under "not sorted yet" (Noah, 12 Dec 2026).
+- tables.json: the list of those bundles, with the counts the page's sentences use.
+
+The per-second table is not built or published here: it is too big for the host, and is a
+release on the public GitHub repository. seconds_release() reads where it is and what it
+holds from tools/seconds_release.json, for the data page's fourth tab.
 
 The data page (site/data.html, from tools/site_page/data.html) loads these.
 page_data() works out the numbers in that page's own sentences, with their hover
@@ -24,6 +33,9 @@ boxes and site/data/stat-data-*.csv; build_site.py puts them in the page.
 
 from __future__ import annotations
 
+import csv
+import fnmatch
+import functools
 import json
 import re
 import sys
@@ -37,24 +49,45 @@ FINDINGS = CAPSTONE / "findings"
 OUT = CAPSTONE / "site" / "data"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-#: The bundles of smaller tables: a plain name, and the folders under findings/ in it.
-GROUPS = [
-    ("rates", "Error rates", ["corpus", "edacc", "coraal", "earnings22", "harmonise", "flip"]),
-    ("failures", "The failure searches", ["failures"]),
-    ("judge", "The machine judges", ["judge"]),
-    ("engines", "Engines compared word by word", ["crowd"]),
-    # Split from "experiments" on 18 Nov 2026, when the integrity re-decodes took it to
-    # 17.5 MB, past the host's 16 MB a file.
-    ("checks", "Checks of our own work", ["audit", "integrity", "set-aside", "word-times", "numbers"]),
-    # Split from "experiments" on 8 Dec 2026: the studies since 24 Nov took it to 28.7 MB, past
-    # Cloudflare Pages' 25 MiB a file (build_public.py stopped).
-    ("smoothing", "The smoothing study", ["smoothing"]),
-    ("severity", "Severity and ratings by people", ["severity", "human-value", "panel", "context-judge", "whose-error"]),
-    ("experiments", "Experiments and checks", ["error-model", "parakeet-stall", "experiment-conditioning", ""]),
-    ("seven", "The seven-engine study (2017 term)", ["run-"]),
+#: The keep-list: which tables from findings/ are on the data page, one line per table
+#: (tier, group, path, description). Until 12 Dec 2026 every CSV under findings/ went out
+#: unless LEAVE_OUT named it, which is how Noah's own ratings came to be published. Now a
+#: table is published only if this file names it for tier 1 or tier 2.
+KEEP_LIST = Path(__file__).resolve().parent / "data_tables.csv"
+#: The per-second table's release on GitHub: its addresses, sizes and counts, as read from the
+#: release on 12 Dec 2026. The file's own note says how to update it.
+SECONDS_RELEASE = Path(__file__).resolve().parent / "seconds_release.json"
+#: Where the working files that are not on the site can be found.
+REPO_FINDINGS = "https://github.com/nono638/scotus-asr-capstone-public/tree/main/asr-capstone/findings"
+#: Tier 1, the tables behind what the site shows: a bundle's key, its name on the page, and
+#: the pages it backs (words, address). Shown in this order.
+TIER_1 = [
+    ("rates", "Error rates on each data set", [("the front page", "index.html"), ("the data-set pages", "scotus.html"), ("the charts", "charts.html")]),
+    ("scoring", "How errors are counted", [("How errors are counted", "normalizer.html"), ("the findings", "findings.html")]),
+    ("searches", "The error searches", [("the engines compared", "compare.html"), ("the data-set pages", "scotus.html")]),
+    ("cards", "The example cards", [("the cards on the data-set pages", "scotus.html")]),
+    ("factcheck", "The fact-checks", [("the findings", "findings.html")]),
+    ("severity", "How serious the errors are", [("How serious the errors are", "severity.html")]),
+    ("audio", "Where in the audio the errors are", [("Where in the audio the errors are", "audio.html"), ("the charts", "charts.html")]),
+    ("smoothing", "The smoothing study", [("the smoothing study", "smoothing.html")]),
+    ("engines", "Which words go wrong, and engines combined", [("the data-set pages", "scotus.html"), ("the charts", "charts.html")]),
 ]
-#: Left out of the bundles: already in errors.csv or recordings.csv, scored before
-#: later fixes, or made by an older search a newer one replaced.
+#: Tier 2, for re-running the analysis: a bundle's key (its file is tables-rerun-<key>.json) and its name.
+TIER_2 = [
+    ("rates", "Error rates and scoring rules"),
+    ("searches", "The error searches and the smoothing study"),
+    ("judge", "The AI judges: the cases they read and their answers"),
+    ("severity", "Severity: the measures, the samples and the checks"),
+    ("people", "Listening and rating by people"),
+    ("hypotheses", "The hypothesis tests"),
+    ("audio", "Audio conditions"),
+    ("words", "Which words go wrong"),
+    ("crowd", "Engines compared word by word"),
+    ("pipeline", "Checks of the pipeline"),
+    ("overnight", "The audits of the paper's figures"),
+]
+#: Never in the bundles, whatever data_tables.csv says: already in errors.csv or
+#: recordings.csv, scored before later fixes, or made by an older search a newer one replaced.
 LEAVE_OUT = ["failures/meaning/candidates.csv", "failures/edits/candidates.csv", "failures/skips/candidates.csv",
              "failures/invented/candidates.csv", "failures/breakdown/candidates.csv", "failures/meaning/all-agree.csv",
              "judge/full-v1.csv", "judge/answers-claude-sonnet-5-5-full-v1.csv", "judge/answers-qwen3.8-27b-full-v1.csv",
@@ -65,6 +98,28 @@ LEAVE_OUT = ["failures/meaning/candidates.csv", "failures/edits/candidates.csv",
              "with-"]
 #: Bigger than this goes into a bundle only as its first rows.
 MOST_ROWS = 5000
+
+#: The list of what stays out of the public repo. Its findings/ lines are Noah's own
+#: row-by-row ratings and listening labels (11 Dec 2026: "Leave my ratings out"), and they
+#: stay off the data page too. Read from the one list, so the two cannot drift apart
+#: (12 Dec 2026: the data page had been publishing them). Totals made from them still go out.
+EXCLUDE_TXT = CAPSTONE.parent / ".claude" / "skills" / "publish-public" / "exclude.txt"
+
+
+@functools.cache
+def private_files() -> frozenset[str]:
+    """The findings/ paths exclude.txt names, relative to findings/. Stops the build if it cannot tell."""
+    prefix = "asr-capstone/findings/"
+    try:
+        lines = EXCLUDE_TXT.read_text(encoding="utf-8").splitlines()
+    except OSError as e:
+        raise SystemExit(f"build_data: cannot read {EXCLUDE_TXT} ({e}). It names the private ratings files that "
+                         "must stay off the data page, so nothing is built without it.")
+    found = frozenset(line.strip()[len(prefix):] for line in lines if line.strip().startswith(prefix))
+    if not any(x.endswith(".csv") for x in found):
+        raise SystemExit(f"build_data: {EXCLUDE_TXT} names no CSV under {prefix}; the private ratings files "
+                         "should be listed there. Nothing is built until they are.")
+    return found
 
 
 def error_counts(alignment) -> tuple[int, int, int, int]:
@@ -215,40 +270,138 @@ def write_parts(errors: pd.DataFrame) -> None:
         f"{n} {(OUT / n).stat().st_size / 1e6:.1f} MB" for n in names), flush=True)
 
 
-def group_of(rel: str) -> str | None:
-    if any(x in f"/{rel}" for x in LEAVE_OUT if x.startswith(("/", "-"))) or any(rel.startswith(x) for x in LEAVE_OUT):
-        return None
-    if "/crowd/" in f"/{rel}":
-        return "engines"
-    top = rel.split("/")[0] if "/" in rel else ""
-    for key, _, folders in GROUPS:
-        for f in folders:
-            if (f == "" and top == "") or (f and (top == f or (f.endswith("-") and top.startswith(f)))):
-                return key
-    if top in ("edacc",):
-        return "rates"
-    return "experiments"
+def keep_list() -> list[tuple[int, str, str, str]]:
+    """The lines of data_tables.csv, in order: (tier, group, path or pattern, description)."""
+    try:
+        text = KEEP_LIST.read_text(encoding="utf-8")
+    except OSError as e:
+        raise SystemExit(f"build_data: cannot read {KEEP_LIST} ({e}). It says which tables go on the data page; "
+                         "without it nothing would be published.")
+    groups = {1: {k for k, *_ in TIER_1}, 2: {k for k, *_ in TIER_2}, 3: {""}}
+    lines = []
+    for n, row in enumerate(csv.reader(text.splitlines()), 1):
+        if not row or row[0].lstrip().startswith("#") or row[0] == "tier":
+            continue
+        if len(row) != 4 or row[0] not in ("1", "2", "3"):
+            raise SystemExit(f"build_data: {KEEP_LIST.name} line {n}: expected tier (1, 2 or 3), group, table, description; got {row}")
+        tier, group, table, desc = int(row[0]), row[1].strip(), row[2].strip(), row[3].strip()
+        if group not in groups[tier]:
+            raise SystemExit(f"build_data: {KEEP_LIST.name} line {n}: tier {tier} has no group {group!r} "
+                             f"(the groups are TIER_1 and TIER_2 in build_data.py; tier 3 has none)")
+        if tier < 3 and any(c in table for c in "*?["):
+            raise SystemExit(f"build_data: {KEEP_LIST.name} line {n}: a tier {tier} line names one file, not a pattern "
+                             f"({table}), so that a new file is never published without being named")
+        lines.append((tier, group, table, desc))
+    return lines
 
 
-def bundles() -> dict[str, dict]:
-    import build_explorer
-    out = {key: {"title": title, "tables": []} for key, title, _ in GROUPS}
+def left_out(rel: str) -> bool:
+    return (any(x in f"/{rel}" for x in LEAVE_OUT if x.startswith(("/", "-")))
+            or any(rel.startswith(x) for x in LEAVE_OUT))
+
+
+def sort_tables() -> dict:
+    """Every CSV under findings/, sorted by data_tables.csv.
+
+    Returns {"keep": [(tier, group, rel, description)], "tier3": [rel], "left_out": [rel],
+    "private": [rel], "unsorted": [rel]}. Only "keep" is published. The first line of the
+    keep-list that matches a table decides. Two guards come before it: a file exclude.txt
+    names (Noah's own ratings) stops the build if a tier 1 or 2 line matches it, and a file
+    LEAVE_OUT names is left out whatever the keep-list says."""
+    lines = keep_list()
+    out = {"keep": [], "tier3": [], "left_out": [], "private": [], "unsorted": []}
     for path in sorted(FINDINGS.rglob("*.csv")):
         rel = path.relative_to(FINDINGS).as_posix()
-        group = group_of(rel)
-        if group is None:
+        if any(fnmatch.fnmatchcase(rel, x) for x in private_files()):
+            listed = [f"tier {t}: {table}" for t, _, table, _ in lines if t < 3 and fnmatch.fnmatchcase(rel, table)]
+            if listed:
+                raise SystemExit(f"build_data: {KEEP_LIST.name} lists findings/{rel} for the data page ({'; '.join(listed)}), "
+                                 f"but {EXCLUDE_TXT.name} keeps that file private (Noah's own ratings). "
+                                 f"Take the line out of {KEEP_LIST.name}. Nothing was built.")
+            out["private"].append(rel)
             continue
+        if left_out(rel):
+            out["left_out"].append(rel)
+            continue
+        line = next((x for x in lines if fnmatch.fnmatchcase(rel, x[2])), None)
+        if line is None:
+            out["unsorted"].append(rel)
+        elif line[0] == 3:
+            out["tier3"].append(rel)
+        else:
+            out["keep"].append((line[0], line[1], rel, line[3]))
+    named = {rel for _, _, rel, _ in out["keep"]}
+    missing = [table for t, _, table, _ in lines if t < 3 and table not in named
+               and not (FINDINGS / table).exists()]
+    if missing:
+        print(f"  {KEEP_LIST.name} names {len(missing)} tables that are not in findings/: {', '.join(missing)}", flush=True)
+    return out
+
+
+def bundle_key(tier: int, group: str) -> str:
+    return group if tier == 1 else f"rerun-{group}"
+
+
+def bundles(keep: list[tuple[int, str, str, str]]) -> dict[str, dict]:
+    import build_explorer
+    out = {bundle_key(1, key): {"title": title, "tier": 1, "backs": [list(b) for b in backs], "tables": []}
+           for key, title, backs in TIER_1}
+    out |= {bundle_key(2, key): {"title": title, "tier": 2, "backs": [], "tables": []} for key, title in TIER_2}
+    for tier, group, rel, desc in keep:
+        path = FINDINGS / rel
         try:
             table = pd.read_csv(path, dtype=str, keep_default_na=False)
-        except Exception:
+        except Exception as e:
+            print(f"  {rel}: could not be read ({e}); left out", flush=True)
             continue
         rows = len(table)
         if rows > MOST_ROWS:
             table = table.head(MOST_ROWS)
-        out[group]["tables"].append({"path": rel, "rows": rows, "shown": len(table),
-                                     "desc": build_explorer.describe(path),
-                                     "csv": table.to_csv(index=False)})
+        out[bundle_key(tier, group)]["tables"].append({"path": rel, "rows": rows, "shown": len(table),
+                                                       "desc": desc or build_explorer.describe(path),
+                                                       "csv": table.to_csv(index=False)})
     return out
+
+
+def write_tables() -> dict:
+    """Write the bundles and tables.json; returns what tables.json holds."""
+    found = sort_tables()
+    for old in OUT.glob("tables*.json"):      # a bundle no longer made must not stay on the site
+        old.unlink()
+    groups = []
+    for key, bundle in bundles(found["keep"]).items():
+        if not bundle["tables"]:
+            continue
+        leaked = [t["path"] for t in bundle["tables"]
+                  if any(fnmatch.fnmatchcase(t["path"], x) for x in private_files())]
+        if leaked:     # the second guard again, on what is about to be written
+            raise SystemExit(f"build_data: {', '.join(leaked)} is private ({EXCLUDE_TXT.name}) and was about to be published.")
+        path = OUT / f"tables-{key}.json"
+        path.write_text(json.dumps({"title": bundle["title"], "tables": bundle["tables"]},
+                                   ensure_ascii=False).replace("\ufffd", "?"), encoding="utf-8")
+        size = path.stat().st_size / 1e6
+        groups.append({"key": key, "title": bundle["title"], "tier": bundle["tier"], "backs": bundle["backs"],
+                       "file": path.name, "mb": round(size, 1),
+                       "tables": [{"path": t["path"], "rows": t["rows"], "shown": t["shown"], "desc": t["desc"]}
+                                  for t in bundle["tables"]]})
+        print(f"site/data/{path.name}: tier {bundle['tier']}, {len(bundle['tables'])} tables, {size:.1f} MB")
+        if size > 15:
+            print("  over 15 MB: the host takes at most 16 MB a file")
+    count = lambda tier: sum(len(g["tables"]) for g in groups if g["tier"] == tier)  # noqa: E731
+    # Not on the site, and in the public code repository: everything unpublished but Noah's ratings.
+    elsewhere = len(found["tier3"]) + len(found["left_out"]) + len(found["unsorted"])
+    index = {"repo": REPO_FINDINGS, "most_rows": MOST_ROWS,
+             "counts": {"tier1": count(1), "tier2": count(2), "elsewhere": elsewhere},
+             "groups": groups}
+    (OUT / "tables.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
+    print(f"the data page's other tables: {count(1)} behind what the site shows, {count(2)} for re-running the analysis; "
+          f"not on the site: {len(found['tier3'])} internal (tier 3), {len(found['left_out'])} already in the big tables "
+          f"or replaced (LEAVE_OUT), {len(found['private'])} private ({EXCLUDE_TXT.name})", flush=True)
+    if found["unsorted"]:
+        print(f"  not sorted yet, so not on the site ({len(found['unsorted'])}; add a line to tools/{KEEP_LIST.name}):", flush=True)
+        for rel in found["unsorted"]:
+            print(f"    {rel}", flush=True)
+    return index
 
 
 #: The rule tools/build_row_clips.py cuts a clip by: a data set whose audio may be
@@ -256,6 +409,29 @@ def bundles() -> dict[str, dict]:
 CLIP_SETS = ("scotus", "edacc", "coraal")
 ROW_COLS = ["case", "corpus", "recording", "engine", "kind", "subkind", "start", "record", "engine_wrote",
             "sonnet_meaning", "sonnet_severity", "not_counted"]
+
+
+def seconds_release() -> tuple[dict, str]:
+    """The per-second table the data page offers as a download from GitHub (Noah, 12 Dec 2026:
+    "Could we host the master files somewhere else, and just have links to them?"): the facts
+    in tools/seconds_release.json, and the number of recordings as a statistic.
+
+    The recordings are counted from findings/recordings.csv, not taken from the file; the
+    build stops if the two differ, because the page would then describe a table that no
+    longer matches the study."""
+    from site_stats import Stat, put
+    release = json.loads(SECONDS_RELEASE.read_text(encoding="utf-8"))
+    release.pop("_note", None)
+    rec = pd.read_csv(FINDINGS / "recordings.csv", dtype=str).drop_duplicates(["corpus", "recording"])
+    by = rec.groupby("corpus", sort=False).size().rename("recordings").reset_index()
+    if len(rec) != release["recordings"] or len(by) != release["data_sets"]:
+        raise SystemExit(f"tools/{SECONDS_RELEASE.name} says the per-second table has {release['recordings']} recordings in "
+                         f"{release['data_sets']} data sets, and findings/recordings.csv has {len(rec)} in {len(by)}. "
+                         "Correct the file from the release, or take the table off the data page.")
+    counted = put(Stat("data-seconds-recordings", "recordings in the four data sets ("
+                       + ", ".join(f"{r.corpus} {r.recordings}" for r in by.itertuples()) + "), each one in the per-second table",
+                       "recordings.csv", n=len(rec), unit="recordings", rows=by))
+    return release, f"[[{len(rec):,}|{counted.detail()}|{counted.id}]]"
 
 
 def page_data() -> dict:
@@ -314,7 +490,9 @@ def page_data() -> dict:
                       "judge/answers-claude-sonnet-5-5-full-v1.csv (which rows); the clips' times are in "
                       "site/data/row-clips.json", n=round(float(lengths.seconds.median())), unit="seconds", rows=lengths)
         facts["clip-length"] = put(length).mark()
-    return {"facts": facts, "example": example_row(errors)}
+    release, recordings = seconds_release()
+    facts["seconds-recordings"] = recordings
+    return {"facts": facts, "example": example_row(errors), "seconds": release}
 
 
 def example_row(errors: pd.DataFrame) -> dict | None:
@@ -358,22 +536,13 @@ def main() -> int:
     # a laptop without the runs.
     recordings.to_csv(FINDINGS / "recordings.csv", index=False)
     print(f"site/data/recordings.csv: {len(recordings)} rows, {(OUT / 'recordings.csv').stat().st_size / 1e6:.1f} MB")
-    index = []
-    for key, bundle in bundles().items():
-        if not bundle["tables"]:
-            continue
-        path = OUT / f"tables-{key}.json"
-        path.write_text(json.dumps(bundle, ensure_ascii=False).replace("�", "?"), encoding="utf-8")
-        size = path.stat().st_size / 1e6
-        index.append({"key": key, "title": bundle["title"], "file": path.name, "mb": round(size, 1),
-                      "tables": [{"path": t["path"], "rows": t["rows"], "shown": t["shown"], "desc": t["desc"]}
-                                 for t in bundle["tables"]]})
-        print(f"site/data/{path.name}: {len(bundle['tables'])} tables, {size:.1f} MB")
-        if size > 15:
-            print("  over 15 MB: the host takes at most 16 MB a file")
-    (OUT / "tables.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
+    write_tables()
     return 0
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--tables"]:     # only the smaller tables' bundles: seconds, and needs no runs
+        OUT.mkdir(parents=True, exist_ok=True)
+        write_tables()
+        raise SystemExit(0)
     raise SystemExit(main())

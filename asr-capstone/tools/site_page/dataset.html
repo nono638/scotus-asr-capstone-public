@@ -152,7 +152,7 @@
         <li class="end"><b><a href="#kinds-index">Interesting errors found algorithmically*</a></b><span>these become the cards</span></li>
       </ol>
       <figcaption class="steps-cap">How a card gets made. Data-integrity checks run at several steps in the pipeline.<br>
-        * Ranked by machine-learning models trained on the author's ratings, by ear, of <span id="flow-rated"></span> error spots.</figcaption>
+        * Ranked by machine-learning models trained on the author's interest screening, by ear, of <span id="flow-rated"></span> error spots: how interesting each is to show, not how serious the error is.</figcaption>
     </figure>
     <details class="more column" id="wrong-more"><summary>How the cards were picked</summary></details>
   </section>
@@ -340,7 +340,7 @@ if (whole && W.n) {
     ? "Each call's human transcript and every engine's, side by side."
     : "Play a recording with every transcript running beside it, and hear for yourself who got it right.";
   [[W.n.toLocaleString(), W.unit], [W.hours.toLocaleString(), none ? "hours of calls" : "hours you can play"],
-   [String(D.big.rates.length), "engines' transcripts beside the record"]]
+   [String(D.big.rates.length), `engines' transcripts beside ${D.refName}`]]
     .forEach(([n, what]) => $("#whole-facts").append(el("div", {}, el("b", {}, n), what)));
   $("#whole-text").textContent = (none
       ? "Rev, who made Earnings-22, states no licence for its audio, so these pages have the transcripts only. "

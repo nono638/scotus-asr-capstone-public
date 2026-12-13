@@ -1006,7 +1006,7 @@ function hearLink(c) {
 // cards show each transcript as written; ticked, as the error rate compares it. The
 // reader's choice is kept in the browser where it lets us; where storage is blocked the
 // box still works, and just starts unticked on the next visit.
-const NORMALIZED_TIP = "Normalized text is what the word error rate is computed on. Before scoring, the record and " +
+const NORMALIZED_TIP = "Normalized text is what the word error rate is computed on. Before scoring, the reference transcript and " +
   "every engine's transcript go through the same text normalizer (the Whisper paper's, also used by the Open ASR " +
   "Leaderboard, plus one rule of ours: every spelling of “hm”, such as “hm” and “hmmm”, is a filler too): lower case, no punctuation, no speaker " +
   "labels, fillers such as “uh” and “um” removed, " +
@@ -1220,7 +1220,7 @@ function scored(root, s) {
 
 </script>
 <script>
-const D = {"built": "2026-12-12", "pages": [{"file": "scotus.html", "name": "Supreme Court", "corpus": "scotus"}, {"file": "edacc.html", "name": "EdAcc", "corpus": "edacc"}, {"file": "coraal.html", "name": "CORAAL", "corpus": "coraal"}, {"file": "earnings22.html", "name": "Earnings-22", "corpus": "earnings22"}], "queue": {"done": 58, "todo": 0, "hours": 0, "rows": []}, "roadmap": [{"done": true, "n": 0, "title": "Groundwork"}, {"done": false, "n": 1, "title": "Reading reference files"}, {"done": false, "n": 2, "title": "Bring-your-own dataset"}, {"done": false, "n": 3, "title": "Reference check"}, {"done": false, "n": 4, "title": "Labelling rules into the package"}, {"done": false, "n": 5, "title": "Results bundle"}, {"done": true, "n": 6, "title": "Shared widgets"}, {"done": false, "n": 7, "title": "Gallery pages"}]};
+const D = {"built": "2026-12-13", "pages": [{"file": "scotus.html", "name": "Supreme Court", "corpus": "scotus"}, {"file": "edacc.html", "name": "EdAcc", "corpus": "edacc"}, {"file": "coraal.html", "name": "CORAAL", "corpus": "coraal"}, {"file": "earnings22.html", "name": "Earnings-22", "corpus": "earnings22"}], "queue": {"done": 58, "todo": 0, "hours": 0, "rows": []}, "roadmap": [{"done": true, "n": 0, "title": "Groundwork"}, {"done": false, "n": 1, "title": "Reading reference files"}, {"done": false, "n": 2, "title": "Bring-your-own dataset"}, {"done": false, "n": 3, "title": "Reference check"}, {"done": false, "n": 4, "title": "Labelling rules into the package"}, {"done": false, "n": 5, "title": "Results bundle"}, {"done": true, "n": 6, "title": "Shared widgets"}, {"done": false, "n": 7, "title": "Gallery pages"}]};
 siteNav($("#nav"), D.pages, "about.html");
 const q = D.queue;
 $("#queue-lede").textContent = q.todo

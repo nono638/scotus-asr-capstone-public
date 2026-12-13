@@ -1,0 +1,25 @@
+factor,plain,level_0,level_1,level_2,level_3,level_4,serious_minus_rest
+distance,sentence distance,-3.61373,-0.21736,1.54979,1.9983,0.283,1.90109
+passage_distance,passage distance,-0.00933,-0.02563,-0.01164,0.06237,-0.01578,0.03883
+negation,a negation on one side only,-0.53032,-0.05009,-0.10348,0.42426,0.25963,0.56991
+contradiction,chance of a contradiction,-0.27184,-0.38681,-0.14119,-0.19701,0.99685,0.66653
+number,a number on one side only,-0.16878,-0.25745,-0.00647,0.40202,0.03068,0.36058
+name,a name differs,-0.13309,0.07297,0.19244,0.12288,-0.25519,-0.11026
+n_sub,words swapped,-1.37229,0.27169,0.39321,0.49495,0.21245,0.5895
+n_del,words missing,-0.05674,-0.00868,0.02589,0.1257,-0.08616,0.03294
+n_ins,words added,-0.39208,-0.13799,0.22889,-0.0357,0.33688,0.25098
+c_sub,content words swapped,-0.14631,-0.33911,0.15174,0.08625,0.24743,0.27807
+c_del,content words missing,-0.53106,0.0392,0.17881,0.34917,-0.03612,0.26088
+c_ins,content words added,-1.30824,0.4432,0.24923,0.3706,0.24521,0.51318
+ref_words,length of the sentence,0.0246,-0.01734,-0.06942,-0.00178,0.06394,0.0518
+left_out,the engine wrote nothing,3.29265,0.20431,-1.33314,-2.15207,-0.01174,-1.80318
+mostly_left_out,under half the words written,0.15546,0.22943,0.06329,-0.09696,-0.35121,-0.37347
+short,a sentence of 1 to 3 words,0.87544,0.38997,-0.19356,-0.57437,-0.49747,-0.8932
+f_invented,words over silence,0.00411,0.0678,0.04826,-0.13067,0.01049,-0.10014
+f_skips,a silent skip,-0.06179,-0.03872,0.0486,0.00777,0.04413,0.04326
+f_edits,a dialect edit,0.00558,-0.01214,0.00126,0.02243,-0.01713,0.00442
+f_breakdown,a breakdown,-0.10294,-0.0415,-0.04926,-0.02405,0.21775,0.16141
+is_scotus,Supreme Court,-0.17064,-0.00856,0.04423,0.02275,0.11221,0.11247
+is_coraal,CORAAL,-0.01009,-0.11,0.00801,-0.00587,0.11795,0.0934
+is_edacc,EdAcc,-0.00616,0.08789,0.08146,-0.05226,-0.11094,-0.136
+is_earnings22,Earnings-22,0.18711,0.03066,-0.134,0.03552,-0.11929,-0.06981

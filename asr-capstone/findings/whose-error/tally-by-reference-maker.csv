@@ -1,0 +1,18 @@
+reference_made_by,data_sets,stratum,drawn,answered,both_right,disagreements,reference_wrong,reference_right,neither,unresolved
+court reporters,Supreme Court,steno_scotus,30,15,1,14,10,1,0,3
+court reporters,Supreme Court,baseline,4,1,0,1,0,0,1,0
+court reporters,Supreme Court,disputed_cards,5,4,0,4,0,1,0,3
+court reporters,Supreme Court,negation_record,15,5,1,4,1,1,0,2
+court reporters,Supreme Court,negation_engine,14,3,0,3,0,3,0,0
+court reporters,Supreme Court,"reference alone, strata together (unweighted)",54,25,2,23,11,3,1,8
+court reporters,Supreme Court,one engine alone (negation_engine),14,3,0,3,0,3,0,0
+court reporters,Supreme Court,all strata together (unweighted),68,28,2,26,11,6,1,8
+others,"CORAAL, EdAcc, Earnings-22",steno_typed,15,7,0,7,5,0,0,2
+others,"CORAAL, EdAcc, Earnings-22",misspelt_typed,30,12,3,9,6,0,0,3
+others,"CORAAL, EdAcc, Earnings-22",baseline,16,4,1,3,2,0,0,1
+others,"CORAAL, EdAcc, Earnings-22",disputed_cards,15,5,0,5,1,3,0,1
+others,"CORAAL, EdAcc, Earnings-22",negation_record,25,13,0,13,9,1,0,3
+others,"CORAAL, EdAcc, Earnings-22",negation_engine,26,8,0,8,1,4,0,3
+others,"CORAAL, EdAcc, Earnings-22","reference alone, strata together (unweighted)",101,41,4,37,23,4,0,10
+others,"CORAAL, EdAcc, Earnings-22",one engine alone (negation_engine),26,8,0,8,1,4,0,3
+others,"CORAAL, EdAcc, Earnings-22",all strata together (unweighted),127,49,4,45,24,8,0,13

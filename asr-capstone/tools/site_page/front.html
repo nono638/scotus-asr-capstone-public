@@ -58,7 +58,9 @@ h1.long { font-size: clamp(1.9rem, 3.8vw, 2.8rem); max-width: 32ch; }
 <div class="wrap">
   <nav class="site-nav" id="nav" aria-label="Pages"></nav>
   <p class="about" style="margin-top: 18px">A capstone project on speech recognition (CUNY SPS, DATA 698, fall 2026), still in progress.</p>
-  <h1 class="long">An accuracy score depends on how errors are counted, and it does not say which errors matter.</h1>
+  <h1 class="long">A transcription accuracy score depends on how errors are counted, and it does not say which errors matter.</h1>
+  <!-- 12 Dec 2026, evening (Noah): "the main headline needs a bit more clarifying, like transcription
+       accuracy". "An accuracy score" became "A transcription accuracy score"; nothing else changed. -->
   <!-- 12 Dec 2026, later (Noah): "can mislead" "implies an active attempt to mislead almost, and sort of
        conveys that I have a bias". He chose this wording from four that Claude offered. -->
   <!-- 12 Dec 2026 (Noah): "Judging a transcript by a single number can mislead." replaces his wording of
@@ -124,7 +126,7 @@ h1.long { font-size: clamp(1.9rem, 3.8vw, 2.8rem); max-width: 32ch; }
       <svg class="flow-arrow a2" viewBox="0 0 30 12" aria-hidden="true"><path d="M0 6h26M21 1l5 5-5 5"/></svg>
       <div class="flow-node flow-doc flow-human-doc">
         <svg class="flow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6M9 16h6"/></svg>
-        <b>The record</b>
+        <b>The reference transcript</b>
         <span>the human transcript</span>
       </div>
       <div class="flow-node flow-doc flow-machine-doc">
@@ -154,7 +156,7 @@ h1.long { font-size: clamp(1.9rem, 3.8vw, 2.8rem); max-width: 32ch; }
     <div class="card-folds" id="opposite"></div>
     <details class="more column" id="opposite-more"><summary>How these were picked</summary>
       <p id="opposite-stakes"></p>
-      <p>Most of the other engines wrote what the human transcript has there. Among those cases, a card I rated highly comes first. After that, a machine-learning model decides: four fitted models, averaged, trained on my ratings by ear of {stat:card-model-rated} error spots. Claude checked each card against every engine's text, and I have listened to many of them; each card says whether it has been checked by ear.</p>
+      <p>Most of the other engines wrote what the human transcript has there. Among those cases, a card I marked as more interesting to hear comes first. After that, a machine-learning model decides: four fitted models, averaged, trained on {stat:card-model-rated} error spots I screened by ear, marking each from 1 to 5 for how interesting it would be to show. That screening only picks and orders the cards. It does not rate how serious an error is. Claude checked each card against every engine's text, and I have listened to many of them; each card says whether it has been checked by ear.</p>
     </details>
   </section>
 

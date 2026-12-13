@@ -205,6 +205,18 @@ Where each entry comes from:
 The other scripts and styles (`js/site.js`, `css/site.css`) keep the default, because
 their names don't change.
 
+**A removed file keeps answering for up to a week (found 12 Dec 2026).** Pages remembers
+every file it has served, in each of its data centres, and goes on serving it at the same
+address after a deployment drops it. It does this so a page loaded before an update can
+still fetch the scripts it names. The sign is `Cache-Control: public, s-maxage=604800`
+with `CF-Cache-Status: HIT` and `X-Robots-Tag: noindex` on a file that is not in
+`public/`; the same address with `?x=1` added answers 404. This is Cloudflare's own
+behaviour, not a line in `_headers`, and there is no setting for it. A changed file is
+not affected: the new one is served at once. For a file that must stop answering now,
+add its address to `GONE` in `tools/build_public.py`: that writes a redirect in
+`_redirects`, and Pages looks at redirects before any file, kept or not.
+`check_public.py` checks each one, locally and with `--live`.
+
 ## 6. Domains and HTTPS
 
 - **pages.dev:** HTTPS comes with it. The whole `.dev` top-level domain is on browsers'
