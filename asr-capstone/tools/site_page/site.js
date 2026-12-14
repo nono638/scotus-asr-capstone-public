@@ -106,7 +106,9 @@ function normalizedToggle() {
 }
 
 // A grid of failure cards, the first `shown` visible and a button for the rest.
-function cardGrid(root, cards, shown = 4) {
+// 13 Dec 2026: two to begin with (it was four). With four of each kind the Supreme Court page was
+// about thirty phone screens long; two is one row on a laptop.
+function cardGrid(root, cards, shown = 2) {
   const grid = el("div", { class: "cards" });
   root.append(grid);
   const draw = c => Cards.failure(grid, { ...c, hear: hearLink(c) });

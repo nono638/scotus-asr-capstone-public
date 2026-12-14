@@ -28,6 +28,9 @@ FINDINGS = CAPSTONE / "findings"
 SITE = CAPSTONE / "site"
 SAVED = FINDINGS / "site" / "examples.json"
 NOAH = "Checked by ear. The author's note: “{}”"
+#: Top lines of cards where no engine is shown to be wrong: how the words are counted, a moment that is
+#: hard to settle, a person's slip. Their cards are navy, not the red of an engine's error (13 Dec 2026).
+NO_ENGINE_ERROR = {"Hard to settle", "Counted as the same", "Counted as an error by OpenAI's rule", "A slip by a person"}
 
 #: Each moment: where it is, the reference's words it is about, the engine shown first, and
 #: what its card says. `said` quotes Noah's own note from screening (findings/screening/labels.csv).
@@ -147,7 +150,7 @@ def example(key: str, jobs: dict) -> dict | None:
     record = build_site.with_normalized(reference_by.reference_line(
         m["corpus"], job["docket"], job.get("term"), w=clips.timed_reference(ref_words, times, a, b, marked)))
     short_from, short_to = round(short_a - a, 2), round(short_b - a, 2)
-    card = {"kind": "example", **build_site.type_fields(m["label"]), "title": m["title"], "where": build_site.card_where(m["corpus"], job, start),
+    card = {"kind": "example", "tone": "neutral" if m["label"] in NO_ENGINE_ERROR else "", **build_site.type_fields(m["label"]), "title": m["title"], "where": build_site.card_where(m["corpus"], job, start),
             "explanation": m["explanation"], "about": "About this moment", "notes": [], "said": m["said"], "heard": True, "all": bool(m.get("all")),
             "clip": clip, "view": "short",
             "views": [{"key": "short", "label": f"{round(short_to - short_from)} seconds", "from": short_from, "to": short_to},

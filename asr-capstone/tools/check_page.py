@@ -310,14 +310,13 @@ def check_site(page, url: str, out: Path) -> None:
     check(pair.count() == 2 and page.locator("#contrast .failure-card .wave").count() == 2
           and page.locator("#contrast .failure-card .card-explain").count() == 2 and page.locator(".con-side").count() == 0,
           "Front page: the two examples under the headline are two standard cards, each with its clip")
-    # The scoring-rule example is not an engine's error, so its top line is its own label, not an error type
-    # (4 Dec 2026 for the slip that stood here; 12 Dec for this one).
+    # Every card here is an engine's error since 13 Dec 2026, night (the scoring-rule example left the home page).
     kinds = page.locator(".failure-card .card-kind")
     texts = kinds.all_inner_texts()
     typed = [t for t in texts if t.startswith("Error type: ")]
-    check(len(typed) == kinds.count() - 1 >= 3 and [t for t in texts if t not in typed] == ["Counted as an error by OpenAI's rule"]
+    check(len(typed) == kinds.count() >= 3
           and page.locator(".failure-card .card-kind button.stat").count() == len(typed),
-          "Front page: every card's top line reads 'Error type: ...' and the type can be hovered, but for the one scoring-rule example")
+          "Front page: every card's top line reads 'Error type: ...' and the type can be hovered")
     page.locator("#hero .card-kind button.stat").hover()
     tip = page.locator("#hero .card-kind .stat-tip")
     check(tip.is_visible() and len(tip.inner_text()) > 60, "Front page: hovering an error type opens its definition")
@@ -342,10 +341,10 @@ def check_site(page, url: str, out: Path) -> None:
         check(page.locator(".kind-section").count() == 5, f"{label}: five failure sections")
         cards = page.locator("#kinds .failure-card")
         total = page.evaluate("D.failures.reduce((n, k) => n + k.cards.length, 0)")
-        check(cards.count() == sum(min(4, n) for n in page.evaluate("D.failures.map(k => k.cards.length)")),
+        check(cards.count() == sum(min(2, n) for n in page.evaluate("D.failures.map(k => k.cards.length)")),
               f"{label}: {cards.count()} cards shown of {total}")
         if page.evaluate("D.failures.some(k => k.cards.some(c => c.clip))"):
-            play_cards(page, label, cards, "D.failures.flatMap(k => k.cards.slice(0, 4))")
+            play_cards(page, label, cards, "D.failures.flatMap(k => k.cards.slice(0, 2))")
         elif total:
             check(page.evaluate("!document.querySelector('#kinds audio[src], #kinds .listen-controls .label')?.textContent?.includes('Hear')"),
                   f"{label}: cards without audio offer no sound")
@@ -422,7 +421,7 @@ def check_site(page, url: str, out: Path) -> None:
     page.goto(url + "/findings.html")
     page.wait_for_selector(".statement a")
     listed = page.evaluate("D.statements.map(s => s.file)")
-    check(len(listed) >= 8 and page.locator(".statement h2 a").count() == len(listed), f"Findings: {len(listed)} statements, each linked to its page")
+    check(len(listed) >= 8 and page.locator(".statement h3 a").count() == len(listed), f"Findings: {len(listed)} statements, each linked to its page")
     no_sideways_scroll(page, "findings")
     # The severity page (8 Dec 2026) is listed too, but is not a finding page: checked on its own.
     files = [f for f in listed if f.startswith("finding-")]

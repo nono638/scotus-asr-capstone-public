@@ -304,6 +304,10 @@ table.sortable tr.best td { font-weight: 600; }
 .fig-scroll { overflow-x: auto; border-radius: 8px; background: #fff; }
 .fig-scroll svg { display: block; width: 100%; min-width: 760px; height: auto; font-family: var(--font-ui); }
 .fig-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* A chart drawn to a phone's width (plot.js, 13 Dec 2026): what its left-hand scale measures, and a line
+   over the few charts that still have to scroll sideways. */
+.fig-sideways { font-size: 13.5px; color: var(--muted); margin: 10px 0 0; }
+.fig-sideways[hidden] { display: none; }
 .fig-mark, .fig-text { transition: opacity .2s; }
 .fig-off { opacity: .1; pointer-events: none; }
 .fig-chart [data-tip] { cursor: default; }
@@ -325,6 +329,8 @@ table.sortable tr.best td { font-weight: 600; }
 .plot .plot-median { stroke: var(--ink); stroke-width: 2.4; }
 .plot .plot-tick, .plot .plot-axis, .plot .plot-note { fill: var(--muted); font-size: 12.5px; }
 .plot .plot-cat { fill: var(--ink); font-size: 13.5px; }
+/* A row's name written over the row on a narrow chart: a halo, so a marked line behind it does not run through the letters. */
+.plot .plot-cat.over { paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round; }
 .plot .plot-cat.small { font-size: 12.5px; fill: var(--muted); }
 .plot .plot-facet { fill: var(--ink); font-size: 15px; font-weight: 700; }
 .plot .plot-value { fill: var(--ink); font-size: 12.5px; font-variant-numeric: tabular-nums; pointer-events: none;
@@ -429,6 +435,8 @@ details.more p { margin: 6px 0 0; line-height: 1.55; }
 .failure-card[data-kind="invented"] { --kind: var(--e-invented); }
 .failure-card[data-kind="edits"] { --kind: var(--e-edits); }
 .failure-card[data-kind="skips"] { --kind: var(--e-skips); }
+/* No engine's error here (cards.js, c.tone; 13 Dec 2026): the reference's navy, not the errors' red. */
+.failure-card[data-tone="neutral"] { --kind: var(--record); }
 .failure-card .card-kind { font-size: 15px; font-weight: 700; color: var(--kind); margin: 0; }
 /* "Error type: negation error": the type holds its definition (cards.js, kindLine). */
 .failure-card .card-kind button.stat { white-space: nowrap; }
@@ -709,23 +717,228 @@ a.quiet-link { font-size: 15px; color: var(--muted); }
 /* Where a card's link lands in a whole recording. */
 .word.m-here { outline: 3px solid var(--proof); outline-offset: 2px; border-radius: 3px; }
 
-.statement { border-top: 1px solid var(--rule); padding: 22px 0; max-width: 46rem; }
-.statement h2 { font-size: clamp(1.35rem, 2.4vw, 1.75rem); margin: 0; }
-.statement h2 a { text-decoration: none; color: var(--ink); }
-.statement h2 a:hover { color: var(--accent); }
+/* 13 Dec 2026: the findings in groups, two across on a wide screen, each with an example to play
+   where its page opens with one. It was one column of a dozen titles and paragraphs. */
+.finding-group { margin-top: 44px; }
+.finding-group > h2 { margin: 0; font: 700 14px/1.3 var(--font-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.statements { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 27rem), 1fr)); gap: 0 44px; max-width: 68rem; margin-top: 10px; }
+.statement { border-top: 1px solid var(--rule); padding: 18px 0 22px; min-width: 0; }
+.statement h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); margin: 0; }
+.statement h3 a { text-decoration: none; color: var(--ink); }
+.statement h3 a:hover { color: var(--accent); }
 .statement p { margin: 8px 0 0; }
+.statement-hear { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 12px; }
+.statement-hear .hear-what { font-size: 14px; color: var(--muted); flex: 1 1 14rem; }
+.statement-hear .listen-status:empty, .statement-hear .playing { display: none; }
 </style>
 
 <!-- The findings, each a statement with a page of its own (25 Nov 2026; tools/finding_pages.py). -->
 <div class="wrap">
   <nav class="site-nav" id="nav" aria-label="Pages"></nav>
   <h1>Findings</h1>
-  <p class="lede">Each one opens with something to hear, then the charts, then the detail.</p>
-  <div id="statements" style="margin-top: 34px"></div>
+  <p class="lede">Each has a page of its own: something to hear, then the charts, then the detail.</p>
+  <div id="statements"></div>
   <p class="source" id="fact-checks"></p>
   <footer><p id="built"></p></footer>
 </div>
 
+<script>
+// Listen: play a clip at a choice of lengths, with each word highlighted as it is
+// spoken. Written once here and inlined by every page that plays audio (the
+// listening bench, the website), so it works the same everywhere.
+//
+//   const p = Listen.create(card, {
+//     clip: "clips/x.mp3",
+//     views: [{key: "short", label: "16 seconds", from: 7.5, to: 23.5, note: ""}, ...],
+//     view: "short",                     // the one in use to begin with
+//     onPlayed: key => {},               // a view, or "word" for a clicked word
+//     onStatus: (text, cls) => {},       // a clip that will not load or play
+//     onState: playing => {},            // started or stopped (the front page's big button)
+//     onTime: t => {},                   // each frame while playing (its waveform)
+//   });
+//   card.append(p.controls());           // the buttons
+//   line.append(...p.words({t: "...", w: [[word, start, end, off], ...]}));
+//
+// Times are seconds from the start of the clip. A word with a fourth item of 1
+// differs from the record and is highlighted; 2 marks the
+// record's words the card is about. Only the words inside the view in use are
+// shown, so choosing a longer view shows more of the text. With no clip (audio
+// that may not be shared) the buttons only change how much text is shown.
+// One audio element serves the whole page; starting one player stops the others.
+
+const Listen = (() => {
+  const audio = document.createElement("audio");
+  audio.preload = "auto";
+  document.body.append(audio);
+  let active = null;
+  let frame = null;
+
+  const clean = s => (s || "").split(/\s+/).filter(Boolean).join(" ");
+  function el(tag, attrs = {}, ...kids) {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    for (const k of kids) n.append(k);
+    return n;
+  }
+
+  function create(root, opts) {
+    const p = {
+      root, opts,
+      view: opts.view || (opts.views[0] && opts.views[0].key),
+      stopAt: null,
+      timed: [],
+      buttons: {},
+      playing: null,
+      status: null,
+    };
+    root.dataset.view = p.view;
+
+    // `label` is text or an element (the bench adds its keyboard keys to it).
+    p.controls = (label = "Play") => {
+      const box = el("div", { class: "listen-controls" + (opts.clip ? "" : " text-only"), role: "group", "aria-label": typeof label === "string" ? label : "Play" });
+      if (label) box.append(el("span", { class: "label" }, label));
+      for (const v of opts.views) {
+        // With audio, a button is pressed only while it plays (it then stops it); the
+        // length in use is marked "chosen". Without audio the buttons choose how much
+        // text shows, so pressed means chosen.
+        const b = el("button", { class: "btn" + (v.key === p.view ? " chosen" : ""), type: "button", "data-play": v.key,
+                                 "aria-pressed": String(opts.clip ? false : v.key === p.view) },
+          v.label, el("small", {}, v.note || ""));
+        // The length that is playing stops when pressed again.
+        b.addEventListener("click", () => {
+          if (active === p && p.view === v.key && !audio.paused) stop();
+          else p.play(v.key);
+        });
+        p.buttons[v.key] = b;
+        box.append(b);
+      }
+      p.playing = el("span", { class: "playing", "aria-live": "polite" });
+      p.status = el("span", { class: "listen-status", role: "status" });
+      box.append(p.playing, p.status);
+      return box;
+    };
+
+    // One span per word, with its time in the clip; plain text where there are
+    // no times or they don't cover every word (the record has none).
+    p.words = seg => {
+      const text = clean(seg.t !== undefined ? seg.t : (seg.w || []).map(w => w[0]).join(" "));
+      if (!seg.w || seg.w.length !== text.split(" ").length) return [text];
+      const out = [];
+      seg.w.forEach(([word, s, e, off], i) => {
+        const span = el("span", { class: "word" + (off === 1 ? " off" : off === 2 ? " passage" : ""), "data-s": s, "data-e": e }, word);
+        if (outside(s)) span.classList.add("outside");
+        span.addEventListener("click", () => p.playFrom(s));
+        if (i) out.push(" ");
+        out.push(span);
+      });
+      return out;
+    };
+
+    // Whether a word at clip time s falls outside the view in use.
+    const outside = s => {
+      const v = opts.views.find(x => x.key === p.view);
+      return v ? (s < v.from - 0.05 || s >= v.to) : false;
+    };
+    p.fit = () => root.querySelectorAll(".word[data-s], .proof-ring[data-s], .proof-gap[data-s]").forEach(n => n.classList.toggle("outside", outside(Number(n.dataset.s))));
+
+    p.setNote = (key, text) => {
+      const small = p.buttons[key] && p.buttons[key].querySelector("small");
+      if (small) small.textContent = text;
+    };
+
+    p.play = key => {
+      const v = opts.views.find(x => x.key === key);
+      if (!v) return;
+      p.view = key;
+      root.dataset.view = key;
+      Object.entries(p.buttons).forEach(([k, b]) => {
+        b.classList.toggle("chosen", k === key);
+        if (!opts.clip) b.setAttribute("aria-pressed", String(k === key));
+      });
+      p.fit();
+      if (opts.clip) start(p, v.from, v.to);
+      if (opts.onPlayed) opts.onPlayed(key);
+    };
+
+    // Clicking a word plays from it to the end of the view in use.
+    p.playFrom = t => {
+      if (!opts.clip) return;
+      const v = opts.views.find(x => x.key === p.view) || opts.views[0];
+      start(p, t, Math.max(v.to, t + 3));
+      if (opts.onPlayed) opts.onPlayed("word");
+    };
+    return p;
+  }
+
+  function say(p, text, cls) {
+    if (p.opts.onStatus) p.opts.onStatus(text, cls);
+    else if (p.status) p.status.textContent = text;
+  }
+
+  // play() is called right away, inside the click: some browsers refuse it once
+  // the page has waited for the file to load first. Setting the time before the
+  // file loads is allowed; the browser jumps there as soon as it can.
+  function start(p, from, to) {
+    if (active && active !== p) clear(active);
+    active = p;
+    p.timed = [...p.root.querySelectorAll(".word")].map(n => [n, Number(n.dataset.s), Number(n.dataset.e)]);
+    if (p.status) p.status.textContent = "";
+    if (!audio.src.endsWith(p.opts.clip)) audio.src = p.opts.clip;
+    audio.currentTime = from;
+    p.stopAt = to;
+    audio.play().catch(e => {
+      // Moving on mid-load interrupts play(); that isn't a failure.
+      if (e.name !== "AbortError") say(p, "The clip didn't play (" + e.name + ": " + e.message + ").", "bad");
+    });
+  }
+
+  function clear(p) {
+    p.timed.forEach(([n]) => n.classList.remove("now"));
+    if (p.playing) p.playing.textContent = "";
+    Object.values(p.buttons).forEach(b => { b.classList.remove("is-playing"); if (p.opts.clip) b.setAttribute("aria-pressed", "false"); });
+    if (p.opts.onState) p.opts.onState(false);
+  }
+
+  function tick() {
+    if (!active) { frame = null; return; }
+    // Paused since the last frame: one more pass would light a word again and leave it.
+    if (audio.paused) { clear(active); frame = null; return; }
+    const t = audio.currentTime;
+    // A short grace after each word's end keeps the highlight from flickering
+    // off in the small gaps between words.
+    for (const [n, s, e] of active.timed) n.classList.toggle("now", t >= s && t < e + 0.12);
+    if (active.opts.onTime) active.opts.onTime(t);
+    frame = requestAnimationFrame(tick);
+  }
+
+  audio.addEventListener("error", () => {
+    if (!active) return;
+    const why = { 1: "loading was stopped", 2: "network error", 3: "the file couldn't be decoded", 4: "the file wasn't found or isn't allowed here" };
+    say(active, "The clip didn't load: " + (why[audio.error && audio.error.code] || "unknown error") + ". Tried " + audio.src, "bad");
+  });
+  audio.addEventListener("timeupdate", () => {
+    if (active && active.stopAt !== null && audio.currentTime >= active.stopAt) { audio.pause(); active.stopAt = null; }
+  });
+  audio.addEventListener("play", () => {
+    if (active && active.playing) active.playing.textContent = "Playing. Press the button again to stop.";
+    if (active) {
+      const b = active.buttons[active.view];
+      if (b) { b.classList.add("is-playing"); b.setAttribute("aria-pressed", "true"); }
+      if (active.opts.onState) active.opts.onState(true);
+    }
+    if (!frame) frame = requestAnimationFrame(tick);
+  });
+  audio.addEventListener("pause", () => { if (active) clear(active); });
+
+  function stop() {
+    audio.pause();
+    if (active) { active.stopAt = null; clear(active); }
+  }
+
+  return { create, stop, audio, get active() { return active; } };
+})();
+
+</script>
 <script>
 // Menu: the bar across the top of every page (25 Nov 2026, Noah: the four groups, named by
 // what is in them, so that readers of any depth can find their way). A row of groups, then a
@@ -911,7 +1124,9 @@ function normalizedToggle() {
 }
 
 // A grid of failure cards, the first `shown` visible and a button for the rest.
-function cardGrid(root, cards, shown = 4) {
+// 13 Dec 2026: two to begin with (it was four). With four of each kind the Supreme Court page was
+// about thirty phone screens long; two is one row on a laptop.
+function cardGrid(root, cards, shown = 2) {
   const grid = el("div", { class: "cards" });
   root.append(grid);
   const draw = c => Cards.failure(grid, { ...c, hear: hearLink(c) });
@@ -1102,15 +1317,26 @@ function scored(root, s) {
 
 </script>
 <script>
-const D = {"built": "2026-12-13", "pages": [{"file": "scotus.html", "name": "Supreme Court", "corpus": "scotus"}, {"file": "edacc.html", "name": "EdAcc", "corpus": "edacc"}, {"file": "coraal.html", "name": "CORAAL", "corpus": "coraal"}, {"file": "earnings22.html", "name": "Earnings-22", "corpus": "earnings22"}], "statements": [{"title": "A sentence can have 92% of its words right and say the opposite of what the speaker said", "short": "Mistakes differ in kind, not only in number. One lost “not” turns a sentence around, and one wrong word can change the point.", "file": "finding-opposite.html"}, {"title": "No engine has the lowest word error rate on all four data sets", "short": "Qwen3 and Nemotron each make the fewest word errors on two of the four data sets.", "file": "finding-best-engine.html"}, {"title": "The best engine's word error rate is 4.1% on Supreme Court speech, 10.8% on accented speech and 12.2% on African American Language", "short": "On company earnings calls it is 10.5%. The best engine makes 2.5 to 3.0 times as many errors on the other three data sets as on the Supreme Court.", "file": "finding-speech-types.html"}, {"title": "When engines tidy up speech, they sometimes change its meaning", "short": "[[1 in 10|91 of 942 (10%): places where a language-model engine (Whisper, Qwen3, Nemotron, Canary or Granite) tidied what Parakeet and the reference transcript both kept, which change the meaning; a sample drawn across the four data sets, not weighted to their sizes; as judged by Claude Sonnet from the text, not by ear. Counted from findings/smoothing/judge-sample-v2.csv and answers-claude-sonnet-5-5-smoothing-v2.csv.|tidy-meaning-machine]] of the tidy-ups we checked changed the meaning. Nothing in the transcript shows where it happened.", "file": "finding-tidying.html"}, {"title": "Normalization choices can change which engine has the lowest word error rate", "short": "Before counting errors, a rule rewrites both transcripts so that the same words match. The usual rule reads “gonna” as “going to”, so either is right. It reads the Roman numeral in “Article I” as the word “I”, so an engine that writes “Article One” is marked wrong.", "file": "finding-normalization.html"}, {"title": "The human transcript can be wrong too", "short": "Where every engine agreed against the human transcript, an AI judge reading the text doubts the transcript in 14% of the cases on the Supreme Court and 61% on Earnings-22. Where only some engines differed from it, the judge doubts it in 0.9% and 5.9%.", "file": "finding-human-errors.html"}, {"title": "People can reasonably disagree about what was said, so no engine can be held to one person's version", "short": "Sometimes the sound supports more than one reading. Play these and decide for yourself.", "file": "finding-disagreement.html"}, {"title": "More than half of an engine's errors are where another engine disagrees with it", "short": "On the Supreme Court, another engine wrote something else on 6.5% of Qwen3's words, and 59.5% of Qwen3's errors are on those words. On the other three data sets it is 11% to 13% of the words and 55% to 60% of the errors.", "file": "finding-cross-check.html"}, {"title": "At a 95% accuracy bar, the best engine passes 78% of Supreme Court arguments under one scoring rule and 50% under another", "short": "The same transcripts pass or fail depending on how the words are counted. Scored exactly as the Court's transcript is written, punctuation and capitals included, none of the 774 transcripts checked reaches 95%.", "file": "finding-accuracy-bar.html"}, {"title": "Most of what other studies found shows up here too", "short": "Of 17 findings from published studies, we see 8 in our data too, 5 more weakly and 1 not at all; 3 can't be compared.", "file": "finding-other-studies.html"}, {"title": "Most machine errors barely matter, and a few change the facts", "short": "An AI judge rated a random sample of the engines' errors from 0 (nothing a reader would care about) to 4 (the meaning reversed or lost). Charts by engine and data set.", "file": "severity.html"}, {"title": "A small part of the audio holds a large part of the errors", "short": "Seconds where people talk at once or the speaker changes are a small share of the words and a large share of the errors. Background noise matters less than it first appears.", "file": "audio.html"}], "moved": {"reversals": "finding-opposite.html", "garbled": "finding-opposite.html", "error-rates": "finding-best-engine.html", "datasets": "finding-speech-types.html", "restarts": "finding-tidying.html", "flip": "finding-normalization.html", "normalizer": "finding-normalization.html", "reference-doubt": "finding-human-errors.html", "literature": "finding-other-studies.html", "big-picture": "compare.html"}, "factChecks": ["data/fact-check-site.csv", "data/fact-check-paper.csv", "data/fact-check-new-pages.csv"]};
+const D = {"built": "2026-12-13", "pages": [{"file": "scotus.html", "name": "Supreme Court", "corpus": "scotus"}, {"file": "edacc.html", "name": "EdAcc", "corpus": "edacc"}, {"file": "coraal.html", "name": "CORAAL", "corpus": "coraal"}, {"file": "earnings22.html", "name": "Earnings-22", "corpus": "earnings22"}], "groups": ["Which errors matter", "How errors are counted", "How far the human transcript can be trusted", "Which engine, on which speech", "Against other studies"], "statements": [{"title": "A sentence can have 92% of its words right and say the opposite of what the speaker said", "short": "Mistakes differ in kind, not only in number. One lost “not” turns a sentence around, and one wrong word can change the point.", "file": "finding-opposite.html", "group": "Which errors matter", "hear": {"clip": "clips/failures/scotus/meaning-09-1233-Whisper-43393.mp3", "from": 5.12, "to": 21.16, "seconds": "16 seconds", "title": "The court reporter wrote “wouldn't”; Whisper wrote “would”"}}, {"title": "Most machine errors barely matter, and a few change the facts", "short": "An AI judge rated a random sample of the engines' errors from 0 (nothing a reader would care about) to 4 (the meaning reversed or lost). Charts by engine and data set.", "file": "severity.html", "group": "Which errors matter", "hear": null}, {"title": "When engines tidy up speech, they sometimes change its meaning", "short": "[[1 in 10|91 of 942 (10%): places where a language-model engine (Whisper, Qwen3, Nemotron, Canary or Granite) tidied what Parakeet and the reference transcript both kept, which change the meaning; a sample drawn across the four data sets, not weighted to their sizes; as judged by Claude Sonnet from the text, not by ear. Counted from findings/smoothing/judge-sample-v2.csv and answers-claude-sonnet-5-5-smoothing-v2.csv.|tidy-meaning-machine]] of the tidy-ups we checked changed the meaning. Nothing in the transcript shows where it happened.", "file": "finding-tidying.html", "group": "Which errors matter", "hear": {"clip": "clips/examples/done-changed.mp3", "from": 10.12, "to": 24.24, "seconds": "14 seconds", "title": "The research assistant wrote “done changed”; Whisper and Qwen3 wrote “doesn't change”"}}, {"title": "Normalization choices can change which engine has the lowest word error rate", "short": "Before counting errors, a rule rewrites both transcripts so that the same words match. The usual rule reads “gonna” as “going to”, so either is right. It reads the Roman numeral in “Article I” as the word “I”, so an engine that writes “Article One” is marked wrong.", "file": "finding-normalization.html", "group": "How errors are counted", "hear": {"clip": "clips/examples/gonna.mp3", "from": 3.1, "to": 24.92, "seconds": "22 seconds", "title": "The research assistant wrote “gonna”; Whisper wrote “going to”"}}, {"title": "At a 95% accuracy bar, the best engine passes 78% of Supreme Court arguments under one scoring rule and 50% under another", "short": "The same transcripts pass or fail depending on how the words are counted. Scored exactly as the Court's transcript is written, punctuation and capitals included, none of the 774 transcripts checked reaches 95%.", "file": "finding-accuracy-bar.html", "group": "How errors are counted", "hear": {"clip": "clips/examples/article-one.mp3", "from": 12.54, "to": 23.5, "seconds": "11 seconds", "title": "The court reporter wrote “Article I”; the engines wrote “Article One” or “Article 1”"}}, {"title": "The human transcript can be wrong too", "short": "Where every engine agreed against the human transcript, an AI judge reading the text doubts the transcript in 14% of the cases on the Supreme Court and 61% on Earnings-22. Where only some engines differed from it, the judge doubts it in 0.9% and 5.9%.", "file": "finding-human-errors.html", "group": "How far the human transcript can be trusted", "hear": {"clip": "clips/examples/grand-injuries.mp3", "from": 6.36, "to": 27.5, "seconds": "21 seconds", "title": "The court reporter wrote “grand injuries”; the speaker said “grand juries”"}}, {"title": "People can reasonably disagree about what was said, so no engine can be held to one person's version", "short": "Sometimes the sound supports more than one reading. Play these and decide for yourself.", "file": "finding-disagreement.html", "group": "How far the human transcript can be trusted", "hear": {"clip": "clips/examples/have-disputed.mp3", "from": 3.06, "to": 24.4, "seconds": "21 seconds", "title": "The court reporter wrote “we have disputed that”; Whisper and Qwen3 wrote “we haven't”"}}, {"title": "No engine has the lowest word error rate on all four data sets", "short": "Qwen3 and Nemotron each make the fewest word errors on two of the four data sets.", "file": "finding-best-engine.html", "group": "Which engine, on which speech", "hear": {"clip": "clips/failures/scotus/meaning-16-1495-Qwen3-2216.mp3", "from": 4.64, "to": 20.2, "seconds": "16 seconds", "title": "The court reporter wrote “can't”; Qwen3 wrote “can”"}}, {"title": "The best engine's word error rate is 4.1% on Supreme Court speech, 10.8% on accented speech and 12.2% on African American Language", "short": "On company earnings calls it is 10.5%. The best engine makes 2.5 to 3.0 times as many errors on the other three data sets as on the Supreme Court.", "file": "finding-speech-types.html", "group": "Which engine, on which speech", "hear": {"clip": "clips/failures/coraal/meaning-ROC_se0_ag1_f_02_1-Qwen3-21689.mp3", "from": 13.88, "to": 27.36, "seconds": "13 seconds", "title": "The research assistant wrote “don't”; Qwen3 wrote nothing there"}}, {"title": "A small part of the audio holds a large part of the errors", "short": "Seconds where people talk at once or the speaker changes are a small share of the words and a large share of the errors. Background noise matters less than it first appears.", "file": "audio.html", "group": "Which engine, on which speech", "hear": null}, {"title": "More than half of an engine's errors are where another engine disagrees with it", "short": "On the Supreme Court, another engine wrote something else on 6.5% of Qwen3's words, and 59.5% of Qwen3's errors are on those words. On the other three data sets it is 11% to 13% of the words and 55% to 60% of the errors.", "file": "finding-cross-check.html", "group": "Which engine, on which speech", "hear": {"clip": "clips/failures/scotus/meaning-24-1238-Qwen3-12791.mp3", "from": 9.18, "to": 28.9, "seconds": "20 seconds", "title": "The court reporter wrote “intrastate”; Qwen3 wrote “interstate”"}}, {"title": "Most of what other studies found shows up here too", "short": "Of 17 findings from published studies, we see 8 in our data too, 5 more weakly and 1 not at all; 3 can't be compared.", "file": "finding-other-studies.html", "group": "Against other studies", "hear": null}], "moved": {"reversals": "finding-opposite.html", "garbled": "finding-opposite.html", "error-rates": "finding-best-engine.html", "datasets": "finding-speech-types.html", "restarts": "finding-tidying.html", "flip": "finding-normalization.html", "normalizer": "finding-normalization.html", "reference-doubt": "finding-human-errors.html", "literature": "finding-other-studies.html", "big-picture": "compare.html"}, "factChecks": ["data/fact-check-site.csv", "data/fact-check-paper.csv", "data/fact-check-new-pages.csv"]};
 // An address of one finding on the old page (#error-rates) opens the page it is on now.
 const old = location.hash.slice(1);
 if (D.moved[old]) location.replace(D.moved[old] + (D.moved[old].startsWith("finding-") && old !== "literature" ? "#" + old : ""));
 siteNav($("#nav"), D.pages, "findings.html");
-D.statements.forEach(s => {
-  const p = el("p");
-  p.textContent = s.short;
-  $("#statements").append(el("section", { class: "statement" }, el("h2", {}, el("a", { href: s.file }, s.title)), p));
+D.groups.forEach(title => {
+  const grid = el("div", { class: "statements" });
+  $("#statements").append(el("section", { class: "finding-group" }, el("h2", {}, title), grid));
+  D.statements.filter(s => s.group === title).forEach(s => {
+    const p = el("p");
+    p.textContent = s.short;
+    const one = el("section", { class: "statement" }, el("h3", {}, el("a", { href: s.file }, s.title)), p);
+    // The example the finding's page opens with, to play from the list (tools/finding_pages.py, hear()).
+    if (s.hear) {
+      const player = Listen.create(one, { clip: s.hear.clip, view: "short",
+        views: [{ key: "short", label: `Hear an example, ${s.hear.seconds}`, from: s.hear.from, to: s.hear.to }] });
+      one.append(el("div", { class: "statement-hear" }, player.controls(""), el("span", { class: "hear-what" }, s.hear.title)));
+    }
+    grid.append(one);
+  });
 });
 $("#fact-checks").append("The fact-checks, claim by claim: ",
   el("a", { href: D.factChecks[0], download: "" }, "this website's claims"), " and ",

@@ -209,6 +209,10 @@ const Compare = (() => {
     // mark instead (6 Dec 2026). Before this the largest difference in the clip was circled,
     // which could be another one, outside the short clip, where the ring is not shown.
     if (!main.length) main = all.filter(r => [...r.eng].some(own));
+    // 13 Dec 2026: a card about words the scoring counts as the same ("Article I" and "Article One")
+    // has its words marked and no difference at them. Nothing is circled then. Until now the largest
+    // other difference in the clip was, and on that card a red circle sat a line above the point.
+    if (!main.length && (R.some(n => n.classList.contains("passage")) || E.some(own_ => own_.classList.contains("passage")))) return true;
     if (!main.length) main = [all.reduce((x, y) => (y.ref.size + y.eng.size > x.ref.size + x.eng.size ? y : x))];
     for (const r of main) {
       const eng = [...r.eng].sort((x, y) => x - y);

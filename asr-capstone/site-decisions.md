@@ -1766,6 +1766,64 @@ changed; `findings/audit/claims-2026-11-21-normalizer.csv`). This amends the 21 
     the first sentence under it says which rule.
   - **Where:** `MOMENTS["article-one"]` in `tools/examples.py`; `front()` in `tools/build_site.py`; the
     `normalization` and `accuracy-bar` entries in `tools/finding_pages.py`.
+- **13 Dec, 23:40. The preview is approved and published** (Noah: "I approve of the website fixes. Publish it and
+  deploy it to public"). The two entries below say "NOT published"; both are live now, the "forty-five" / "five"
+  first card included. Branch `site-preview-13dec` was merged into `main`; `rebuild.py --deploy` ran all five
+  steps and its check of the live site from outside reported 0 failed.
+- **13 Dec, late night. The preview's home page leads with an engine's error, not the "Article I" card; NOT
+  published either** (Noah, on seeing the preview: "this card is of interest, but not worthy of the first card of
+  the homepage, and it should be on the findings page that discusses normalization. We need headliner interesting
+  errors for the home page").
+  - **First card under the headline:** CORAAL, Lower East Side, an ambulance took "forty-five" minutes to reach a
+    shooting and Parakeet wrote "five" (semantic error; Noah rated it 5 by ear). Claude chose it: a different data
+    set, engine and kind from the second card, which stays the Supreme Court "That's not our position". Noah has
+    not yet said yes to this pick. Runner-up: "Many women thrived" / "were fired" (Supreme Court, Nemotron).
+  - **"Article I" stays** on the normalization and accuracy-bar finding pages, unchanged.
+  - **The line over the pair** reads "Two real examples:" (Noah: "it's obvious from the play buttons and audiograms
+    that they're playable"). The caption under it describes the two new cards; its first link goes to the severity page.
+  - **"African American Language" in card explanations too** (Noah: "I'm OK with changing African American
+    English"). Changed where a card is read back for the page, so the stored explanations, the judges' answers,
+    the data tables and the cited thesis title (Rowe 2005) keep their wording.
+  - **Where:** `front()` and the card loop (after `card_title`) in `tools/build_site.py`; `tools/check_page.py`
+    (every home-page card now has an error type). The build stops if the "forty-five" card leaves CORAAL's cards.
+- **13 Dec, night. Eight changes from Claude's look at the site, built as a preview and NOT published** (Noah,
+  asked for improvements and shown eight: "Fix all of these, but do it as a preview that I can approve of before
+  it goes live"). They are on the branch `site-preview-13dec` and in `site/` and `public/` on the 5090 laptop.
+  **The live site does not have them until Noah approves; do not run `rebuild.py --deploy` from this branch
+  before he does.** All eight are Claude's proposals; the wording and the groupings are Claude's.
+  1. **Charts fit a phone.** A chart is drawn to the width it has. Under 760 pixels one unit is one pixel, the
+     panels go one under another, and a chart of ranges or stacked bars writes each row's name over the row. A
+     chart with too many places keeps the width it needs and says "Swipe it sideways". Until now every chart was
+     at least 760 pixels wide, and a phone showed its left half with no hint. On a laptop nothing changes.
+     *Where:* `web/widget/plot.js` (`room`, `narrow`, `cols`, `above`, `forced`), `.fig-sideways` in `tokens.css`.
+  2. **"African American Language" in four more places** (the 25 Nov decision; these were written after it): the
+     severity page's line under CORAAL, the audio page's note, and three chart titles and one chart note.
+     *Where:* `tools/build_error_profile.py` (`ABOUT`), `tools/site_page/audio.html` (`NOTE`),
+     `tools/final_visualizations.py` (`SET_KIND`, charts 32 and 33). The judges' prompts and answers and cited
+     titles are left, as on 25 Nov; so are the card explanations that say "African American English".
+  3. **Cards that show no engine error are navy, not red.** "Counted as the same", "Counted as an error by
+     OpenAI's rule", "Hard to settle" and "A slip by a person" take the reference's navy on the top edge and the
+     top line. Red is kept for an engine getting something wrong. *Where:* `NO_ENGINE_ERROR` in
+     `tools/examples.py`, `c.tone` in `web/widget/cards.js`, `[data-tone="neutral"]` in `site.css`.
+  4. **No stray red circle on a card about scoring.** Where a card's marked words are counted as the same (the
+     "Article I" card), nothing is circled. Before, the largest other difference in the clip was circled, and on
+     that card it was a dropped "how" a line above the point. *Where:* `proof()` in `web/widget/compare.js`.
+  5. **Home page: the two cards straight under the opening paragraph**, the four boxes of results after them
+     (two across on a wide screen, under "Four results from the data:"). The line over the cards is now "Two real
+     examples to hear:". This is the 14 Nov decision again (listen first): the first play button had slipped to
+     two screens down a phone. *Where:* `tools/site_page/front.html`, `"contrast"` in `front()`.
+  6. **Home page: a shorter opening paragraph.** "Most of what the algorithms get wrong is minor. But about 5
+     times in an hour of audio, an engine makes an error that changes what the transcript says, by an AI judge's
+     rating." The 95% range, the judge's name and how the sample was drawn are in the box behind the underlined
+     words. Who judged stays in the sentence (13 Oct, 3 Dec). *Where:* `"lede"` in `front()`.
+  7. **The findings list is grouped, with an example to play beside a finding.** Five groups, Claude's: "Which
+     errors matter", "How errors are counted", "How far the human transcript can be trusted", "Which engine, on
+     which speech", "Against other studies". The first two are the two halves of the headline. Two across on a
+     wide screen. A finding whose page opens with a clip has a "Hear an example" button that plays it. A finding
+     put in no group stops the build. *Where:* `GROUPS`, `hear()` and `listed()` in `tools/finding_pages.py`,
+     `tools/site_page/findings.html`.
+  8. **Data-set pages show two cards of each kind to begin with** (it was four), with "Show N more". The Supreme
+     Court page was about thirty phone screens long. *Where:* `cardGrid()` in `tools/site_page/site.js`.
 - **12 Dec. The charts are drawn from data, not from pictures** (Noah: "I'd like it that clicking on a datapoint
   can take you to the right audio, and it has hover text telling you about the data point, and that filtering out
   data does rescale the visualization. And I'd like it to be implemented in a way that allows for future data to

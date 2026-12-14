@@ -1614,6 +1614,9 @@ def section_cards(corpus: str, rebuild: bool) -> dict[str, list[dict]]:
             # Worked out here, not when the card was cut, so cards cut earlier get them:
             # the title in today's terms, and what "Show normalized text" needs.
             card = card | {"title": card_title(r.kind, r), "lines": [with_normalized(ln) for ln in card["lines"]]}
+            # 13 Dec 2026: the site's name for the variety (25 Nov) in the explanations too (Noah: "I'm OK with
+            # changing African American English"). The stored answers and the data tables keep their wording.
+            card["explanation"] = (card.get("explanation") or "").replace("African American English", "African American Language")
             # The reference line's heading and who transcribed it (tools/reference_by.py, 12 Nov).
             ref = reference_by.reference_line(corpus, card["recording"], card.get("part"))
             card["lines"] = [ln | {"label": ref["label"], "by": ref["by"]} if ln["who"] == "Record" else ln
@@ -2029,13 +2032,22 @@ def front(pages: dict, built: dict, moments: dict | None = None) -> dict:
         pick = (weighty or rest or [None])[0]
         if pick:
             opposite.append(pick | {"weighty": bool(weighty)})
-    # The pair under the headline: the "Article I" moment (until 13 Dec 2026 "I'd heard"), and a Supreme Court negation error that is
+    # The pair under the headline: a number error from CORAAL (until 13 Dec 2026, night, the "Article I" moment, which
+    # stays on the normalization and accuracy-bar finding pages), and a Supreme Court negation error that is
     # not the card just below it (the first headliner).
     first = next((h for h in opposite if h.get("clip")), None)
     spot = lambda c: (c["corpus"], c["recording"], c["start"])
     reversal = next((c for k in pages["scotus"]["failures"] if k["kind"] == "opposite" for c in k["cards"]
                      if c.get("clip") and RATING_SHIFT.get(c.get("rating", ""), 0) >= 0 and (first is None or spot(c) != spot(first))), None)
-    pair = [c for c in ((moments or {}).get("article-one"), reversal) if c]
+    # 13 Dec 2026, night (Noah, of the "Article I" card: "of interest, but not worthy of the first card of the
+    # homepage ... We need headliner interesting errors for the home page"). First now: the CORAAL number error he
+    # rated 5 by ear. Named by its words, since the caption below describes it; the build stops if it goes.
+    number = next((c for k in pages["coraal"]["failures"] if k["kind"] == "fact" for c in k["cards"]
+                   if c.get("clip") and "forty-five" in c["title"] and c.get("engine") == "Parakeet"), None)
+    if number is None and "coraal" in pages and any(k["cards"] for k in pages["coraal"]["failures"]):
+        raise SystemExit("front page: the 'forty-five' / 'five' card is no longer among CORAAL's cards; "
+                         "pick another first card and rewrite the caption under the pair")
+    pair = [c for c in (number, reversal) if c]
     # The "How these were picked" stakes line, true of the cards actually shown.
     shown_sets = [c for c in opposite if c is not next((h for h in opposite if h.get("clip")), None)]
     light = [DATASETS[c["corpus"]]["name"] for c in shown_sets if not c["weighty"]]
@@ -2084,25 +2096,31 @@ def front(pages: dict, built: dict, moments: dict | None = None) -> dict:
         # wrote what was said, and a negation error the score counts as one wrong word. Until then
         # (19 Nov, 3 and 6 Dec) these were a person's slip and a machine's tidy-up.
         "contrast": {
-            "intro": "A score counts wrong words. It can't say which of them matter. Two real examples:",
+            # 13 Dec 2026: one short line (it restated the headline), so the first play button is on a phone's first screen.
+            # Noah, 13 Dec: "to hear" dropped, "because it's obvious from the play buttons and audiograms that they're playable".
+            "intro": "Two real examples:",
             "cards": pair,
-            "after": "In the first, the usual scoring rule marks all four engines wrong for writing “Article One” or “Article 1” where the court reporter wrote “Article I”. "
-                     "Our scoring has a fix for that one, and it can't have a fix for every case like it. "
+            "after": "In the first, a speaker says an ambulance took forty-five minutes to reach a shooting, and the engine writes “five”. "
                      "In the second, an engine gets nearly every word right and the sentence says the opposite of what was said. "
+                     "To the accuracy score, each is a wrong word like any other. "
                      "These two were picked to be clear, not drawn at random.",
-            "links": [{"file": "finding-normalization.html", "text": "How the scoring rule shapes the number"},
+            "links": [{"file": "severity.html", "text": "Which errors change what the transcript says"},
                       {"file": "finding-opposite.html", "text": "Nearly all the words right, and the opposite meaning"}]},
         # What the site is and what it found, under the headline (3 Dec 2026; until then this was
         # the diagram's caption, about three screens down). A visitor decides in about ten seconds,
         # and the clip says nothing until it is played, so the sentence has to be readable
         # without sound. It names who judged the meaning (recommendation 3).
         "lede": "{stat:audio-hours} of real speech, transcribed by people and by algorithms, to read side by side and, "
-                "where the licence allows, to hear. Most of what the algorithms get wrong is {stat:serious=minor}, but "
+                "where the licence allows, to hear. Most of what the algorithms get wrong is {stat:serious=minor}. But "
                 # 12 Dec 2026: the random sample's figure (severity_page.per_hour), not the searches' floor
                 # of about one an hour, which the sample shows to be about a fifth of them.
-                f"about {round(sample_hour['sample'])} times in an hour of audio, on average, an engine makes an error that changes what the "
-                f"transcript says (95% range {sample_hour['lo']:.1f} to {sample_hour['hi']:.1f}), as rated from the text by an AI model "
-                "on a random sample.",
+                # 13 Dec 2026: two sentences. The range and how the figure was reached are in the box behind the
+                # underlined words (one sentence held a rate, a range and two qualifiers); who judged stays in the sentence.
+                f"[[about {round(sample_hour['sample'])} times in an hour of audio|{sample_hour['sample']:.1f} an hour for each engine, on average "
+                f"over the four data sets; 95% range {sample_hour['lo']:.1f} to {sample_hour['hi']:.1f}. Claude Sonnet, an AI model, read a random "
+                "sample of the sentences where an engine differs from the human transcript and rated each from the text alone. Counted here: "
+                "the ones it called a change or reversal of meaning and rated 3 or 4 out of 4. The severity page has the detail.]], "
+                "an engine makes an error that changes what the transcript says, by an AI judge's rating.",
         # The diagram's caption: the four kinds of speech shown, the rest folded under "More".
         "caption": "The speech: Supreme Court arguments, friends on video calls in many accents, interviews in "
                    "African American Language, and company earnings calls.",
@@ -2390,8 +2408,7 @@ def main() -> int:
     import models_page     # the engines as their makers describe them (findings/models/)
     (SITE / "models.html").write_text(fill("models.html", {"built": built["date"], "pages": built["pages"],
                                                           **models_page.page_data()}, "The Models"), encoding="utf-8")
-    (SITE / "findings.html").write_text(fill("findings.html", base | {
-        "statements": [{k: p[k] for k in ("title", "short", "file")} for p in stated] + [SEVERITY_STATEMENT, AUDIO_STATEMENT],
+    (SITE / "findings.html").write_text(fill("findings.html", base | finding_pages.listed(stated, {"severity": SEVERITY_STATEMENT, "audio": AUDIO_STATEMENT}) | {
         "moved": finding_pages.moved(stated), "factChecks": findings["factChecks"]}, "Findings"), encoding="utf-8")
     (SITE / "ai.html").write_text(fill("ai.html", ai_use(built), "How AI Was Used"), encoding="utf-8")
     # Where the standard scoring counts the same words as an error (Noah, 21 Nov 2026).

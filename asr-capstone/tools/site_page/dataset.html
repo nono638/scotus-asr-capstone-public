@@ -307,7 +307,7 @@ D.failures.forEach(k => {
     s.append(box);
     Table.sortable(box, { columns: withFormats(k.rates.columns), rows: k.rates.rows, sort: k.rates.sort });
   }
-  if (k.cards.length) cardGrid(s, k.cards, 4);
+  if (k.cards.length) cardGrid(s, k.cards);
   s.append(fold(folded, "What this is, and how it was counted"));
   if (k.bars) {
     // How many reversals Sonnet found for each engine, as bars (it was a sentence), under

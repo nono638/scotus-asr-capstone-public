@@ -123,6 +123,9 @@ const Cards = (() => {
   // clip shows (body(player) returns { nodes, about }), the two buttons, and the rest folded.
   function clip(grid, c, body) {
     const card = el("article", { class: "failure-card", "data-kind": c.kind || "" });
+    // 13 Dec 2026: a card that shows no engine's error (how words are counted, a moment that is hard
+    // to settle, a person's slip) is not red: red is kept for "an engine got this wrong".
+    if (c.tone) card.dataset.tone = c.tone;
     card.append(kindLine(c), el("h3", {}, c.title));
     const player = Listen.create(card, { clip: c.clip || null, views: c.views, view: c.view });
     const parts = body(player) || {};

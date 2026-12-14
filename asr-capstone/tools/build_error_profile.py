@@ -45,7 +45,7 @@ ABOUT = {
                "{n} U.S. Supreme Court oral arguments, about {h} hours, from the Court's October Terms of 2010, 2017, 2021 and 2025. "
                "The human transcript is the Court's official record, made by a court reporting firm: careful, "
                "word for word, with “‑‑” where someone breaks off."),
-    "coraal": ("African American English",
+    "coraal": ("African American Language",
                "{n} interviews, about {h} hours, from the Corpus of Regional African American Language (University "
                "of Oregon): speakers in Washington DC, Atlanta, Detroit, Rochester, New York's Lower East Side, "
                "Princeville (NC) and Valdosta (GA), recorded between 1966 and 2019. The transcript keeps each "

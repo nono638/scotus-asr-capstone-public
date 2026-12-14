@@ -48,6 +48,61 @@ settings taken on trust cost a run each.
 
 ## Recent entries, newest first
 
+### 13 December 2026, 23:40: the preview is approved and live
+
+Noah: "I approve of the website fixes. Publish it and deploy it to public." Branch `site-preview-13dec` was
+merged into `main` and `rebuild.py --deploy` published it: all five steps done, 0 failed in the check of the
+live site from outside. The two entries below describe what went live; their "NOT published" was true when
+written and is not now. The warning against `rebuild.py --deploy` no longer applies. The public GitHub
+repository was brought up to date afterwards with the `publish-public` skill. Still not done: wide tables on
+a phone have no swipe hint, and nobody has listened to the new home-page pairing on the page.
+
+### 13 December 2026, late night: the preview's home page leads with an engine's error, NOT published
+
+Noah looked at the preview (entry below) and said the "Article I" card is "of interest, but not worthy of the
+first card of the homepage". Still on branch `site-preview-13dec`, still not deployed: do not run
+`rebuild.py --deploy` from this branch until he approves.
+
+- The first card under the headline is now CORAAL's "forty-five" / "five" (an ambulance's forty-five minutes
+  to a shooting; Parakeet; he rated it 5 by ear). Claude's pick, waiting for his yes. "Article I" stays on the
+  normalization and accuracy-bar finding pages.
+- The line over the pair reads "Two real examples:". The caption under it was rewritten for the new pair.
+- Card explanations now say "African American Language" (three CORAAL cards). Stored answers are untouched.
+- Rebuilt twice with `rebuild.py --from site` (22:18 and 22:26): all four steps done both times, "Not published".
+  Nobody has listened to the new pairing on the page.
+- Detail: `site-decisions.md`, "13 Dec, late night".
+
+### 13 December 2026, night: eight site changes built as a preview, NOT published
+
+Noah asked for improvements to the website, was shown eight, and said: "Fix all of these, but do it as a preview
+that I can approve of before it goes live."
+
+- **Where the preview is.** Branch `site-preview-13dec` (not `main`), and the built pages in `site/` and
+  `public/` on the 5090 laptop. To look: `python asr-capstone/tools/preview_site.py`, then
+  http://127.0.0.1:8794/. The live site still has none of it.
+- **Do not run `rebuild.py --deploy` from this branch until Noah approves.** `public/` on this laptop now holds
+  the preview, and a deploy uploads that folder. If he approves: merge the branch into `main`, then
+  `python asr-capstone/tools/rebuild.py --deploy`. If he wants it gone: `git checkout main`, then
+  `python asr-capstone/tools/rebuild.py --from site` to put the live pages back in `site/` and `public/`.
+- **The eight changes** (all Claude's proposals; each is in `site-decisions.md` under 13 Dec, night, with where
+  its code is): charts drawn to a phone's width; "African American Language" in four more places; navy, not
+  red, for cards that show no engine error; no stray red circle on the "Article I" card; the two cards straight
+  under the home page's opening paragraph; that paragraph shortened, its range and method behind the
+  underlined words; the findings list in five groups with an example to play; two cards of each kind to begin
+  with on the data-set pages.
+- **Measured on the preview against the live site, in Edge at 390 pixels wide:** the home page's first play
+  button is 837 pixels down (about 1,500 live), and 713 on a laptop (about 1,135 live). The Supreme Court page
+  is 18,511 pixels long (25,499 live). Of the 39 charts, 38 fit the width and one (CORAAL by place, seven
+  places) says to swipe sideways; live, all 39 were 760 pixels wide.
+- **Checks changed to match:** `check_page.py` now expects two cards of each kind on a data-set page (it
+  expected four) and the findings' titles as `h3` (they are under group headings now).
+- **Not done, and why.** Wide tables on the audio, severity and data pages still scroll sideways on a phone
+  with no hint. Text above the cards on the data-set pages still keeps to a reading-width column, so the right
+  of a laptop screen is empty there; widening it would make the lines too long to read. Nobody has listened to
+  anything new: the examples the findings list plays are clips already on the site.
+- This file's oldest entry (11 December, "four follow-ups to the overnight jobs") moved, unchanged, to the top
+  of `WHERE-I-LEFT-OFF-archive.md`.
+
 ### 13 December 2026, evening: the "I'd heard" card replaced by "Article I"
 
 Noah, 13 Dec: "I recall seeing a card that showed its headline error as replacing I had with I'd or perhaps vice
@@ -316,184 +371,6 @@ Noah ran `/code-review xhigh` on the 23 unpushed commits and said "Do all". Not 
 - **Not changed on purpose:** `hypothesis-tests.md`'s first-run results (dated record, with the
   re-run note beneath), report 1 inside `overnight-audit.md` (first run, with what moved listed at
   its start), and the audit's corrections copy of the internal record.
-
-### 11 December 2026: four follow-ups to the overnight jobs
-
-Noah asked whether the overnight jobs mean any finding needs a second look, then said "do all four
-now". Results and suggested wording are in `findings/followup-11dec/README.md`; the code is
-`tools/followup_11dec.py`. Nothing existing was edited, `paper.md` included.
-
-- **Whisper on the Supreme Court:** still lowest per hour of audio (1.5 serious an hour against 3.2
-  to 4.8), so the result is not made by the scoring rule. It does come from the sample weights: the
-  judge rated about as many sampled sentences serious for Whisper as for Qwen3. Not traced.
-- **Earnings-22:** the gap stays against the clean reference on the ten calls that have one (four
-  engines 1.6 times the Court against the verbatim reference, 1.8 against the clean). Whisper alone
-  nearly closes it (1.2). The two human transcripts differ by 10.1%.
-- **Hypothesis 8** compares with Qwen3 alone, which leads under every rule, so it is not touched.
-- **Wording for Noah to paste:** the judge's standard in the abstract and two other places, and
-  "50% under the NCRA rule" beside the 78%.
-
-**Newest (11 December 2026, morning): a second overnight job, six parts. Part F waits on Noah.**
-
-- Noah asked for six parts, A to F; subagents did them and nothing existing was edited. The summary (what
-  holds, what changes, what to cut, what Noah needs to do) opens `final-paper/overnight-2.md`; reports,
-  tables and the local page are in `findings/overnight-2/`, scripts are `tools/overnight2_*.py`.
-- A: the gap between data sets holds after controlling for measured audio quality (raw 2.2 to 2.7 times
-  the Supreme Court's error rate; 1.7 to 2.0 with quality and turn-taking held equal). It is gone below
-  about 15 dB of SNR. Never say audio quality causes or explains it. C: the leaders in Table 2 hold with
-  each scoring rule switched off; Parakeet is ahead of Whisper on the Court only because contractions are
-  expanded. C also corrects last night's audit, item 8: without the "hm" rule Nemotron is 12.76 on CORAAL
-  and still first, not "about 13.3, third"; fillers spare Parakeet and Nemotron 0.9 points, not 2.
-  D: under the NCRA rule every engine is 0.6 to 2.0 points worse and the leaders are the same
-  (`notebooks/overnight2-normalizers.ipynb`). E: Noah's serious share weighted back is 14.8% (6.6% to
-  24.9%) against Sonnet's 1.5% on the same 96; one rater, added afterwards, always give the range.
-- **Open: part F (other raters) was not done.** The site's ratings are only in the online database. Noah
-  downloads `answers-all-<date>.csv` from the admin page, then runs `tools\overnight2_raters.py site`.
-- **Open: the random cards (B).** 300 cards are on a local page
-  (`findings/overnight-2/random-cards/index.html`), banded by the severity model's score, not interest.
-  Noah decides: publish or not, sentence or spot, where ratings are stored, who rates, licences, the bands.
-- **Open:** whether the 12 Earnings-22 text excerpts in `D-real-pairs.csv` and the notebook may go
-  public; whether to fix the small scoring faults part C lists.
-
-**Newest (10 December 2026, 23:30): an overnight audit of the paper's figures. Read it before submitting.**
-
-- Noah asked for an audit only, in ten items. Seven subagents recomputed the figures; almost every number
-  matches its file. The summary (what holds, what changes, what to cut) opens
-  `final-paper/overnight-audit.md`; reports, tables and scripts are in `findings/overnight-audit/` and
-  `tools/audit_overnight_*.py`. Main changes for `paper.md`: "about 1 million errors" is sentences with an
-  error (word errors are 2.1 million); "every test was planned" is not so; "barely predicts" is a
-  short-sentence effect; "none of the 24 pairs separates" is overtaken; Table 2's Nemotron row is from
-  before the repair. Nothing in the paper, site, results or technical records was edited.
-- 69 corrections to the technical record are applied only in `technical-record-internal-audit-copy.md`
-  (git-ignored, like the original). **Open: Noah decides which go into the two real records.**
-
-**Newest (10 December 2026, 19:00): hypothesis 15 is run. All twelve predictions confirmed.**
-
-- The labelling of October Terms 2016 and 2018 finished at 18:41 (135 of 135, no failures) and
-  `heldout_test.py` ran unchanged. Overlap only 7.20x (original 8.03x), overlap and a speaker change
-  7.13x (7.85x), speaker change only 3.76x (3.97x), noise adjusted 1.65x (1.65x); the eight others
-  hold too. The overlap ratios are a little smaller than the originals; fast speech and "poor quality"
-  only just clear 1. Detail: `findings/audio-conditions/heldout/README.md`. The steps listed in the
-  14:40 entry below are done. The site's audio page shows this in the preview only.
-
-**Newest (10 December 2026, 17:20): the judged severity sample is five times larger.**
-
-- Noah: 3,008 "sounds small"; "do 1,000 for all four data sets"; "send it via batch API". A second draw
-  of 12,885 error sentences (`tools/severity.py sample-more`, plan in hypothesis-tests.md before any
-  answer) was judged by Sonnet ($38.61). Both draws: serious share 1.90% (1.65 to 2.16), inside the first
-  draw's range as predicted; Whisper's share on the Supreme Court is below the other engines'. Detail:
-  `findings/severity/README.md`, "The larger sample". **The site's severity page moved to both draws on
-  11 Dec (entry at the top).**
-
-**Newest (10 December 2026, 15:45): an audio page on the site, in the preview only.**
-
-- Noah said "yes" to putting the audio findings on the site. `site/audio.html` (`tools/audio_page.py`,
-  `tools/site_page/audio.html`) is built and passes the checks; **not published, waiting for Noah to read it**
-  (`site-decisions.md`, 10 Dec, including how it sits with "cross-talk is not interesting"). Its held-out
-  section fills in by itself after hypothesis 15 is run and the site rebuilt.
-
-**Newest (10 December 2026, 14:40): the card is labelling two held-out terms, for hypothesis 15.**
-
-- Noah: "is there gpu work to do? If so, do it." The speech-to-text queue was empty. The card now
-  labels the audio of October Terms 2016 and 2018 (135 arguments, four engines already run), so the
-  post hoc audio findings can be tested on recordings they were not found on. Plan and predictions:
-  `hypothesis-tests.md`, "Hypothesis 15" (4d694ce, before any count); test script
-  `tools/audio_conditions/heldout_test.py` (fd9bfa6). Output:
-  `D:/scotus-corpus/experiments/audio-conditions/heldout/` (status in `supervise/status.txt`).
-- **When `supervise/supervise.done` exists**, with `AUDIO_CONDITIONS_SET=heldout` and
-  `AUDIO_CONDITIONS_DIR` set to that folder: `events.py --collect` and `quality.py --collect`
-  (tagging environment), `master_tables.py --words` (project .venv) and `--join` (tables
-  environment), then `heldout_test.py`. Results go in `findings/audio-conditions/heldout/`, then
-  into hypothesis-tests.md, the README and both technical records.
-
-**Newest first (10 December 2026, evening): nine follow-ups on the audio data; two technical records.**
-
-- Noah: "do each of those analyses", and two technical records. `technical-record.md` is now the
-  public one (cleaned by a sub-agent: no first name, spending, draft emails, machine paths or
-  sign-in details; AI-use line; dated snapshot), in git and in the map. `technical-record-internal.md`
-  is the blunt copy, git-ignored. Both have the audio results (5.12, 6.9, 6.10). The sub-agent left
-  ten small choices for Noah (its list is in the session; e.g. the sentence that the study had no
-  human-subjects review stays because the site says it; `WHERE-I-LEFT-OFF.md` is still cited).
-- `tools/audio_conditions/condition_followups.py`, results in `findings/audio-conditions/README.md`:
-  serious errors are NOT concentrated in bad audio (about 2% of error sentences are serious in clean
-  audio and in overlap alike; 55% of serious errors are in clean audio); clean audio is 74-91% of
-  words and the best engine still has 3.1% errors there on the Supreme Court; overlap and speaker
-  changes carry 26% of Supreme Court errors from 6% of words; engines do not add many words in
-  silence (Parakeet's bursts in long silences are the exception); error rate rises steadily with
-  the overlap score and with falling SNR; Whisper degrades least in overlap; speakers differ by a
-  factor of 2-3; EdAcc East and Southeast Asian first languages 1.42x; the syllable counter is
-  only moderately right (Spearman 0.38-0.50); "uncertain language" is the language model failing
-  on accented English (top guess Welsh).
-- **Noah to do:** the 60 overlap clips (`full/overlap-listening/listen.html`) and 50 label clips
-  (`full/label-listening/listen.html`), both on D:; read the public record before it goes to the
-  public repo. Not pushed.
-- Later the same day: `notebooks/audio-conditions.ipynb` (Noah: a claim "should be shown in code ...
-  a standalone self explanatory jupyter notebook") refits the model from
-  `findings/audio-conditions/model-cells.csv.gz` and matches the saved results. The listening page
-  had a bug (lines in clock order scrambled the reference in 18 of 60 clips; fixed), now names the
-  drawn word in its answers and lights words as the clip plays. Noah judged 17 clips: engine wrong 6,
-  reference wrong 3, both 2, other 1, cannot tell 5; stopping there is fine.
-
-**(10 December 2026, later): all the conditions in one model, and a listening sample.**
-
-- Noah asked for a clustered test of all conditions together, "controlling for everything else,
-  overlap gives an error rate of ...", the same for accent, and a listening sample of overlap errors.
-- `tools/audio_conditions/condition_model.py` (tables environment, now with statsmodels): a Poisson
-  regression of errors per reference token, every condition in at once, with engine and the
-  speaker's group; standard errors clustered by recording; adjusted error rates by switching a
-  condition on and off in the fitted model, with intervals from resampling whole recordings.
-  Results in `findings/audio-conditions/adjusted.csv`; the README section has the tables.
-- Headlines (four engines, other things held fixed): Supreme Court overlap 31% errors vs 3.9% for
-  one speaker with no change (7.9x; raw 9.6x); 2.6x on CORAAL, 3.0x on EdAcc. A speaker change alone:
-  4.0x Supreme Court, about 2x elsewhere. Low SNR 1.3x to 2.0x. Fast speech: nothing.
-  A within-recording version agrees. Overlap and speaker change do not multiply, so they are one
-  four-way term.
-- Speakers: Earnings-22 calls from the Asian group 16.3% vs 7.9% for English-region calls (2.1x),
-  Other Romance and Spanish/Portuguese about 1.6x, Germanic no different. EdAcc: first language
-  other than English 12.1% vs 11.5%, no detectable difference (0.87 to 1.27). CORAAL has no accent
-  comparison inside it.
-- `tools/audio_conditions/overlap_listening.py`: overlap errors are mostly deleted words (Supreme
-  Court 28 of 38 points), few insertions, so mostly not a reference that left crosstalk out.
-  **Noah to do:** open `D:/scotus-corpus/experiments/audio-conditions/full/overlap-listening/listen.html`,
-  judge the 60 clips, download the answers; then `--score FILE`.
-- Not pushed.
-
-**(10 December 2026, morning): audio-condition full run finished; master tables built.**
-
-- The overnight run finished at 04:20: all seven families, all 730 recordings, no failures, every
-  collect step run by the supervisor. Counts are in `findings/audio-conditions/README.md`.
-- Noah: "Make the master tables now." `tools/audio_conditions/master_tables.py` writes, on D: (not
-  git), `full/master/words.parquet` (25.8 M rows: each engine's tokens, C/S/D/I, timed, with
-  speaker) and `seconds.parquet` (2.26 M seconds x 217 columns: engine error counts, audio values,
-  label coverage). Every recording passes the check that its rows equal the alignment's totals.
-  The join runs in a new `D:/audio-labels-env/venvs/tables` (pandas + pyarrow), not the project .venv.
-- First look (`findings/audio-conditions/first-look.csv`, descriptive, untested): overlap goes with
-  ~3x the error rate in every data set (Supreme Court 38.3% vs 4.5%); speaker changes and low SNR
-  next; fast speech hardly matters. Caveat: some overlap "errors" may be gaps in the reference.
-- Fixed: noise's collect read stale voice parts, so no reverberant span was flagged narrowband
-  (now 236). Not yet looked at: 41,153 "uncertain language" spans.
-- Next: a test that treats recordings as clusters, with the conditions together; listening to
-  some overlap errors to see whose they are. Nothing pushed.
-
-**9 December 2026, evening: audio-condition labels, full run under way.**
-
-- Noah approved the full run (processor work, then the card once the Qwen judge was done), asked
-  for a best-practice check (done, commit b2849e1), and asked that pyannote's continuous scores be
-  saved too. Outputs on `D:/scotus-corpus/experiments/audio-conditions/full/`, not in git.
-- Finished: speech and pauses (730 recordings, 626.7 h); Silero's 32 ms probabilities
-  (`prepare.py --full-probs`, checked against the per-second file); sound events and voice/pitch,
-  both collected. Running at 16:45: pyannote scores (`speakers.py --full-scores`, ~18:45), DNSMOS,
-  SQUIM, language (~midnight), noise (tonight or tomorrow), speakers (90 of 730; Thursday or later).
-- Results so far and the caveats (suspicious "vehicle"/"music" in Supreme Court audio and
-  "sine wave"/"busy signal" in CORAAL; Earnings-22 narrowband has no clean cut; damaged MP3 frames in
-  at least 10 Earnings-22 calls) are in the folder's README. Voice must be collected again once
-  speakers finishes.
-- Overnight (from 16:50): `tools/audio_conditions/supervise.py` runs detached, restarts dead workers
-  and collects each family when it finishes; speakers, noise and language each have a second worker
-  from the end of the list (`--reverse`). Morning: read `full/supervise/status.txt` and
-  `supervise.log` on D:.
-- Next: check the collects; then the per-second master table joining the labels to the engines'
-  word alignments. Nothing pushed.
 
 ## Open work, roughly in order of value
 

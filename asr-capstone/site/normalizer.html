@@ -304,6 +304,10 @@ table.sortable tr.best td { font-weight: 600; }
 .fig-scroll { overflow-x: auto; border-radius: 8px; background: #fff; }
 .fig-scroll svg { display: block; width: 100%; min-width: 760px; height: auto; font-family: var(--font-ui); }
 .fig-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* A chart drawn to a phone's width (plot.js, 13 Dec 2026): what its left-hand scale measures, and a line
+   over the few charts that still have to scroll sideways. */
+.fig-sideways { font-size: 13.5px; color: var(--muted); margin: 10px 0 0; }
+.fig-sideways[hidden] { display: none; }
 .fig-mark, .fig-text { transition: opacity .2s; }
 .fig-off { opacity: .1; pointer-events: none; }
 .fig-chart [data-tip] { cursor: default; }
@@ -325,6 +329,8 @@ table.sortable tr.best td { font-weight: 600; }
 .plot .plot-median { stroke: var(--ink); stroke-width: 2.4; }
 .plot .plot-tick, .plot .plot-axis, .plot .plot-note { fill: var(--muted); font-size: 12.5px; }
 .plot .plot-cat { fill: var(--ink); font-size: 13.5px; }
+/* A row's name written over the row on a narrow chart: a halo, so a marked line behind it does not run through the letters. */
+.plot .plot-cat.over { paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round; }
 .plot .plot-cat.small { font-size: 12.5px; fill: var(--muted); }
 .plot .plot-facet { fill: var(--ink); font-size: 15px; font-weight: 700; }
 .plot .plot-value { fill: var(--ink); font-size: 12.5px; font-variant-numeric: tabular-nums; pointer-events: none;
@@ -429,6 +435,8 @@ details.more p { margin: 6px 0 0; line-height: 1.55; }
 .failure-card[data-kind="invented"] { --kind: var(--e-invented); }
 .failure-card[data-kind="edits"] { --kind: var(--e-edits); }
 .failure-card[data-kind="skips"] { --kind: var(--e-skips); }
+/* No engine's error here (cards.js, c.tone; 13 Dec 2026): the reference's navy, not the errors' red. */
+.failure-card[data-tone="neutral"] { --kind: var(--record); }
 .failure-card .card-kind { font-size: 15px; font-weight: 700; color: var(--kind); margin: 0; }
 /* "Error type: negation error": the type holds its definition (cards.js, kindLine). */
 .failure-card .card-kind button.stat { white-space: nowrap; }
@@ -1565,7 +1573,9 @@ function normalizedToggle() {
 }
 
 // A grid of failure cards, the first `shown` visible and a button for the rest.
-function cardGrid(root, cards, shown = 4) {
+// 13 Dec 2026: two to begin with (it was four). With four of each kind the Supreme Court page was
+// about thirty phone screens long; two is one row on a laptop.
+function cardGrid(root, cards, shown = 2) {
   const grid = el("div", { class: "cards" });
   root.append(grid);
   const draw = c => Cards.failure(grid, { ...c, hear: hearLink(c) });

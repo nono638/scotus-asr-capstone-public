@@ -329,6 +329,43 @@ def build(findings: dict, pages: dict) -> tuple[list[dict], dict]:
                  "points": points}
 
 
+#: The list on findings.html, in groups (13 Dec 2026: it was one column of a dozen titles and paragraphs,
+#: with nothing to hear). The first two groups are the two halves of the home page's headline. A finding
+#: in no group stops the build, so a new one can't go missing from the list.
+GROUPS = [
+    ("Which errors matter", ["opposite", "severity", "tidying"]),
+    ("How errors are counted", ["normalization", "accuracy-bar"]),
+    ("How far the human transcript can be trusted", ["human-errors", "disagreement"]),
+    ("Which engine, on which speech", ["best-engine", "speech-types", "audio", "cross-check"]),
+    ("Against other studies", ["other-studies"]),
+]
+
+
+def hear(page: dict, used: set) -> dict | None:
+    """The first clip a finding's page opens with, at its shorter length: the example its line in the list plays.
+    Not a clip an earlier finding in the list already plays, while the page has another."""
+    cards = [c for c in page.get("cards", []) if c.get("clip")]
+    for c in [c for c in cards if c["clip"] not in used] or cards:
+        view = next((v for v in c.get("views", []) if v["key"] == c.get("view", "short")), None)
+        if view:
+            used.add(c["clip"])
+            return {"clip": c["clip"], "from": view["from"], "to": view["to"], "seconds": view["label"], "title": c["title"]}
+    return None
+
+
+def listed(stated: list[dict], others: dict[str, dict]) -> dict:
+    """findings.html's statements in the order of GROUPS, each with its group and its example to play.
+    `others` are the findings with pages of their own kind (severity, audio), by the name GROUPS uses."""
+    pages = {p["slug"]: p for p in stated}
+    by = {s: {k: p[k] for k in ("title", "short", "file")} for s, p in pages.items()} | others
+    placed = [s for _, slugs in GROUPS for s in slugs]
+    if sorted(placed) != sorted(by):
+        raise SystemExit(f"finding_pages: GROUPS and the findings differ: {sorted(set(placed) ^ set(by))}. Put each finding in one group.")
+    used: set = set()
+    return {"groups": [t for t, _ in GROUPS],
+            "statements": [by[s] | {"group": t, "hear": hear(pages[s], used) if s in pages else None} for t, slugs in GROUPS for s in slugs]}
+
+
 #: Where an old link to one finding on findings.html now leads.
 def moved(pages: list[dict]) -> dict[str, str]:
     out = {f: p["file"] for p in pages for f in p.get("findings", [])}

@@ -1,6 +1,7 @@
 {
  "unpaid-leave": {
   "kind": "example",
+  "tone": "neutral",
   "kindLabel": "Hard to settle",
   "title": "The court reporter wrote “unpaid leave”; Nemotron wrote “paid leave”",
   "where": "Bullcoming v New Mexico, No. 09-10876, 2010 term, 26:21 into the recording",
@@ -3565,6 +3566,7 @@
  },
  "in-cite": {
   "kind": "example",
+  "tone": "neutral",
   "kindLabel": "Hard to settle",
   "title": "The court reporter wrote “in cite”; all four engines wrote “insight”",
   "where": "Microsoft Corp v i4i Ltd Partnership, No. 10-290, 2010 term, 31:15 into the recording",
@@ -5433,6 +5435,7 @@
  },
  "have-disputed": {
   "kind": "example",
+  "tone": "neutral",
   "kindLabel": "Hard to settle",
   "title": "The court reporter wrote “we have disputed that”; Whisper and Qwen3 wrote “we haven't”",
   "where": "Mullin Sec of Homeland Security v Doe, No. 25-1083, 2025 term, 20:40 into the recording",
@@ -8271,6 +8274,7 @@
  },
  "turkeys": {
   "kind": "example",
+  "tone": "neutral",
   "kindLabel": "Hard to settle",
   "title": "The research assistant wrote “turkeys”; Qwen3 wrote “chickens”",
   "where": "Detroit interview DTA_se1_ag4_f_01_1, 21:07 into the recording",
@@ -11144,6 +11148,7 @@
  },
  "done-changed": {
   "kind": "example",
+  "tone": "",
   "kindLabel": "non-verbatim transcription",
   "kindTip": "The engine tidies the speech instead of writing it word for word: a restart written once, a filler left out, or the grammar of African American Language rewritten as standard English.",
   "title": "The research assistant wrote “done changed”; Whisper and Qwen3 wrote “doesn't change”",
@@ -14467,6 +14472,7 @@
  },
  "gonna": {
   "kind": "example",
+  "tone": "neutral",
   "kindLabel": "Counted as the same",
   "title": "The research assistant wrote “gonna”; Whisper wrote “going to”",
   "where": "Washington DC interview DCB_se2_ag4_m_01_1, 7:34 into the recording",
@@ -17670,6 +17676,7 @@
  },
  "article-one": {
   "kind": "example",
+  "tone": "neutral",
   "kindLabel": "Counted as an error by OpenAI's rule",
   "title": "The court reporter wrote “Article I”; the engines wrote “Article One” or “Article 1”",
   "where": "Torres v Texas Dept of Public Safety, No. 20-603, 2021 term, 12:17 into the recording",
@@ -20248,6 +20255,7 @@
  },
  "grand-injuries": {
   "kind": "example",
+  "tone": "neutral",
   "kindLabel": "A slip by a person",
   "title": "The court reporter wrote “grand injuries”; the speaker said “grand juries”",
   "where": "City of Hays v Vogt, No. 16-1495, 2017 term, 37:26 into the recording",

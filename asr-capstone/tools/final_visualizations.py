@@ -48,7 +48,7 @@ ENGINE_COLOUR = {"Qwen3": "#257de0", "Nemotron": "#f2a600", "Parakeet": "#00b894
 SETS = ["scotus", "coraal", "earnings22", "edacc"]
 SET_NAME = {"scotus": "Supreme Court", "coraal": "CORAAL", "earnings22": "Earnings-22", "edacc": "EdAcc"}
 SET_COLOUR = {"scotus": "#2b2b2b", "coraal": "#008a17", "earnings22": "#6a4ce2", "edacc": "#ee7fac"}
-SET_KIND = {"scotus": "oral arguments", "coraal": "interviews, African American English",
+SET_KIND = {"scotus": "oral arguments", "coraal": "interviews, African American Language",
             "earnings22": "company earnings calls", "edacc": "video calls, many accents"}
 
 INK, INK2, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
@@ -1167,9 +1167,9 @@ def c32_aae():
     a = a[a.cut == "all places"].set_index("engine")
     hi, lo = a.standardised_pct.idxmax(), a.standardised_pct.idxmin()
     fig, ax = frame(
-        f"Engines quietly rewrite African American English grammar into standard English: {hi} in {a.standardised_pct[hi]:.0f}% "
+        f"Engines quietly rewrite African American Language grammar into standard English: {hi} in {a.standardised_pct[hi]:.0f}% "
         f"of places, {lo} in {a.standardised_pct[lo]:.0f}%",
-        "CORAAL. Of places where the speaker used a grammatical feature of African American English (such as \"he working\" or \"ain't\"), "
+        "CORAAL. Of places where the speaker used a grammatical feature of African American Language (such as \"he working\" or \"ain't\"), "
         "the share where the engine wrote the standard English form instead. Bars are 95% ranges.",
         f"Counted: {int(a.places.iloc[0]):,} places from {int(a.speakers.iloc[0])} speakers, found and sorted by a Python rule from the human transcript and each engine's words "
         "(kept, standardised, or other); no judge and nobody listened. A rewrite like this changes how a person is recorded as speaking, usually not the facts. "
@@ -1199,7 +1199,7 @@ def c33_coraal_parts():
     fig, ax = frame(
         f"Inside one data set the place and the recording matter more than the engine: CORAAL runs from about {mean.iloc[0]:.0f}% wrong "
         f"in {CORAAL_PART[mean.index[0]].split(',')[0]} to {mean.iloc[-1]:.0f}% in {CORAAL_PART[mean.index[-1]].split(',')[0]}",
-        "Word error rate (WER) of each engine on each part of CORAAL, a collection of interviews with speakers of African American English "
+        "Word error rate (WER) of each engine on each part of CORAAL, a collection of interviews with speakers of African American Language "
         "recorded in eight places and periods.",
         "Counted: word errors by the Python scoring rule (benchmark rule), every interview. The parts differ in much more than place: some are 1968 tape recordings and some "
         "modern digital ones, and interviewers, rooms and topics differ. So this is not a ranking of cities or of how people there speak. Described after the fact; no test.",
