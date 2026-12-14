@@ -48,6 +48,52 @@ settings taken on trust cost a run each.
 
 ## Recent entries, newest first
 
+### 14 December 2026, evening: "Reversals of meaning", fresh charts and a first deck
+
+- **The card section is "Reversals of meaning"**, not "Negation errors" (Noah's decision; `site-decisions.md`).
+- **Charts drawn again:** the 36 long charts and the 36 slide charts, from the same result files. Slide chart
+  09 now says "differ from the record", not "wrong".
+- **Data-set pages show their size at the top** (Noah): the strip of recordings, hours and engines moved from
+  under "Overall accuracy" into the header. `site-decisions.md`.
+- **The submitted paper's PDF** in the top folder is git-ignored for now (Noah); it may be published later.
+- **A first deck:** `final-paper/presentation.pptx`, 13 slides, made by `tools/build_slides.py` (new;
+  `python-pptx` added to `requirements.txt`). Chart slides are the slide charts; the cautions are in the
+  speaker's notes. Running the tool again replaces the file, so hand edits should be saved under another name.
+- **Open, for Noah:** read the deck and say what to cut or reorder; put his name on the title slide (left
+  empty because the folder is published); the sentence on `ai.html` about who proposed the hypotheses
+  (his memory and `hypothesis-tests.md` differ; a replacement was offered and not yet answered); the public
+  GitHub repository is three changes behind.
+
+### 14 December 2026, afternoon: seven points checked against the record, fixed and published
+
+Another Claude session checked the built pages against `technical-record.md` and listed seven faults. Noah
+asked for each to be scrutinised and fixed if valid. Verdicts and fixes are in `site-decisions.md` (14 Dec)
+and in both technical records (update log and 7.6).
+
+- **Valid and fixed:** CORAAL's "leads only because" of the "hm" rule (now computed from the 11 Dec
+  rescoring: 12.8% with the rule off, still lowest by 0.08 of a point); the judges' agreement (67% on all
+  3,008, not "three in four"); Qwen "still reading" (four places); overlap words called "wrong".
+- **Partly valid:** who did what ("chose" is now "proposed"); the "Negation errors" rate now says how many
+  reversals the negation rule found (Supreme Court 315 of 386). The column "Negations lost or added, per
+  hour" was already the rule's own count and is unchanged.
+- **Already done:** the home page's hover box named its definition of serious; the 7.5-an-hour figure by
+  level alone was added beside it.
+- **Checks:** `rebuild.py` without `--deploy`, all four steps done; `test_repo_map.py` and
+  `test_smoothing_page.py` pass.
+- **Published** at 16:12 on 14 Dec, 0 failed from outside (Noah: "when it's done, publish it").
+- **Open, for Noah:** confirm the
+  sentence on `ai.html` that he "accepted some of its proposals and turned others down"; the public GitHub
+  repository is two changes behind (the smoothing title and this).
+
+### 14 December 2026: the smoothing page is now "Which engines tidy speech"
+
+Noah asked how well the language-model smoothing page is backed by data. Claude's answer: the counts are
+sound (3,000 pairs judged, all computed), the language model as the cause is weakly backed and the page's own
+results mostly point against it. He agreed to the new title. Claude also reordered the page's opening to
+match, which he has not yet seen. Live at 09:13, 0 failed from outside. Detail: `site-decisions.md`, "14 Dec".
+Open: a listening check of a few dozen judged pairs (no person has checked the smoothing judge), and the
+two headline shares are not like for like (Parakeet's dropped and added words were never sampled).
+
 ### 13 December 2026, 23:40: the preview is approved and live
 
 Noah: "I approve of the website fixes. Publish it and deploy it to public." Branch `site-preview-13dec` was

@@ -231,3 +231,6 @@ asr-capstone/technical-record-internal-audit-copy.md
 asr-capstone/findings/overnight-audit/10-judged-factors.csv
 # The second overnight job (11 Dec 2026): the random cards' data, 2.3 MB; tools/overnight2_random_cards.py build remakes it.
 asr-capstone/findings/overnight-2/random-cards/cards-data.js
+
+# The submitted final paper (14 Dec 2026). Kept out of git for now; Noah may publish it later.
+Noah Collin - ASR capstone - *.pdf

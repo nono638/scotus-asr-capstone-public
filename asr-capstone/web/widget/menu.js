@@ -12,7 +12,7 @@
 const Menu = (() => {
   const GROUPS = [
     { name: "Home", pages: [["Home", "index.html"], ["Transcription basics", "basics.html"]] },
-    { name: "Findings", pages: [["All findings", "findings.html"], ["Overall accuracy", "compare.html"], ["Language-model smoothing", "smoothing.html"], ["How serious the errors are", "severity.html"], ["Where in the audio the errors are", "audio.html"], ["All the charts", "charts.html"]] },
+    { name: "Findings", pages: [["All findings", "findings.html"], ["Overall accuracy", "compare.html"], ["Which engines tidy speech", "smoothing.html"], ["How serious the errors are", "severity.html"], ["Where in the audio the errors are", "audio.html"], ["All the charts", "charts.html"]] },
     { name: "Listen and explore", pages: [["Overview", "explore.html"], ["Supreme Court", "scotus.html"], ["EdAcc", "edacc.html"], ["CORAAL", "coraal.html"],
       ["Earnings-22", "earnings22.html"], ["Whole recordings", "explore.html#recordings", "recordings/"], ["Search every error", "data.html"], ["Rate clips", "rate.html"]] },
     { name: "How it was done", pages: [["Overview", "how.html"], ["The engines", "models.html"], ["The scoring rule", "normalizer.html"],

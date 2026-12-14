@@ -904,7 +904,9 @@ def probe_rows() -> tuple[pd.DataFrame, int]:
 #: headline alone should say what the error does to a reader. The sources are in
 #: literature/error-terms-of-art.md. The keys are also the pages' #anchors.
 SECTIONS = [
-    ("opposite", "Negation errors",
+    # 14 Dec 2026: "Reversals of meaning", not "Negation errors" (Noah: "I'm OK with reversals of meaning.
+    # To me, that's basically synonymous with negation errors"): some of what is counted has no "not" in it.
+    ("opposite", "Reversals of meaning",
      "The engine says the opposite of what the human transcriber heard.",
      "A “not” dropped or added, or “can” for “can't”, {stat:reads-smoothly=often} in a sentence that still reads smoothly. "
      "Ellis and colleagues (2025) call it an error that changes “a positive to a negative, or vice-versa”. A rule finds the candidates, "
@@ -970,7 +972,8 @@ SECTION_TITLE = {k: t for k, t, *_ in SECTIONS}
 ERROR_TYPES = {
     "opposite": ("negation error",
                  "A “not” lost or added, or “can” written for “can't”, so the engine's sentence says the opposite of "
-                 "the human transcript. Ellis and colleagues (2025) call it an error that changes “a positive to a "
+                 "the human transcript. A few of these cards are another word that turns the sentence around, with no "
+                 "“not” involved. Ellis and colleagues (2025) call it an error that changes “a positive to a "
                  "negative, or vice-versa”."),
     "fact": ("semantic error",
              "A substitution that changes the meaning: the engine wrote a different number, or another real word "
@@ -1007,8 +1010,12 @@ def type_fields(key_or_label: str) -> dict:
 #: says who counted or judged it, in the sentence and not only in the box. Rates are written
 #: in whole numbers (site_stats.Stat.in_words); the box has the exact figure.
 OFTEN = {
+    # 14 Dec 2026: the rate is every reversal the judge found, and some were not found by the
+    # negation rule; the line now says how many were.
     "opposite": "How often here: about {stat:opposite-hour-{c}:words} for each engine, as judged from the text by "
-                "Claude Sonnet, an AI model.",
+                "Claude Sonnet, an AI model. That counts every place it says the meaning is reversed: "
+                "{stat:opposite-by-negation-{c}:count} were found by the rule for a lost or added “not”, the rest by the rule "
+                "for a substituted word or number.",
     "fact": "How often here: a serious one about {stat:fact-hour-{c}:words} for each engine, as judged from the text by "
             "Claude Sonnet. Across the four data sets, it said the engine's sentence still read naturally in "
             "{stat:reads-smoothly-changed:count} such changes it was asked about.",
@@ -1059,8 +1066,8 @@ JUDGE_NOTE = [
     "engines agree against it, the human may be the one who slipped, and we have not analysed those cases yet.",
     "On 12 November 2026 every card was fact-checked by AI against each engine's full text around the spot, to "
     "make sure the error is the engine's and not our own cutting, joining or timing of the audio; about a third "
-    "were taken down. A second AI judge, Qwen 3.8, is still reading the cases on the laptop, so its answers are "
-    "not shown yet.",
+    "were taken down. A second AI judge, Qwen 3.8, has read most of the cases but not all, so its answers are "
+    "not used for these cards; its ratings of a random sample are on the severity page.",
     "The counts on this page include every error, weighty or not. Names spelled differently, missing speaker "
     "labels, capitals, punctuation and fillers (“uh”, “um”, “hm”) are left out on purpose.",
 ]
@@ -1118,9 +1125,10 @@ def ensemble_score(case: str | None) -> float:
         t = pd.read_csv(CARD_SCORES, dtype={"cases": str}, keep_default_na=False) if CARD_SCORES.exists() else None
         _ensemble = {} if t is None else {c: float(e) for cs, e in zip(t.cases, t.ensemble) for c in cs.split()}
     return _ensemble.get(case or "", UNSCORED)
-#: Whether the pages show the Qwen judge's answers. Off while its run on full-v1 is
-#: still going (tools/run_qwen_judge.ps1): its file then holds only part of the cases,
-#: and a page would show them as if Qwen had read everything. With this off, judged()
+#: Whether the pages show the Qwen judge's answers. Off while its file holds only part of
+#: full-v1's cases (tools/run_qwen_judge.ps1): a page would show them as if Qwen had read
+#: everything. On 14 Dec 2026 the run is stopped, not going, with about 8,400 cases unread,
+#: and the pages say "has read most of the cases but not all". With this off, judged()
 #: never reads that file, so the cards, the data page and the whole-recording pages
 #: all go by Sonnet alone. Turn it on once Qwen has read every case.
 SHOW_QWEN = False
@@ -2119,7 +2127,9 @@ def front(pages: dict, built: dict, moments: dict | None = None) -> dict:
                 f"[[about {round(sample_hour['sample'])} times in an hour of audio|{sample_hour['sample']:.1f} an hour for each engine, on average "
                 f"over the four data sets; 95% range {sample_hour['lo']:.1f} to {sample_hour['hi']:.1f}. Claude Sonnet, an AI model, read a random "
                 "sample of the sentences where an engine differs from the human transcript and rated each from the text alone. Counted here: "
-                "the ones it called a change or reversal of meaning and rated 3 or 4 out of 4. The severity page has the detail.]], "
+                "the ones it called a change or reversal of meaning and rated 3 or 4 out of 4. Counting every sentence rated 3 or 4, "
+                f"whatever the judge called it, gives {sample_hour['level']:.1f} an hour ({sample_hour['levelLo']:.1f} to {sample_hour['levelHi']:.1f}); "
+                "the project's paper counts that way. The severity page has the detail.]], "
                 "an engine makes an error that changes what the transcript says, by an AI judge's rating.",
         # The diagram's caption: the four kinds of speech shown, the rest folded under "More".
         "caption": "The speech: Supreme Court arguments, friends on video calls in many accents, interviews in "
@@ -2168,7 +2178,7 @@ def compare(pages: dict, built: dict) -> dict:
 
 
 def smoothing(pages: dict, built: dict) -> dict:
-    """Language-model smoothing: rates, the judge's tables and example pairs (tools/smoothing_page.py)."""
+    """Which engines tidy speech (until 14 Dec 2026 "Language-model smoothing"): rates, the judge's tables and example pairs (tools/smoothing_page.py)."""
     import smoothing_page
     return {"built": built["date"], "pages": built["pages"], **smoothing_page.page_data(clips=True)}
 
@@ -2404,7 +2414,7 @@ def main() -> int:
                                                          "queue": queue(), "roadmap": roadmap()},
                                           "About This Project"), encoding="utf-8")
     (SITE / "compare.html").write_text(fill("compare.html", compare(pages, built), "Comparing the data sets"), encoding="utf-8")
-    (SITE / "smoothing.html").write_text(fill("smoothing.html", smoothing(pages, built), "Language-Model Smoothing"), encoding="utf-8")
+    (SITE / "smoothing.html").write_text(fill("smoothing.html", smoothing(pages, built), "Which Engines Tidy Speech"), encoding="utf-8")
     import models_page     # the engines as their makers describe them (findings/models/)
     (SITE / "models.html").write_text(fill("models.html", {"built": built["date"], "pages": built["pages"],
                                                           **models_page.page_data()}, "The Models"), encoding="utf-8")

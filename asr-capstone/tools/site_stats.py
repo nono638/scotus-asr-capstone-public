@@ -315,6 +315,17 @@ def opposite_hour(corpus: str) -> Stat:
                 rows=hit[ROW_COLS])
 
 
+@stat
+def opposite_by_negation(corpus: str) -> Stat:
+    """Of the reversals behind opposite_hour(), how many the negation rule found (14 Dec 2026)."""
+    t = _main_cases(corpus)
+    t = t[(t.kind == "meaning") & (t.s_meaning == "opposite")]
+    hit = t[t.subkind == "negation"]
+    return Stat("", f"of the places on {NAMES[corpus]} where the AI judge says the meaning is reversed, found by the rule for "
+                    f"a lost or added negation; the others were found by the rule for a substituted word or number; {JUDGE}",
+                "judge/answers-claude-sonnet-5-5-full-v1.csv", n=len(hit), of=len(t), rows=t[ROW_COLS])
+
+
 def _rule_hour(corpus: str, kind: str, cols: list[str], what: str, leave_out=(), note: str = "") -> Stat:
     t = pd.read_csv(FINDINGS / "failures" / kind / "counts.csv")
     t = t[(t.corpus == corpus) & t.engine.isin(MAIN) & ~t.engine.isin(leave_out)]

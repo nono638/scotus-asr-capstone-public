@@ -49,7 +49,9 @@ def per_hour() -> dict:
     row = next(r for r in table("judged-per-hour-v2.csv") if r["sample"] == BOTH and r["corpus"] == "all")
     searched = next(r for r in table("judged-per-hour.csv") if r["corpus"] == "all")
     key = "serious, the site's rule, per hour"
+    level = "severity 3 or 4, per hour"   # the other definition: every sentence rated 3 or 4, whatever its label
     return {"sample": float(row[key]), "lo": float(row[key + " lo"]), "hi": float(row[key + " hi"]),
+            "level": float(row[level]), "levelLo": float(row[level + " lo"]), "levelHi": float(row[level + " hi"]),
             "searched": float(searched["searched_for_serious_per_hour"])}
 
 
@@ -79,6 +81,38 @@ def pairs() -> dict:
     return {"total": len(rows), "apart": apart, "chance": round(len(rows) * 0.05)}
 
 
+def judges_agree() -> dict:
+    """How often the two judges give the same level, on every error sentence of the first draw
+    that both rated (14 Dec 2026). The page said "about three sentences in four", which is the
+    figure for the check half of the sample only (findings/severity/README.md); this counts all
+    of them, unweighted, from the judges' own answer files."""
+    import json
+    judge = SEVERITY.parent / "judge"
+
+    def levels(file: str) -> dict:
+        out = {}
+        with open(judge / file, encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f):
+                if r["ask"] == "meaning" and r["valid"] == "True":
+                    try:
+                        out[r["case"]] = int(json.loads(r["answer"])["severity"])   # the latest valid answer
+                    except (ValueError, KeyError, TypeError):
+                        pass
+        return out
+
+    sample = build_error_profile.SAMPLE
+    with open(judge / f"{sample}.csv", encoding="utf-8", newline="") as f:
+        cases = [r["case"] for r in csv.DictReader(f) if r["source"] == "sample"]
+    a, b = levels(f"answers-claude-sonnet-5-5-{sample}.csv"), levels(f"answers-qwen3.8-27b-{sample}.csv")
+    both = [(a[c], b[c]) for c in cases if c in a and c in b]
+    if not both:
+        raise SystemExit("STOP: no sentence of the severity sample has both judges' answers")
+    return {"sentences": len(both), "same": sum(x == y for x, y in both) / len(both),
+            "withinOne": sum(abs(x - y) <= 1 for x, y in both) / len(both),
+            "qwenHigher": sum(y > x for x, y in both), "sonnetHigher": sum(x > y for x, y in both),
+            "seriousSonnet": sum(x >= 3 for x, _ in both), "seriousQwen": sum(y >= 3 for _, y in both)}
+
+
 def page_data(built: dict) -> dict:
     data = build_error_profile.profile_data()
     first = next(r for r in data["profile"] if r["judge"] == "sonnet" and r["corpus"] == "all" and r["engine"] == "all")
@@ -95,7 +129,7 @@ def page_data(built: dict) -> dict:
                          "cellMin": min(r["sentences"] for r in cells), "cellMax": max(r["sentences"] for r in cells),
                          "seriousMin": min(r["serious_sentences_judged"] for r in cells),
                          "seriousMax": max(r["serious_sentences_judged"] for r in cells),
-                         "pairs": pairs()}}
+                         "pairs": pairs(), "agree": judges_agree()}}
 
 
 if __name__ == "__main__":

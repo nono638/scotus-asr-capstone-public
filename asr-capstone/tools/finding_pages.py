@@ -39,7 +39,7 @@ CARDS = {
 MORE = {
     # A negation error is the plainest case of a transcript that says the opposite.
     "opposite": {"sections": ["opposite"],
-                 "intro": "More negation errors, where the engine says the opposite of what the human transcriber heard."},
+                 "intro": "More places where the engine says the opposite of what the human transcriber heard."},
     # Each data set's own lowest-error engine still makes these errors, and it is not the same engine everywhere.
     "best-engine": {"sections": ["opposite", "fact", "invented", "edits"], "best_engine": True},
     # What goes wrong differs with the kind of speech: each data set's top cards, each of a different kind.
@@ -228,7 +228,7 @@ def build(findings: dict, pages: dict) -> tuple[list[dict], dict]:
          "write": ["Tidying sounds helpful, and often it is. It becomes a problem when a transcript is used as a record of what someone said. [Why that matters](basics.html#tidying)"],
          "limits": ["The chart counts one kind of tidying: words said twice and written once. It doesn't say whether each one matters.",
                     "Engines differ in design and in training, and this data can't separate the two."],
-         "how": [["Language-model smoothing, with more to hear", "smoothing.html"], BASICS]},
+         "how": [["Which engines tidy speech, with more to hear", "smoothing.html"], BASICS]},
         {"slug": "normalization", "title": "Normalization choices can change which engine has the lowest word error rate",
          "short": "Before counting errors, a rule rewrites both transcripts so that the same words match. The usual rule reads “gonna” as “going to”, so either is right. "
                   "It reads the Roman numeral in “Article I” as the word “I”, so an engine that writes “Article One” is marked wrong.",

@@ -115,7 +115,7 @@ table.numbers th:nth-child(-n+2), table.numbers td:nth-child(-n+2) { text-align:
     <ul class="cautions">
       <li id="caution-author"></li>
       <li id="caution-cell"></li>
-      <li>On the sentences both judges read, they agree on the level for about three sentences in four, and within one level for nearly all. Qwen calls more of them serious.</li>
+      <li id="caution-agree"></li>
       <li>The judge isn't fully consistent with itself: asked the same question a second time, Sonnet gave a different level for about one sentence in eight, never by more than one step. The ranges don't include that.</li>
       <li>The judge rates a lost one-word answer (“yes”, “no”, “correct”) as harmless almost every time. A court's standard would not: in a record, a lost answer matters.</li>
       <li>The human transcript is the yardstick, so where the engine is right and the human transcript wrong, the engine is still counted as making an error.</li>
@@ -128,7 +128,7 @@ table.numbers th:nth-child(-n+2), table.numbers td:nth-child(-n+2) { text-align:
 
   <section>
     <h2 class="column">How AI was used on this page</h2>
-    <p class="column">The project's author proposed measuring how much each error matters, beyond word error rate, using sentence embeddings and negations. Claude Code, Anthropic's AI coding assistant, chose the definitions, the sample and the checks, wrote the code and drafted this page. The two AI judges, Claude Sonnet 5.5 and Qwen 3.8, rated the sentences. <a href="ai.html">How AI was used</a></p>
+    <p class="column">The project's author proposed measuring how much each error matters, beyond word error rate, using sentence embeddings and negations. Claude Code, Anthropic's AI coding assistant, proposed the design: the definitions, the 0 to 4 scale with its example sentences, the sample and the checks. The author accepted it, rated a set of the sentences too, and decided what is claimed. Claude Code wrote the code and drafted this page. The two AI judges, Claude Sonnet 5.5 and Qwen 3.8, rated the sentences. <a href="ai.html">How AI was used</a></p>
   </section>
 
   <footer><p id="credit" class="source"></p><p id="built" class="source"></p></footer>
@@ -178,6 +178,11 @@ $("#caution-author").append(el("b", {}, "“Serious” here is the AI judge's st
   `The author, a court reporter, rated ${A.sentences} of the same sentences. Weighted back to all error sentences, the author's ratings put ${pct(A.author)} at serious ` +
   `(95% range ${pct(A.lo)} to ${pct(A.hi)}), where the Sonnet judge's ratings of those ${A.sentences} put ${pct(A.judge)} (${pct(A.judgeLo)} to ${pct(A.judgeHi)}). ` +
   `That is one rater, who is also the study's author, on a small set, so the range is wide. `, el("a", { href: "charts.html#chart-22" }, "The chart"));
+// 14 Dec 2026: counted on every sentence both judges rated (severity_page.judges_agree). The page said
+// 3 in 4, the figure for half the sample.
+const G = H.agree;
+$("#caution-agree").textContent = `On the ${n(G.sentences)} sentences both judges read, they give the same level for ${pct(G.same, 0)} ` +
+  `and are within one level of each other for ${pct(G.withinOne, 0)}. Qwen calls more of them serious: ${n(G.seriousQwen)}, where Sonnet calls ${n(G.seriousSonnet)}.`;
 const P = H.pairs;
 const apart = P.apart.map(p => `on ${name[p.corpus] === "Supreme Court" ? "the Supreme Court" : name[p.corpus]}, ${p.low} (${pct(p.lowShare)}) below ${p.high} (${pct(p.highShare)})`);
 $("#caution-cell").textContent = `Each engine has between ${n(H.cellMin)} and ${n(H.cellMax)} rated sentences in each data set, and between ${H.seriousMin} and ${H.seriousMax} of them are serious. ` +

@@ -12,7 +12,7 @@ figures given here; the repository's `findings/` folders are the current source.
 repository's committed files under the author's direction, and updated the same way. The author is
 responsible for the content.
 
-**Last updated: 13 December 2026.**
+**Last updated: 14 December 2026.**
 
 Update log (add a row, and change the date above, whenever this record is edited):
 
@@ -36,6 +36,8 @@ Update log (add a row, and change the date above, whenever this record is edited
 | 12 Dec 2026 | Blind listening sample split by who made the reference transcript: court reporters (the Supreme Court's record) against the others (CORAAL, EdAcc, Earnings-22) (4.4, 6.7, 8.1; `findings/whose-error/tally-by-reference-maker.csv`). "The record" now means only the Supreme Court's transcript where this finding is described; the earlier wording gave all four data sets' 34 as the record's. The answers are unchanged. |
 | 13 Dec 2026 | Hypothesis 16: the combining model with and without 28 audio measurements, tested once on OT2016 and OT2018 together; no gain shown (3.864 against 3.866 errors per 100 words, p = 0.70) (2, 3.3, 5, 6.5, 6.19, Appendix A; `findings/combine-audio/`). |
 | 13 Dec 2026 | A read-through of both copies against the repository's files (five reading agents; every figure they wanted changed was recomputed before it was changed). **Brought up to date:** the site's present state (7 and 8.5: the headline, whose final wording gained the word "transcription" at 19:16 on 12 Dec; the home page; ten finding pages; the audio and charts pages; the data page and the per-second table as a download); hypothesis 16 in Sections 2, 3.1, 4.1, 8.5 and 9; the Qwen judge's answer counts after the 11 Dec re-ask (5.6, 6.6); the severity profile retrained on 12 Dec (5.9; `findings/severity-profile-all/`). **Corrected:** total hours 626.5, not 626.6 (2, 4.1); the OT2017 seven-engine figures in 3.2; the accuracy-bar counts after Nemotron's repair (6.1); which tools changed between hypothesis 15's two runs, and how fast and slow speech are defined (6.11); a check in 6.17 stated the wrong way round; smaller points in 3.1, 4.2, 4.3, 5.5, 5.11, 5.12, 6.2, 6.4, 6.9, 6.16 and 10. **Added:** Section 4.5, every model, algorithm and outside asset by name with what it was used for, and how each kind of figure is computed; 23 files to Appendix A; places to Appendix B. Changes in the text are marked "13 Dec 2026". No result was rerun and no result changed. |
+| 14 Dec 2026 | Site: seven points raised by a check of the built pages against this record, each checked against the files before anything was changed (7.6). **Corrected:** CORAAL's rate line no longer says Nemotron "leads only because" of the "hm" rule; it now gives the rate with the rule off from `findings/overnight-2/C-wer-switches.csv` (12.8%, still lowest, 0.08 of a point ahead of Qwen3), and the best-engine finding's paragraph on the rule is computed from the same file (6.15). The severity page gives the two judges' agreement on all 3,008 sentences both rated (same level 67%, within one 97%; `tools/severity_page.py`), not "about three sentences in four", the check half's figure (6.6). The pages no longer say the Qwen judge "is still reading the cases": it has read 47,611 of full-v1's 55,958 and is not running (5.6). **Reworded:** who did what on the AI, severity and audio pages, to match the paper's AI-use statement; overlap error rates as words that "differ from the human transcript", not words the engines got "wrong" (6.9), on the audio page and in three chart titles. **Added:** under "Negation errors", how many of the judge's reversals the negation rule found (Supreme Court 315 of 386, CORAAL 1,288 of 1,322, EdAcc 204 of 214; new statistic `opposite-by-negation`); in the home page's hover box, the figure by level 3 or 4 alone (7.5 an hour) beside the site's rule (5.0). **Not changed:** the table column "Negations lost or added, per hour", which is the negation rule's own count and not the judge's labels, and the section title "Negation errors". No result was rerun and no result changed. |
+| 14 Dec 2026 | Site: the card section "Negation errors" is now "Reversals of meaning" (7.6). The 36 long charts and 36 slide charts were drawn again from the same files, with overlap error rates worded as words that differ from the record; `tools/build_slides.py` writes the presentation, `final-paper/presentation.pptx`. No result changed. |
 
 ---
 
@@ -2444,7 +2446,7 @@ the built `site/*.html` at the 8 Dec build. [13 Dec 2026 check: the site has bee
   (11 Dec). The two cards side by side are now a contraction an engine expanded and a Supreme Court negation error; the earlier pair
   ("grand injuries" and "It wasn't no albumin") remain on their finding pages. [Updated 13 Dec 2026]
 - **Four data-set pages** (one template): a rate line (e.g. Supreme Court "4.1% (Qwen3) to 5.5%
-  (Whisper)"; CORAAL notes Nemotron "leads only because we count every spelling of 'hm' as a filler";
+  (Whisper)"; CORAAL noted Nemotron "leads only because we count every spelling of 'hm' as a filler" until 14 Dec, and now gives its rate with that rule off, still the lowest (7.6);
   Earnings-22 says Nemotron's lead over Qwen3 "is within chance"); cards in sections Negation errors,
   Semantic errors, Insertions and hallucinations, Deletions (rates only, no cards), Non-verbatim
   transcription; how the cards were found; who wrote the reference; scores in detail. **Earnings-22 has no
@@ -2555,6 +2557,16 @@ page was checked by a separate agent (ten corrections), but no claims file for i
 - Still open: a review note of 20 Nov says the site reads as favouring human transcribers and should be balanced; and the
   CORAAL page still says Nemotron "leads only because we count every spelling of 'hm' as a filler", which 6.15 contradicts
   (with that rule off Nemotron is at 12.76 and still first).
+- **14 Dec 2026, the pages checked against this record.** The "hm" sentence above is corrected in the build of 14 Dec: the CORAAL
+  page now says that with the rule off Nemotron is at 12.8%, "still the lowest but only 0.08 of a point ahead of Qwen3", worked out
+  from `findings/overnight-2/C-wer-switches.csv`. In the same build: the severity page's caution gives the two judges' agreement on
+  all 3,008 sentences (67% the same level, 97% within one); no page says the Qwen judge is "still reading"; the "who did what"
+  notes agree with the paper's AI-use statement (the author chose the questions, data sets and engines and decided what is claimed;
+  Claude proposed the severity sample, scale and examples and the audio page's tools and model); the "Negation errors" sections say
+  how many of the judge's reversals the negation rule found (2,048 of 2,199 over the four data sets); the home page's hover box
+  names both definitions of a serious error (5.0 an hour by the site's rule, 7.5 by level 3 or 4 alone); and overlap error rates
+  are worded as words that differ from the human transcript. The column "Negations lost or added, per hour" was left as it is: it
+  counts the negation rule's finds, as its name says. Later the same day the section "Negation errors" was renamed "Reversals of meaning" on the data-set pages and the home page (the author's decision; the cards' type is still "negation error"), published at 16:47 with no failure in the check from outside. Published at 16:12 on 14 Dec, with no failure in the check from outside.
 
 
 ## 8. Limitations, threats to validity, false positives, and work not done

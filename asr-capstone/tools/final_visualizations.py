@@ -433,7 +433,8 @@ def c09_overlap_rate():
             ("Overlap,\nno speaker change", t.raw_wer_with["overlap only"], t.ref_tokens_with["overlap only"]),
             ("Overlap and a\nspeaker change", t.raw_wer_with["overlap and speaker change"], t.ref_tokens_with["overlap and speaker change"])]
     fig, ax = frame(
-        f"Where two people talk at once, the engines get {t.raw_wer_with['overlap only']:.0f}% of Supreme Court words wrong, "
+        # 14 Dec 2026: "differ from the record", not "wrong": by ear the engine was the one in error in 6 of 12 such clips.
+        f"Where two people talk at once, {t.raw_wer_with['overlap only']:.0f}% of the engines' Supreme Court words differ from the record, "
         f"against {one:.1f}% where one person is speaking",
         "Word error rate (WER) of the four engines together on the Supreme Court, by what is happening in that second of audio.",
         f"Counted: word errors by the Python scoring rule in all {int(t.recordings_with.max())} arguments. Overlap and speaker changes are labelled by a program "
@@ -528,8 +529,8 @@ def c12_overlap_by_engine():
     a = rd("audio-conditions/adjusted.csv")
     a = a[(a.model == "engine") & (a.corpus == "scotus") & (a.term == "turns") & (a.level == "overlap only")].set_index("engine")
     fig, axes = frame(
-        f"Every engine gets at least {a.raw_wer_with.min():.0f}% of the words in overlapping speech wrong; "
-        f"{a.raw_wer_with.idxmax()} gets {a.raw_wer_with.max():.0f}% wrong, and {a.rate_ratio.idxmin()} is set back the least",
+        f"For every engine, at least {a.raw_wer_with.min():.0f}% of the words in overlapping speech differ from the record; "
+        f"for {a.raw_wer_with.idxmax()} it is {a.raw_wer_with.max():.0f}%, and {a.rate_ratio.idxmin()} is set back the least",
         "Supreme Court. Left: word error rate (WER) where one person speaks (pale) and where two people overlap (solid). "
         "Right: how many times higher the error rate is in overlap, other labelled conditions held equal, with 95% ranges.",
         f"Counted: word errors by the Python scoring rule in {int(a.recordings_with.max())} arguments; overlap labelled by a program (pyannote) from the audio. "
@@ -568,7 +569,7 @@ def c13_overlap_by_set():
         "How many times higher the word error rate (WER) is, compared with one speaker in the same data set, other labelled conditions held equal. "
         "Solid: overlapping speech. Hollow: a speaker change with no overlap. Bars are 95% ranges.",
         "Counted: word errors by the Python scoring rule, four engines together, every recording. Overlap and speaker changes are a program's labels (pyannote). "
-        "A count model (Poisson) per data set. Found after looking. A bigger multiple is not more errors in absolute terms: the share of words wrong in overlap is about the same in the three data sets that have enough of it.",
+        "A count model (Poisson) per data set. Found after looking. A bigger multiple is not more errors in absolute terms: the share of words that differ from the reference in overlap is about the same in the three data sets that have enough of it.",
         "findings/audio-conditions/adjusted.csv (model: data set; term: turns)", left=0.2, right=0.9, xlabel_room=0.06)
     for i, c in enumerate(SETS[::-1]):
         d = a[a.corpus == c].set_index("level")

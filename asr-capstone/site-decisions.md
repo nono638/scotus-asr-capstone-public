@@ -1766,6 +1766,55 @@ changed; `findings/audit/claims-2026-11-21-normalizer.csv`). This amends the 21 
     the first sentence under it says which rule.
   - **Where:** `MOMENTS["article-one"]` in `tools/examples.py`; `front()` in `tools/build_site.py`; the
     `normalization` and `accuracy-bar` entries in `tools/finding_pages.py`.
+- **14 Dec. The smoothing page is titled "Which engines tidy speech", not "Language-model smoothing"** (Noah,
+  after asking how well the page is backed by data: "I can agreee with which engines tidy speech"). Claude's
+  reading was that the counts are sound and the language model as the cause is not: Nemotron, with the largest
+  language model, is called tidier least; Qwen3 keeps 70% of Supreme Court restarts and Whisper 5%; the
+  rare-to-common word test came out flat. The title, the menu entry and the link on the tidying finding changed.
+  - **The opening was reordered by Claude to match; Noah agreed to the title only.** It now leads with the
+    7-in-10 share, the Supreme Court's 49% and which engine tidies most and least. The language-model idea
+    moved under "More" as the idea tested, with what the page's results say about it. All figures stay computed.
+  - **Not changed:** the file name `smoothing.html`, the study, the rest of the page. Nothing was listened to
+    (Noah: "I don't think I can get any listening work done now"); the judge's labels are still unchecked by ear.
+  - **Where:** `sentences()` in `tools/smoothing_page.py`; `tools/site_page/smoothing.html`; `web/widget/menu.js`;
+    `tools/finding_pages.py`; `tools/build_site.py`. Live 09:13 on 14 Dec, 0 failed from outside.
+- **14 Dec. Each data-set page says near its top how many recordings and hours were transcribed** (Noah:
+  "each dataset page, along the top somewhere, needs to say how many audio files and how many hours of audio
+  were transcribed"). The page already had the counts (CORAAL: 271 interviews, 161 hours of audio, 4 engines)
+  in a strip under "Overall accuracy", below the cards; the strip now sits in the header, under the opening
+  sentence. Nothing was recounted. *Where:* `tools/site_page/dataset.html` (`#facts`).
+- **14 Dec. The card section "Negation errors" is now "Reversals of meaning"** (Noah: "I'm OK with reversals
+  of meaning. To me, that's basically synonymous with negation errors"). Why: the rate under the heading
+  counts every reversal the judge found, and some have no "not" in them (71 of the Supreme Court's 386). This
+  replaces the heading kept on 17 Nov and 4 Dec. The home page's "More negation errors" is "More reversals of
+  meaning". A card's own top line still reads "Error type: negation error". *Where:* `SECTIONS` in
+  `tools/build_site.py`, `tools/site_page/front.html`, `tools/finding_pages.py`, `tools/site_plots.py`.
+- **14 Dec. Seven points from another Claude session's check of the pages against the technical record**
+  (Noah: "Please scrutinize the following claims, and if they're valid, make the changes"). What Claude found
+  and did; built and checked, then published at 16:12 on 14 Dec, 0 failed from outside (Noah: "when it's done, publish it"):
+  1. *CORAAL's "leads only because" of the "hm" rule:* valid. The rate line and the best-engine finding now
+     compute it from the 11 Dec rescoring (`findings_page.hm_off`, `hm_note`, `hm_detail`); `HM_DECIDES` is gone.
+  2. *Judges "agree for about three sentences in four":* valid, that was half the sample. Now counted on all
+     3,008 (`severity_page.judges_agree`): 67% the same level, 97% within one.
+  3. *Who did what:* partly valid. The pages did not contradict each other outright, but "chose" overstated
+     Claude's part. Now "proposed", with the author accepting and deciding what is claimed. The sentence on
+     `ai.html` that Noah "accepted some of its proposals and turned others down" is in his voice and is
+     Claude's wording: **for Noah to confirm.**
+  4. *Qwen "is still reading the cases":* valid, four places. Qwen has read 47,611 of 55,958 and is not
+     running. The pages say "has read most of the cases but not all"; `SHOW_QWEN` stays off.
+  5. *"Negation" labels:* half valid. The table column "Negations lost or added, per hour" is the negation
+     rule's own count (Noah's split of 17 Nov) and is unchanged. The section "Negation errors" keeps its title
+     (Noah's term of art, 11 Nov and 4 Dec), but its "How often here" rate is every reversal the judge found,
+     so the line now says how many the negation rule found (new statistic `opposite-by-negation`), and the
+     card type's hover text says a few are another word. Claude chose this over renaming the section or
+     dropping the word-rule cases, which would have changed a count.
+  6. *Name the definition of "serious" on the home page:* already named in the hover box since 13 Dec. Added
+     to it: the figure by level 3 or 4 alone, 7.5 an hour, "the project's paper counts that way".
+  7. *Overlap words "wrong":* valid. The audio page's opening, one chart's hover text and three chart titles
+     (`final_visualizations.py`) now say the words "differ from" the transcript. Not changed: "errors" as the
+     general term, and the slide deck's own titles (`slide_visualizations.py`).
+  - *Where:* `tools/findings_page.py`, `tools/severity_page.py`, `tools/site_stats.py`, `tools/build_site.py`,
+    `tools/site_plots.py`, `tools/final_visualizations.py`, `tools/site_page/{severity,audio,ai,front,data}.html`.
 - **13 Dec, 23:40. The preview is approved and published** (Noah: "I approve of the website fixes. Publish it and
   deploy it to public"). The two entries below say "NOT published"; both are live now, the "forty-five" / "five"
   first card included. Branch `site-preview-13dec` was merged into `main`; `rebuild.py --deploy` ran all five

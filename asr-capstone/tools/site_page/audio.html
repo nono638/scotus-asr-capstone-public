@@ -127,7 +127,7 @@ table.numbers.wrap-first td:first-child { white-space: normal; min-width: 220px;
 
   <section>
     <h2 class="column">How AI was used on this page</h2>
-    <p class="column">The project's author asked for labels of the audio's condition and for one model of all the conditions together, and listened to the clips. Claude Code, Anthropic's AI coding assistant, chose the labelling tools and the model, wrote the code and drafted this page. <a href="ai.html">How AI was used</a></p>
+    <p class="column">The project's author asked for labels of the audio's condition and for one model of all the conditions together, and listened to the clips. Claude Code, Anthropic's AI coding assistant, proposed the labelling tools and the model, which the author accepted, and wrote the code and drafted this page. The author decided what is claimed. <a href="ai.html">How AI was used</a></p>
   </section>
 
   <footer><p id="credit" class="source"></p><p id="built" class="source"></p></footer>
@@ -156,7 +156,7 @@ const whole = v => Math.round(v);
 // The sentences, every number from findings/audio-conditions/ (tools/audio_page.py).
 $("#lede").textContent = `Seconds where two people talk at once, or where one speaker hands over to another, hold ${whole(H.words)}% of the spoken words ` +
   `in the four data sets and ${whole(H.errors)}% of the speech engines' errors. In ordinary audio, with one speaker and nothing else going on, ` +
-  `the engines get about ${whole(H.cleanWer)} words in 100 wrong. Where two people talk at once, it is about ${whole(H.overlapWer)} in 100.`;
+  `about ${whole(H.cleanWer)} of the engines' words in 100 differ from the human transcript. Where two people talk at once, about ${whole(H.overlapWer)} in 100 do.`;
 $("#second").textContent = `With everything else held equal, talking at once multiplies the error rate by ${times(H.overlapLow)} to ${times(H.overlapHigh)}, ` +
   `depending on the data set. Background noise matters much less than it first appears, because the noisiest seconds are often the ones where people talk over each other.`;
 $("#noise-sub").textContent = `On the Supreme Court recordings, seconds where the speech is not much louder than the background have ${times(H.noiseRaw)} the error rate of other seconds. ` +

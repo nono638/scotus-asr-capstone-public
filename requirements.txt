@@ -104,3 +104,8 @@ jellyfish
 # ("comity" / "comedy"), for hypothesis 4 (tools/human_value.py, 1 Dec 2026). Pure
 # Python, data only.
 cmudict
+
+# --- slides ---
+# Writes the presentation's PowerPoint file from the slide charts
+# (tools/build_slides.py, 14 Dec 2026). Pure Python.
+python-pptx

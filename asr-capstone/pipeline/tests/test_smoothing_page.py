@@ -1,4 +1,4 @@
-"""The "Language-model smoothing" page: which example pairs the rule picks.
+"""The "Which engines tidy speech" page (once "Language-model smoothing"): which example pairs the rule picks.
 
 tools/smoothing_page.py chooses the examples in code so the page rebuilds the same
 way. These tests give the rule a small table and check what it takes and leaves.

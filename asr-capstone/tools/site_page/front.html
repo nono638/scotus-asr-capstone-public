@@ -155,7 +155,7 @@ h1.long { font-size: clamp(1.9rem, 3.8vw, 2.8rem); max-width: 32ch; }
        title. Headed "More negation errors" (Noah), not "More like the one above": no wording
        that depends on where things sit on the page, so it stays true when sections move. -->
   <section>
-    <h2 class="column">More negation errors</h2>
+    <h2 class="column">More reversals of meaning</h2>
     <p class="column">The top negation error from each of the other data sets with audio: a place where an engine and the human transcript say opposite things.</p>
     <div class="card-folds" id="opposite"></div>
     <details class="more column" id="opposite-more"><summary>How these were picked</summary>
@@ -231,7 +231,7 @@ D.ledeMore.forEach(s => $("#lede-more").append(el("p", {}, s)));
   C.links.forEach(l => links.append(el("a", { href: l.file }, l.text)));
   $("#con-after").append(C.after, links);
 }
-$("#ai-text").textContent = `The speech engines are AI models, run on my own laptop (Nemotron on a rented graphics card). An AI judge, Claude Sonnet, read and labelled all ${D.ai.cases.toLocaleString()} cases the searches list except the breakdowns (restarts written only once are counted, not judged); a second, Qwen 3.8, is still reading them, so its answers are not shown yet. Claude Code, Anthropic's coding assistant, wrote most of the code and this website, ran the analyses and checked the work for bugs (${D.ai.commits.claude} of the project's ${D.ai.commits.total} commits name it as co-author). I chose the questions and the design, checked the results, and decided what is claimed.`;
+$("#ai-text").textContent = `The speech engines are AI models, run on my own laptop (Nemotron on a rented graphics card). An AI judge, Claude Sonnet, read and labelled all ${D.ai.cases.toLocaleString()} cases the searches list except the breakdowns (restarts written only once are counted, not judged); a second, Qwen 3.8, has read most of them but not all, so its answers are shown only on the severity page. Claude Code, Anthropic's coding assistant, wrote most of the code and this website, ran the analyses and checked the work for bugs (${D.ai.commits.claude} of the project's ${D.ai.commits.total} commits name it as co-author). I chose the questions, the data sets and the engines, checked the results, and decided what is claimed.`;
 
 // ---- listen first: the first reversal, in the card every clip on the site uses -------
 const hero = D.opposite.find(c => c.clip);

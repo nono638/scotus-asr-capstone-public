@@ -1440,7 +1440,7 @@ const Cards = (() => {
 const Menu = (() => {
   const GROUPS = [
     { name: "Home", pages: [["Home", "index.html"], ["Transcription basics", "basics.html"]] },
-    { name: "Findings", pages: [["All findings", "findings.html"], ["Overall accuracy", "compare.html"], ["Language-model smoothing", "smoothing.html"], ["How serious the errors are", "severity.html"], ["Where in the audio the errors are", "audio.html"], ["All the charts", "charts.html"]] },
+    { name: "Findings", pages: [["All findings", "findings.html"], ["Overall accuracy", "compare.html"], ["Which engines tidy speech", "smoothing.html"], ["How serious the errors are", "severity.html"], ["Where in the audio the errors are", "audio.html"], ["All the charts", "charts.html"]] },
     { name: "Listen and explore", pages: [["Overview", "explore.html"], ["Supreme Court", "scotus.html"], ["EdAcc", "edacc.html"], ["CORAAL", "coraal.html"],
       ["Earnings-22", "earnings22.html"], ["Whole recordings", "explore.html#recordings", "recordings/"], ["Search every error", "data.html"], ["Rate clips", "rate.html"]] },
     { name: "How it was done", pages: [["Overview", "how.html"], ["The engines", "models.html"], ["The scoring rule", "normalizer.html"],
@@ -1803,7 +1803,7 @@ function scored(root, s) {
 
 </script>
 <script>
-const D = {"built": "2026-12-13", "pages": [{"file": "scotus.html", "name": "Supreme Court", "corpus": "scotus"}, {"file": "edacc.html", "name": "EdAcc", "corpus": "edacc"}, {"file": "coraal.html", "name": "CORAAL", "corpus": "coraal"}, {"file": "earnings22.html", "name": "Earnings-22", "corpus": "earnings22"}], "dataset": {"name": "CORAAL", "file": "coraal.html"}, "credit": "Audio: CORAAL (Kendall & Farrington 2023; ROC: King et al. 2020; PRV: Rowe et al. 2018; DCB: Kendall et al. 2018), CC BY-NC-SA 4.0, clipped. Names and places are bleeped in the original recordings. Every part's authors are listed on the data page.", "retired": {"title": "Whisper substituted “didn't” for “then they”", "first": "2026-11-18", "last": "2026-11-19"}};
+const D = {"built": "2026-12-14", "pages": [{"file": "scotus.html", "name": "Supreme Court", "corpus": "scotus"}, {"file": "edacc.html", "name": "EdAcc", "corpus": "edacc"}, {"file": "coraal.html", "name": "CORAAL", "corpus": "coraal"}, {"file": "earnings22.html", "name": "Earnings-22", "corpus": "earnings22"}], "dataset": {"name": "CORAAL", "file": "coraal.html"}, "credit": "Audio: CORAAL (Kendall & Farrington 2023; ROC: King et al. 2020; PRV: Rowe et al. 2018; DCB: Kendall et al. 2018), CC BY-NC-SA 4.0, clipped. Names and places are bleeped in the original recordings. Every part's authors are listed on the data page.", "retired": {"title": "Whisper substituted “didn't” for “then they”", "first": "2026-11-18", "last": "2026-11-19"}};
 siteNav($("#nav"), D.pages, "");
 // A fresh link each time it is used: one element can sit in only one place.
 const page = () => el("a", { href: D.dataset.file }, `the ${D.dataset.name} page`);

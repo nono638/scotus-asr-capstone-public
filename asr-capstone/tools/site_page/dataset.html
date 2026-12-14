@@ -63,6 +63,8 @@
 /* 3 Dec 2026: the word error rate before the first card, and a short key and the caution about
    the human transcript before it too (they were 10 and 8 thousand pixels down). */
 .ds .rate-line { font-size: 16px; color: var(--muted); max-width: 60rem; margin-top: 8px; }
+.ds header .facts { margin-top: 20px; }
+.ds header .facts + .rate-line { margin-top: 18px; }
 .ds #wrong-intro { margin-top: 14px; }
 .key-line { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 6px 18px; max-width: 60rem; font-size: 14px; color: var(--muted); }
 .key-line li { display: inline-flex; align-items: baseline; gap: 8px; }
@@ -94,6 +96,9 @@
   <header>
     <h1 id="title"></h1>
     <p class="lede" id="lede"></p>
+    <!-- 14 Dec 2026 (Noah): how many recordings and hours were transcribed, "along the top somewhere".
+         The strip was under "Overall accuracy", below the cards. -->
+    <div class="facts" id="facts"></div>
     <p class="rate-line" id="rate-line"></p>
     <p class="go-source"><a id="listen-top" class="quiet-link" hidden></a></p>
   </header>
@@ -126,7 +131,6 @@
   <section id="big">
     <h2 class="column">Overall accuracy</h2>
     <p class="headline" id="big-head"></p>
-    <div class="facts" id="facts"></div>
     <div id="rates-box">
       <h3 id="rates-head">Word error rate (WER) by engine</h3>
       <p class="hint">Errors per 100 words of the human transcript. Lower is better.</p>

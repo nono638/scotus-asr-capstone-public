@@ -1,4 +1,4 @@
-"""The data for the site's "Language-model smoothing" page (site/smoothing.html).
+"""The data for the site's "Which engines tidy speech" page (until 14 Dec 2026 "Language-model smoothing") (site/smoothing.html).
 
 tools/build_site.py calls page_data() and fills tools/site_page/smoothing.html with it.
 Everything is read from findings/smoothing/ (and one table in findings/failures/edits/),
@@ -274,7 +274,7 @@ def least_smoothed(b: pd.DataFrame) -> tuple[str, Stat]:
     text = (f"{low}{', told to write verbatim,' if low == 'Nemotron' else ''} is called smoothed least often: "
             f"{s.mark()} of its pairs, against {against}, "
             + ("a gap beyond chance." if beyond else "not all beyond chance."))
-    return low, text
+    return low, text, s, share
 
 
 def sentences(t: pd.DataFrame) -> dict:
@@ -328,18 +328,29 @@ def sentences(t: pd.DataFrame) -> dict:
     # The lede in three short sentences; the rest of what it used to say is under its "More"
     # (ledeMore). Redesign of 20 Nov 2026: one line per idea, the detail folded.
     mostly = top == "restart_or_filler_deleted" and kind.share > 0.5
+    # 14 Dec 2026 (Noah agreed to "Which engines tidy speech"): the opening leads with what was counted,
+    # the Supreme Court's lower share and which engine tidies least and most. The language-model idea is
+    # no longer the frame; it is stated as the idea tested, with what the results say, under "More".
+    low, _, least_stat, share = least_smoothed(b)
+    high = max(share, key=share.get)
+    largest = max(share, key=lambda e: next(x["size"] for x in ENGINES if x["engine"] == e))
+    ranking = (f"Of the engines judged on every data set, {high} is called tidier most often ({100 * share[high]:.0f}% of "
+               f"its pairs) and {low} least ({least_stat.mark()})"
+               + (f", though {low} has the largest language model of them." if low == largest else "."))
     out["lede"] = (
         f"Where Parakeet matches the human transcript and another engine doesn't, an AI judge calls that engine's text "
         f"tidier {smo.mark(times_in_ten(smo))}, {kind.mark('most often') if mostly else kind.mark('often')} because it "
-        f"dropped a restart or a filler. Where Parakeet alone writes a wrong word, the judge calls it a non-word or "
-        f"sound-alike {lit.mark(times_in_ten(lit))}. That fits the idea that a large language model smooths speech, "
-        "but this data can't show the language model is the cause.")
+        f"dropped a restart or a filler. On the Supreme Court it is {smo_court.mark()} of the time. {ranking} "
+        "The judge read text only, from a sample, and nobody has checked it by ear.")
     out["ledeMore"] = (
-        "Smoothing means writing fluent, usual text in place of the speaker's own words. "
+        "Tidying, also called smoothing, means writing fluent, usual text in place of the speaker's own words. "
+        f"The idea this page set out to test is that a large language model causes it. "
         f"{WORDS[bigger].capitalize()} of these {WORDS[len(engines)]} engines write their words with a text side many "
         f"times larger than Parakeet's, and {sides.mark(WORDS[len(llm)])} of them are built on a large language model, "
-        "a model trained on text to predict likely words. The judge read text only, from a sample. On the Supreme "
-        f"Court it calls the other engine's text tidier only {smo_court.mark()} of the time.")
+        "a model trained on text to predict likely words. Where Parakeet alone writes a wrong word, the judge calls it a "
+        f"non-word or sound-alike {lit.mark(times_in_ten(lit))}, which fits the idea. The rest of the page mostly does "
+        "not: which engine tidies most does not follow the size of its language model, an engine's prompt can change "
+        "its style, and the engines with a language model swap in a more common word no more often than Parakeet does.")
     # The headline over the chart of what the tidying was.
     out["kinds"] = (f"{kind.mark('Most')} of the tidying is a dropped restart or filler." if mostly
                     else f"The kind of tidying named {kind.mark('most often')} is: {SMOOTHING_TYPES[top].lower()}.")
@@ -389,7 +400,7 @@ def sentences(t: pd.DataFrame) -> dict:
         f"(Parakeet literal {wa:.0f}%, the other engine smoothed {wb:.0f}%).")
 
     # B by engine.
-    _, least = least_smoothed(b)
+    _, least, _, _ = least_smoothed(b)
     ed = b[b["corpus"] == "edacc"]
     ed_share = {e: 100 * (g["other"] == "smoothed").mean() for e, g in ed.groupby("lm_engine")}
     late = [e for e in ("Canary", "Granite") if e in ed_share]

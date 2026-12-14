@@ -867,7 +867,7 @@ const Table = (() => {
 const Menu = (() => {
   const GROUPS = [
     { name: "Home", pages: [["Home", "index.html"], ["Transcription basics", "basics.html"]] },
-    { name: "Findings", pages: [["All findings", "findings.html"], ["Overall accuracy", "compare.html"], ["Language-model smoothing", "smoothing.html"], ["How serious the errors are", "severity.html"], ["Where in the audio the errors are", "audio.html"], ["All the charts", "charts.html"]] },
+    { name: "Findings", pages: [["All findings", "findings.html"], ["Overall accuracy", "compare.html"], ["Which engines tidy speech", "smoothing.html"], ["How serious the errors are", "severity.html"], ["Where in the audio the errors are", "audio.html"], ["All the charts", "charts.html"]] },
     { name: "Listen and explore", pages: [["Overview", "explore.html"], ["Supreme Court", "scotus.html"], ["EdAcc", "edacc.html"], ["CORAAL", "coraal.html"],
       ["Earnings-22", "earnings22.html"], ["Whole recordings", "explore.html#recordings", "recordings/"], ["Search every error", "data.html"], ["Rate clips", "rate.html"]] },
     { name: "How it was done", pages: [["Overview", "how.html"], ["The engines", "models.html"], ["The scoring rule", "normalizer.html"],
@@ -1230,7 +1230,7 @@ function scored(root, s) {
 
 </script>
 <script>
-const D = {"built": "2026-12-13", "pages": [{"file": "scotus.html", "name": "Supreme Court", "corpus": "scotus"}, {"file": "edacc.html", "name": "EdAcc", "corpus": "edacc"}, {"file": "coraal.html", "name": "CORAAL", "corpus": "coraal"}, {"file": "earnings22.html", "name": "Earnings-22", "corpus": "earnings22"}], "queue": {"done": 58, "todo": 0, "hours": 0, "rows": []}, "roadmap": [{"done": true, "n": 0, "title": "Groundwork"}, {"done": false, "n": 1, "title": "Reading reference files"}, {"done": false, "n": 2, "title": "Bring-your-own dataset"}, {"done": false, "n": 3, "title": "Reference check"}, {"done": false, "n": 4, "title": "Labelling rules into the package"}, {"done": false, "n": 5, "title": "Results bundle"}, {"done": true, "n": 6, "title": "Shared widgets"}, {"done": false, "n": 7, "title": "Gallery pages"}]};
+const D = {"built": "2026-12-14", "pages": [{"file": "scotus.html", "name": "Supreme Court", "corpus": "scotus"}, {"file": "edacc.html", "name": "EdAcc", "corpus": "edacc"}, {"file": "coraal.html", "name": "CORAAL", "corpus": "coraal"}, {"file": "earnings22.html", "name": "Earnings-22", "corpus": "earnings22"}], "queue": {"done": 58, "todo": 0, "hours": 0, "rows": []}, "roadmap": [{"done": true, "n": 0, "title": "Groundwork"}, {"done": false, "n": 1, "title": "Reading reference files"}, {"done": false, "n": 2, "title": "Bring-your-own dataset"}, {"done": false, "n": 3, "title": "Reference check"}, {"done": false, "n": 4, "title": "Labelling rules into the package"}, {"done": false, "n": 5, "title": "Results bundle"}, {"done": true, "n": 6, "title": "Shared widgets"}, {"done": false, "n": 7, "title": "Gallery pages"}]};
 siteNav($("#nav"), D.pages, "about.html");
 const q = D.queue;
 $("#queue-lede").textContent = q.todo

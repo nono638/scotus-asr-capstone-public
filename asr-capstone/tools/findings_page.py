@@ -22,6 +22,7 @@ by tools/site_page/findings.html); the detail, the table and the links fold away
 
 from __future__ import annotations
 
+import functools
 import json
 import shutil
 from pathlib import Path
@@ -158,12 +159,10 @@ def error_rates() -> dict:
                        "words in the human transcript. It is pooled over every recording and uses the benchmark rule, "
                        "which ignores capitals, punctuation and fillers.",
                        "Of these four data sets, Canary and Granite ran only on EdAcc, so they are in its rates and nowhere else.",
-                       # Typed, with its date: the rates without the rule are not kept (fact-check fn-04
-                       # recomputed it from findings/recordings.csv before commit 715a3f2).
+                       # 14 Dec 2026: from the 11 Dec rescoring with the rule off (hm_off()). Until then this
+                       # was typed from a 13 Nov rescoring and said Qwen3 and Nemotron tie on CORAAL without the rule.
                        "One choice here is ours: we count every spelling of “hm” as a filler, which the OpenAI "
-                       "normalizer does not. Nemotron writes “hm” where CORAAL writes “Mm”. Without our rule, Nemotron's "
-                       "rate was about 0.6 points higher on CORAAL and EdAcc when rescored on 13 November, and Qwen3 and "
-                       "Nemotron tie on CORAAL."],
+                       "normalizer does not. Nemotron writes “hm” where CORAAL writes “Mm”. " + hm_detail()],
             "table": rows, "rows": path,
             "sources": ["site/data/recordings.csv", "tools/build_data.py"],
             "checks": ["site-12", "site-14", "site-16", "paper-10", "fn-01", "fn-02", "fn-03", "fn-04"]}
@@ -183,8 +182,7 @@ def leader_line(corpus: str) -> str:
     best, tied, rates = got["best"], got["tied"], got["rates"]
     worst = got["engines"][-1]
     out = f"{best} gets the fewest words wrong here, {rates[best]:.1f}%"
-    if NAMES[corpus] in HM_DECIDES:
-        out += " (it leads only because we count every spelling of \u201chm\u201d as a filler)"
+    out += hm_note(corpus, best)
     out += f"; {worst} gets the most, {rates[worst]:.1f}%."
     if tied:
         # 3 Dec 2026: the term defined where it is used, and the plain consequence said
@@ -205,9 +203,71 @@ def rate_range(corpus: str) -> str:
             f"measured against the human transcript.")
 
 
-#: Data sets where the lowest error rate depends on our "hm" rule (every spelling of "hm"
-#: is a filler): without it Qwen3 and Nemotron tie on CORAAL (fact-check fn-03, 13 Nov).
-HM_DECIDES = {"CORAAL"}
+#: The rescoring with our "hm" rule switched off (every spelling of "hm" is a filler), done on
+#: 11 Dec 2026 over all 730 recordings (tools/overnight2_normalizer_quirks.py).
+HM_FILE = FINDINGS / "overnight-2" / "C-wer-switches.csv"
+
+
+@functools.cache
+def hm_off() -> dict:
+    """{corpus: {engine: (rate with our "hm" rule, rate with it off)}}, pooled, in %."""
+    t = pd.read_csv(HM_FILE)
+    out: dict = {}
+    for c, g in t[t.rule.isin(["benchmark", "no_hm"])].groupby("corpus"):
+        with_rule = g[g.rule == "benchmark"].set_index("engine").wer_pooled
+        off = g[g.rule == "no_hm"].set_index("engine").wer_pooled
+        out[c] = {e: (float(with_rule[e]), float(off[e])) for e in with_rule.index}
+    return out
+
+
+def hm_first(corpus: str) -> tuple[str, str, float, float]:
+    """With the "hm" rule off: (the engine with the lowest rate, the next, their two rates)."""
+    off = sorted(((r[1], e) for e, r in hm_off()[corpus].items()))
+    return off[0][1], off[1][1], off[0][0], off[1][0]
+
+
+def hm_moved(corpus: str, engine: str, least: float = 0.3) -> float | None:
+    """How many points our "hm" rule takes off this engine's rate here, when that is `least` or more."""
+    with_rule, off = hm_off().get(corpus, {}).get(engine, (0.0, 0.0))
+    return off - with_rule if off - with_rule >= least else None
+
+
+def hm_note(corpus: str, best: str) -> str:
+    """A parenthesis for the data-set page's rate line, only where our "hm" rule moves the leader's
+    rate. Until 14 Dec 2026 CORAAL's said Nemotron "leads only because" of the rule, from a
+    13 Nov rescoring; the 11 Dec rescoring of every recording has it first without the rule too."""
+    if hm_moved(corpus, best) is None:
+        return ""
+    first, second, a, b = hm_first(corpus)
+    if first == best:
+        return (f" (with our rule that every spelling of \u201chm\u201d is a filler switched off, it is "
+                f"{a:.1f}%, still the lowest but only {b - a:.2f} of a point ahead of {second})")
+    return (f" (it leads only because we count every spelling of \u201chm\u201d as a filler: with that rule off, "
+            f"{first} is lowest at {a:.1f}%)")
+
+
+def hm_detail() -> str:
+    """The findings page's sentences on what the "hm" rule is worth, for every data set where it
+    moves the leader or changes an engine's place."""
+    out = []
+    for c, got in LEADERS.items():
+        for e, (with_rule, off) in hm_off().get(c, {}).items():
+            if off - with_rule < 0.3:
+                continue
+            first, second, a, b = hm_first(c)
+            order = sorted(hm_off()[c], key=lambda x: hm_off()[c][x][1])
+            place = ["first", "second", "third", "last"][order.index(e)] if len(order) == 4 else f"number {order.index(e) + 1}"
+            before = sorted(hm_off()[c], key=lambda x: hm_off()[c][x][0]).index(e)
+            stays = "still " if before == order.index(e) else ""
+            out.append(f"With our rule switched off, {e}'s rate on {NAMES[c]} is {off:.2f}%, {off - with_rule:.2f} points "
+                       f"higher, and it is {stays}{place} of the four main engines there.")
+    return " ".join(out) + " Rescored over every recording on 11 December 2026."
+
+
+def hm_leads_only(name: str, best: str) -> bool:
+    """Whether this data set's leader would not lead with the "hm" rule off."""
+    corpus = next(c for c, n in NAMES.items() if n == name)
+    return hm_moved(corpus, best) is not None and hm_first(corpus)[0] != best
 
 
 WORDS = ["no", "one", "two", "three", "four", "five", "six"]
@@ -227,7 +287,7 @@ def rates_headline(bests: list[str], ties: list[list[str]]) -> tuple[str, str]:
         for top in tops:
             mine = [(name, t) for name, b, t in zip(names, bests, ties) if b == top]
             said = [("the " if name == "Supreme Court" else "") + name
-                    + (f" (only because of how we count “hm”)" if name in HM_DECIDES else "")
+                    + (f" (only because of how we count “hm”)" if hm_leads_only(name, top) else "")
                     + (f" (within chance of {and_list(t)})" if t else "") for name, t in mine]
             where.append(f"{top} on {and_list(said)}")
         how = f"on {WORDS[n]} of the four data sets" if n > 1 else "on one data set"
@@ -237,7 +297,7 @@ def rates_headline(bests: list[str], ties: list[list[str]]) -> tuple[str, str]:
     extra = []
     for name, b, t in zip(names, bests, ties):
         if b != top:
-            extra.append(f"On {name}, {b} does, but only because of how we count \u201chm\u201d." if name in HM_DECIDES
+            extra.append(f"On {name}, {b} does, but only because of how we count \u201chm\u201d." if hm_leads_only(name, b)
                          else f"On {name}, {b} does.")
         elif t:
             extra.append(f"On {name}, {and_list(t)} {'is' if len(t) == 1 else 'are'} within chance of {top}.")

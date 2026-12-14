@@ -63,7 +63,7 @@ WORDS = {
            "Word error rate by signal-to-noise ratio (SNR). Higher SNR means cleaner audio."),
     "08": (3, 0, "The Supreme Court is not the cleanest audio",
            "Share of words in each signal-to-noise band. Top band: {t[0]}% Supreme Court, {t[1]}% Earnings-22."),
-    "09": (2, 0, "Two people talking at once: {t[0]}% of words wrong, against {t[1]}%",
+    "09": (2, 0, "Two people talking at once: {t[0]}% of words differ from the record, against {t[1]}%",
            "Supreme Court. Word error rate by what is happening in that second of audio."),
     "10": (2, 1, "Overlap and speaker changes: {t[0]}% of the words, {t[1]}% of the errors",
            "Supreme Court. Where the words fall, and where the engines' errors fall."),

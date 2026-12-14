@@ -275,7 +275,7 @@ def p13():
             if len(g):
                 r = g.iloc[0]
                 rows.append({"c": NAME[c], "g": v, "v": v, "s": NAME[c], "d": NAME[c], "y": float(r.rate_ratio), "lo": float(r.ratio_lo), "hi": float(r.ratio_hi),
-                             "tip": [f"{r.raw_wer_with:.0f}% of words wrong, against {r.raw_wer_without:.0f}% with one speaker"], "href": "audio.html", "go": GO_AUDIO})
+                             "tip": [f"{r.raw_wer_with:.0f}% of words differ from the human transcript, against {r.raw_wer_without:.0f}% with one speaker"], "href": "audio.html", "go": GO_AUDIO})
     return {"form": "ranges", "rows": rows, "refs": [{"v": 1, "label": "no difference"}],
             "variants": {"over": {"label": "overlapping speech", "style": "solid"}, "change": {"label": "a speaker change, no overlap", "style": "hollow"}},
             "key": [{"label": "overlapping speech", "kind": "dot"}, {"label": "a speaker change, no overlap", "style": "hollow", "kind": "dot"}],
@@ -571,7 +571,7 @@ def p30():
             q = r[(r.data_set == name) & (r.engine == e)].iloc[0]
             rows.append({"f": name, "c": e, "s": e, "e": e, "d": name, "y": float(q.opposite),
                          "tip": [f"{q.per_hour:.2f} an hour of audio", f"{int(q.opposite_severity_3_4)} of them rated serious (3 or 4 of 4)", "Found by the searches and confirmed from text by an AI judge"],
-                         "href": PAGE[names[name]] + "#opposite", "go": "Click to hear negation errors from this data set"})
+                         "href": PAGE[names[name]] + "#opposite", "go": "Click to hear reversals of meaning from this data set"})
     return {"form": "bars", "rows": rows, "value": {"label": "Places where the engine's version says the opposite", "digits": 0}, "start": {"d": ["Supreme Court"]}}
 
 
